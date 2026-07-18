@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<launch>
+  <node pkg="fixedwing_sim" type="runway_ground_motion_assist.py" name="runway_ground_motion_assist" output="screen">
+    <param name="model_name" value="plane" />
+    <param name="reference_frame" value="world" />
+    <param name="steer_topic" value="/runway_clean_controller/steer_cmd" />
+    <param name="steer_sign" value="1.0" />
+    <param name="speed_override_mps" value="0.5" />
+    <param name="acquire_speed_override_mps" value="0.1" />
+    <param name="acquire_yaw_rate_scale" value="2.5" />
+    <param name="parallel_hold_speed_override_mps" value="0.2" />
+    <param name="parallel_hold_speed_duration_sec" value="5.0" />
+    <param name="enable_align_hold" value="false" />
+    <param name="enable_startup_steer_boost" value="false" />
+  </node>
+</launch>
