@@ -11,6 +11,7 @@ find_package(catkin REQUIRED COMPONENTS
 catkin_package()
 
 catkin_install_python(PROGRAMS
-  scripts/*.py
+  scripts/runway_vision_node.py
+  scripts/runway_inference.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )

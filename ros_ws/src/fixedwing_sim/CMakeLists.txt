@@ -13,6 +13,6 @@ find_package(catkin REQUIRED COMPONENTS
 catkin_package()
 
 catkin_install_python(PROGRAMS
-  compat/*.py
+  compat/runway_ground_motion_assist.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
