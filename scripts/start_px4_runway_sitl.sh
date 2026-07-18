@@ -12,12 +12,12 @@ if [[ ! -d "$PX4_DIR" ]]; then
   echo "PX4 submodule missing: $PX4_DIR" >&2
   exit 2
 fi
-if [[ ! -d "/build/px4_sitl_default" ]]; then
-  echo "PX4 SITL build missing: /build/px4_sitl_default" >&2
+if [[ ! -d "$PX4_DIR/build/px4_sitl_default" ]]; then
+  echo "PX4 SITL build missing: $PX4_DIR/build/px4_sitl_default" >&2
   exit 2
 fi
 
-if [[ ! -f "" || ! -f "" ]]; then
+if [[ ! -f "$WORLD" || ! -f "$SDF" ]]; then
   echo "Phase 1 world or SDF missing" >&2
   exit 2
 fi
@@ -40,7 +40,7 @@ if [[ -f "$PX4_DIR/Tools/setup_gazebo.bash" ]]; then
   # shellcheck disable=SC1090
   source "$PX4_DIR/Tools/setup_gazebo.bash" "$PX4_DIR" "$PX4_DIR/build/px4_sitl_default"
 fi
-export ROS_HOME="/build/px4_sitl_default"
+export ROS_HOME="$PX4_DIR/build/px4_sitl_default"
 export ROS_PACKAGE_PATH="$PX4_DIR:$PX4_DIR/Tools/simulation/gazebo-classic/sitl_gazebo-classic${ROS_PACKAGE_PATH:+:$ROS_PACKAGE_PATH}"
 
 exec roslaunch px4 mavros_posix_sitl.launch \
