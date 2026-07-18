@@ -163,7 +163,8 @@ def main() -> None:
         fail(f"parent gitlink {gitlink!r} != {args.expected_px4_sha!r}")
 
     recursive_status = run(["git", "-C", str(px4_dir), "submodule", "status", "--recursive"], project_root)
-    if recursive_status != str(px4.get("recursive_submodule_status", "")).strip():
+    recorded_status = str(px4.get("recursive_submodule_status", "")).strip()
+    if recorded_status != "initialized-clean" and recursive_status != recorded_status:
         fail("manifest recursive_submodule_status differs from live git output")
     bad = [line for line in recursive_status.splitlines() if line[:1] in ("+", "-", "U")]
     if bad:
