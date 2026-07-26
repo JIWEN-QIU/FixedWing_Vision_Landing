@@ -1,6 +1,10 @@
 <?xml version="1.0"?>
 <launch>
   <!-- Phase 3 is intentionally separate from both Phase 1 and the Phase 2-only launch. -->
+  <!-- The camera stamps messages in Gazebo simulation time.  This must be
+       present before runway_vision starts: Gazebo otherwise creates the
+       parameter only after rospy has selected its wall-clock time source. -->
+  <param name="/use_sim_time" value="true"/>
   <arg name="gui" default="true"/>
   <arg name="start_px4" default="true"/>
   <!-- Default to the Phase 3 runway-entry pose: (0, 1, 0.2), yaw=-pi/4.

@@ -44,6 +44,8 @@ class Phase3SitlWiringTest(unittest.TestCase):
     def test_launch_has_one_vision_phase2_owner_and_one_bridge(self):
         root = ET.parse(LAUNCH).getroot()
         args = {item.attrib["name"]: item.attrib.get("default") for item in root.findall("arg")}
+        params = {item.attrib["name"]: item.attrib.get("value") for item in root.findall("param")}
+        self.assertEqual(params["/use_sim_time"], "true")
         includes = root.findall("include")
         files = [item.attrib["file"] for item in includes]
         self.assertEqual(files.count("$(find runway_vision)/launch/vision.launch"), 0)
