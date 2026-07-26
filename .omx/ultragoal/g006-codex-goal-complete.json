@@ -1,0 +1,12 @@
+{
+  "goal": {
+    "threadId": "019f7abd-eb32-7692-b07d-0f5330343e0a",
+    "objective": "Complete the durable ultragoal plan in .omx/ultragoal/goals.json, including later accepted/appended stories, under the original brief constraints; use .omx/ultragoal/ledger.jsonl as the audit trail.",
+    "status": "complete",
+    "tokensUsed": 5488106,
+    "timeUsedSeconds": 26555,
+    "createdAt": 1784470754,
+    "updatedAt": 1784880763
+  },
+  "snapshotSource": "Codex update_goal({status: complete}) structured result; the immediately following get_goal call returned goal:null because the completed goal is no longer active in this runtime."
+}

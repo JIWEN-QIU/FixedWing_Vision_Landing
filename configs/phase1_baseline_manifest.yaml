@@ -31,20 +31,71 @@ controller_parameters:
   K_head: -0.001
   max_abs_steer_cmd: 0.3
   control_rate_hz: 20.0
+  input_timeout_sec: 2.0
+  heading_source_topic: /runway_vision/heading_error_source
+  enable_confidence_gate: false
+  confidence_threshold: 0.0
+  enable_filter: false
+  filter_alpha: 1.0
+  boundary_guard_enabled: true
+  boundary_activation_threshold: 0.35
+  boundary_release_threshold: 0.20
+  K_boundary: -0.20
+  max_abs_boundary_term: 0.16
+  boundary_guard_min_heading_error_deg: 3.0
+  heading_boost_enabled: true
+  heading_boost_start_deg: 5.0
+  heading_boost_full_deg: 20.0
+  max_heading_boost: 2.0
+  max_acquire_heading_boost: 2.8
+  max_vp_heading_boost: 1.4
+  vp_heading_acquire_enabled: true
+  vp_heading_acquire_threshold_deg: 15.0
+  vp_heading_acquire_release_deg: 2.0
+  vp_heading_acquire_release_count: 2
+  max_vp_acquire_heading_boost: 2.8
+  runway_parallel_hold_enabled: true
+  runway_parallel_hold_enter_deg: 2.0
+  runway_parallel_hold_release_deg: 5.0
+  runway_parallel_hold_enter_count: 2
+  single_boundary_acquire_enabled: true
+  K_single_boundary_acquire: 0.20
+  min_abs_single_boundary_acquire_cmd: 0.06
+  max_abs_single_boundary_acquire_cmd: 0.12
+  lock_single_boundary_acquire_direction: true
+  vp_enter_required_count: 1
+  fail_on_vp_lost_after_entry: true
 vision_parameters:
   image_topic: /front_camera/image_raw
   checkpoint: ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/models/best.pt
+  config: ""
   device: cpu
+  publish_overlay: false
+  publish_mask: false
   max_fps: 15
   inference_width: 512
   inference_height: 224
+  mask_cleaning: bottom_anchor
+  mask_anchor_row_ratio: 0.65
+  mask_bottom_row_ratio: 0.98
+  temporal_smoothing: true
+  control_row_ratio: 0.82
+  search_radius: 16
+  prefer_observed_span_for_lateral: true
+  heading_error_source: auto
 adapter_parameters:
+  model_name: plane
+  reference_frame: world
+  steer_topic: /runway_clean_controller/steer_cmd
+  steer_sign: 1.0
   speed_override_mps: 0.5
   acquire_speed_override_mps: 0.1
   acquire_yaw_rate_scale: 2.5
   parallel_hold_speed_override_mps: 0.2
   parallel_hold_speed_duration_sec: 5.0
-  steer_topic: /runway_clean_controller/steer_cmd
+  enable_align_hold: false
+  enable_startup_steer_boost: false
+  hold_z: false
 topic_contract:
   - {name: /runway_vision/interface_valid, type: std_msgs/Bool}
   - {name: /runway_vision/heading_error_deg, type: std_msgs/Float32}

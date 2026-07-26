@@ -2,10 +2,11 @@
 <package format="2">
   <name>px4_interface</name>
   <version>0.1.0</version>
-  <description>Phase 1 FixedWing Vision Landing baseline migration package.</description>
+  <description>Phase 3 semantic GuidanceCommand to PX4 Ground Alignment bridge.</description>
   <maintainer email="raychill@example.invalid">raychill</maintainer>
   <license>BSD-3-Clause</license>
   <buildtool_depend>catkin</buildtool_depend>
   <depend>rospy</depend>
   <depend>std_msgs</depend>
+  <exec_depend>python3-pymavlink</exec_depend>
 </package>

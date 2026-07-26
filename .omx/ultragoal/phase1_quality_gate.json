@@ -1,0 +1,77 @@
+{
+  "aiSlopCleaner": {
+    "status": "passed",
+    "evidence": "Scoped review of changed bringup and runway_vision files: no masking fallback, dead code, duplicate behavior, or unbounded abstraction remained; generated __pycache__ files were removed."
+  },
+  "verification": {
+    "status": "passed",
+    "commands": [
+      "catkin_make",
+      "rosrun bringup set_phase1_baseline_pose.py",
+      "python3 scripts/validate_phase1_manifest.py --manifest configs/phase1_baseline_manifest.yaml --expected-px4-remote https://github.com/PX4/PX4-Autopilot.git --expected-px4-sha 905f6bef788537fabbd870878cf512b2a68add57",
+      "python3 -m py_compile ...",
+      "bash -n scripts/start_px4_runway_sitl.sh",
+      "rosbag info --yaml logs/phase1_align_baseline.bag"
+    ],
+    "evidence": "PX4/Gazebo/MAVROS/camera smoke passed; Terminal 2 emitted atomic pose verification; vision valid, controller steer, adapter, MAVROS, and required-topic rosbag all published."
+  },
+  "codeReview": {
+    "recommendation": "APPROVE",
+    "architectStatus": "CLEAR",
+    "evidence": "Independent final desk-review synthesis accepted the exact Phase 1 initial-pose scope and launcher contract.",
+    "independentReview": {
+      "codeReviewer": {
+        "agentRole": "code-reviewer",
+        "evidence": "phase1_code_reviewer: APPROVE after service-readiness and exception-preservation fixes; no outstanding in-scope defect."
+      },
+      "architect": {
+        "agentRole": "architect",
+        "evidence": "phase1_architect: CLEAR; pause/set/read-back/unpause correctly implements the Test Spec initial-pose contract without freezing runtime physics."
+      }
+    }
+  },
+  "architectureInvariantGate": {
+    "status": "passed",
+    "sourceArtifacts": [
+      ".omx/ultragoal/brief.md",
+      ".omx/ultragoal/goals.json",
+      "/home/raychill/OLDDDDD/PX4-Runway-CleanController-runtime/.omx/plans/prd-phase1-fixedwing-vision-landing-migration.md",
+      "/home/raychill/OLDDDDD/PX4-Runway-CleanController-runtime/.omx/plans/test-spec-phase1-fixedwing-vision-landing-migration.md"
+    ],
+    "evidence": "Manifest validation, parent gitlink/PX4 remote+HEAD checks, clean recursive submodules, runtime topic smoke, rosbag inspection, and independent reviews proved the invariant set.",
+    "invariants": [
+      {
+        "invariant": "Official PX4 is a pinned clean submodule, not a copied runtime tree.",
+        "source": "/home/raychill/OLDDDDD/PX4-Runway-CleanController-runtime/.omx/plans/prd-phase1-fixedwing-vision-landing-migration.md",
+        "status": "proved",
+        "implementationEvidence": "Parent gitlink and PX4 HEAD are 905f6bef788537fabbd870878cf512b2a68add57; origin is official PX4 remote.",
+        "testEvidence": "Manifest validator and recursive status check passed.",
+        "reviewEvidence": "Independent reviews found no PX4 ownership violation."
+      },
+      {
+        "invariant": "Exact baseline model/world/source checksums and runtime names are preserved.",
+        "source": "/home/raychill/OLDDDDD/PX4-Runway-CleanController-runtime/.omx/plans/test-spec-phase1-fixedwing-vision-landing-migration.md",
+        "status": "proved",
+        "implementationEvidence": "Manifest preserves the Tools plane SDF selection; original runway_vision_node SHA was restored; launcher preserves node name runway_vision.",
+        "testEvidence": "Manifest validation passed; camera and runtime topics published.",
+        "reviewEvidence": "Code reviewer approved the preservation/launcher boundary."
+      },
+      {
+        "invariant": "No behavioral px4_interface or landing/full-autonomy path is introduced; Gazebo-only adapter remains in fixedwing_sim.",
+        "source": "/home/raychill/OLDDDDD/PX4-Runway-CleanController-runtime/.omx/plans/prd-phase1-fixedwing-vision-landing-migration.md",
+        "status": "proved",
+        "implementationEvidence": "px4_interface allowlist remains intact; align_baseline contains only vision/controller/adapter/initial-pose/rosbag baseline path.",
+        "testEvidence": "Forbidden-path audit and launch smoke passed.",
+        "reviewEvidence": "Architect CLEAR confirmed Phase 1 boundaries."
+      },
+      {
+        "invariant": "The required initial pose and zero twist are set and verified before physics resumes.",
+        "source": "/home/raychill/OLDDDDD/PX4-Runway-CleanController-runtime/.omx/plans/test-spec-phase1-fixedwing-vision-landing-migration.md",
+        "status": "proved",
+        "implementationEvidence": "bringup pose node pauses physics, sets the recorded world-frame state, reads it back at specified tolerances, and restores physics without masking errors.",
+        "testEvidence": "Live node output: Applied and verified Phase 1 baseline pose for plane.",
+        "reviewEvidence": "Architect CLEAR and code reviewer APPROVE accepted the atomic initial-state interpretation."
+      }
+    ]
+  }
+}

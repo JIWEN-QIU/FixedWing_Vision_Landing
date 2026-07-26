@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Phase 2 is observation and guidance only; this launch has no vehicle-control path. -->
+  <!-- Reuse the existing /runway_vision producer by default.  Set this only
+       for an isolated Phase 2 session with no baseline vision launch. -->
+  <arg name="start_vision" default="false" />
+  <!-- Select the end-to-end observation-age marker for isolated consumers.
+       The default preserves the frozen Phase 2 producer topology. -->
+  <arg name="observation_age_topic" default="/runway_vision/image_age_ms" />
+  <!-- The Phase 3-only launch may override this bounded gate for its measured
+       end-to-end inference latency.  Keep the standalone Phase 2 default. -->
+  <arg name="observation_max_age_sec" default="0.5" />
+  <include if="$(arg start_vision)" file="$(find runway_vision)/launch/vision.launch" />
+
+  <!-- Keep the Phase 2 computation graph distinct from any other launch session. -->
+  <group ns="phase2">
+    <node pkg="runway_state_estimator" type="runway_state_estimation.py"
+          name="runway_state_estimation" output="screen">
+      <param name="image_age_topic" value="$(arg observation_age_topic)" />
+      <param name="max_age_sec" value="$(arg observation_max_age_sec)" />
+    </node>
+
+    <node pkg="fixedwing_visual_guidance" type="takeoff_heading_guidance_node.py"
+          name="takeoff_heading_guidance" output="screen">
+      <!-- The estimator publishes its private state topic at this resolved name. -->
+      <param name="runway_state_topic" value="/phase2/runway_state_estimation/state" />
+    </node>
+  </group>
+</launch>

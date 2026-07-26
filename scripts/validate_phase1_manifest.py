@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 from typing import Any
+import xml.etree.ElementTree as ET
 
 import yaml
 
@@ -67,6 +68,12 @@ REQUIRED_ADAPTER_PARAMS = {
     "parallel_hold_speed_duration_sec": 5.0,
 }
 
+PARAMETER_LAUNCHES = {
+    "controller_parameters": "ros_ws/src/fixedwing_visual_guidance/launch/takeoff_heading_baseline.launch",
+    "vision_parameters": "ros_ws/src/runway_vision/launch/vision.launch",
+    "adapter_parameters": "ros_ws/src/fixedwing_sim/launch/gazebo_adapter.launch",
+}
+
 
 def run(cmd: list[str], cwd: Path) -> str:
     return subprocess.check_output(cmd, cwd=str(cwd), text=True).strip()
@@ -91,6 +98,46 @@ def nearly_equal(actual: Any, expected: float, key: str, tol: float = 1e-6) -> N
         fail(f"{key} is not numeric: {actual!r}")
     if abs(value - expected) > tol:
         fail(f"{key}={value!r}, expected {expected!r}")
+
+
+def parse_launch_value(value: str) -> Any:
+    normalized = value.strip()
+    if normalized == "true":
+        return True
+    if normalized == "false":
+        return False
+    try:
+        return float(normalized)
+    except ValueError:
+        return normalized
+
+
+def launch_parameters(project_root: Path, relative_path: str) -> dict[str, Any]:
+    root = ET.parse(project_root / relative_path).getroot()
+    args = {arg.attrib["name"]: arg.attrib.get("default", "") for arg in root.findall("arg")}
+    parameters: dict[str, Any] = {}
+    for param in root.findall(".//param"):
+        value = param.attrib["value"]
+        for name, default in args.items():
+            value = value.replace(f"{chr(36)}(arg {name})", default)
+        value = value.replace(f"{chr(36)}(find runway_vision)", "ros_ws/src/runway_vision")
+        parameters[param.attrib["name"]] = parse_launch_value(value)
+    return parameters
+
+
+def validate_launch_parameters(project_root: Path, data: dict[str, Any]) -> None:
+    for section, relative_path in PARAMETER_LAUNCHES.items():
+        recorded = data.get(section)
+        if not isinstance(recorded, dict):
+            fail(f"{section} is not a mapping")
+        actual = launch_parameters(project_root, relative_path)
+        missing = sorted(set(actual) - set(recorded))
+        extra = sorted(set(recorded) - set(actual))
+        if missing or extra:
+            fail(f"{section} parameter keys differ from {relative_path}: missing={missing}, extra={extra}")
+        for name, expected in actual.items():
+            if recorded[name] != expected:
+                fail(f"{section}.{name}={recorded[name]!r}, launch value is {expected!r}")
 
 
 def validate_pose(data: dict[str, Any]) -> None:
@@ -179,6 +226,7 @@ def main() -> None:
     if data.get("selected_plane_sdf", {}).get("rejected_runway_gazebo_assets_sha256") == data.get("selected_plane_sdf", {}).get("source_sha256"):
         fail("selected and rejected plane SDF checksums unexpectedly match")
 
+    validate_launch_parameters(project_root, data)
     for key, expected in REQUIRED_ADAPTER_PARAMS.items():
         nearly_equal(data.get("adapter_parameters", {}).get(key), expected, f"adapter_parameters.{key}")
     validate_pose(data)

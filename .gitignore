@@ -1,0 +1,20 @@
+# ROS/catkin generated workspaces
+ros_ws/.catkin_workspace
+ros_ws/build/
+ros_ws/devel/
+ros_ws/install/
+ros_ws/log/
+
+# Runtime data and generated Python caches
+logs/
+*.ulg
+*.py[cod]
+__pycache__/
+
+# PX4 build/runtime output
+PX4-Autopilot/build/
+PX4-Autopilot/log/
+
+# Local OMX runtime diagnostics; durable specifications, plans, and ledger remain tracked.
+.omx/logs/
+.omx/state/

@@ -8,3 +8,9 @@ find_package(catkin REQUIRED COMPONENTS
 
 catkin_package()
 
+catkin_install_python(PROGRAMS
+  scripts/semantic_adapter.py
+  scripts/ground_alignment_mavlink.py
+  scripts/ground_alignment_bridge.py
+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)

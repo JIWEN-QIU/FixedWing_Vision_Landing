@@ -10,5 +10,7 @@ catkin_package()
 
 catkin_install_python(PROGRAMS
   scripts/runway_clean_controller.py
+  scripts/takeoff_heading_guidance.py
+  scripts/takeoff_heading_guidance_node.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )

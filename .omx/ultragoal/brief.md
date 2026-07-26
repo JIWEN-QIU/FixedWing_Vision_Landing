@@ -1,0 +1,1 @@
+Implement the approved Phase 3 fixed-wing visual ground-alignment integration exactly as constrained by .omx/plans/prd-phase3-fixedwing-guidance.md and .omx/plans/test-spec-phase3-fixedwing-guidance.md. Preserve Phase 1/2 contracts; exclude QGC and native auto-takeoff work; prohibit virtual RC, Offboard, direct PWM, RC override, and motion-helper control.

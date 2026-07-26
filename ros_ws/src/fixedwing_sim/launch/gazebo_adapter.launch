@@ -12,5 +12,6 @@
     <param name="parallel_hold_speed_duration_sec" value="5.0" />
     <param name="enable_align_hold" value="false" />
     <param name="enable_startup_steer_boost" value="false" />
+    <param name="hold_z" value="false" />
   </node>
 </launch>

@@ -8,3 +8,8 @@ find_package(catkin REQUIRED COMPONENTS
 
 catkin_package()
 
+catkin_install_python(PROGRAMS
+  scripts/runway_state.py
+  scripts/runway_state_estimation.py
+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)

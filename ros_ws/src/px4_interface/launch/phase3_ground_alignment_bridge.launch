@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- This launch consumes the existing isolated Phase 2 producer.  It does
+       not start vision, Gazebo motion assistance, MAVROS, or any RC path. -->
+  <!-- PX4 sends onboard status 14580 -> companion 14540; requests return to 14580. -->
+  <arg name="mavlink_tx_endpoint" default="udp://127.0.0.1:14580"/>
+  <arg name="mavlink_rx_endpoint" default="udp://127.0.0.1:14540"/>
+  <arg name="dialect_xml" default="$(find px4_interface)/../../../PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/development.xml"/>
+  <arg name="calibrated_yaw_sign" default="0"/>
+  <arg name="target_system" default="1"/>
+  <arg name="target_component" default="1"/>
+  <!-- QGC owns normal GCS-link liveness. Keep the bridge heartbeat disabled unless a
+       future explicitly scoped deployment has no QGC data-link. -->
+  <arg name="enable_gcs_heartbeat" default="false"/>
+  <node pkg="px4_interface" type="ground_alignment_bridge.py"
+        name="phase3_ground_alignment_bridge" output="screen">
+    <param name="guidance_command_topic" value="/phase2/takeoff_heading_guidance/guidance_command"/>
+    <param name="mavlink_tx_endpoint" value="$(arg mavlink_tx_endpoint)"/>
+    <param name="mavlink_rx_endpoint" value="$(arg mavlink_rx_endpoint)"/>
+    <param name="dialect_xml" value="$(arg dialect_xml)"/>
+    <param name="calibrated_yaw_sign" value="$(arg calibrated_yaw_sign)"/>
+    <param name="target_system" value="$(arg target_system)"/>
+    <param name="target_component" value="$(arg target_component)"/>
+    <param name="enable_gcs_heartbeat" value="$(arg enable_gcs_heartbeat)"/>
+    <param name="max_visual_correction_deg" value="12.0"/>
+    <param name="heading_status_max_age_sec" value="0.25"/>
+    <param name="cached_advice_timeout_sec" value="0.20"/>
+    <param name="relative_ttl_us" value="150000"/>
+    <param name="aligned_correction_tolerance_deg" value="1.0"/>
+  </node>
+</launch>

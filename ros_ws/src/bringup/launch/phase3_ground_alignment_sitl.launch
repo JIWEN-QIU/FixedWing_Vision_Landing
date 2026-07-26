@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Phase 3 is intentionally separate from both Phase 1 and the Phase 2-only launch. -->
+  <arg name="gui" default="true"/>
+  <arg name="start_px4" default="true"/>
+  <!-- Default to the Phase 3 runway-entry pose: (0, 1, 0.2), yaw=-pi/4.
+       The yaw is equivalent to quaternion z=-0.382683, w=0.923880. -->
+  <arg name="spawn_x" default="0.0"/>
+  <arg name="spawn_y" default="1.0"/>
+  <arg name="spawn_z" default="0.2"/>
+  <arg name="spawn_yaw_rad" default="-0.7853981633974483"/>
+  <arg name="calibrated_yaw_sign" default="0"/>
+  <!-- Keep inference below the five-core affinity width: the remaining core
+       absorbs ROS/camera delivery and reduces observed deadline jitter. -->
+  <arg name="phase3_torch_num_threads" default="3"/>
+  <!-- Measured CPU image-to-result latency is below 0.5 s but close enough to
+       jitter across that boundary.  This remains a bounded Phase 3-only gate. -->
+  <arg name="phase3_observation_max_age_sec" default="0.75"/>
+
+  <!-- Exactly one Phase 3-only vision process owns /front_camera/image_raw.
+       The wrapper applies its CPU policy before importing the preserved Phase 1
+       node; the 512x224 best.pt input stays frozen and the Phase 3 age gate is
+       the bounded phase3_observation_max_age_sec value above. -->
+  <node pkg="bringup" type="phase3_runway_vision_launcher.py" name="runway_vision" output="screen"
+        launch-prefix="taskset -c 3-7">
+    <env name="PHASE3_TORCH_NUM_THREADS" value="$(arg phase3_torch_num_threads)"/>
+    <env name="PHASE3_TORCH_INTEROP_THREADS" value="1"/>
+    <param name="image_topic" value="/front_camera/image_raw"/>
+    <param name="checkpoint" value="$(find runway_vision)/models/fixed_wing_vm_bundle/models/best.pt"/>
+    <param name="config" value=""/>
+    <param name="device" value="cpu"/>
+    <param name="publish_overlay" value="false"/>
+    <param name="publish_mask" value="false"/>
+    <param name="max_fps" value="15"/>
+    <param name="inference_width" value="512"/>
+    <param name="inference_height" value="224"/>
+    <param name="mask_cleaning" value="bottom_anchor"/>
+    <param name="mask_anchor_row_ratio" value="0.65"/>
+    <param name="mask_bottom_row_ratio" value="0.98"/>
+    <param name="temporal_smoothing" value="true"/>
+    <param name="control_row_ratio" value="0.82"/>
+    <param name="search_radius" value="16"/>
+    <param name="prefer_observed_span_for_lateral" value="true"/>
+    <param name="heading_error_source" value="auto"/>
+  </node>
+  <include file="$(find bringup)/launch/phase2_takeoff_heading_guidance.launch">
+    <arg name="start_vision" value="false"/>
+    <!-- Phase 3 must gate on the complete image-to-result age, including inference. -->
+    <arg name="observation_age_topic" value="/runway_vision/pipeline_latency_ms"/>
+    <arg name="observation_max_age_sec" value="$(arg phase3_observation_max_age_sec)"/>
+  </include>
+  <include file="$(find px4_interface)/launch/phase3_ground_alignment_bridge.launch">
+    <arg name="mavlink_tx_endpoint" value="udp://127.0.0.1:14580"/>
+    <arg name="mavlink_rx_endpoint" value="udp://127.0.0.1:14540"/>
+    <arg name="calibrated_yaw_sign" value="$(arg calibrated_yaw_sign)"/>
+  </include>
+
+  <!-- Starts only the dedicated PX4/Gazebo Classic SITL process; no MAVROS node is launched. -->
+  <node if="$(arg start_px4)" pkg="bringup" type="start_phase3_ground_alignment_sitl.py"
+        name="phase3_px4_sitl" output="screen" launch-prefix="taskset -c 0-2"
+        args="--gui $(arg gui) --spawn-x $(arg spawn_x) --spawn-y $(arg spawn_y) --spawn-z $(arg spawn_z) --spawn-yaw-rad $(arg spawn_yaw_rad)"/>
+</launch>

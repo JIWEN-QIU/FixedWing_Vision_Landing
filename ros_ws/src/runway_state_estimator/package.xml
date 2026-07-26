@@ -2,7 +2,7 @@
 <package format="2">
   <name>runway_state_estimator</name>
   <version>0.1.0</version>
-  <description>Phase 1 FixedWing Vision Landing baseline migration package.</description>
+  <description>Semantic runway-state estimator over runway_vision observations.</description>
   <maintainer email="raychill@example.invalid">raychill</maintainer>
   <license>BSD-3-Clause</license>
   <buildtool_depend>catkin</buildtool_depend>

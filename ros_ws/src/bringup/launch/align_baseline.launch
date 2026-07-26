@@ -9,8 +9,7 @@
   <include file="$(find fixedwing_sim)/launch/gazebo_adapter.launch"/>
 
   <group if="$(arg set_initial_pose)">
-    <node pkg="gazebo_ros" type="set_model_state" name="set_phase1_baseline_pose" output="screen"
-          args="-model plane -x 0.0 -y 1.0 -z 0.2 -qx 0.0 -qy 0.0 -qz -0.382683 -qw 0.923880"/>
+    <node pkg="bringup" type="set_phase1_baseline_pose.py" name="set_phase1_baseline_pose" output="screen"/>
   </group>
 
   <group if="$(arg record_rosbag)">
