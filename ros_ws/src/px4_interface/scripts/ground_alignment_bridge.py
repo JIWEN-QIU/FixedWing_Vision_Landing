@@ -82,6 +82,7 @@ class GroundAlignmentBridge:
         self._maintain_transport_liveness(now_monotonic_sec)
         status = self._transport.poll_status(now_monotonic_sec)
         return {
+            "heartbeat_enabled": self._enable_gcs_heartbeat,
             "bridge_reason": self.last_reason,
             "sender_session_id": self._session_id,
             "last_sequence": self._sequence,

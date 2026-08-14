@@ -37,10 +37,27 @@ class GroundAlignmentMavlinkTransport:
         if not hasattr(self._dialect.MAVLink, "ground_alignment_request_send"):
             raise RuntimeError("custom Ground Alignment MAVLink dialect is unavailable")
         self._socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self._socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         # PX4's SITL onboard link sends status from local 14580 to companion
         # 14540.  Bind the latter and send requests back to PX4's listening
         # port; a single connected UDP endpoint cannot safely do both.
-        self._socket.bind((rx_host, rx_port))
+        # Retry with backoff: roslaunch starts PX4 and the bridge concurrently,
+        # and PX4's MAVLink offboard instance may transiently hold the companion
+        # port during the initial UDP handshake.
+        bind_ok = False
+        import time as _time
+        for _bind_attempt in range(30):
+            try:
+                self._socket.bind((rx_host, rx_port))
+                bind_ok = True
+                break
+            except OSError:
+                if _bind_attempt < 29:
+                    _time.sleep(2.0)
+        if not bind_ok:
+            raise RuntimeError(
+                f"Phase 3 companion UDP port {rx_host}:{rx_port} is unavailable "
+                f"after 30 retries; stop residual SITL processes before retrying")
         self._socket.connect((tx_host, tx_port))
         self._socket.setblocking(False)
         self._source_system = source_system

@@ -1,0 +1,3 @@
+{"read_only_contract":"gz_topic_list_info_echo_only","record_type":"header","run_id":"sealed-v1-fixture","schema_version":1,"source":"gazebo_transport_contacts_recorder"}
+{"message_type":"gazebo.msgs.Contacts","record_type":"topic_verified","run_id":"sealed-v1-fixture","topic":"/gazebo/default/physics/contacts"}
+{"collision_pairs":[["phase3_steerable_plane::front_wheel_link::front_wheel_collision","asphalt_plane::link::collision"]],"gazebo_sim_ns":1000000,"message_type":"gazebo.msgs.Contacts","raw_protobuf_text":"contact {}","received_monotonic_ns":1,"record_type":"gazebo_contact_raw","run_id":"sealed-v1-fixture","sequence":1,"topic":"/gazebo/default/physics/contacts"}

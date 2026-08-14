@@ -39,7 +39,7 @@ source /opt/ros/noetic/setup.bash
 source ros_ws/devel/setup.bash
 roslaunch --wait bringup phase3_ground_alignment_sitl.launch \
   gui:=true \
-  calibrated_yaw_sign:=-1 \
+  calibrated_yaw_sign:=1 \
   spawn_x:=0.0 \
   spawn_y:=1.0 \
   spawn_z:=0.2 \

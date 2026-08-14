@@ -20,6 +20,11 @@
   <!-- Measured CPU image-to-result latency is below 0.5 s but close enough to
        jitter across that boundary.  This remains a bounded Phase 3-only gate. -->
   <arg name="phase3_observation_max_age_sec" default="0.75"/>
+  <arg name="record_phase3_vision_evidence" default="true"/>
+  <arg name="phase3_vision_evidence_root" default="$(env HOME)/.ros/phase3_vision_evidence"/>
+  <arg name="record_phase3_physics_evidence" default="true"/>
+  <arg name="phase3_physics_evidence_root" default="$(env HOME)/.ros/phase3_physics_evidence"/>
+  <arg name="phase3_physics_evidence_duration_sec" default="150.0"/>
 
   <!-- Exactly one Phase 3-only vision process owns /front_camera/image_raw.
        The wrapper applies its CPU policy before importing the preserved Phase 1
@@ -36,8 +41,8 @@
     <param name="publish_overlay" value="false"/>
     <param name="publish_mask" value="false"/>
     <param name="max_fps" value="15"/>
-    <param name="inference_width" value="512"/>
-    <param name="inference_height" value="224"/>
+    <param name="inference_width" value="384"/>
+    <param name="inference_height" value="168"/>
     <param name="mask_cleaning" value="bottom_anchor"/>
     <param name="mask_anchor_row_ratio" value="0.65"/>
     <param name="mask_bottom_row_ratio" value="0.98"/>
@@ -47,6 +52,8 @@
     <param name="prefer_observed_span_for_lateral" value="true"/>
     <param name="heading_error_source" value="auto"/>
   </node>
+  <!-- Phase 3 bounds the vision-derived heading correction without changing the Phase 2 default. -->
+  <param name="/phase2/takeoff_heading_guidance/max_visual_correction_deg" value="12.0"/>
   <include file="$(find bringup)/launch/phase2_takeoff_heading_guidance.launch">
     <arg name="start_vision" value="false"/>
     <!-- Phase 3 must gate on the complete image-to-result age, including inference. -->
@@ -58,6 +65,18 @@
     <arg name="mavlink_rx_endpoint" value="udp://127.0.0.1:14540"/>
     <arg name="calibrated_yaw_sign" value="$(arg calibrated_yaw_sign)"/>
   </include>
+
+  <!-- Passive observer: records the exact reason chain for later analysis. -->
+  <node if="$(arg record_phase3_vision_evidence)" pkg="bringup"
+        type="phase3_vision_evidence_recorder.py" name="phase3_vision_evidence_recorder"
+        output="screen" args="--output-root $(arg phase3_vision_evidence_root)"/>
+
+  <!-- Passive sidecar: captures Gazebo state, contacts, available actuator
+       application traces, and available link wrenches.  It owns no PX4,
+       MAVLink, ROS publisher, service, parameter, or Gazebo control path. -->
+  <node if="$(arg record_phase3_physics_evidence)" pkg="bringup"
+        type="phase3_physics_evidence_sidecar.py" name="phase3_physics_evidence_sidecar"
+        output="screen" args="--output-root $(arg phase3_physics_evidence_root) --duration-seconds $(arg phase3_physics_evidence_duration_sec)"/>
 
   <!-- Starts only the dedicated PX4/Gazebo Classic SITL process; no MAVROS node is launched. -->
   <node if="$(arg start_px4)" pkg="bringup" type="start_phase3_ground_alignment_sitl.py"

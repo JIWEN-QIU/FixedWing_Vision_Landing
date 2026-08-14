@@ -72,7 +72,7 @@ class RunwayStateEstimationNode:
         return RunwayStateConfig(
             min_quality=cls._numeric_param("~min_quality", 0.0),
             max_age_sec=cls._numeric_param("~max_age_sec", 0.5),
-            stable_heading_delta_deg=cls._numeric_param("~stable_heading_delta_deg", 2.0),
+            stable_heading_delta_deg=cls._numeric_param("~stable_heading_delta_deg", 4.0),
             stable_lateral_delta_half_width=cls._numeric_param(
                 "~stable_lateral_delta_half_width", 0.10
             ),

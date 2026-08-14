@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "max_trace_read_bytes": 4194304,
+  "max_trace_records": 4096,
+  "max_transport_trace_read_bytes": 33554432,
+  "max_transport_trace_records": 40000,
+  "ulog_min_bytes": 4096,
+  "ulog_max_candidates": 1,
+  "max_host_receive_skew_ns": 50000000,
+  "max_residual_ns": 20000000,
+  "association_window_ns": 100000000,
+  "max_abs_roll_pitch_rad": 1.3962634015954636,
+  "minimum_model_z_m": -2.0,
+  "max_gazebo_sample_age_seconds": 2.0,
+  "liftoff_height_gain_m": 0.2,
+  "liftoff_dwell_seconds": 4.0,
+  "groundtruth_min_speed_m_s": 5.0,
+  "groundtruth_max_position_residual_m": 1.0
+}

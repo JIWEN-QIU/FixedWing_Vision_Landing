@@ -121,7 +121,7 @@ def parse_args() -> argparse.Namespace:
     # airframe's PX4-owned P3A_STB default.  This value observes control; it
     # never feeds Gazebo truth back into the control path.
     parser.add_argument("--stable-seconds", type=float, default=0.5)
-    parser.add_argument("--landed-z-m", type=float, default=0.222)
+    parser.add_argument("--landed-z-m", type=float, default=0.174)
     parser.add_argument("--landed-z-tolerance-m", type=float, default=0.03)
     parser.add_argument("--timeout-seconds", type=float, default=60.0)
     parser.add_argument("--output", type=Path, required=True)

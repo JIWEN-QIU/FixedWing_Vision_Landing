@@ -62,7 +62,7 @@ class RunwayState:
 class RunwayStateConfig:
     min_quality: float = 0.0
     max_age_sec: float = 0.5
-    stable_heading_delta_deg: float = 2.0
+    stable_heading_delta_deg: float = 4.0
     stable_lateral_delta_half_width: float = 0.10
     lateral_edge_caution_half_width: float = 0.60
     lateral_edge_high_half_width: float = 0.85

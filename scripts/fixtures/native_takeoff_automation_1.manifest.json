@@ -1,0 +1,70 @@
+{
+  "manifest_version": 2,
+  "canonicalization_version": "mission-item-int-network-v1",
+  "source_plan": "native_takeoff_automation_1.plan",
+  "source_sha256": "1688e9b6f503bef3a61d63c66d555f6683af22ffcd40e080613ff0131eca3229",
+  "expanded_fixture": "native_takeoff_automation_1.mission.json",
+  "expanded_fixture_sha256": "48c417bd28fd18c3878e2ff25900e5c4f9d174d06e5b87b2c41abfc8f904722d",
+  "expanded_commands": [22, 16, 189, 31, 21],
+  "expanded_item_count": 5,
+  "mission_type": 0,
+  "serialization": {"byte_order": "big", "tuple_format": "BHBHBBIIIIiiI", "tuple_bytes": 36},
+  "upload_wire_sha256": "e114dd3e843087172d807bf86e16e6ca4ec66c03ffb9e8599ea5d5a0dade00c9",
+  "expected_readback_sha256": "b0daac3689897a67dcf48d5da386fa01c61a01853f1705b64a4f897a10f518dc",
+  "readback_transformations": [
+    {"seq": 0, "field": "frame", "upload": 3, "readback": 6, "rule": "PX4 formats an int-mode relative-altitude global item as MAV_FRAME_GLOBAL_RELATIVE_ALT_INT."},
+    {"seq": 0, "field": "param1_bits", "upload": "41700000", "readback": "00000000", "rule": "MAV_CMD_NAV_TAKEOFF parsing retains yaw only; formatting emits yaw only, so the takeoff pitch parameter is normalized away."},
+    {"seq": 1, "field": "frame", "upload": 3, "readback": 6, "rule": "PX4 formats an int-mode relative-altitude global item as MAV_FRAME_GLOBAL_RELATIVE_ALT_INT."},
+    {"seq": 3, "field": "frame", "upload": 3, "readback": 6, "rule": "PX4 formats an int-mode relative-altitude global item as MAV_FRAME_GLOBAL_RELATIVE_ALT_INT."},
+    {"seq": 4, "field": "frame", "upload": 3, "readback": 6, "rule": "PX4 formats an int-mode relative-altitude global item as MAV_FRAME_GLOBAL_RELATIVE_ALT_INT."}
+  ],
+  "upload_to_readback_identity": {
+    "comparison": "bit-exact network-order tuple comparison after the listed PX4 normalization rules; no tolerance, omitted field, or unlisted transformation is accepted",
+    "field_order": ["mission_type", "seq", "frame", "command", "current", "autocontinue", "param1_bits", "param2_bits", "param3_bits", "param4_bits", "x", "y", "z_bits"],
+    "field_rules": {
+      "mission_type": "identity: MAV_MISSION_TYPE_MISSION (0) is preserved and checked before PX4 accepts an item.",
+      "seq": "identity: upload order is contiguous 0..4; PX4 requests/sends the same sequence number.",
+      "frame": "normalized only for global relative-altitude MISSION_ITEM_INT entries: 3 uploads as 6 on PX4 int-mode readback; mission-frame item 2 stays 2.",
+      "command": "identity: PX4 maps the accepted MAV_CMD to its internal NAV_CMD and formats the same command back.",
+      "current": "readback is PX4's current sequence marker, not stored upload state; this pre-Arm fixture requires only seq 0 to be current.",
+      "autocontinue": "identity: copied from accepted MAVLink item to mission storage and emitted unchanged.",
+      "param1_bits": "identity except seq 0 TAKEOFF: PX4 retains/formats yaw only, so upload 15.0 normalizes to +0.0.",
+      "param2_bits": "identity for this fixture after command-specific parse/format; zero and 75.0 are preserved exactly.",
+      "param3_bits": "identity for this fixture after command-specific parse/format; all are +0.0.",
+      "param4_bits": "identity for this fixture: yaw/xtrack values are parsed and formatted; quiet NaN remains the frozen 0x7fc00000 representation.",
+      "x": "identity: MISSION_ITEM_INT global latitude is scaled by 1e7 on parse and rounded back to the frozen integer on format; mission-frame x remains zero.",
+      "y": "identity: MISSION_ITEM_INT global longitude is scaled by 1e7 on parse and rounded back to the frozen integer on format; mission-frame y remains zero.",
+      "z_bits": "identity: altitude is copied through PX4 mission storage and emitted as the same IEEE-754 bit pattern."
+    },
+    "source_rule_references": [
+      "PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/common.xml:5921-5939: MISSION_ITEM_INT field definitions, including scaled x/y and mission_type.",
+      "PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/common.xml:247-252: frame 3 and frame 6 definitions.",
+      "PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/common.xml:1194-1203: MAV_CMD_NAV_LOITER_TO_ALT parameter meanings.",
+      "PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/common.xml:1554-1568: MAV_CMD_DO_LAND_START zero-coordinate marker semantics.",
+      "PX4-Autopilot/src/modules/mavlink/mavlink_mission.cpp:1058-1092: MISSION_ITEM_INT intake, mission_type, and sequence checks.",
+      "PX4-Autopilot/src/modules/mavlink/mavlink_mission.cpp:1398-1491: global-item parse and command-specific normalization.",
+      "PX4-Autopilot/src/modules/mavlink/mavlink_mission.cpp:1546-1641: MAV_FRAME_MISSION command parsing for DO_LAND_START.",
+      "PX4-Autopilot/src/modules/mavlink/mavlink_mission.cpp:1648-1792: PX4 mission-item formatting, int-mode coordinate conversion, and frame normalization.",
+      "PX4-Autopilot/src/modules/mavlink/mavlink_mission.cpp:365-378: readback current marker and MISSION_ITEM_INT emission."
+    ]
+  },
+  "geometry": {
+    "launch": {"latitude_deg": 47.3977509, "longitude_deg": 8.5456088, "altitude_m_amsl": 491.0},
+    "minimum_horizontal_separation_m": 1.0,
+    "reviewed_separation_m": {"launch_to_takeoff": 128.63387951029645, "takeoff_to_waypoint": 93.99906345614532, "launch_to_waypoint": 98.64204168908445}
+  },
+  "upload_tuples": [
+    {"mission_type": 0, "seq": 0, "frame": 3, "command": 22, "current": 1, "autocontinue": 1, "param1_bits": "41700000", "param2_bits": "00000000", "param3_bits": "00000000", "param4_bits": "00000000", "x": 473981425, "y": 85472169, "z_bits": "42480000"},
+    {"mission_type": 0, "seq": 1, "frame": 3, "command": 16, "current": 0, "autocontinue": 1, "param1_bits": "00000000", "param2_bits": "00000000", "param3_bits": "00000000", "param4_bits": "7fc00000", "x": 473985637, "y": 85461340, "z_bits": "42480000"},
+    {"mission_type": 0, "seq": 2, "frame": 2, "command": 189, "current": 0, "autocontinue": 1, "param1_bits": "00000000", "param2_bits": "00000000", "param3_bits": "00000000", "param4_bits": "00000000", "x": 0, "y": 0, "z_bits": "00000000"},
+    {"mission_type": 0, "seq": 3, "frame": 3, "command": 31, "current": 0, "autocontinue": 1, "param1_bits": "3f800000", "param2_bits": "42960000", "param3_bits": "00000000", "param4_bits": "3f800000", "x": 473959389, "y": 85411818, "z_bits": "42200000"},
+    {"mission_type": 0, "seq": 4, "frame": 3, "command": 21, "current": 0, "autocontinue": 1, "param1_bits": "00000000", "param2_bits": "00000000", "param3_bits": "00000000", "param4_bits": "7fc00000", "x": 473977324, "y": 85456020, "z_bits": "00000000"}
+  ],
+  "expected_readback_tuples": [
+    {"mission_type": 0, "seq": 0, "frame": 6, "command": 22, "current": 1, "autocontinue": 1, "param1_bits": "00000000", "param2_bits": "00000000", "param3_bits": "00000000", "param4_bits": "00000000", "x": 473981425, "y": 85472169, "z_bits": "42480000"},
+    {"mission_type": 0, "seq": 1, "frame": 6, "command": 16, "current": 0, "autocontinue": 1, "param1_bits": "00000000", "param2_bits": "00000000", "param3_bits": "00000000", "param4_bits": "7fc00000", "x": 473985637, "y": 85461340, "z_bits": "42480000"},
+    {"mission_type": 0, "seq": 2, "frame": 2, "command": 189, "current": 0, "autocontinue": 1, "param1_bits": "00000000", "param2_bits": "00000000", "param3_bits": "00000000", "param4_bits": "00000000", "x": 0, "y": 0, "z_bits": "00000000"},
+    {"mission_type": 0, "seq": 3, "frame": 6, "command": 31, "current": 0, "autocontinue": 1, "param1_bits": "3f800000", "param2_bits": "42960000", "param3_bits": "00000000", "param4_bits": "3f800000", "x": 473959389, "y": 85411818, "z_bits": "42200000"},
+    {"mission_type": 0, "seq": 4, "frame": 6, "command": 21, "current": 0, "autocontinue": 1, "param1_bits": "00000000", "param2_bits": "00000000", "param3_bits": "00000000", "param4_bits": "7fc00000", "x": 473977324, "y": 85456020, "z_bits": "00000000"}
+  ]
+}

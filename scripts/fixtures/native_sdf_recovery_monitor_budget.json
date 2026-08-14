@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "max_polls": 600,
+  "poll_interval_seconds": 0.2,
+  "passive_telemetry_messages": 32,
+  "mavlink_receive_seconds": 0.2,
+  "mavlink_attempts": 100,
+  "gcs_heartbeat_period_seconds": 1.0,
+  "prearm_healthy_samples": 5
+}

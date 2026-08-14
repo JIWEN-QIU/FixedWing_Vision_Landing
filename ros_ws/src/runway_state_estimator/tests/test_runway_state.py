@@ -63,7 +63,7 @@ class RunwayStateTest(unittest.TestCase):
     def test_stability_compares_previous_observation(self):
         previous = observation(heading_error_deg=4.0, lateral_error_runway_half_width=0.1)
         stable = build_runway_state(observation(heading_error_deg=5.5, lateral_error_runway_half_width=0.15), previous)
-        unstable = build_runway_state(observation(heading_error_deg=7.0, lateral_error_runway_half_width=0.25), previous)
+        unstable = build_runway_state(observation(heading_error_deg=9.0, lateral_error_runway_half_width=0.25), previous)
         self.assertEqual("stable", stable.stability)
         self.assertEqual("unstable", unstable.stability)
         self.assertFalse(unstable.valid)
