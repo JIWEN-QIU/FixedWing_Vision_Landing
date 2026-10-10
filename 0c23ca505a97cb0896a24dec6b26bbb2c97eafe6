@@ -1,0 +1,436 @@
+# Ralplan consensus draft: native PX4 SDF recovery with controlled physics automation
+
+**Status:** Controlled Planner revision approved through Architect review 5 and Critic review 4; consensus complete; planning only.  
+**Execution authorization:** none. This artifact does not restore SDF files, start SITL, change control/source code, or modify the current Ultragoal ledger.  
+**Primary specifications:** `.omx/specs/deep-interview-native-sdf-recovery.md` and `.omx/specs/deep-interview-native-px4-simulation-automation.md`.  
+**Context snapshots:** `.omx/context/native-sdf-recovery-20260728T080149Z.md` and `.omx/context/native-px4-simulation-automation-20260728T150554Z.md`.
+
+## 1. Outcome, boundaries, and current evidence
+
+### Desired result
+
+Using the immutable native mission fixture and direct PX4 target, make `PX4_SYS_AUTOSTART=1030 make px4_sitl gazebo-classic_phase3_steerable_plane` complete normal ground acceleration, liftoff, and a stable initial climb. Determine and retain only a repeatedly runtime-supported SDF cause/fix. PX4 remains the only flight controller.
+
+### Frozen and verified inputs
+
+- The exact frozen model source is Gazebo Classic commit `b9dac2d47e78a987415d0517aed04bbec3482c42` (`Add isolated Phase 3 steerable plane model`). Only these three blobs may be restored:
+  - `PX4-Autopilot/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/phase3_steerable_plane/phase3_steerable_plane.sdf.jinja` — frozen SHA-256 `0567539ca941cd1f7a2d0965d9950c731d9f7775ff7ab21e28a10a48572c544f`.
+  - `.../phase3_steerable_plane.sdf` — frozen SHA-256 `f495eb4e00aea92a0815f2e0f6a79c3198e81f64b0b9fc69daeb95f19228bd37`.
+  - `.../phase3_steerable_plane.sdf.last_generated` — the same frozen SHA-256 `f495eb4e00aea92a0815f2e0f6a79c3198e81f64b0b9fc69daeb95f19228bd37`.
+- The restore must remove the post-frozen `libgazebo_phase3_execution_trace_plugin.so` reference and all other post-frozen SDF experiments. It must not revert the current dirty Gazebo interface, PX4, ROS, Phase 4, ledger, or untracked work.
+- User QGC `1.plan` is already copied byte-for-byte to `scripts/fixtures/native_takeoff_automation_1.plan`; its required SHA-256 is `1688e9b6f503bef3a61d63c66d555f6683af22ffcd40e080613ff0131eca3229`.
+- The QGC plan contains TAKEOFF, one ordinary WAYPOINT, and a fixed-wing landing complex item. **QGC expansion** converts that complex source item into the five semantic items `TAKEOFF -> WAYPOINT -> DO_LAND_START -> LOITER_TO_ALT -> LAND`; it is not a PX4 behavior. **PX4 normalization** happens later, when already-expanded `MISSION_ITEM_INT` fields are accepted/stored/read back (wire frame, integer coordinates, float bit patterns, current/autocontinue, and mission type). Source-plan hash, expanded-fixture hash, uploaded-wire hash, and PX4-read-back hash are four distinct identity layers.
+- The direct native project launch, immutable mission upload/read-back, Arm, and `AUTO.MISSION` path has already been feasibility-verified: upload ACK `0`, armed heartbeat, and `AUTO.MISSION` heartbeat were valid. The project model then crashed after about `2.7 s` and the roll detector/failsafe reacted. Current surviving artifacts are `/tmp/qgc-mission-uploaded.png` and `/tmp/qgc-after-arm-mission-attempt.png`; execution copies them without modification and hashes them under `.omx/evidence/native-sdf-recovery/feasibility-import-20260728/`. They are feasibility evidence only, not a complete machine-readable bundle. If original command/timeline/raw tuples cannot be recovered, mark historic wire evidence incomplete, derive and manually review the fixed normalization manifest offline, prove it with fake-MAVLink tests, and let G3 perform only verification against that frozen expectation.
+- The existing `scripts/auto_sitl_test.py` is not acceptable as the new conductor: it uses broad `pkill` (`scripts/auto_sitl_test.py:37-41`), launches the visual Phase 3 ROS fixture (`:49-63`), generates mission geometry from runtime position (`:128-177`), has no mission read-back (`:180-237`), and monitors indefinitely without the required terminal/evidence state machine (`:292-340`). It will be retired as an executable path, not trusted or incrementally granted authority.
+
+### Hard scope
+
+In scope:
+
+1. A fail-closed native run conductor for one stock reference and later project-model experiments.
+2. Immutable mission import, PX4-normalized read-back identity, control whitelist, exclusive control lease, process-group isolation, safety terminalization, evidence sealing, and dual-source analysis.
+3. Exact frozen triad restore followed by SDF-only, one-group-per-run experiments.
+4. One stock `plane` run, then project model only.
+
+Out of scope:
+
+- Any PX4 flight-control, ROS control, MAVLink flight-control behavior, Gazebo interface/control, world, airframe, parameter, or visual-alignment changes.
+- Phase 3/Phase 4 historical reacceptance or changing their manual-QGC contracts. This automation is a branch-local exception only.
+- Offboard, MAVROS control, virtual RC, `MANUAL_CONTROL`, RC/PWM override, parameter writes, Gazebo truth/ROS motion control, dynamic mission geometry, concurrent vehicle control, broad process cleanup, LAND/touchdown scoring, or source/SDF observers added outside a separately reviewed read-only evidence gap.
+
+## 2. RALPLAN-DR
+
+### Principles
+
+1. **Freeze before inference.** Restore the three immutable model blobs exactly before any new physics hypothesis.
+2. **One controller, one lease, one attributable hypothesis group.** PX4 owns flight; one conductor owns the run; each project experiment changes at most one preregistered SDF group. H1 is one deliberately combined group: its wheel-radius/Z geometry and front-wheel roll-axis frame correction are evaluated together, not attributed independently.
+3. **Identity and evidence fail closed.** Mission normalization, model/generated digests, process identity, clocks, or mandatory evidence mismatches stop the graph.
+4. **Runtime evidence outranks static explanation.** A cause is retained only after repeated project runs link one change group to the same event-chain change with ULog and Gazebo support.
+5. **Preserve the brownfield workspace.** Restore or roll back only explicitly enumerated triad files; never reset, checkout, clean, or overwrite unrelated dirty work.
+
+### Top three decision drivers
+
+1. **Causal attribution:** frozen triad, immutable mission, one attributable change group, and repeated event-chain evidence must isolate the effect; every next group is selected from the preceding run's ULog/Gazebo audit rather than a fixed tuning list.
+2. **Operational safety:** whitelisted GCS messages, exclusive lease, run-owned process group, bounded terminalization, and no broad cleanup.
+3. **Auditability:** non-overwritable bundles must connect source/mission/model/process identities to ULog/Gazebo time windows and the durable decision.
+
+### Options
+
+| Option | Approach | Benefits | Costs / invalidation |
+| --- | --- | --- | --- |
+| **A — selected: new fail-closed conductor + evidence-ranked serial experiments** | Retire the unsafe legacy script; implement a small testable native conductor and reducer; restore exact triad; run stock once; execute H1, then select each later SDF group from the immediately preceding deep dynamic audit | Satisfies mission identity, safety, repeatability, causal gates, and a six-group hard stop; isolates this branch from historic fixtures | More up-front contract/testing work; slower one-group runs; search can end blocked without a fix |
+| **B — adapt `scripts/auto_sitl_test.py` in place** | Keep the monolithic script and replace unsafe pieces incrementally | Smaller apparent file count | Existing broad kill, visual launch, dynamic mission, absent read-back, and indefinite monitor make negative-path verification fragile; rejected because safety and audit changes touch nearly every responsibility |
+| **C — manual QGC plus ad-hoc analysis** | Restore SDF and keep manual mission/stop workflow | Minimal automation code | Does not satisfy the explicitly approved autonomous branch fixture, lease/state-machine, canonical read-back, or deterministic evidence contract; rejected for this branch only |
+
+## 3. Contract and artifact design
+
+### Planned implementation files
+
+The executor may refine names during implementation only if every responsibility and test mapping remains explicit.
+
+- `scripts/native_sdf_recovery/__init__.py` — package boundary only.
+- `scripts/native_sdf_recovery/contracts.py` — enums/dataclasses for state, stop reason, identity, evidence completeness, and allowed decisions.
+- `scripts/native_sdf_recovery/mission.py` — immutable fixture validation, QGC-plan expansion input, PX4 canonicalization, upload/read-back comparison.
+- `scripts/native_sdf_recovery/control.py` — the only MAVLink send surface and semantic whitelist.
+- `scripts/native_sdf_recovery/processes.py` — control lease, direct native launch, run-owned process group, identity-safe termination.
+- `scripts/native_sdf_recovery/evidence.py` — append-only event timeline, atomic manifest/seal, mandatory-artifact validation.
+- `scripts/native_sdf_recovery/reducer.py` — ULog/Gazebo event extraction, clock mapping, dual-source verdict and hypothesis comparison.
+- `scripts/native_sdf_recovery/conductor.py` — explicit state machine/orchestration; no raw MAVLink send or unmanaged subprocess outside the above modules.
+- `scripts/native_sdf_recovery_run.py` — CLI entry point.
+- `scripts/fixtures/native_takeoff_automation_1.plan` — byte-immutable input; never rewritten.
+- `scripts/fixtures/native_takeoff_automation_1.mission.json` — reviewed, versioned executable expansion with exactly five commands in the required order.
+- `scripts/fixtures/native_takeoff_automation_1.manifest.json` — source-plan hash, canonicalization version, offline-reviewed upload tuples, offline-reviewed expected PX4-normalized read-back tuples/hash, and the five-command signature. It is complete and versioned before G3; no live run may author its expected values.
+- `scripts/fixtures/native_sdf_recovery_evidence.schema.json` — required bundle fields and terminal verdict enum.
+- `scripts/tests/test_native_sdf_recovery_*.py` — unit/contract/integration harness using fakes; no SITL in unit tests.
+- `docs/SIMULATION_RUNBOOK_AUTO.md` — replace current unsafe instructions with the exact branch-local conductor procedure, stop rules, artifacts, and recovery rules.
+- `scripts/auto_sitl_test.py` — replace with a non-operational deprecation stub that points to the new entry point and exits nonzero; no backward compatibility alias that could silently select the wrong fixture.
+
+### Mission identity, QGC expansion, and wire-exact PX4 normalization
+
+Use four mandatory identities:
+
+1. **Source identity:** byte SHA-256 of the unmodified QGC `.plan` must equal `1688e9...3229` before launch.
+2. **QGC-expanded identity:** offline/versioned expansion must contain exactly TAKEOFF (`22`), WAYPOINT (`16`), DO_LAND_START (`189`), LOITER_TO_ALT (`31`), LAND (`21`) in order. Expansion is reviewed once from the source `.plan`; PX4 is never asked to expand a QGC complex item.
+3. **Upload-wire identity:** freeze all five `MISSION_ITEM_INT` tuples as `(mission_type:uint8, seq:uint16, frame:uint8, command:uint16, current:uint8, autocontinue:uint8, param1_bits:uint32, param2_bits:uint32, param3_bits:uint32, param4_bits:uint32, x:int32, y:int32, z_bits:uint32)`. The fixture records integer frame values, signed quantized latitude/longitude integers, and exact IEEE-754 hex bits for every float, including the selected quiet-NaN bit pattern. Binary canonical serialization has a versioned byte order and yields a fixed upload hash.
+4. **PX4 read-back identity:** before G3, generate the expected post-PX4 tuples/hash only from the offline, versioned, manually reviewed normalization manifest. The manifest enumerates every upload-to-read-back transformation field-by-field with both expected bit patterns and cites the PX4/MAVLink normalization rule used. G3 archives the raw five read-back messages and performs a bit/integer-exact verification against that already-frozen expectation; G3 may never establish, update, or bless expected values from its own output. There is no generic epsilon and no “all NaNs equal” shortcut.
+
+No item insertion/deletion/reordering, mission-type/frame/command/current/autocontinue change, coordinate regeneration, or unspecified float normalization is allowed. A mismatch seals the run as `mission_identity_mismatch`; it does not retry with a different mission. Tests must make the QGC expansion function and the PX4 read-back normalization function separate APIs so one cannot mask errors in the other.
+
+The manifest also freezes mission geometry and altitude semantics before any run:
+
+- planned launch/home: latitude `47.3977509`, longitude `8.5456088`, altitude `491 m AMSL`;
+- TAKEOFF target: latitude `47.398142525040356`, longitude `8.547216900289811`, `50 m` relative-to-home altitude (`AltitudeMode=1`, source frame `3`, with the exact reviewed wire frame/int coordinates in the tuple manifest);
+- first ordinary WAYPOINT: latitude `47.39856365`, longitude `8.54613403`, `50 m` relative-to-home altitude with its exact reviewed wire frame/int coordinates.
+
+TAKEOFF must be noncoincident with both launch and the first ordinary WAYPOINT after wire quantization: its `(x:int32,y:int32)` pair must differ and horizontal geodesic separation must be at least `1.0 m` from each. The first ordinary WAYPOINT must likewise be at least `1.0 m` from launch. Any equality or sub-`1.0 m` separation is `mission_geometry_invalid`, aborts before Arm, and cannot be normalized away. Unit tests include the frozen positive fixture plus negative fixtures where TAKEOFF equals launch and where TAKEOFF equals the first ordinary WAYPOINT.
+
+### Effective PX4 launch and parameter identity
+
+- Predeclare and record both requested and effective values for every run: `PX4_SYS_AUTOSTART=1030`; stock `PX4_SIM_MODEL=gazebo-classic_plane`; project `PX4_SIM_MODEL=gazebo-classic_phase3_steerable_plane`; selected airframe `ROMFS/px4fmu_common/init.d-posix/airframes/1030_gazebo-classic_plane`; selected post script `none`. Startup console and process environment must prove those effective values. Invocation of `22000_gazebo-classic_phase3_steerable_plane` or its `.post` script makes the run invalid.
+- Before each run, while holding the control lease, atomically quarantine the pre-existing `PX4-Autopilot/build/px4_sitl_default/rootfs` behind a recovery journal, create a run-owned empty rootfs, and let the direct native launcher initialize it. In `finally`, after process-group termination, archive the run-owned `parameters.bson`/dataman/rootfs identity and atomically restore the quarantined rootfs. A pre-existing recovery journal is a hard stop; no run starts until ownership is resolved.
+- Export the effective parameter set immediately after PX4 readiness and before mission upload. Because stock and project both use airframe `1030` with fresh isolated storage, the allowed stock/project initial parameter diff is **empty**. `PX4_SIM_MODEL` is an allowed environment difference, not a parameter difference. Any parameter delta or write after the pre-arm export invalidates comparability and blocks Arm or analysis respectively.
+
+### Control whitelist
+
+All sends pass through one semantic API with an exhaustive enum. Allowed operations are:
+
+- GCS heartbeat required for link liveness.
+- Mission clear/upload request-response and mission read-back request-response for the fixed fixture only.
+- Arm and Disarm using the fixed arm/disarm command with fixed parameters.
+- Set `AUTO.MISSION` only.
+- Set `HOLD` only, once during terminalization.
+
+The API has no generic `command_long`, arbitrary `set_mode`, parameter, RC, manual-control, setpoint, Offboard, or raw-send escape hatch. Unknown operations raise before bytes are sent and are recorded as a contract violation.
+
+### Endpoint-, vehicle-, lease-, and process safety
+
+- Acquire a nonblocking `fcntl.flock` in a host/user-shared runtime directory before any launch or MAVLink send: `${XDG_RUNTIME_DIR}/fixedwing-native-sdf-recovery/locks/` when it is user-owned and mode-safe, otherwise `/tmp/fixedwing-native-sdf-recovery-<uid>/locks/` created user-owned with mode `0700`. The canonical lock key is a hash of only the normalized `(MAVLink bind/listen endpoints, target system/component, Gazebo master endpoint, simulator ports)` tuple. Workspace/cwd is metadata only and cannot partition the lock namespace. Hold the descriptor through archive/seal; record PID, start ticks, run ID, cwd, and command for diagnosis.
+- This atomic host/user lock is the first exclusivity layer across all workspaces. Port-owner enumeration and foreign-GCS/vehicle observation are independent second-layer checks; neither substitutes for the shared lock. A second conductor using the same endpoint/vehicle/Gazebo tuple fails before launch without signaling or modifying the first run.
+- Preflight enumerates port owners and listens for at least three heartbeat periods before upload. It requires exactly one PX4 vehicle identity and no foreign `MAV_TYPE_GCS` heartbeat/source-system-component besides the conductor. Foreign GCS traffic at any time triggers stop and `foreign_gcs_detected`; QGC must be closed for this automated branch. Endpoint ownership, observed sysid/compid/type, and packet timestamps are archived.
+- Launch the exact direct native command in a new session/process group with `start_new_session=True`; record leader PID/start ticks/cmdline and descendants.
+- Never call `pkill`, `killall`, or clean pre-existing processes. A conflicting port/process is a preflight failure.
+- Terminalization sends at most one HOLD and verifies mode/heartbeat within a bounded timeout. If landed/disarm-safe, it attempts Disarm and branches to `DISARMED` or `DISARM_FAILED`; if airborne or landing state is not positively proven, it records `DISARM_SKIPPED_AIRBORNE` and never sends Disarm. HOLD/heartbeat/Disarm failure affects the safety verdict but cannot strand the run: an outer `finally` always revalidates and terminalizes the recorded owned process group, then restores parameter storage. Escalation is bounded `SIGINT/SIGTERM`, then `SIGKILL` only for the same verified run-owned group.
+- Any `safety_stop_timeout` seals the bundle and blocks the next run; it cannot be treated as a successful cleanup.
+
+### State machine
+
+`PREFLIGHT -> LEASED -> ENDPOINTS_EXCLUSIVE -> STARTING_NATIVE_SITL -> EFFECTIVE_CONFIG_VERIFIED -> CONNECTED -> FOREIGN_GCS_CLEAR -> FIXTURE_UPLOADED -> READBACK_VERIFIED -> ARM_REQUESTED -> ARMED -> AUTO_MISSION -> OBSERVING -> STOP_REQUESTED -> HOLD_CONFIRMED|HOLD_FAILED -> DISARMED|DISARM_FAILED|DISARM_SKIPPED_AIRBORNE -> PROCESS_STOPPED -> STORAGE_RESTORED -> ARCHIVED|ARCHIVED_INCOMPLETE -> ANALYZED -> DECISION_RECORDED`
+
+Rules:
+
+- Every transition has an allowed predecessor, timeout, evidence record, and failure transition to `STOP_REQUESTED` or directly to `ARCHIVED_INCOMPLETE` if no control was acquired.
+- ACK, heartbeat, arm, mode, fixture hash, read-back, clock, or lease failure cannot skip forward.
+- Either ULog or Gazebo read-only signal may trigger immediate stop. A `crash` or causal conclusion requires corroboration from both sources in the same calibrated time window; otherwise final analysis is `insufficient_evidence`.
+- `PROCESS_STOPPED` and `STORAGE_RESTORED` are unconditional `finally` obligations after native launch, not successors that depend on HOLD, heartbeat, or Disarm success. `HOLD_FAILED` or `DISARM_FAILED` must therefore continue through `PROCESS_STOPPED -> STORAGE_RESTORED -> ARCHIVED_INCOMPLETE`; analysis may explain the failure but cannot advance or retain a hypothesis.
+- Archive is immutable after a `SEALED` marker and manifest hash. Analysis outputs are added before sealing or written as a separately hashed child report with provenance; raw evidence is never overwritten.
+- Only Ultragoal leader records `retain`, `revert`, or `advance`, allocates crash-consistent hypothesis reservations, and appends their terminal/seal records after fresh checkpoints confirm bundle completeness and the hypothesis rule. The conductor never edits `.omx/ultragoal/goals.json`, `ledger.jsonl`, or `.omx/evidence/native-sdf-recovery/iteration-ledger/`.
+
+### Evidence bundle
+
+Each `.omx/evidence/native-sdf-recovery/<run-id>/` bundle must include:
+
+- immutable run ID, run kind (`stock-reference`, `frozen-project`, hypothesis ID, confirmation), hypothesis card, base/after triad digests, source/Gazebo/PX4 commits, dirty protection-set hashes, host/environment, exact command and parameters;
+- for every hypothesis/confirmation, the verified iteration-reservation path/hash, group number, card hash, planned field set and digests, preceding sealed-audit hash, and whether the bundle is the reserved primary run or a same-digest confirmation;
+- source-plan bytes/hash, executable canonical mission/hash, uploaded canonical hash, read-back raw messages/canonical hash, ACK/mode/armed timeline;
+- lease/process identities, state transitions, timeouts, stop trigger, HOLD/Disarm outcomes, process-group termination record;
+- raw PX4 console, Gazebo console, ULog and SHA-256, Gazebo read-only trace and SHA-256, parameter snapshot, model/SDF/generated digests, clock/calibration metadata;
+- reduced event table: throttle onset, ground acceleration/position trend, wheel/contact changes when observable, pitch/roll/yaw, liftoff, initial climb, failsafe/crash/stop;
+- completeness verdict, dual-source verdict, evidence-vs-inference table, and final allowed decision.
+
+Missing mandatory identity, ULog, usable Gazebo trace, stop reason, or compatible clocks means `insufficient_evidence` and blocks hypothesis retention/advancement. A single source may stop the vehicle, but cannot establish crash cause.
+
+### Numeric runtime thresholds
+
+- **Liftoff:** Gazebo shows all modeled wheel contacts absent continuously for at least `0.20 s` and base-link height increasing; stock uses the corresponding base-ground separation because it has no wheels. PX4 `vehicle_land_detected.landed=false` must occur within `0.50 s` of the calibrated Gazebo event or the result is contradictory evidence.
+- **Stable initial climb:** the `3.0 s` window beginning at liftoff has altitude gain at least `2.0 m`, median upward speed at least `0.5 m/s`, `|roll| <= 0.35 rad`, pitch within `[-0.17, 0.52] rad`, `|yaw_rate| <= 0.35 rad/s`, no base/wing ground contact, no failsafe, and PX4 remains armed in `AUTO.MISSION`. Every bound must hold continuously except the median-speed criterion.
+- **Crash/attitude anomaly:** either source may stop at `|roll| > 0.70 rad`, pitch outside `[-0.35, 0.70] rad`, base/wing ground contact after throttle, reverse displacement `>=0.50 m`, yaw departure `>0.35 rad` from the preregistered mission course before liftoff, or PX4 failsafe. Formal crash classification still requires both sources.
+- **Pathological ground acceleration:** in the first `3.0 s` after throttle onset, forward displacement `<1.0 m` or median forward groundspeed `<0.5 m/s`, unless normal liftoff occurs earlier.
+- **Meaningful hypothesis change:** a preregistered primary anomaly metric must either cross from fail to all pass thresholds or improve by at least `50%` versus the frozen project baseline **and** exceed its absolute floor (`0.10 rad` attitude/yaw, `0.50 m` displacement, `0.5 s` event time, or `0.5 m/s` speed). Direction and threshold crossing must repeat in two complete runs; otherwise revert/inconclusive.
+- **H1 combined geometry/frame contract:** at zero joint angles, first compose every link pose and collision-local pose so the base-collision lowest point and each wheel-cylinder tangent point are expressed in the same model frame (or the same world frame under the identical zero-joint model pose). Only then define `base_clearance = z_min(transformed base collision) - mean(z_transformed wheel tangent)`. Target is `0.050 m +/- 0.002 m`; the three transformed wheel tangent/contact-plane Z values must be coplanar within `0.001 m`. The frozen transformed base-collision reference is recorded unchanged. Wheel X/Y values remain exactly `+0.30/-0.30 m` and `+/-0.22 m` as applicable. In the same H1 card, correct the candidate at `PX4-Autopilot/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/phase3_steerable_plane/phase3_steerable_plane.sdf:418`: `front_wheel_roll_joint` must resolve its `<xyz>0 1 0</xyz>` roll axis in and follow the `front_steer_link`/joint frame after steering, rather than remaining expressed in the parent model frame through `use_parent_model_frame=true`. Static inspection establishes only the coordinate-frame risk: because the parent is `front_steer_link`, the current/frozen form may leave the wheel roll axis fixed as steering yaw changes. It is a shared anomaly candidate consistent with both native/visual symptoms, but causality requires same-run dynamic evidence.
+- **Adaptive audit output:** after every project-model simulation, before choosing or confirming another SDF group, the reducer must publish (a) the calibrated ULog/Gazebo evidence windows, (b) the first divergent event relative to the applicable baseline, (c) ranked candidate root causes with evidence-vs-inference labels, and (d) one falsifiable prediction for the highest-ranked candidate. Only that highest-ranked candidate may become the next single attributable SDF group; a tie or evidence gap is `insufficient_evidence`, not permission to tune.
+- **Six-group budget:** H1 consumes hypothesis-group iteration 1. At most six unresolved SDF hypothesis groups may be executed. G4 frozen baseline and confirmation reruns do not consume a group. A retained improvement that still fails the final flight criteria does consume its original group but does not reset the count. If group 6 still fails normal ground roll, liftoff, or stable initial climb, archive the exclusion evidence, stop before any seventh group, and require the Ultragoal leader to mark the active goal `blocked`.
+- **Crash-consistent iteration reservation:** H1 and every later hypothesis card must reserve its group number before the first write to any SDF-triad path. The Ultragoal leader, never the conductor, exclusive-creates and `fsync`s an immutable reservation under `.omx/evidence/native-sdf-recovery/iteration-ledger/`, then `fsync`s the containing directory. The reservation records group number, canonical card hash, base triad digest, planned-after triad digest and exact planned fields, preceding sealed-audit hash, and planned run ID. Planned-after bytes/digests must be derived in a non-project-path staging/evidence area before reservation; creating the reservation is still earlier than any triad mutation. Reservations and their later terminal/seal records are append-only and never rewritten or deleted.
+- **Reservation restart rule:** before proposing a card, editing the triad, or starting SITL, the Ultragoal leader scans and hash-verifies the complete iteration ledger. Any reserved but unsealed group permanently consumes its number and pins execution to the same card hash, base/planned-after digests, exact field set, preceding audit, and run ID. Recovery may only finish that exact card or append a terminal `insufficient_evidence` record; it may not substitute a different card/digest, roll the number back, or allocate another group while the reservation is unresolved. Once reservation 6 exists, allocation of reservation 7 is forbidden regardless of whether group 6 crashed, reverted, retained, or ended insufficient. A confirmation run references the original reservation and exact same retained digest/run lineage; it creates no reservation and cannot edit SDF.
+
+## 4. Execution-ready stages
+
+### G0 — Read-only protection snapshot, then immediate exact triad restore
+
+**Dependency and mutation rule:** G0 is the first execution goal. Before its restore, only read-only inspection plus writes to a new non-overwritable evidence directory are allowed. The exact triad restore is the first mutation of any pre-existing project path. No conductor, fixture, test, documentation, PX4/Gazebo/ROS source, or other implementation file may be written, and no SITL/model load may start, until G0 acceptance passes.
+
+1. Read root, PX4, and Gazebo nested-repository status/diffs and hash every current dirty/untracked path into the protection manifest.
+2. Before restore, copy each of the three current triad files byte-for-byte to a newly created `.omx/evidence/native-sdf-recovery/restore-<run-id>/pre-restore/` path using exclusive-create/no-overwrite semantics. Record original absolute path, backup path, size, SHA-256, mode, Gazebo commit, timestamp, and the exact explicit restore command for that file; `fsync` every backup and the containing directory. Verify each backup with `cmp` before proceeding.
+3. Confirm frozen commit `b9dac2d...` and all three frozen hashes locally. Restore each triad path by explicit blob extraction; do not use reset, broad checkout, glob, clean, or submodule pointer changes.
+4. Prove each worktree path byte-equal to its frozen blob/hash; prove `.sdf == .sdf.last_generated`; confirm the nonfrozen trace-plugin reference is absent from the triad only; and recheck the protection manifest so all fourth-path diagnostic/source changes remain byte-identical.
+
+**Acceptance:** durable verified pre-restore copies exist; the first mutation of any pre-existing project path affected exactly the triad; exact frozen hashes/generated equality pass; no fourth path changed.  
+**Rollback:** only the three verified `pre-restore/` byte copies from this G0 evidence bundle are authorized rollback inputs. Git blobs, later generated output, generic checkout, or reconstructed content may not restore the pre-G0 state. Rollback is explicit path-by-path and is itself hashed/audited.  
+**Stop:** backup/cmp/fsync failure, missing frozen object, hash mismatch, generated divergence, or unrelated delta. No later goal starts.
+
+### G1 — Write conductor contracts, fixtures, implementation, and documentation
+
+**Dependency:** G0 accepted. **Files changed:** only the planned automation/package/tests/docs/fixture paths; no further SDF/PX4/Gazebo/ROS control changes.
+
+1. Copy and hash the two historical `/tmp` screenshots into the feasibility-import evidence directory and record any absent raw tuple limitation.
+2. Write and manually review the offline mission-normalization manifest, including exact tuples, launch/TAKEOFF/WAYPOINT geometry and altitude semantics, and noncoincidence gates.
+3. Implement the mission, whitelist, shared lease, process manager, state machine, entitlement marker/index, evidence writer, and reducer behind `native_sdf_recovery_run.py`.
+4. Deprecate the legacy script and replace its runbook. Encode the exact direct targets/effective-config/parameter-isolation rules; never fall back to ROS launch or airframe `22000`.
+
+**Acceptance:** changed-file list is exactly G1 scope and frozen triad hashes remain equal to G0 acceptance.  
+**Rollback:** revert only G1 implementation artifacts; do not roll the triad back.  
+**Stop:** any triad drift, unplanned path, or incomplete offline identity contract.
+
+### G2 — Non-SITL static and fake-integration certification
+
+**Dependency:** G1 complete; G0 frozen triad still byte-proven. No SITL/model load.
+
+1. Run all unit/static/fake-MAVLink/fake-process tests, including geometry noncoincidence, wire-bit differences, foreign GCS, cross-workspace lock, entitlement crash recovery, terminal failures, PID reuse, storage restore, and evidence completeness.
+2. Reprove frozen triad hashes, generated equality, protection-set preservation, and no prohibited control/launch/kill/ledger edge.
+
+**Acceptance:** all tests pass; no raw send bypass; direct/effective config is asserted; second/foreign controller fails closed; owned cleanup and storage restoration pass; incomplete evidence cannot advance.  
+**Rollback:** revert G1 implementation artifacts only; G0 triad remains the execution baseline.  
+**Stop:** any failed test, unbounded wait, nondeterministic identity, protection delta, or frozen-triad mismatch. G3 cannot start.
+
+### G3 — One stock reference run
+
+1. Acquire the endpoint/vehicle-scoped lease and run stock `plane` using the direct native target and fixed mission. The conductor must complete effective-config, foreign-GCS, parameter-equality, and read-back identity gates before Arm.
+2. Observe through normal ground acceleration, liftoff, and the preregistered initial-climb window, then terminalize and seal the bundle.
+3. Immediately before sending any Arm byte, consume the stock entitlement independently from the MAVLink timeline. First exclusive-create and `fsync` the durable host/user-shared index at `${XDG_STATE_HOME:-$HOME/.local/state}/fixedwing-native-sdf-recovery/stock-entitlements/<canonical-repository-id>-<mission-hash>.json`; then exclusive-create and `fsync` the run-bundle marker and both parent directories. Both records contain run ID, source/expanded/wire mission digests, frozen triad digests, wall and monotonic time, endpoint/vehicle tuple, and state `ARM_REQUESTED`. Read both back and verify hashes; only then append the state transition and send Arm. Preflight/restart scans the shared index and all local markers; **any** existing record forbids a second stock attempt, including a crash between index creation and Arm send or between Arm send and ACK. Only failures before either durable record exists may retry automatically. Any consumed-entitlement failure hard-stops G4 pending explicit Ultragoal adjudication; a second armed stock attempt requires revised durable authority, never conductor retry.
+4. Verify bundle completeness and, only if valid, establish the immutable reference event chain against the numeric thresholds.
+
+**Acceptance:** the matching shared index and run-bundle marker plus one valid stock bundle with exact config/mission/parameter identity, normal event chain, ULog and Gazebo evidence, safe terminalization, and sealed hash.  
+**Rollback:** none; evidence is append-only.  
+**Stop:** stock physics failure, control contamination, identity mismatch, missing dual evidence, or unsafe termination. Pre-arm failures may retry; any post-`ARM_REQUESTED` failure requires Ultragoal adjudication and does not restore entitlement. Do not run project experiments.
+
+### G4 — Frozen project baseline
+
+1. Run the restored project model with the identical fixture and compare relative event order/trends, not sample equality, to wheel-less stock.
+2. Apply the numeric anomaly thresholds and dual-source rule to the known crash signature. The prior `~2.7 s` roll/failsafe observation is expected reproduction context only; current-run ULog plus Gazebo must establish what happened.
+3. Produce only `pass`, an evidence-backed anomaly class, or `insufficient_evidence`. If insufficient, add only the minimum separately reviewed read-only visibility and repeat G4; do not change physics.
+
+**Acceptance:** a calibrated baseline bundle identifies the first divergent event and its time window without claiming cause from SDF inspection.  
+**Rollback:** none.  
+**Stop:** `insufficient_evidence` hard-stops G5; a baseline pass skips hypothesis search and proceeds to repeat confirmation.
+
+### G5 — H1 combined wheel-geometry and steering-relative roll-axis hypothesis (group 1 of 6)
+
+**Files changed:** SDF triad only.
+
+1. Before any triad write, construct the complete combined H1 card and planned-after triad bytes in non-project-path staging, including the causal prediction/falsifier: if the shared frame-risk candidate is material, steering deflection should rotate the front-wheel roll direction with the fork and reduce the first wheel-slip/lateral-force/ground-yaw divergence; if the transformed axis follows the fork but the first divergence and anomaly metrics do not change meaningfully, H1 is falsified as the supported recovery cause. The radius/Z edits are geometry controls within H1 and are not separately credited.
+2. Ultragoal leader reserves group 1 using the crash-consistent iteration protocol, binding the H1 card hash, frozen base digest, planned-after triad digest/fields, G4 sealed-audit hash, and primary run ID. Read back and verify the reservation file and directory durability before allowing the first SDF write. A pre-existing unsealed H1 reservation may resume only these exact bytes/card/run or terminate `insufficient_evidence`.
+3. Starting from the frozen triad, change all three wheel collision and visual radii from `0.08 m` to `0.04 m`.
+4. Adjust only the wheel/link Z values needed to meet `0.050 m +/- 0.002 m` base-collision clearance using the frozen `z_min(base_collision)` reference and formula in the numeric contract. Keep three tangent planes within `0.001 m`, front/rear X (`+0.30/-0.30 m`) and rear track Y (`+/-0.22 m`) exactly fixed.
+5. In this same controlled H1 group, change the `front_wheel_roll_joint` axis-frame semantics so parent `front_steer_link` and roll axis `<xyz>0 1 0</xyz>` are evaluated in the steering-relative joint/parent-link frame and the physical roll axis rotates with steering yaw. Remove or replace the current `use_parent_model_frame=true` semantics only as required to satisfy that invariant. Do not alter steering limits, joint placement, wheelbase, track, contact, damping, mass/inertia, thrust, or aerodynamics.
+6. Run `jinja_gen.py` through the repository-supported command, then require `.sdf` and `.sdf.last_generated` byte equality, equality with the reservation's planned-after digest, and a triad diff containing only the reserved combined H1 card.
+7. Run the reserved project model once, then perform the mandatory deep ULog/Gazebo audit before any next decision and append the reservation terminal/seal reference only after the run bundle/audit is sealed. If H1 meaningfully changes the predicted event chain, run one independent confirmation referencing this same group-1 reservation and exact same digest; that confirmation does not consume another hypothesis group or permit edits. Retain H1 only if both runs repeat the attributable event-chain change. Otherwise restore the pre-H1 triad exactly and record `reverted` or `inconclusive`; every outcome leaves reservation 1 permanently consumed.
+
+**Acceptance:** durable group-1 reservation predates every triad write and matches the realized H1 bytes/fields; geometry and steering-relative axis invariants plus generated sync pass; the audit records the first divergence, ranked candidates, and falsifiable prediction; retention requires two complete project bundles with repeatable runtime evidence and may name H1 only as the combined group.  
+**Rollback:** exact pre-H1 triad digest.  
+**Stop:** missing/mismatched reservation, wheelbase/track drift, clearance failure, roll axis that does not follow steering, out-of-card SDF changes, missing audit evidence, or non-repeatability. A crash after reservation never frees group 1 or authorizes a different H1.
+
+### G6 — Audit-selected later SDF hypothesis groups (groups 2 through at most 6)
+
+There is no mechanical H2 -> H6 queue. After each complete project run, start from its sealed bundle and perform a deep, calibrated ULog plus Gazebo dynamic audit. The audit must identify the first divergence, rank candidate root causes, distinguish evidence from inference, and state a falsifiable next-run prediction. Only the highest-ranked candidate may be promoted into the next numbered, single-attribution SDF hypothesis card. Static SDF plausibility alone cannot determine the ranking. If the highest-ranked item is outside SDF scope, tied without a discriminating prediction, or unsupported because evidence is missing/contradictory, stop at `insufficient_evidence` for separately reviewed read-only observability; do not spend a group on speculative tuning.
+
+Candidate families include contacts/friction, thrust line, mass/center-of-mass/inertia, and aerodynamics, but their labels and order are not reserved. They may be skipped, reordered, narrowed, or never attempted according to runtime ranking. A selected card must define one coherent SDF mechanism, the exact permitted fields, primary metric, expected first-event shift, falsifier, base/after triad digests, and rollback digest. Before its first SDF write, create its planned-after bytes outside the triad, then require the Ultragoal leader to exclusive-create/fsync the next reservation binding that card and planned digest to the preceding sealed audit and primary run ID. Only after read-back verification may the triad be written. The realized/generated triad must equal the reserved planned-after digest before SITL starts. After the primary bundle and audit seal, append a terminal/seal record referencing the immutable reservation. An interrupted unsealed reservation must resume only the exact pinned card/digest/run or terminate `insufficient_evidence`; the next numbered card remains forbidden until that terminal record exists, and the consumed number is never reused. For each selected group, run once, complete the audit, and run one independent confirmation only if the preregistered prediction is meaningfully supported; confirmation references the same reservation and same digest, consumes no group, and cannot introduce edits. Retain only after repeatable dual-source support; otherwise roll back exactly before selecting the next ranked group. Never combine failed groups.
+
+**Acceptance:** every attempted group has a durable pre-write reservation, a preceding sealed audit that justifies its rank, realized bytes matching the reserved digest/fields, and a following sealed audit that tests its prediction; each retained group yields two complete, consistent runtime changes tied to one reservation; a final pass yields normal ground roll, liftoff, and stable initial climb twice.  
+**Rollback:** exact triad digest of the previous retained state after every non-retained group.  
+**Stop:** a reservation/hash/field mismatch or an unresolved reservation blocks any new card. A successful repeated pass ends hypothesis search and moves to G7 confirmation/decision. An evidence gap returns only to separately reviewed read-only observability. Creation of reservation 6 permanently closes allocation: if its exact card cannot meet all flight criteria, stop immediately, archive the ranked audits and exclusion evidence, prohibit reservation/group 7 or any expansion beyond SDF scope, and hand G7 a mandatory `blocked_no_supported_sdf_cause` outcome.
+
+### G7 — Final verification and durable decision
+
+1. On success, re-run the final retained project triad once if its pass evidence does not already include two independent complete runs; verify exact mission/model/generated hashes and no forbidden control. Confirmation reruns do not increment the six-group budget and cannot contain SDF edits.
+2. Produce a final evidence/inference/exclusion table. Name a cause only when one group maps to repeated event-chain change in same-run ULog and Gazebo windows.
+3. Run independent verifier/code review on safety contracts, bundle completeness, SDF-only diff, generated synchronization, and final causal claim before Ultragoal completion.
+4. Ultragoal leader records fresh goal checkpoint(s) and ledger evidence. On repeated success it may complete the active recovery goal. If group 6 remains unresolved, it must archive the exclusion table and mark the active Ultragoal goal `blocked`; it may not create or execute group 7, cross into PX4/ROS/world/control changes, or reinterpret confirmation/baseline runs as extra hypothesis authority. The old Phase 4 graph/status is neither rewritten nor used as completion authority for this separate branch.
+
+**Acceptance:** either (a) two independent project passes for the retained fix, safe terminal states, sealed raw evidence, final review `APPROVE/CLEAR`, and no unrelated dirty path lost or overwritten; or (b) after six unresolved groups, complete sealed exclusion evidence plus a fresh Ultragoal checkpoint showing the active goal `blocked` and no seventh-group artifact.  
+**Rollback:** final SDF triad can return to frozen or prior retained digest using explicit three-path restoration; evidence remains immutable.  
+**Stop:** any review rejection, incomplete evidence, or unrepeatable result prevents completion. Six unresolved groups require `blocked`, not continued iteration.
+
+## 5. Deliberate pre-mortem
+
+| Failure scenario | Earliest warning | Prevention / recovery |
+| --- | --- | --- |
+| **Mission appears identical but PX4 normalized a different sequence/value** | Source hash passes while read-back canonical hash or five-command signature differs | Two-layer identity, versioned canonicalizer, exact command/frame/order checks, narrow wire-normalization rules; archive and stop before Arm |
+| **Conductor kills or controls the wrong run** | Lease owner mismatch, occupied port, PID start-tick/cmdline mismatch, second conductor succeeds | OS `flock`, no cleanup of prior processes, new process session, recorded identity revalidation, exhaustive send whitelist; fail closed and require operator review on timeout |
+| **A plausible SDF change is retained from a one-off crash avoidance** | First run improves but repeat shifts/contradicts timing, or only one source supports the story | One group/run, independent confirmation, same mission/digests, dual-source time windows, exact rollback; label inconclusive instead of accumulating tweaks |
+| **The experiment sequence becomes a preconceived H2-H6 tuning queue** | Next card is chosen before the prior sealed ULog/Gazebo audit, or its prediction does not target the first divergence | Require ranked candidates and a falsifiable prediction after every project run; promote only the highest-ranked SDF candidate; ties/gaps stop for read-only evidence |
+| **Iteration continues after evidence has failed to converge** | Six reservations exist but a seventh card/edit is proposed, or confirmations are relabeled as new authority | Crash-consistent reservation ledger with H1=1; baseline/confirmations excluded; reservation 6 rejects reservation 7 and an unresolved result forces exclusion archive plus Ultragoal `blocked` |
+
+## 6. Expanded test and verification plan
+
+### Unit
+
+- Fixture byte-hash pass/fail; five-command expansion; deterministic canonical JSON/hash; allowed PX4 quantization; frozen launch/TAKEOFF/WAYPOINT positive geometry; rejection before Arm when TAKEOFF equals launch, TAKEOFF equals the first ordinary WAYPOINT, separation is below `1.0 m`, or command/frame/coordinate fields change.
+- Whitelist accepts only heartbeat, fixed mission protocol, Arm/Disarm, AUTO.MISSION, HOLD; fuzz/parameterized forbidden MAVLink operations fail before transport send.
+- State transition table rejects skips/re-entry/double-HOLD; timeout and stop-reason precedence are deterministic. Entitlement tests crash/restart after shared-index `fsync`, after local-marker `fsync`, after Arm send, and before Arm ACK; every restart refuses a second stock attempt, while a failure before either marker may retry.
+- Cross-workspace collision on the same canonical endpoint/vehicle/Gazebo tuple; distinct tuple non-collision; shared-runtime ownership/mode checks; second-layer port and foreign-GCS failures; PID/start-ticks/cmdline identity checks.
+- Evidence schema/completeness, atomic sealing, hash verification, missing-source `insufficient_evidence`, and `retain` requiring two complete matching hypothesis bundles.
+- H1 checker composes model/link/collision poses into one coordinate frame and asserts three `0.04 m` radii, fixed wheelbase/track, `0.050 +/- 0.002 m` clearance, `<=0.001 m` tangent-plane mismatch, steering-relative front-wheel roll-axis behavior, combined-card-scoped diff, and generated pair equality. Fixtures include nonzero link pose/collision-local pose and nonzero steering yaw so local-frame-only geometry or a model-fixed roll axis fails.
+- Reducer/decision tests require every project run to emit calibrated evidence windows, first divergence, ranked candidates, evidence-vs-inference labels, and a falsifiable highest-rank prediction before another hypothesis card can be issued. Tests reject fixed candidate order, ties without discrimination, a lower-ranked selection, or missing audit fields.
+- Iteration-ledger tests require exclusive-create plus file/directory `fsync`, immutable card/base/planned-after/field/audit/run bindings, and realized-byte equality. Fault-injection/restart cases crash (a) immediately after reservation `fsync`, (b) during partial SDF-triad write, (c) after SITL start, and (d) after run completion but before bundle/audit seal; every case must reject a different card/digest, reject allocation of the next group while unresolved, and permit only exact-card recovery or terminal `insufficient_evidence` without reclaiming the number. Repeat all applicable rules for H1.
+- Iteration-ledger tests count H1 reservation once, count each later reservation once before mutation, exclude G4 and same-reservation/same-digest confirmations, preserve consumed numbers across crash/retain/revert/insufficient outcomes, allow success to stop early, and make reservation 6 atomically reject reservation/group 7 even when group 6 crashes before SDF write, SITL, or seal. Tests also reject confirmation edits, a confirmation with another digest/reservation, deletion/rewrite of reservation records, and non-SDF cards.
+
+### Integration (no real flight first)
+
+- Fake MAVLink/PX4 server performs upload/read-back/ACK/heartbeat success and each negative case.
+- Fake process tree proves cross-workspace shared-lock rejection, port conflict behavior, normal stop, crash stop, `DISARM_FAILED -> PROCESS_STOPPED -> STORAGE_RESTORED -> ARCHIVED_INCOMPLETE`, timeout escalation, PID reuse protection, and no signal to unrelated sentinel processes.
+- Synthetic paired ULog/Gazebo event streams test clock mapping, early-stop from either source, dual-source crash/cause requirement, conflicting sources, and incomplete bundle blocking.
+- Dry-run CLI validates exact direct target selection and asserts no `roslaunch`, dynamic mission builder, broad kill, generic send, or ledger write edge exists (AST/static contract test).
+
+### End-to-end SITL gates
+
+1. G0 preserves byte-exact pre-restore copies and completes/proves the frozen triad as the first tracked mutation.
+2. G1/G2 implement and certify automation without SITL while continuously reproving the frozen triad.
+3. G3 performs one stock reference; the entitlement is never repeated after its atomic pre-Arm consumption.
+4. Frozen project reproduction with dual-source classification.
+5. Reserve H1 durably before its first SDF write, then run the combined geometry/frame card plus same-reservation confirmation only if its prediction changes meaningfully; thereafter reserve each audit-selected group before mutation, with no fixed H2-H6 order and no more than six consumed reservations including H1.
+6. Two independent final project passes to stable initial climb; LAND/touchdown excluded.
+
+### Observability
+
+- Structured JSONL transition/MAVLink timeline with monotonic and wall-clock stamps, sequence IDs, ACKs, mode/armed state, stop trigger, and process events.
+- Same-run clock calibration for PX4 ULog and Gazebo read-only data. Missing/contradictory mapping is `insufficient_evidence`.
+- Bundle manifest reports sample ranges/gaps, source hashes, raw file hashes, reducer version, and exact evidence windows for every claim.
+- Monitor signal may stop on either source; report/cause requires both. Console-only or source-only stories remain inference.
+
+### Verification commands (executor to make exact and record outputs)
+
+- `python3 -m unittest discover -s scripts/tests -p 'test_native_sdf_recovery_*.py'`
+- `python3 -m compileall scripts/native_sdf_recovery scripts/native_sdf_recovery_run.py`
+- Static contract search/test proving absence of forbidden APIs and visual launch edges.
+- `git diff --check` in root and relevant nested repositories.
+- Frozen `git show | cmp`, SHA-256, triad-only diff, and `.sdf`/`.last_generated` equality gates.
+- Per-run schema/hash verifier, reducer replay, and independent final evidence review.
+
+## 7. Acceptance criteria
+
+1. The immutable QGC plan retains SHA-256 `1688e9...3229`; the versioned fixture contains the exact five-command expansion, bit-exact read-back expectation, launch/TAKEOFF/first-WAYPOINT coordinates and altitude semantics, and `>=1.0 m` noncoincidence gates. Positive and coincident-coordinate negative tests pass; invalid geometry never Arms.
+2. The only MAVLink sends are the explicit whitelist; tests prove prohibited operations have no send path.
+3. The conductor launches the direct native PX4 target, never the visual ROS launch; one OS-backed lease excludes a second conductor.
+4. Normal, crash, identity-failure, and timeout paths signal only the verified run-owned process group; there is no broad process cleanup.
+5. Every run has a non-overwritable complete bundle. Missing identity, ULog, usable Gazebo evidence, stop reason, or clock mapping blocks Ultragoal advancement.
+6. G0 saves exclusive, fsynced, byte-verified pre-restore triad copies and then makes the exact triad restore the first tracked/worktree mutation. G1/G2 cannot write or run before this gate; rollback uses only those copies.
+7. Before the first Arm byte, an atomic fsynced stock entitlement index/marker records run/mission/triad/time/state. Any marker found after restart blocks a second stock attempt; afterward only the project model runs.
+8. H1 is the combined first hypothesis group: before any H1 triad write, a crash-consistent group-1 reservation binds its card/base/planned-after/fields/G4-audit/run identity; it then changes only three wheel radii to `0.04 m`, necessary Z for about `50 mm` base clearance, and the front-wheel roll-axis frame semantics required for the axis to follow `front_steer_link`; wheelbase/track remain exact, unrelated SDF fields do not change, and generated outputs match the reservation.
+9. After every project simulation, a deep ULog/Gazebo audit records calibrated evidence, the first divergent event, ranked candidate root causes, evidence/inference boundaries, and a falsifiable prediction. Only the highest-ranked single-attribution SDF group may be attempted next; there is no mechanical H2-H6 order.
+10. A change group is retained or named causal only after two independent project bundles repeat the attributable event-chain change with same-run ULog and Gazebo windows.
+11. The final project model completes normal ground acceleration, actual liftoff, and stable initial climb twice under the same fixture; subsequent waypoints/LAND/touchdown are not scored.
+12. Every hypothesis group, including H1, has an exclusive-created, fsynced, append-only reservation that predates its first SDF write and permanently consumes its number. Restart with an unsealed reservation permits only the exact same card/digest/run recovery or terminal `insufficient_evidence`; it cannot allocate another card. G4 and same-reservation unchanged-digest confirmation reruns do not count. Reservation 6 rejects reservation/group 7 under all crash/terminal outcomes; if unresolved, exclusion evidence is sealed and the active Ultragoal goal is marked `blocked`.
+13. Independent review approves automation safety, SDF-only scope, generated sync, evidence completeness, causal wording, adaptive selection, and iteration accounting before the durable goal is complete or blocked.
+
+## 8. Risks and stop rules
+
+- **Dirty-worktree loss:** explicit paths and protection hashes; no reset/clean/broad checkout. Any unrelated delta stops execution.
+- **Restore-order regression:** G0 triad restore is a hard dependency for every implementation/SITL goal; pre-restore rollback bytes are copied, hashed, compared, and fsynced before the explicit restore.
+- **Stock entitlement ambiguity:** consume at the first `ARM_REQUESTED`; only a failure strictly before that transition may retry. Any later failure requires explicit Ultragoal adjudication and never permits an automatic second stock attempt.
+- **Read-only observability gap after trace-plugin removal:** stop at `insufficient_evidence`; separately plan the minimum observer without changing physics/control. Do not silently reinsert the removed plugin.
+- **Automation mistaken for causality:** the verified ACK/Arm/mode and 2.7-second crash establish fixture feasibility only.
+- **H1 attribution ambiguity:** wheel radius/Z and roll-axis frame semantics are intentionally one combined card because the user requires both in the first intervention. Evidence may retain or reject only H1 as a whole; it may not claim either subchange independently without a later separately authorized discriminating plan.
+- **Experiment creep:** no numeric tuning loop and no preconceived candidate order. A failed/non-repeatable group is rolled back before the audit-selected next card.
+- **Iteration-budget evasion:** H1 is group 1; retained-but-still-failing groups remain counted; G4 and confirmations are not groups. The sixth unresolved group forces Ultragoal `blocked`; no seventh group or scope expansion is permitted.
+- **Crash reclaims or forks a group number:** immutable exclusive-created reservations bind the exact card and planned bytes before mutation; file/directory `fsync`, restart scanning, and append-only terminal records make an interrupted number permanent. Recovery cannot substitute a card/digest or allocate forward while unsealed.
+- **Unsafe terminalization:** `safety_stop_timeout` blocks all further runs and requires review; no compensating broad kill.
+- **Unresolved cause:** after six attempted groups including H1, finish as blocked with complete exclusion evidence instead of changing PX4/ROS/world/control scope.
+
+## 9. ADR-NSDF-002
+
+- **Decision:** Build a branch-local, fail-closed native MAVLink run conductor; use it to restore the exact frozen SDF triad, capture one stock reference, execute the combined H1 geometry/roll-axis-frame group, and choose each later repeat-confirmed SDF-only group from the preceding deep ULog/Gazebo audit. Before any hypothesis SDF write, the Ultragoal leader must durably reserve its immutable card/digests/audit/run identity; six consumed reservations including H1 are the hard maximum.
+- **Drivers:** causal attribution from the first divergent runtime event, safe exclusive automation, auditable/durable evidence, bounded experimentation, and preservation of the dirty workspace.
+- **Alternatives considered:** adapt the unsafe monolith; retain manual QGC; continue current aggregated SDF; alter PX4/ROS/external control. The first two do not meet the new safety/identity contract, and the latter two violate causal or scope boundaries.
+- **Why chosen:** Option A is the only path that simultaneously satisfies the two approved deep-interview specifications, addresses the highest-risk shared front-wheel coordinate-frame candidate in H1, converts the already-verified automation feasibility into a testable fixture, and prevents an unbounded or mechanically ordered tuning loop.
+- **Consequences:** more implementation/tests before SITL; strictly serial physics runs and audits; H1's two required subchanges are attributable only as a combined group; stock may run only once; a crash permanently consumes and pins a reservation; evidence gaps and unsafe cleanup stop progress; reservation 6 may terminate the goal as blocked without a fix.
+- **Follow-ups:** after consensus, create a new Ultragoal graph for G0–G7. Use Team only for independent pre-SITL automation/test/review lanes; preserve one run-conductor owner for all real SITL. Final completion requires independent verification and fresh durable checkpoints.
+
+## 10. Consensus review record
+
+- **Planner:** this draft integrates both deep-interview specs, current dirty-state protections, frozen commit/blob hashes, immutable mission evidence, direct-native automation feasibility, deliberate failure analysis, and test/observability gates.
+- **Architect, review 1:** `ITERATE`. Required wire identity, effective-config, exclusivity/cleanup, stock-entitlement, numeric physics, and triad-only trace-reference fixes; incorporated in the first revision.
+- **Architect, review 2:** `ITERATE`. Found four remaining consistency gaps: a live read-back could still establish its own expected hash; the lock namespace could partition by workspace; Disarm failure lacked an explicit incomplete-archive branch; and H1 clearance did not explicitly transform nonzero link/collision poses into one frame. This revision closes all four.
+- **Architect, review 3:** `APPROVE`. Confirmed that G0 creates durable byte-preserved backups before the frozen restore, the restore is the first mutation of an existing project path, mission geometry rejects overlapping TAKEOFF/launch/WAYPOINT targets before Arm, pre-Arm entitlement is crash-consistent, and no new principle violation remains. Recommended only the incorporated wording clarification distinguishing permitted new evidence writes from mutations of existing paths.
+- **Critic, review 1:** `ITERATE`. Required the frozen triad restore to be the first tracked mutation; byte-preserved rollback inputs; explicit TAKEOFF/launch/WAYPOINT geometry and noncoincidence tests; and crash-consistent pre-Arm stock-entitlement persistence. These fixes are incorporated; Architect review 3 approved. Critic re-review is pending.
+- **Critic, review 2:** `APPROVE`. Verified the G0 ordering and rollback backups, mission noncoincidence contract/tests, and crash-consistent stock entitlement. Confirmed RALPLAN-DR, alternatives, SDF-only/dirty-worktree boundaries, trace-plugin isolation, dual-source evidence gates, ADR, and `$ultragoal` handoff are complete. Remaining host-persistence, rootfs-isolation, and Gazebo-trace risks are deliberately hard-stopped by G2/G3 gates.
+- **Accepted improvement log:** Architect reviews 1–2 hardened wire/config/process/geometry contracts; Critic review 1 moved frozen restore ahead of implementation, made mission geometry explicit, and made the stock entitlement crash-consistent; Architect review 3 clarified the pre-existing-path mutation boundary; Critic review 2 approved the integrated result.
+- **Planner controlled revision, 2026-07-28:** incorporated the user's two execution constraints: H1 now combines the required `0.04 m` wheel/base-clearance geometry with correction of the shared `front_wheel_roll_joint` parent-model-frame risk; later groups are selected only from post-run deep ULog/Gazebo rankings; and six unresolved groups including H1 force exclusion archival plus Ultragoal `blocked` with no seventh/non-SDF group.
+- **Architect review 4 (adaptive/six-group revision):** `APPROVE`. Accepted the combined H1 card, post-run evidence-ranked hypothesis selection, and six-group terminal block while preserving the earlier safety, one-stock, G0-first-mutation, identity, and evidence contracts.
+- **Critic review 3:** `ITERATE`. Found the six-group counter was not crash-consistent: a failure between card selection, SDF mutation, SITL, and evidence seal could reclaim/fork a number or evade the sixth-group stop. Required an exclusive-created, fsynced, append-only pre-write reservation for H1 and every later card, exact recovery pinning, and fault-injection coverage through seal.
+- **Planner reservation revision, 2026-07-28:** added immutable pre-write iteration reservations, restart pinning, same-reservation confirmation semantics, reservation-6 closure, and crash tests after reservation fsync, during SDF write, after SITL start, and before seal.
+- **Architect review 5 (reservation revision):** `APPROVE`. Confirmed that each H1/later-card reservation is durable before a triad write, crash recovery cannot reclaim or fork it, reservation 6 closes the budget, confirmation consumes no new group, and the four failure windows are testable. Accepted the deliberate tradeoff that an infrastructure failure can permanently consume a group rather than permit a budget bypass.
+- **Critic review 4 (reservation revision):** `APPROVE`. Verified immutable pre-write reservation identity, restart pinning, no seventh-card escape, H1's combined runtime-only causal framing, audit-ranked later cards, and preservation of all G0, stock, safety, trace-isolation, and dirty-worktree constraints. Host durability, rootfs isolation, and usable Gazebo trace remain G2/G3 hard-stop validation risks.
+- **Accepted improvement log, continued:** The adaptive/six-group revision converted H1 into the user-directed wheel-geometry plus steering-relative roll-axis card and removed mechanical H2–H6 ordering. The reservation revision made the six-group limit crash-consistent, including H1 and all failure windows.
+- **Consensus gate:** `complete` — this controlled revision has a completed Planner update, Architect review 5 `APPROVE`, then Critic review 4 `APPROVE`, persisted in order. Handoff is authorized for a future explicit `$ultragoal` invocation only; this Ralplan does not execute it.
+
+## 11. Available-agent-types roster and execution handoff
+
+Available relevant roles: `planner`, `architect`, `critic`, `analyst`, `explore`, `executor`, `test-engineer`, `debugger`, `verifier`, `code-reviewer`, `dependency-expert`, `researcher`, `git-master`, `code-simplifier`, `writer`, `vision`, and `team-executor`. `worker` is reserved for an active Team runtime.
+
+### Default: `$ultragoal`
+
+Use `$ultragoal` as durable graph/ledger owner. Suggested staffing and reasoning:
+
+- leader/planner: high — preserve dependencies, one-run entitlement, stop rules, and checkpoints;
+- executor: high — automation modules and later explicit SDF triad groups;
+- test-engineer: high — whitelist, mission normalization, process isolation, reducer and negative paths;
+- verifier: high — pre-SITL contract gate and each evidence bundle/causal claim;
+- code-reviewer or architect: high/xhigh — final independent safety/scope review.
+
+Recommended graph follows G0 -> G1 -> G2 -> G3 -> G4 -> G5(H1, count=1) -> audit-selected G6 cards while count <= 6 -> G7(success or mandatory blocked terminalization). No downstream goal activates across an `insufficient_evidence`, unsafe-stop, non-repeatability, or six-group stop gate.
+
+### Team + Ultragoal option
+
+Parallelism is useful only before real SITL or after a sealed run:
+
+- lane 1 executor: mission/control/state-machine implementation;
+- lane 2 test-engineer: independent negative/integration harness;
+- lane 3 verifier: schema/static safety gate and protection-set audit;
+- lane 4 writer: runbook and artifact mapping after behavior freezes.
+
+One named run-conductor lane alone owns the lease and all SITL/GCS sends. Analyzer/verifier lanes work only on sealed copies. Ultragoal leader alone checkpoints/updates the durable ledger.
+
+Launch hints after consensus approval:
+
+```text
+$ultragoal .omx/plans/ralplan-consensus-native-px4-sdf-recovery-automation.md
+$team 4 implement G1-G2 only after leader-verified G0 from .omx/plans/ralplan-consensus-native-px4-sdf-recovery-automation.md; no SITL or SDF edits; Ultragoal owns checkpoints
+omx team 4:executor "After Ultragoal proves G0 complete, implement only approved G1-G2 automation/test/doc lanes; do not run SITL or edit SDF; return checkpoint-ready evidence"
+```
+
+Team verification before shutdown: G0 evidence/frozen hashes are unchanged, G1/G2 unit/integration/static gates pass, forbidden-edge audit is clear, no Team SDF/SITL/ledger mutation occurred, and changed-file list matches G1 scope. Ultragoal checkpoints this evidence and continues serial G3–G7.
+
+### Other goal-mode suggestions
+
+- `$ultragoal` — recommended default; this is implementation plus durable evidence gating.
+- `$autoresearch-goal` — not recommended; the task is not an open-ended research deliverable.
+- `$performance-goal` — not recommended; the target is physics correctness, not performance optimization.
+- `$ralph` — explicit fallback only if the user intentionally selects a single-owner persistent implementation/verification loop. It must still obey the same plan and cannot replace Ultragoal durable ledger semantics by default.
+
+## 12. Planner changelog
+
+- Replaced the older manual-QGC recovery draft with the approved branch-local automated GCS boundary.
+- Added byte and normalized mission identities, five-command PX4 expansion, exclusive lease, safe process ownership, explicit state machine, and dual-source crash/cause rule.
+- Added exact frozen hashes, trace-plugin removal, serial hypothesis cards, repeat-before-retain rule, deliberate pre-mortem, expanded tests/observability, ADR, and durable staffing/launch guidance.
+- Critic review 1 revision moved exact triad restore to G0 before all implementation/SITL work, added fsynced byte-for-byte pre-restore rollback copies, froze launch/TAKEOFF/WAYPOINT geometry with noncoincidence tests, and made stock entitlement crash-consistent through shared and per-run pre-Arm markers.
+- Controlled Planner revision moved the front-wheel roll-axis/steering-fork coordinate-frame risk into the combined H1 card, replaced fixed H2-H6 ordering with mandatory post-run ULog/Gazebo ranking and falsifiable selection, and added a six-group hard stop that requires Ultragoal `blocked` after unresolved group 6; Architect review 4 subsequently approved that revision.
+- Critic review 3 revision made the six-group budget crash-consistent through Ultragoal-owned exclusive-create/fsync reservations before every hypothesis SDF write, permanent number consumption, exact-card recovery pinning, same-reservation confirmations, and reservation-6 refusal of any seventh card; Architect review 5 and Critic review 4 approved the resulting contract.

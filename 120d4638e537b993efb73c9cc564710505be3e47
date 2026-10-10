@@ -1,0 +1,7 @@
+{"event":"immutable_run_identity_archived","monotonic_ns":16439340273235,"wall_time":1785391189.0802443}
+{"event":"passive_observer_started","monotonic_ns":16439822901294,"wall_time":1785391189.5628726}
+{"event":"launch_ready","listener_port":18570,"monotonic_ns":16444875602631,"samples_required":2,"wall_time":1785391194.6155756}
+{"event":"passive_contact_observer_started","monotonic_ns":16444877776367,"wall_time":1785391194.617748}
+{"event":"passive_applied_observer_started","monotonic_ns":16444879201964,"wall_time":1785391194.619173}
+{"event":"observation_complete","flight_state":"unknown","monotonic_ns":16467708940478,"polls":16,"reason":"read-only anomaly guard: Gazebo model roll/pitch exceeds 1.396263 rad","termination":"safety_trigger","wall_time":1785391217.448911}
+{"event":"dual_source_evidence_finalized","monotonic_ns":16487155767607,"wall_time":1785391236.8957388}

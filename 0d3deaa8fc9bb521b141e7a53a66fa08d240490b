@@ -1,0 +1,10 @@
+# CMake generated Testfile for 
+# Source directory: /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/manual_control
+# Build directory: /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/src/modules/manual_control
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test(functional-ManualControl "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-ManualControl")
+set_tests_properties(functional-ManualControl PROPERTIES  _BACKTRACE_TRIPLES "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/cmake/px4_add_gtest.cmake;130;add_test;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/manual_control/CMakeLists.txt;49;px4_add_functional_gtest;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/manual_control/CMakeLists.txt;0;")
+add_test(unit-ManualControlSelector "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/unit-ManualControlSelector")
+set_tests_properties(unit-ManualControlSelector PROPERTIES  WORKING_DIRECTORY "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test" _BACKTRACE_TRIPLES "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/cmake/px4_add_gtest.cmake;72;add_test;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/manual_control/CMakeLists.txt;50;px4_add_unit_gtest;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/manual_control/CMakeLists.txt;0;")

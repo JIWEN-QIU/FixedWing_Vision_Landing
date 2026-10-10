@@ -1,0 +1,8 @@
+#pragma once
+#include <stdint.h>
+namespace component_information {
+static constexpr uint32_t component_general_crc = 141341683;
+static constexpr const char *component_general_sha256 = "f828e133cd2a1058c2ff476f2675f0457e63fd2cc770c110edb70194473ab258";
+static constexpr uint32_t all_events_crc = 3392953676;
+static constexpr const char *all_events_sha256 = "e66afbca2a6d4bfbf5af763286dfffff616d2383e8ca8fd612bc8cd00010c80e";
+}

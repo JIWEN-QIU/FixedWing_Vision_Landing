@@ -1,0 +1,22 @@
+{
+  "phase":"after_cleanup",
+  "snapshot":{
+    "processes":[
+      {
+        "command":[
+          "make",
+          "px4_sitl",
+          "gazebo-classic_phase3_steerable_plane"
+        ],
+        "exit":-2,
+        "pgid":37599,
+        "pid":37599,
+        "ppid":null,
+        "sid":37599,
+        "start_ticks":"1620100"
+      }
+    ],
+    "root_pid":37599,
+    "session_id":37599
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "active": true,
+  "skill": "analyze",
+  "keyword": "investigate",
+  "phase": "planning",
+  "activated_at": "2026-09-30T05:40:03.562Z",
+  "updated_at": "2026-09-30T05:40:03.562Z",
+  "source": "keyword-detector",
+  "session_id": "01a0f0d3-9bad-7251-aa50-b4e56bcf0d65",
+  "thread_id": "",
+  "turn_id": "01a0f0d3-a8d2-7353-ba19-17db43d3cb3c",
+  "active_skills": [
+    {
+      "skill": "analyze",
+      "phase": "planning",
+      "active": true,
+      "activated_at": "2026-09-30T05:40:03.562Z",
+      "updated_at": "2026-09-30T05:40:03.562Z",
+      "session_id": "01a0f0d3-9bad-7251-aa50-b4e56bcf0d65",
+      "thread_id": "",
+      "turn_id": "01a0f0d3-a8d2-7353-ba19-17db43d3cb3c",
+      "owner_codex_session_id": "01a0f0d3-9bad-7251-aa50-b4e56bcf0d65"
+    }
+  ],
+  "owner_codex_session_id": "01a0f0d3-9bad-7251-aa50-b4e56bcf0d65"
+}

@@ -1,0 +1,8 @@
+{"event":"immutable_run_identity_archived","monotonic_ns":16299529728893,"wall_time":1785391049.2696998}
+{"event":"passive_observer_started","monotonic_ns":16300117107162,"wall_time":1785391049.8570805}
+{"event":"launch_ready","listener_port":18570,"monotonic_ns":16305905581085,"samples_required":2,"wall_time":1785391055.6455882}
+{"event":"passive_contact_observer_started","monotonic_ns":16305907372827,"wall_time":1785391055.6473439}
+{"event":"passive_applied_observer_started","monotonic_ns":16305908980279,"wall_time":1785391055.6489515}
+{"event":"passive_wrench_observer_started","monotonic_ns":16305910381868,"wall_time":1785391055.650353}
+{"detail":"Gazebo wrench recorder exited before topic verification","event":"contract_failure","monotonic_ns":16309753184415,"wall_time":1785391059.4931552}
+{"detail":"groundtruth clock pairing produced fewer than three motion-correlated anchors","event":"evidence_finalization_failed","monotonic_ns":16311042881756,"wall_time":1785391060.7828531}

@@ -1,0 +1,122 @@
+cwd=/home/raychill/FixedWing_Vision_Landing
+start=2026-10-09T19:43:07Z
+snapshot=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/baseline
+guard_pre_image=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre
++lines    -lines    preimage file note
++35       -0        yes      PX4-Autopilot/msg/LandingGearWheel.msg 
++84       -0        yes      PX4-Autopilot/msg/Phase5RolloutStatus.msg 
++5        -0        yes      PX4-Autopilot/src/modules/fw_att_control/CMakeLists.txt 
++327      -1        yes      PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp 
++100      -0        yes      PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.hpp 
++34       -0        yes      PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.h 
++894      -0        no       PX4-Autopilot/src/modules/fw_att_control/Phase5G005LifecycleTest.cpp created by this revision: reverse empties it (correct)
++152      -0        yes      PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp 
++18       -0        yes      PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp 
++901      -12       yes      PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp 
++500      -0        yes      PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h 
++616      -0        no       PX4-Autopilot/test/phase5_g005_consumer_boundary_driver.cpp created by this revision: reverse empties it (correct)
++366      -0        no       PX4-Autopilot/test/phase5_g005_phase3_legacy_status_probe.cpp created by this revision: reverse empties it (correct)
++604      -0        no       PX4-Autopilot/test/phase5_g005_production_driver.cpp created by this revision: reverse empties it (correct)
++295      -0        no       PX4-Autopilot/test/phase5_g005_production_test.py created by this revision: reverse empties it (correct)
++14       -1        yes      PX4-Autopilot/test/phase5_landing_full_chain_test.py 
++24       -0        yes      PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp 
++2174     -0        no       PX4-Autopilot/test/phase5_navigator_landing_binding_test.py PREEXISTING, NO PRE-IMAGE: reverse EMPTIES a file this revision did not create
++662      -0        no       PX4-Autopilot/test/phase5_phase3_differential_harness.cpp created by this revision: reverse empties it (correct)
++1551     -0        no       PX4-Autopilot/test/phase5_phase3_differential_test.py created by this revision: reverse empties it (correct)
++474      -0        no       PX4-Autopilot/test/phase5_phase3_wheel_differential_harness.cpp created by this revision: reverse empties it (correct)
++1434     -0        no       PX4-Autopilot/test/phase5_reserved_vision_harness.cpp created by this revision: reverse empties it (correct)
++1281     -0        no       PX4-Autopilot/test/phase5_reserved_vision_production_test.py created by this revision: reverse empties it (correct)
++688      -0        no       PX4-Autopilot/test/phase5_consumer_rebuild_proof_harness.cpp created by this revision: reverse empties it (correct)
++605      -0        no       PX4-Autopilot/test/phase5_consumer_rebuild_proof_test.py created by this revision: reverse empties it (correct)
++699      -0        no       PX4-Autopilot/test/phase5_registry_harness.cpp created by this revision: reverse empties it (correct)
++21       -5        yes      PX4-Autopilot/test/phase5_session_record_snapshot_test.py PREEXISTING (pre-image: step-5 capture, NOT the snapshot)
++821      -0        no       ros_ws/src/phase5_landing_heading/tests/test_phase5_quality_edge_transport_matrix.py created by this revision: reverse empties it (correct)
+
+fwd_bytes=804954 rev_bytes=804954
+fwd_hunks=59 rev_hunks=59
+f6910d70b6f9208c5a0fe4ddc03bed71112adc1160e9af7378db2c6ad24f09af  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/forward.patch
+ef284ce41b8d83c1be6b7f7223d6bc85b8d4a7e9096aaccf1e3dfe664e485301  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/reverse.patch
+roundtrip_dir=/tmp/phase5_step12_roundtrip.RP0rGZ
+rev_ok    PX4-Autopilot/msg/LandingGearWheel.msg
+rev_ok    PX4-Autopilot/msg/Phase5RolloutStatus.msg
+rev_ok    PX4-Autopilot/src/modules/fw_att_control/CMakeLists.txt
+rev_ok    PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp
+rev_ok    PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.hpp
+rev_ok    PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.h
+rev_ok    PX4-Autopilot/src/modules/fw_att_control/Phase5G005LifecycleTest.cpp
+rev_ok    PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp
+rev_ok    PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp
+rev_ok    PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp
+rev_ok    PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h
+rev_ok    PX4-Autopilot/test/phase5_g005_consumer_boundary_driver.cpp
+rev_ok    PX4-Autopilot/test/phase5_g005_phase3_legacy_status_probe.cpp
+rev_ok    PX4-Autopilot/test/phase5_g005_production_driver.cpp
+rev_ok    PX4-Autopilot/test/phase5_g005_production_test.py
+rev_ok    PX4-Autopilot/test/phase5_landing_full_chain_test.py
+rev_ok    PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp
+rev_ok    PX4-Autopilot/test/phase5_navigator_landing_binding_test.py
+rev_ok    PX4-Autopilot/test/phase5_phase3_differential_harness.cpp
+rev_ok    PX4-Autopilot/test/phase5_phase3_differential_test.py
+rev_ok    PX4-Autopilot/test/phase5_phase3_wheel_differential_harness.cpp
+rev_ok    PX4-Autopilot/test/phase5_reserved_vision_harness.cpp
+rev_ok    PX4-Autopilot/test/phase5_reserved_vision_production_test.py
+rev_ok    PX4-Autopilot/test/phase5_consumer_rebuild_proof_harness.cpp
+rev_ok    PX4-Autopilot/test/phase5_consumer_rebuild_proof_test.py
+rev_ok    PX4-Autopilot/test/phase5_registry_harness.cpp
+rev_ok    PX4-Autopilot/test/phase5_session_record_snapshot_test.py
+rev_ok    ros_ws/src/phase5_landing_heading/tests/test_phase5_quality_edge_transport_matrix.py
+fwd_ok    PX4-Autopilot/msg/LandingGearWheel.msg
+fwd_ok    PX4-Autopilot/msg/Phase5RolloutStatus.msg
+fwd_ok    PX4-Autopilot/src/modules/fw_att_control/CMakeLists.txt
+fwd_ok    PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp
+fwd_ok    PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.hpp
+fwd_ok    PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.h
+fwd_ok    PX4-Autopilot/src/modules/fw_att_control/Phase5G005LifecycleTest.cpp
+fwd_ok    PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp
+fwd_ok    PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp
+fwd_ok    PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp
+fwd_ok    PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h
+fwd_ok    PX4-Autopilot/test/phase5_g005_consumer_boundary_driver.cpp
+fwd_ok    PX4-Autopilot/test/phase5_g005_phase3_legacy_status_probe.cpp
+fwd_ok    PX4-Autopilot/test/phase5_g005_production_driver.cpp
+fwd_ok    PX4-Autopilot/test/phase5_g005_production_test.py
+fwd_ok    PX4-Autopilot/test/phase5_landing_full_chain_test.py
+fwd_ok    PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp
+fwd_ok    PX4-Autopilot/test/phase5_navigator_landing_binding_test.py
+fwd_ok    PX4-Autopilot/test/phase5_phase3_differential_harness.cpp
+fwd_ok    PX4-Autopilot/test/phase5_phase3_differential_test.py
+fwd_ok    PX4-Autopilot/test/phase5_phase3_wheel_differential_harness.cpp
+fwd_ok    PX4-Autopilot/test/phase5_reserved_vision_harness.cpp
+fwd_ok    PX4-Autopilot/test/phase5_reserved_vision_production_test.py
+fwd_ok    PX4-Autopilot/test/phase5_consumer_rebuild_proof_harness.cpp
+fwd_ok    PX4-Autopilot/test/phase5_consumer_rebuild_proof_test.py
+fwd_ok    PX4-Autopilot/test/phase5_registry_harness.cpp
+fwd_ok    PX4-Autopilot/test/phase5_session_record_snapshot_test.py
+fwd_ok    ros_ws/src/phase5_landing_heading/tests/test_phase5_quality_edge_transport_matrix.py
+roundtrip_rc=0
+
+guard_row:
+  pre_image=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre
+  pre_image_bytes=33294 pre_image_lines=597
+5e318e65a7cb554fb6dc83a173bf816a30dc44779d89d769008c5f2a3ca501d2  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre
+  reverse_restores_pre_image=yes (cmp, staged tree above)
+  forward_block_equals_standalone_guard_patch=yes
+  reverse_block_equals_standalone_guard_patch=yes
+  guard_pair_forward_bytes=3285
+  guard_pair_reverse_bytes=3285
+da5b9836dfa9c5683c88fd7d9c45dc6423e1081bd032a372c028691a8dfe3b54  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/forward.patch
+ac9e99d7f927cd5306774fbd8f023975f8c4e1ac4e7bcb94d18ed531335fbf4d  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/reverse.patch
+final_rc=0
+
+ROLLBACK LIMITATION
+  Baselines of this pair: /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/baseline (18 files), plus the step-5 guard capture for the guard row.
+  Round-trip success proves fidelity to THOSE baselines, not restoration of a file's own history.
+  - PX4-Autopilot/test/phase5_session_record_snapshot_test.py
+      pre-image: /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre
+      the reverse patch restores it byte-for-byte (cmp, staged tree above), so this revision's
+      own edit to the guard is exactly reversible.
+  - PX4-Autopilot/test/phase5_navigator_landing_binding_test.py
+      NO pre-image anywhere reachable from this VM (hunt recorded in
+      guard_admission/pre_image_hunt.md). Its reverse patch EMPTIES a pre-existing file.
+      This is NOT a full rollback; do not report it as one, and do not waive it as
+      acceptance-complete.

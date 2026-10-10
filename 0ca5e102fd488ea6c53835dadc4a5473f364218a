@@ -1,0 +1,17 @@
+{
+  "session_id": "01a0e874-3c24-71d1-95db-60e8e609fb2e",
+  "native_session_id": "01a0e874-3c24-71d1-95db-60e8e609fb2e",
+  "started_at": "2026-09-28T14:38:57.191Z",
+  "cwd": "/home/raychill/FixedWing_Vision_Landing",
+  "state_root": "/home/raychill/FixedWing_Vision_Landing/.omx/state/sessions/01a0e874-3c24-71d1-95db-60e8e609fb2e",
+  "pid": 67292,
+  "platform": "linux",
+  "identity_schema_version": 2,
+  "process_identity": {
+    "platform": "linux",
+    "birth": "7770423",
+    "cmdline_hash": "5a93c48978cadbeaeecae6a6ba34da7d9ff3fbad1cbc990a4878c08d40699f6f"
+  },
+  "pid_start_ticks": 7770423,
+  "pid_cmdline": "/home/raychill/.npm-global/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex --model gpt-6-sol -c model_reasoning_effort=medium exec --sandbox read-only --skip-git-repo-check Reply with OK only."
+}

@@ -1,0 +1,8 @@
+# CMake generated Testfile for 
+# Source directory: /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/drivers/osd/msp_osd/MessageDisplay
+# Build directory: /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/src/drivers/osd/msp_osd/MessageDisplay
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test(unit-MessageDisplay "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/unit-MessageDisplay")
+set_tests_properties(unit-MessageDisplay PROPERTIES  WORKING_DIRECTORY "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test" _BACKTRACE_TRIPLES "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/cmake/px4_add_gtest.cmake;72;add_test;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/drivers/osd/msp_osd/MessageDisplay/CMakeLists.txt;42;px4_add_unit_gtest;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/drivers/osd/msp_osd/MessageDisplay/CMakeLists.txt;0;")
