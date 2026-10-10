@@ -1,0 +1,6 @@
+
+changed 95 packages in 13s
+
+32 packages are looking for funding
+  run `npm fund` for details
+Error: Refusing to replace existing Codex hook trust state for marker-contained hooks.state. Remove or reconcile the conflicting [hooks.state] entry before running setup.

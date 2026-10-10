@@ -1,0 +1,7 @@
+{
+  "checkpoint": "/home/raychill/FixedWing_Vision_Landing/outputs/phase3_4x3_training_20260913_balanced/deployment/phase3_4x3_20260913_balanced_t050.pt",
+  "sha256": "39bc5c67d9f541c190c0ec582dacf92a74ed527b2f3e1fc5f4fe9c317b801cb2",
+  "source_checkpoint": "/home/raychill/FixedWing_Vision_Landing/outputs/phase3_4x3_training_20260913_balanced/model/phase3_4x3_20260911_candidate.pt",
+  "threshold": 0.5,
+  "experiment_name": "phase3_real_4x3_20260913_balanced_from_scratch"
+}

@@ -1,0 +1,75 @@
+What the Phase 5 production driver actually covers, per object.
+Recorded 2026-10-09 alongside production_driver_current.log / production_driver_prechange.log.
+
+STORAGE POISON
+  phase5_g005_production_driver.cpp places all three objects over storage filled with the byte 0x3f
+  (kStoragePoison), not 0x00. Every run prints it: "DRIVER phase5_g005_production_driver
+  storage_poison=3f". Proof it is read through: production_driver_current_zeroed.log and
+  production_driver_current.log differ on the first wheel cycle, where the wheel controller's
+  uninitialised fields read 0x00000000 under the memset and 0x3f3f3f3f under the poison
+  (see production_driver_zeroed_vs_poisoned.txt).
+
+  Effect on the differential: none. There is no initialiser delta between the two trees on any
+  member of these three objects, so poisoning both sides identically changes both sides identically.
+  Verified declaration by declaration:
+    fw_wheel_controller.h      `float _last_output; float _integrator; float _body_rate_setpoint;`
+                               carry no initialiser in EITHER tree (live lines 108-110, preserved
+                               74-76). The delta in that header is the added method
+                               `clear_phase5_owned_state()`.
+    FixedwingAttitudeControl.hpp  every added data member has a brace initialiser
+                               (_phase5_owned_token{0}, _phase5_had_ownership{false},
+                               _phase5_lease_deadline_us{0}, _phase5_frame_refused{false},
+                               _phase5_retired{false}, _phase5_report_{purpose,result,token,
+                               process_id,instance,owner}{0}, _phase5_registration_settled{false}).
+    FixedWingModeManager.hpp   the one added data member is `bool _phase5_registry_fault_sent{false};`.
+  The poison is therefore a guard against a masking that is not present, executed rather than argued.
+
+ENTRY COUNTS (identical in both builds)
+  FixedWingModeManager::Run            50   (25 mgr_p5r_off with P5R_EN=0, 25 mgr_p5r_on with P5R_EN=1)
+  FixedwingAttitudeControl::Run        10   (7 of them on a cycle that reached the wheel block)
+  WheelController::control_attitude     7
+  WheelController::control_bodyrate     7
+
+PER OBJECT
+  FixedWingModeManager::Run  COVERED for entry, and covered for the P5R_EN gate:
+    - P5R_EN=0 (mgr_p5r_off): update_phase5_rollout takes the baseline path, the registry pointer
+      stays null, settle_phase5_wheel_ledger is not called. 25 cycles, output identical in both trees.
+    - P5R_EN=1 (mgr_p5r_on): settleProcessIdentity + inputs.phase5_registry run, and
+      settle_phase5_wheel_ledger(now) is entered on all 25 cycles. Both trees' 25-cycle tapes are
+      byte-identical, and no event id appears in one that does not appear in the other.
+    PARTIALLY COVERED inside settle_phase5_wheel_ledger: the driver hands it a `landing_gear_wheel`
+    frame whose wheel_consumer_* report is neutral (purpose 0, token 0, instance 0, owner 0), so the
+    receipt / rebuild-proof closure branches never fire. The new Emergency event
+    `fixedwing_position_control_p5r_wheel_ownership_fault` is raised at
+    FixedWingModeManager.cpp:3401 and fired in NEITHER run (the event tapes are identical, and the
+    pre-change tree has zero occurrences of that event name). NOT COVERED: the fault edge.
+
+  FixedwingAttitudeControl::Run  COVERED for entry, and covered for the new consumer:
+    - The object is constructed with the facility attached (`_phase5_registry` set in the
+      constructor, FixedwingAttitudeControl.cpp:60), so settle_phase5_registration() runs on the first
+      Run() and beginConsumer()/consumerInitialised() are entered.
+    - Cycles 8 and 9 publish a `phase5_rollout_status` naming FRAME_PURPOSE_PHASE5_VISION with a
+      nonzero token, bound to the same cycle's runway frame, which reaches
+      run_phase5_wheel_consumer()'s refusal arm and sets `_phase5_frame_refused`. That is the
+      difference the comparison found: the live tree holds the wheel at the current yaw
+      (steering_wheel_yaw_setpoint 3f333332 / 3f4ccccd) where the pre-change tree steers to the
+      frame heading (3e800000, i.e. 0.25 rad).
+    NOT COVERED: the granted-ownership path. `_phase5_had_ownership` is never true, so
+    release_phase5_wheel() returns at its own guard, completeCleanup() is never asked for a receipt,
+    and the frame's wheel_consumer_purpose/result/token/process_id/instance/owner stay 0 on every
+    cycle of both runs (the REPORT lines are identical). A battery that reaches those branches needs
+    a token the ledger actually reserved, which this driver does not mint.
+
+  WheelController (control_attitude / control_bodyrate)  COVERED:
+    7 direct cycles over fixed headings and yaws, both entry points counted, and the same object is
+    driven indirectly through FixedwingAttitudeControl::Run on all 10 attitude cycles. Every
+    per-cycle value (last_output, integrator, body_rate_setpoint, normalized setpoint) is on the tape.
+    The poison shows the controller is read where it has never been written; the three declarations
+    are identical in both trees, so this battery discriminates nothing between them by itself, and
+    the one effective difference in this file - the added clear_phase5_owned_state() - is reached
+    only through the attitude controller's refusal arm (covered above), not from this battery.
+
+WHAT THE COMPARISON FOUND
+  production_driver_diff.txt, 36 lines, two hunks, both on the bound Phase 5 vision-frame cycles
+  (wheel 8 and wheel 9). Nothing on the manager batteries, nothing in the event tapes, nothing in
+  the wheel-controller battery.

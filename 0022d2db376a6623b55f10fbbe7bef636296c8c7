@@ -1,0 +1,12 @@
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 PX4-Autopilot/test/phase5_rollout_snapshot_test.py
+timeout_s=600
+PATH=/home/raychill/.local/cmake-3.25.3/bin:/home/raychill/.local/bin:/home/raychill/.npm-global/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages
+start=2026-10-09T18:11:16Z
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 1.057s
+
+OK
+end=2026-10-09T18:11:18Z elapsed_s=2 exit=0

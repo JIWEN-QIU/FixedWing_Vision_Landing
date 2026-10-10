@@ -1,0 +1,10 @@
+
+
+{
+		"fields": "\u0089 timestamp;\u008a wheel_steering_nudging_rate;\u008a wheel_steering_heading_rad;\u0086 runway_takeoff_state;\u008c wheel_steering_enabled;\u008c wheel_steering_neutral;\u0086[5] _padding0;",
+		"fields_total_length": 192,
+		"orb_ids": [99],
+		"main_orb_id": 99,
+		"dependencies": [],
+		"name": "px4/FixedWingRunwayControl"
+}

@@ -1,0 +1,4 @@
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 PX4-Autopilot/test/phase5_reserved_vision_production_test.py
+exit=0
+duration_s=3.521

@@ -1,0 +1,77 @@
+{
+  "anomaly_class":"dual_source_attitude_anomaly",
+  "applied_actuator_visibility":{
+    "out_of_order_source_samples":1078,
+    "raw_source_messages":17058,
+    "samples":15161,
+    "schema_version":2,
+    "scope_limit":"all-channel applied actuator API records; no realized joint-state, solver, or SDF-cause claim",
+    "topic":"/gazebo/default/phase4/applied_sequence",
+    "transport_source_order":"receive_order_with_explicit_source_time_reordering"
+  },
+  "attitude_anomaly":{
+    "association_window_ns":100000000,
+    "delta_ns":18836843,
+    "gazebo_roll_pitch_rad":[
+      1.7500015776792828,
+      1.1321649650442183
+    ],
+    "gazebo_sim_ns":23104000000,
+    "kind":"attitude_anomaly",
+    "label":"evidence",
+    "ulog_mapped_gazebo_ns":23085163157,
+    "ulog_roll_pitch_rad":[
+      1.472694995513647,
+      -1.1356891405988054
+    ],
+    "ulog_timestamp_us":23104000
+  },
+  "attitude_quaternion_conventions":{
+    "gazebo_model_state":"xyzw",
+    "ulog_vehicle_attitude":"wxyz"
+  },
+  "candidate_root_causes":[],
+  "clock_mapping_contract":"ulog_groundtruth_gazebo_position_ned_enu_v1",
+  "clock_mapping_max_residual_ns":6280301.068946838,
+  "contact_visibility":{
+    "max_source_reorder_ns":160000000,
+    "out_of_order_source_samples":127,
+    "raw_source_messages":999,
+    "samples":2686,
+    "schema_version":2,
+    "scope_limit":"individual body-1 contact reports; no net-force, joint-state, solver, or SDF-cause claim",
+    "source_time_order":"receive_order_with_explicit_source_time_reordering",
+    "topic":"/gazebo/default/physics/contacts"
+  },
+  "decision":"evidence_backed_anomaly_class",
+  "evidence_vs_inference":"events are measured facts; no SDF cause is claimed",
+  "first_divergent_event":"attitude_anomaly",
+  "first_divergent_event_gazebo_ns":23085163157,
+  "link_kinematic_visibility":{
+    "batches":233,
+    "clock_sample_policy":"latest_clock_at_receive_not_same_physics_tick",
+    "first_gazebo_sim_ns":368000000,
+    "last_gazebo_sim_ns":24016000000,
+    "link_names":[
+      "phase3_steerable_plane::base_link",
+      "phase3_steerable_plane::front_steer_link",
+      "phase3_steerable_plane::front_wheel_link",
+      "phase3_steerable_plane::left_rear_wheel_link",
+      "phase3_steerable_plane::right_rear_wheel_link"
+    ],
+    "record_type":"passive_gazebo_link_states",
+    "scope_limit":"raw kinematics only; cannot prove contact, friction, force, torque, actuator application, or cause"
+  },
+  "next_hypothesis_decision":"insufficient_evidence_pending_separately_reviewed_visibility",
+  "reason":"calibrated ULog and Gazebo attitude anomalies corroborate within the association window",
+  "run_id":"project-v2-claude-20260730T095435Z",
+  "schema_version":1,
+  "ulog_land_detected":{
+    "any_landed_false":false,
+    "samples":23
+  },
+  "wrench_visibility":{
+    "samples":0,
+    "scope_limit":"not collected"
+  }
+}

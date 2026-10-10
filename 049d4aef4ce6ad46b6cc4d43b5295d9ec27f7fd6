@@ -1,0 +1,36 @@
+root:
+ M .omx/ultragoal/goals.json
+ M .omx/ultragoal/ledger.jsonl
+ M PX4-Autopilot
+ M ros_ws/src/bringup/CMakeLists.txt
+ M ros_ws/src/bringup/scripts/phase3_alignment_oracle.py
+ M ros_ws/src/px4_interface/scripts/ground_alignment_bridge.py
+ M ros_ws/src/px4_interface/scripts/ground_alignment_mavlink.py
+?? CLAUDE.md
+?? docs/SIMULATION_RUNBOOK_AUTO.md
+?? docs/phase4_runtime_handoff_2026-07-27.md
+?? ros_ws/src/bringup/scripts/phase4_p0_evidence_contract.py
+?? ros_ws/src/bringup/scripts/phase4_p0_recorder.py
+?? ros_ws/src/bringup/test/test_phase4_p0_evidence_contract.py
+?? ros_ws/src/bringup/test/test_phase4_p0_recorder.py
+?? run.sh
+?? scripts/auto_sitl_test.py
+?? scripts/fixtures/native_takeoff_automation_1.plan
+px4:
+ M Tools/simulation/gazebo-classic/sitl_gazebo-classic
+ M msg/CMakeLists.txt
+ M src/modules/fw_mode_manager/FixedWingModeManager.cpp
+ M src/modules/fw_mode_manager/FixedWingModeManager.hpp
+ M src/modules/fw_mode_manager/runway_takeoff/GroundAlignment.cpp
+ M src/modules/fw_mode_manager/runway_takeoff/GroundAlignment.h
+ M src/modules/logger/logged_topics.cpp
+ M test/phase3_ground_alignment_state_test.py
+?? ROMFS/px4fmu_common/init.d-posix/airframes/22000_gazebo-classic_phase3_steerable_plane.post
+?? msg/Phase4HandoffBearingStatus.msg
+gazebo:
+ M CMakeLists.txt
+ M include/gazebo_mavlink_interface.h
+ M include/mavlink_interface.h
+ M src/gazebo_mavlink_interface.cpp
+ M src/mavlink_interface.cpp
+?? src/phase3_execution_trace_plugin.cpp

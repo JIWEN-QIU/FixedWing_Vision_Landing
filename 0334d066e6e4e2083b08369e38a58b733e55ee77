@@ -1,0 +1,16 @@
+=== cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/reserved_vision_harness_build argv=./reserved_vision_harness first_frame_after_reservation ===
+SCENARIO_BEGIN first_frame_after_reservation
+CHECK consumer_registers_grantable PASS
+CHECK first_frame_consumer_instance_is_the_first PASS expected=1 actual=1
+CHECK first_frame_claims_a_vision_purpose PASS
+CHECK first_frame_allocates_the_owner PASS
+CHECK first_frame_is_not_a_refusal PASS
+CHECK first_frame_token_is_the_first_token PASS expected=1 actual=1
+CHECK first_frame_leaves_the_reservation_possibly_owned PASS expected=possibly_owned actual=possibly_owned
+CHECK first_frame_allocated_once PASS expected=1 actual=1
+CHECK first_frame_token_is_attributed_to_the_live_instance PASS expected=1 actual=1
+CHECK reserved_heading_is_consumed PASS expected=ok actual=ok
+CHECK consumption_moves_the_obligation_to_active PASS expected=active actual=active
+CHECK ledger_invariants_hold PASS
+SUMMARY scenario=first_frame_after_reservation checks=12 failures=0
+EXIT=0

@@ -1,0 +1,22 @@
+{
+  "artifact_sha256": {
+    "gazebo_contacts.jsonl": "123c29e9453fa47178385063ced01137d00e39093b3c5057caf21079c987a840"
+  },
+  "artifacts": {
+    "gazebo_contacts": "gazebo_contacts.jsonl",
+    "timeline": "timeline.jsonl"
+  },
+  "completeness": "incomplete",
+  "mission_identity": {
+    "expanded_commands": [22, 16, 189, 31, 21],
+    "readback_sha256": "fixture-readback",
+    "source_sha256": "fixture-source",
+    "upload_wire_sha256": "fixture-wire"
+  },
+  "run_id": "sealed-v1-fixture",
+  "schema_version": 1,
+  "sealed_at": "fixture",
+  "stop_reason": "insufficient_evidence",
+  "terminal_verdict": "insufficient_evidence",
+  "timeline_sha256": null
+}

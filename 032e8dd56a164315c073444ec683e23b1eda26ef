@@ -1,0 +1,50 @@
+# Test Specification — Phase 4 Native Handoff Recovery
+
+## Unit / component tests
+
+| ID | Scope | Required assertion |
+| --- | --- | --- |
+| U1 | GroundAlignment | stable alignment transition stores the finite, in-range NED vehicle heading at that instant exactly once with completed handoff state; it never reads the cleared visual target. |
+| U2 | GroundAlignment lifecycle | pre-handoff gate disable, abort and expiry clear request state; completed handoff persists across TTL/gate/later-request/status noise and clears at each actual `reset_takeoff_state()` entry (arming edge, disarmed takeoff, and non-takeoff mode). |
+| U3 | compiled FixedWingModeManager selector seam | after `RunwayTakeoff::update()`, valid handoff wins in states 0/1/2 over conflicting AUTO_MISSION TAKEOFF bearing; selected value enters existing line guidance. |
+| U4 | Stock regression | no/invalid/cleared handoff preserves AUTO_MISSION geometry override and yaw fallback; first native `FLYING` cycle restores that stock selection even when completed latch remains stored. |
+| U5 | Native state reducer | accepts ordered repeated samples after dedup; rejects unknown, backward, skipped, or pre-handoff diagnostic state masquerading as native state; requires handoff-eligible plus native-init/longitudinal-output anchors before accepting numeric state 0 as native. |
+| U6 | Bounce reducer | classifies fixture data with declared setpoint, `actuator_outputs_sim`, applied-command and passive sim-time execution traces (`rotor_puller_joint`, `elevator_joint`, `front_steer_joint`, base pose/twist), source/field/rate/anchor; rejects missing/non-monotonic/gapped trace fields as `insufficient_evidence`, classifies ineffective `SetForce`/only kinematic application as `actuator_application_or_execution`, and forbids `sim_physics_or_model` classification without a complete applied-to-post-physics-to-motion chain; verifies single-category exclusions or multi-cause evidence; does not use liftoff/Mission success or fault-run thresholds as calibration input. |
+| U8 | PX4 diagnostic record | emitted post-update state, selected bearing, source, latch validity/session/boot identity and latch timestamp exactly match compiled selector output; diagnostic output has no control-path subscriber/write edge. |
+| U9 | Logger contract | `ground_alignment_status`, `actuator_outputs_sim`, Phase 4 diagnostic, and runway control have explicit 20 ms registrations, are present in a test ULog at >=50 Hz, enclose handoff, and fail if a gap exceeds 40 ms. |
+| U10 | Passive trace guard | isolated Phase 3 SDF diagnostic plugin emits fixed-period monotonic sim time and every required execution field; it may subscribe only to the Phase 4 applied-sequence diagnostic transport topic. Static/runtime checks reject control-command subscription, joint write, ROS flight-control publish, service, parameter, or MAVLink capability. |
+| U11 | Applied-command trace | a single-lock immutable `ActuatorSnapshot` atomically pairs HRT/strict receive sequence/armed/raw controls; `handle_actuator_controls()` reads it once, deduplicates by sequence and emits same-message dual-domain anchors plus the diagnostic applied-sequence topic; every `handle_control()` branch records that identity, raw/scaled/current/error, actual `SetForce` or `SetPosition` value, joint/type/action and branch execution; no new control source or write is introduced. |
+| U12 | Time calibration | same-run pre-handoff calibration has >=3 deduplicated same-message dual-domain anchors from atomic snapshots, increasing HRT, unique receive sequences, same boot/world/model/run identity, frozen affine fit/residual/window, and fails P4-0 on mismatch or residual breach. |
+| U13 | Plugin load gate | CMake target is in `${plugins}`, SDF and `.sdf.last_generated` name only the built plugin, plugin path resolves, gzserver loads it, and its first post-physics trace sample has monotonic sim time, world step, and receive sequence. |
+| U7 | Read-only guard | recorder module/launch graph has no ROS publisher, service proxy, MAVLink transport, PX4 command, or parameter-write edge. |
+
+## Integration tests
+
+| ID | Scenario | Required assertion |
+| --- | --- | --- |
+| I1 | Existing Phase 3 handoff | bridge stops new requests after PX4 handoff and recorder begins only observational capture. |
+| I2 | P4-0 fixture | archive has 20 ms logger-verified PX4 status/setpoint/actuator/diagnostic fields, deduplicated atomic-snapshot applied-command and diagnostic transport traces, passive sim-time execution trace, independent time-calibration record, optional low-fidelity ModelStates redundancy, bridge status (correlation only), Mission/parameter/model identity, timestamp anchors, and one exclusion-backed or multi-cause classification, including `actuator_application_or_execution` when applicable. |
+| I3 | Cause-specific repair | replay with the same fixture eliminates the frozen bounce signature before heading precedence is enabled/scored. |
+| I4 | Conflicting TAKEOFF geometry | diagnostic record proves `completed_handoff` source and exact latched bearing only through `THROTTLE_RAMP`/`CLAMPED_TO_RUNWAY`/`CLIMBOUT`; heading difference is <= 0.046 rad, and first `FLYING` diagnostic record proves stock Mission source. |
+| I5 | No handoff Mission | original TAKEOFF geometry determines line and no Phase 3 state leaks. |
+| I6 | Boundary exit | after native clearance boundary, normal Mission navigation publishes subsequent ordinary waypoint progress. |
+
+## E2E SITL acceptance
+
+1. Start the isolated Phase 3 non-zero-yaw launch and start the existing read-only Phase 3 oracle plus Phase 4 recorder. The operator manually Arms and selects Mission in QGC; the oracle observes accepted handoff, then the P4 boundary window begins. No automation sends those controls.
+2. P4-0 archives the bounce/reproduction run and emits a classification. Do not advance on `insufficient_evidence`.
+3. After P4-1, repeat exactly the fixture; evidence must show sustained forward ground travel before physical liftoff and no bounce signature.
+4. With a deliberately conflicting TAKEOFF point, verify the native line/yaw remains within `0.046 rad` of latched handoff yaw through clearance altitude; verify native state progression and no external controls.
+5. Confirm ULog `MissionResult.seq_reached` reaches the final ordinary waypoint and both PX4/Gazebo evidence agree. Stop Phase 4 score at that point; ignore any later LAND behavior.
+
+## Observability contract
+
+The evidence manifest names run ID, PX4/ROS SHA, airframe/model/SDF digest, parameter dump, QGC Mission digest, Phase 3 JSON digest, bridge status trace, raw ULog, Gazebo trace, timestamp mapping, classification version, and final verdict. Any absent or mismatched item fails the run rather than being inferred.
+
+## Quality gates
+
+- PX4 targeted tests and relevant SITL build pass.
+- `catkin_make --pkg bringup px4_interface` and Python tests pass.
+- Generated SDF and `.sdf.last_generated` match if diagnostic/plugin or model repair occurs.
+- Root and PX4 `git diff --check` pass.
+- Phase 1–3 regression suites plus independent code review and architect review pass before completion.

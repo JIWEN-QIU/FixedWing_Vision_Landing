@@ -1,0 +1,156 @@
+phase: 1
+px4_submodule:
+  remote: https://github.com/PX4/PX4-Autopilot.git
+  commit: 905f6bef788537fabbd870878cf512b2a68add57
+  recursive_submodule_status: initialized-clean
+migrated_source_files:
+  - path: ros_ws/src/runway_vision/scripts/runway_vision_node.py
+    sha256: 211dbe7d17771539136d5cad832823851ac725431ca346b319452342c059cdde
+  - path: ros_ws/src/runway_vision/scripts/runway_inference.py
+    sha256: a31a98334c5794738eb670740ec9eb876031054576c6ba67e555092e67ac759e
+  - path: ros_ws/src/fixedwing_visual_guidance/scripts/runway_clean_controller.py
+    sha256: 46e9a58fc4ad91c29a424ab0478bdf9214928aa4ad5d5e71d642a208e2e822a8
+  - path: ros_ws/src/fixedwing_sim/compat/runway_ground_motion_assist.py
+    sha256: 9e27cb75ba55c0e6619c27efe5f791307ef43500ebc7785327219f0f995bbd46
+simulation_assets:
+  - path: ros_ws/src/fixedwing_sim/worlds/grass_runway_3m.world
+    sha256: 6cd741b273e39d523df978c82ef572d399b04259760b9cc18c8684e26c9712bf
+  - path: ros_ws/src/fixedwing_sim/models/plane/plane.sdf
+    sha256: 17b08941a2d479f1ccd47e6d08fe354a754e9fc331e5dc4dbd8302dd7eb87dc6
+vision_model_assets:
+  - path: ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/models/best.pt
+    sha256: c4ec9a5e82a9e4cafde9af00a564f407943a0ecf7017e492b6707a8ab3138fc4
+selected_plane_sdf:
+  source: Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/plane/plane.sdf
+  source_sha256: 17b08941a2d479f1ccd47e6d08fe354a754e9fc331e5dc4dbd8302dd7eb87dc6
+  rejected_source: runway_gazebo_assets/models/plane/plane.sdf
+  rejected_runway_gazebo_assets_sha256: 552a443b1caa35782bc59ce2ba05632dd1e91aa52d1573003bbb0542083daf39
+controller_parameters:
+  controller_mode: heading_first
+  K_lat: -0.3
+  K_head: -0.001
+  max_abs_steer_cmd: 0.3
+  control_rate_hz: 20.0
+  input_timeout_sec: 2.0
+  heading_source_topic: /runway_vision/heading_error_source
+  enable_confidence_gate: false
+  confidence_threshold: 0.0
+  enable_filter: false
+  filter_alpha: 1.0
+  boundary_guard_enabled: true
+  boundary_activation_threshold: 0.35
+  boundary_release_threshold: 0.20
+  K_boundary: -0.20
+  max_abs_boundary_term: 0.16
+  boundary_guard_min_heading_error_deg: 3.0
+  heading_boost_enabled: true
+  heading_boost_start_deg: 5.0
+  heading_boost_full_deg: 20.0
+  max_heading_boost: 2.0
+  max_acquire_heading_boost: 2.8
+  max_vp_heading_boost: 1.4
+  vp_heading_acquire_enabled: true
+  vp_heading_acquire_threshold_deg: 15.0
+  vp_heading_acquire_release_deg: 2.0
+  vp_heading_acquire_release_count: 2
+  max_vp_acquire_heading_boost: 2.8
+  runway_parallel_hold_enabled: true
+  runway_parallel_hold_enter_deg: 2.0
+  runway_parallel_hold_release_deg: 5.0
+  runway_parallel_hold_enter_count: 2
+  single_boundary_acquire_enabled: true
+  K_single_boundary_acquire: 0.20
+  min_abs_single_boundary_acquire_cmd: 0.06
+  max_abs_single_boundary_acquire_cmd: 0.12
+  lock_single_boundary_acquire_direction: true
+  vp_enter_required_count: 1
+  fail_on_vp_lost_after_entry: true
+vision_parameters:
+  image_topic: /front_camera/image_raw
+  checkpoint: ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/models/best.pt
+  config: ""
+  device: cpu
+  publish_overlay: false
+  publish_mask: false
+  max_fps: 15
+  inference_width: 512
+  inference_height: 224
+  mask_cleaning: bottom_anchor
+  mask_anchor_row_ratio: 0.65
+  mask_bottom_row_ratio: 0.98
+  temporal_smoothing: true
+  control_row_ratio: 0.82
+  search_radius: 16
+  prefer_observed_span_for_lateral: true
+  heading_error_source: auto
+adapter_parameters:
+  model_name: plane
+  reference_frame: world
+  steer_topic: /runway_clean_controller/steer_cmd
+  steer_sign: 1.0
+  speed_override_mps: 0.5
+  acquire_speed_override_mps: 0.1
+  acquire_yaw_rate_scale: 2.5
+  parallel_hold_speed_override_mps: 0.2
+  parallel_hold_speed_duration_sec: 5.0
+  enable_align_hold: false
+  enable_startup_steer_boost: false
+  hold_z: false
+topic_contract:
+  - {name: /runway_vision/interface_valid, type: std_msgs/Bool}
+  - {name: /runway_vision/heading_error_deg, type: std_msgs/Float32}
+  - {name: /runway_vision/lateral_error_runway_half_width, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/steer_cmd, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/heading_term, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/lateral_term, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/boundary_guard_active, type: std_msgs/Bool}
+  - {name: /runway_clean_controller/boundary_risk_metric, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/boundary_term_raw, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/heading_boost_factor, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/cmd_raw, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/cmd_clamped, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/cmd_filtered, type: std_msgs/Float32}
+  - {name: /runway_clean_controller/phase, type: std_msgs/String}
+  - {name: /runway_clean_controller/failsafe_reason, type: std_msgs/String}
+  - {name: /runway_ground_motion_assist/active, type: std_msgs/Bool}
+  - {name: /runway_ground_motion_assist/steer_used, type: std_msgs/Float32}
+  - {name: /runway_ground_motion_assist/yaw_rate_cmd_deg_s, type: std_msgs/Float32}
+  - {name: /runway_ground_motion_assist/speed_cmd_mps, type: std_msgs/Float32}
+  - {name: /gazebo/model_states, type: gazebo_msgs/ModelStates}
+  - {name: /mavros/state, type: mavros_msgs/State}
+rosbag_topics:
+  - /runway_vision/interface_valid
+  - /runway_vision/heading_error_deg
+  - /runway_vision/lateral_error_runway_half_width
+  - /runway_clean_controller/steer_cmd
+  - /runway_clean_controller/heading_term
+  - /runway_clean_controller/lateral_term
+  - /runway_clean_controller/boundary_guard_active
+  - /runway_clean_controller/boundary_risk_metric
+  - /runway_clean_controller/boundary_term_raw
+  - /runway_clean_controller/heading_boost_factor
+  - /runway_clean_controller/cmd_raw
+  - /runway_clean_controller/cmd_clamped
+  - /runway_clean_controller/cmd_filtered
+  - /runway_clean_controller/phase
+  - /runway_clean_controller/failsafe_reason
+  - /runway_ground_motion_assist/active
+  - /runway_ground_motion_assist/steer_used
+  - /runway_ground_motion_assist/yaw_rate_cmd_deg_s
+  - /runway_ground_motion_assist/speed_cmd_mps
+  - /gazebo/model_states
+  - /mavros/state
+initial_pose:
+  model_name: plane
+  reference_frame: world
+  position: {x: 0.0, y: 1.0, z: 0.2}
+  orientation: {x: 0.0, y: 0.0, z: -0.382683, w: 0.923880}
+  twist:
+    linear: {x: 0.0, y: 0.0, z: 0.0}
+    angular: {x: 0.0, y: 0.0, z: 0.0}
+  position_tolerance: 0.02
+  orientation_tolerance: 0.001
+  twist_tolerance: 0.001
+launch_entrypoints:
+  terminal1: {path: scripts/start_px4_runway_sitl.sh}
+  terminal2: {path: ros_ws/src/bringup/launch/align_baseline.launch}

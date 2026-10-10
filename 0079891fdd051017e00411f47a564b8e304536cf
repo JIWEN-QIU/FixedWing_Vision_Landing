@@ -1,0 +1,10 @@
+
+
+{
+		"fields": "\u0089 timestamp;\u0088 device_id;\u008a temperature;",
+		"fields_total_length": 56,
+		"orb_ids": [246],
+		"main_orb_id": 246,
+		"dependencies": [],
+		"name": "px4/SensorTemp"
+}
