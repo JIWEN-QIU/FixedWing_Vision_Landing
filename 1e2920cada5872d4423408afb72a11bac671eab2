@@ -1,0 +1,4 @@
+#!/bin/sh
+# Generated safety shim: audit the request and signal no process.
+printf 'pkill\t%s\n' "$*" >> /home/raychill/FixedWing_Vision_Landing/.omx/evidence/native-sdf-recovery/project-v2-claude-20260730T103715Z/run-owned-shim/pkill-audit.log
+exit 0

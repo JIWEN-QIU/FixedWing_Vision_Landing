@@ -1,0 +1,218 @@
+{
+  "exit_code": 2,
+  "git": {
+    "changed_paths": 50,
+    "dirty": true,
+    "head": "3fa2d9e82100cd49e5d5db4fdf486d654f532761"
+  },
+  "phase5_gate": {
+    "compiled_test_executors": {
+      "PX4": "px4.cxx.make_tests"
+    },
+    "found": {
+      "PX4": [],
+      "REPO": [],
+      "ROS": []
+    },
+    "missing_areas": [
+      "PX4",
+      "ROS"
+    ],
+    "passed": false,
+    "reason": "no Phase 5 test source discovered in any searched root; searched PX4: PX4-Autopilot/test, PX4-Autopilot/src, PX4-Autopilot/msg, PX4-Autopilot/ROMFS; REPO: tests, scripts; ROS: ros_ws/src",
+    "required_areas": [
+      "PX4",
+      "ROS"
+    ],
+    "searched_roots": {
+      "PX4": [
+        "PX4-Autopilot/test",
+        "PX4-Autopilot/src",
+        "PX4-Autopilot/msg",
+        "PX4-Autopilot/ROMFS"
+      ],
+      "REPO": [
+        "tests",
+        "scripts"
+      ],
+      "ROS": [
+        "ros_ws/src"
+      ]
+    },
+    "spec_levels": [
+      "Geometry unit",
+      "Navigator integration",
+      "Fault transition",
+      "FW guidance integration",
+      "Ground ownership state",
+      "Cached-heading regression",
+      "Propulsion ownership",
+      "Stop/disarm unit",
+      "Commander integration",
+      "ROS integration",
+      "No Phase3 regression",
+      "SITL E2E"
+    ],
+    "total": 0,
+    "unexecutable_areas": []
+  },
+  "repo": "/home/raychill/FixedWing_Vision_Landing",
+  "results": [
+    {
+      "area": "PX4",
+      "command": "python3 test/phase3_ground_alignment_state_test.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "description": "PX4 Phase 3 ground-alignment state/source assertions (standalone unittest)",
+      "duration_s": 0.0,
+      "key": "px4.python.phase3_ground_alignment_state",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "PX4",
+      "command": "python3 test/phase3_ground_alignment_protocol_test.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "description": "PX4 Phase 3 custom-MAVLink protocol assertions (standalone unittest)",
+      "duration_s": 0.0,
+      "key": "px4.python.phase3_ground_alignment_protocol",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "PX4",
+      "command": "make tests",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "description": "PX4 C++ unit/functional suite (`make tests` -> ctest on px4_sitl_test)",
+      "duration_s": 0.0,
+      "key": "px4.cxx.make_tests",
+      "output_tail": "",
+      "reason": "heavy entrypoint skipped by --skip-heavy; coverage is NOT complete",
+      "returncode": null,
+      "status": "SKIPPED"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; catkin_make run_tests",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws",
+      "description": "catkin-registered ROS tests (currently the bringup nosetests)",
+      "duration_s": 0.0,
+      "key": "ros.catkin.run_tests",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "REPO",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 -m unittest discover -s tests -t tests",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Repository-root Python suites (cross-cutting static guards)",
+      "duration_s": 0.0,
+      "key": "repo.python.suites",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 ros_ws/src/fixedwing_visual_guidance/tests/test_takeoff_heading_guidance.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Direct ROS package suite (not registered with catkin): ros_ws/src/fixedwing_visual_guidance/tests/test_takeoff_heading_guidance.py",
+      "duration_s": 0.0,
+      "key": "ros.package.fixedwing_visual_guidance.test_takeoff_heading_guidance",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 ros_ws/src/px4_interface/tests/test_ground_alignment_bridge.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Direct ROS package suite (not registered with catkin): ros_ws/src/px4_interface/tests/test_ground_alignment_bridge.py",
+      "duration_s": 0.0,
+      "key": "ros.package.px4_interface.test_ground_alignment_bridge",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 ros_ws/src/px4_interface/tests/test_ground_alignment_mavlink.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Direct ROS package suite (not registered with catkin): ros_ws/src/px4_interface/tests/test_ground_alignment_mavlink.py",
+      "duration_s": 0.0,
+      "key": "ros.package.px4_interface.test_ground_alignment_mavlink",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 ros_ws/src/px4_interface/tests/test_semantic_adapter.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Direct ROS package suite (not registered with catkin): ros_ws/src/px4_interface/tests/test_semantic_adapter.py",
+      "duration_s": 0.0,
+      "key": "ros.package.px4_interface.test_semantic_adapter",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 ros_ws/src/runway_state_estimator/tests/test_runway_state.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Direct ROS package suite (not registered with catkin): ros_ws/src/runway_state_estimator/tests/test_runway_state.py",
+      "duration_s": 0.0,
+      "key": "ros.package.runway_state_estimator.test_runway_state",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 ros_ws/src/runway_vision/tests/test_far_two_side_centerline_priority.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Direct ROS package suite (not registered with catkin): ros_ws/src/runway_vision/tests/test_far_two_side_centerline_priority.py",
+      "duration_s": 0.0,
+      "key": "ros.package.runway_vision.test_far_two_side_centerline_priority",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 ros_ws/src/runway_vision/tests/test_largest_connected_component.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Direct ROS package suite (not registered with catkin): ros_ws/src/runway_vision/tests/test_largest_connected_component.py",
+      "duration_s": 0.0,
+      "key": "ros.package.runway_vision.test_largest_connected_component",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "area": "ROS",
+      "command": "source /opt/ros/noetic/setup.bash >/dev/null 2>&1; python3 ros_ws/src/runway_vision/tests/test_phase3_landing_pause_contract.py",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "description": "Direct ROS package suite (not registered with catkin): ros_ws/src/runway_vision/tests/test_phase3_landing_pause_contract.py",
+      "duration_s": 0.0,
+      "key": "ros.package.runway_vision.test_phase3_landing_pause_contract",
+      "output_tail": "..\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n",
+      "reason": "",
+      "returncode": 0,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+prefix=/home/raychill/FixedWing_Vision_Landing/ros_ws/install
+
+Name: runway_vision
+Description: Description of runway_vision
+Version: 0.1.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 
