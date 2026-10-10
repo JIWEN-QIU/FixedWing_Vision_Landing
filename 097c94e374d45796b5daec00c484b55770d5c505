@@ -1,0 +1,17 @@
+{
+  "session_id": "01a11b6e-d892-7f81-a858-007c4ab5578a",
+  "native_session_id": "01a11b6e-d892-7f81-a858-007c4ab5578a",
+  "started_at": "2026-10-08T12:13:39.100Z",
+  "cwd": "/home/raychill/FixedWing_Vision_Landing",
+  "state_root": "/home/raychill/FixedWing_Vision_Landing/.omx/state/sessions/01a11b6e-d892-7f81-a858-007c4ab5578a",
+  "pid": 1738938,
+  "platform": "linux",
+  "identity_schema_version": 2,
+  "process_identity": {
+    "platform": "linux",
+    "birth": "66545490",
+    "cmdline_hash": "a8014c42e0d6d6197679e44b3e779a8876057ea77e7a5aea6e1e7d56d2d6d63b"
+  },
+  "pid_start_ticks": 66545490,
+  "pid_cmdline": "/home/raychill/.npm-global/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex --model gpt-6.1-sol -c model_reasoning_effort=medium exec --json --skip-git-repo-check --cd /home/raychill/FixedWing_Vision_Landing --output-schema /tmp/bridge-schema-72kauw76/schema.json --sandbox read-only --ephemeral This is an isolated CLI schema compatibility probe, not a review or approval of any real task. Do not inspect files, invoke tools, or modify anything. Return exactly this fixture review JSON: {\"verdict\":\"approve\",\"summary\":\"ISOLATED CLI PROBE ONLY; no real plan approved\",\"findings\":[]}"
+}

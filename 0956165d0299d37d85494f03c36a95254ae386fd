@@ -1,0 +1,6 @@
+# CMake generated Testfile for 
+# Source directory: /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/ekf2/test/test_helper
+# Build directory: /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/src/modules/ekf2/test/test_helper
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
