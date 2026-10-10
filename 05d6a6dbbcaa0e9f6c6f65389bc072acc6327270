@@ -1,0 +1,31 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argc=3
+arg[0]=<python3>
+arg[1]=<test/phase5_session_record_snapshot_test.py>
+arg[2]=<Phase5SessionRecordSnapshotTest.test_the_record_has_exactly_one_kind_of_px4_consumer_and_it_only_derives_geometry>
+argv_replay=python3 test/phase5_session_record_snapshot_test.py Phase5SessionRecordSnapshotTest.test_the_record_has_exactly_one_kind_of_px4_consumer_and_it_only_derives_geometry 
+PATH=/home/raychill/.local/cmake-3.25.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages
+start=2026-10-09T19:47:20Z
+F
+======================================================================
+FAIL: test_the_record_has_exactly_one_kind_of_px4_consumer_and_it_only_derives_geometry (__main__.Phase5SessionRecordSnapshotTest)
+The record is still an observation: the only thing that reads it derives geometry from it.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/phase5_session_record_snapshot_test.py", line 506, in test_the_record_has_exactly_one_kind_of_px4_consumer_and_it_only_derives_geometry
+    self.assertEqual([], offenders,
+AssertionError: Lists differ: [] != ['PX4-Autopilot/test/phase5_g005_unadmitted_reader_probe.cpp']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'PX4-Autopilot/test/phase5_g005_unadmitted_reader_probe.cpp'
+
+- []
++ ['PX4-Autopilot/test/phase5_g005_unadmitted_reader_probe.cpp'] : the session record is referenced outside its publisher, message, logger, the navigator's geometry adapter, the G005 production differential driver and the tests for them
+
+----------------------------------------------------------------------
+Ran 1 test in 2.319s
+
+FAILED (failures=1)
+end=2026-10-09T19:47:23Z elapsed_s=3 exit=1

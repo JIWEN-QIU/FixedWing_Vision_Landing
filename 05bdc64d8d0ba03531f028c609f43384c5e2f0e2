@@ -1,0 +1,169 @@
+{
+  "valid": true,
+  "manifest_rows": 615,
+  "temporal_guards": 60,
+  "counts": {
+    "train_negative": 105,
+    "train_positive": 380,
+    "val_negative": 30,
+    "val_positive": 100
+  },
+  "per_video_time_bin_coverage": {
+    "phase3_corrected_20260911-181230.mp4": [
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      },
+      {
+        "train": 15,
+        "guard": 2,
+        "val": 4
+      }
+    ],
+    "phase3_corrected_20260911-181503.mp4": [
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      },
+      {
+        "train": 23,
+        "guard": 2,
+        "val": 6
+      }
+    ],
+    "phase3_corrected_20260911-182025.mp4": [
+      {
+        "train": 11,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 11,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 11,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 11,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 11,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 10,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 10,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 10,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 10,
+        "guard": 2,
+        "val": 3
+      },
+      {
+        "train": 10,
+        "guard": 2,
+        "val": 3
+      }
+    ]
+  }
+}

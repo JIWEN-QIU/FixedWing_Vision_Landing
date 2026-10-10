@@ -1,0 +1,10 @@
+# CMake generated Testfile for 
+# Source directory: /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/platforms/common/uORB/test
+# Build directory: /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/platforms/common/uORB/test
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test(functional-uORBMessageFields "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-uORBMessageFields")
+set_tests_properties(functional-uORBMessageFields PROPERTIES  _BACKTRACE_TRIPLES "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/cmake/px4_add_gtest.cmake;130;add_test;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/platforms/common/uORB/test/CMakeLists.txt;35;px4_add_functional_gtest;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/platforms/common/uORB/test/CMakeLists.txt;0;")
+add_test(functional-uORBSubscription "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-uORBSubscription")
+set_tests_properties(functional-uORBSubscription PROPERTIES  _BACKTRACE_TRIPLES "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/cmake/px4_add_gtest.cmake;130;add_test;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/platforms/common/uORB/test/CMakeLists.txt;36;px4_add_functional_gtest;/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/platforms/common/uORB/test/CMakeLists.txt;0;")

@@ -1,0 +1,17 @@
+{
+  "anchor_contract":"ulog_groundtruth_gazebo_position_ned_enu_v1",
+  "association_window_ns":100000000,
+  "coordinate_transform":"gazebo_enu_relative_to_first_state_to_px4_ned",
+  "fit_max_residual_ns":14183493.18043518,
+  "gazebo_time_association":"interior_trajectory_segment_projection",
+  "intercept_ns":-72989976.33698654,
+  "mapping_kind":"affine",
+  "max_position_residual_allowed_m":1.0,
+  "max_position_residual_m":0.6081515211744867,
+  "min_speed_m_s":5.0,
+  "paired_samples":498,
+  "px4_timestamp_source":"ULog.vehicle_local_position_groundtruth.timestamp",
+  "run_id":"project-v2-claude-20260731T133615Z",
+  "schema_version":1,
+  "slope_ns_per_us":1002.7681840211546
+}

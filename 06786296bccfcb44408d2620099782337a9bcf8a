@@ -1,0 +1,11 @@
+# Deep-interview context: native SDF recovery
+
+- **Task statement:** Restore the current project `phase3_steerable_plane` SDF to its frozen Phase 3 version, then use only pure PX4 native takeoff runs to compare it against stock `plane.sdf` and repair the project SDF's abnormal takeoff. Before broader tuning, reduce wheel size to one appropriate for the aircraft model.
+- **Desired outcome:** The project model completes the same native PX4 TAKEOFF mission without the observed ground-roll anomaly/crash; no project visual-alignment baseline is run for this investigative branch.
+- **Known evidence:** The same native mission behaves normally on `plane.sdf` and abnormally on frozen and current `phase3_steerable_plane`. The prior static comparison found three added wheels/camera and a front-wheel roll axis frame candidate. The current SDF contains subsequent wheel/aerodynamic/propeller changes. The runtime handoff document records additional current-SDF experiments and a propeller-force-moment hypothesis.
+- **Constraints stated by user:** First restore frozen SDF; then validate through pure native PX4 takeoff only; first reduce wheel size after restoration.
+- **Open decisions:** Exact native acceptance endpoint and failure thresholds; whether Phase 3 visual alignment compatibility is explicitly out of scope during this branch; the target wheel-size criterion and whether geometry/pose must preserve a specified clearance; which frozen ancillary SDF features (camera, trace plugin) remain after restoration.
+- **Likely touchpoints:** `models/phase3_steerable_plane/phase3_steerable_plane.sdf.jinja`, generated `.sdf`, `.sdf.last_generated`, model launch/airframe settings, and read-only validation artifacts.
+- **Relevant context inspected:** root `AGENTS.md`; `docs/phase4_runtime_handoff_2026-07-27.md`; `SIMULATION_RUNBOOK.md`; `docs/phase3_completion_handoff.md`; `.omx` Phase 4 plans/ledger references; `/home/raychill/.codex/memories/MEMORY.md`.
+- **Terminology note:** Existing Phase 3 documentation defines its acceptance boundary at PX4-owned `THROTTLE_RAMP`; the requested branch instead evaluates native post-handoff flight physics using a pure PX4 fixture. This is a new investigation scope, not a redefinition of Phase 3 acceptance.
+- **Prompt-safe initial-context summary:** not_needed.

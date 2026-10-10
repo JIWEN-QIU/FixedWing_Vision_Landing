@@ -1,0 +1,5 @@
+{"event":"session_start_reconciled","session_id":"019fa9d0-f42f-72d2-a71a-db7bbfbd06a1","native_session_id":"019fa9d0-f42f-72d2-a71a-db7bbfbd06a1","pid":2520,"timestamp":"2026-07-30T03:32:11.976Z","_ts":"2026-07-30T03:32:11.976Z"}
+{"event":"prompt_session_provenance_rejected","reason":"owner_conflict","producer":"native","selected_root_status":"preflight","relation":"pointer-fallback","timestamp":"2026-07-30T05:18:50.832Z","_ts":"2026-07-30T05:18:50.837Z"}
+{"event":"prompt_session_provenance_rejected","reason":"owner_conflict","producer":"notify","selected_root_status":"preflight","relation":"pointer-fallback","timestamp":"2026-07-30T05:21:23.332Z","_ts":"2026-07-30T05:21:23.333Z"}
+{"event":"prompt_session_provenance_rejected","reason":"owner_conflict","producer":"notify","selected_root_status":"preflight","relation":"pointer-fallback","timestamp":"2026-07-30T05:22:24.073Z","_ts":"2026-07-30T05:22:24.073Z"}
+{"event":"prompt_session_provenance_rejected","reason":"owner_conflict","producer":"notify","selected_root_status":"preflight","relation":"pointer-fallback","timestamp":"2026-07-30T05:28:20.668Z","_ts":"2026-07-30T05:28:20.669Z"}
