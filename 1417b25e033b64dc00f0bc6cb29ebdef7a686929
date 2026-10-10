@@ -1,0 +1,1 @@
+cmd='/home/raychill/.local/cmake-3.25.3/bin/cmake;-DCMAKE_INSTALL_PREFIX=/usr/local;-GNinja;<SOURCE_DIR><SOURCE_SUBDIR>'

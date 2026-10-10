@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native SDF recovery sealed evidence bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "terminal_verdict", "mission_identity", "artifacts", "sealed_at"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "terminal_verdict": {"enum": ["pass", "mission_identity_mismatch", "mission_geometry_invalid", "foreign_gcs_detected", "insufficient_evidence", "failed"]},
+    "mission_identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_sha256", "expanded_commands", "upload_wire_sha256", "readback_sha256"],
+      "properties": {
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "expanded_commands": {"type": "array", "const": [22, 16, 189, 31, 21]},
+        "upload_wire_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "readback_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "artifacts": {"type": "object", "minProperties": 1},
+    "sealed_at": {"type": "string", "minLength": 1}
+  }
+}

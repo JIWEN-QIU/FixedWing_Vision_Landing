@@ -1,0 +1,4 @@
+{"event":"immutable_run_identity_archived","monotonic_ns":839126971761,"wall_time":1785634790.2358036}
+{"event":"passive_observer_started","monotonic_ns":840515160155,"wall_time":1785634791.623992}
+{"detail":"launch-ready timed out before an owned PX4 and local GCS listener became stable","event":"contract_failure","monotonic_ns":900539595649,"wall_time":1785634851.6484275}
+{"detail":"ULog is not stably ready for post-stop archival","event":"evidence_finalization_failed","monotonic_ns":901870883803,"wall_time":1785634852.9797149}
