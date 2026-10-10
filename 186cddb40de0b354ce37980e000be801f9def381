@@ -1,0 +1,10 @@
+
+
+{
+		"fields": "\u0089 timestamp;\u0089 px4_boot_nonce;\u0089 sender_session_id;\u0089 sequence;\u0089 cross_track_timestamp;\u0089 capture_timestamp;\u0089 inference_timestamp;\u008a cross_track_m;\u008a confidence;\u0088 relative_ttl_us;\u0088 frame_id;\u008a runway_heading_error_deg;\u0086 protocol_version;\u0086 semantic_reference;\u0086 sign_declaration;\u0086 mode;\u0082 sign;\u0086 observation_status;\u0086 clock_map_quality;\u0086 source_system;\u0086 source_component;\u0086[3] _padding0;",
+		"fields_total_length": 509,
+		"orb_ids": [306],
+		"main_orb_id": 306,
+		"dependencies": [],
+		"name": "px4/VisualLandingRequest"
+}

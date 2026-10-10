@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "active": true,
+  "skill": "ultragoal",
+  "keyword": "Ultragoal",
+  "phase": "executing",
+  "activated_at": "2026-07-28T18:21:53.576Z",
+  "updated_at": "2026-07-30T05:18:50.839Z",
+  "source": "keyword-detector",
+  "owner_codex_session_id": "019fa9d0-f42f-72d2-a71a-db7bbfbd06a1",
+  "input_lock": null
+}

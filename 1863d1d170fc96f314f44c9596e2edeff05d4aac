@@ -1,0 +1,53 @@
+[
+  {
+    "source": "/mnt/hgfs/vm_share/phase3_corrected_20260911-181230.mp4",
+    "output": "outputs/phase3_4x3_training_20260911/full_video_inference_t065/phase3_corrected_20260911-181230__phase3_4x3_inference.mp4",
+    "csv": "outputs/phase3_4x3_training_20260911/full_video_inference_t065/phase3_corrected_20260911-181230__phase3_4x3_inference.csv",
+    "expected": "positive",
+    "frames": 1555,
+    "fps": 29.376574307304786,
+    "duration_sec": 52.93333333333333,
+    "valid_frames": 1554,
+    "valid_rate": 0.9993569131832798,
+    "mask_ratio_mean": 0.4081481444265809,
+    "mask_ratio_max": 0.5106901041666667,
+    "pipeline_ms_median": 167.70407700005308,
+    "pipeline_ms_p95": 236.14089169986983,
+    "pipeline_ms_max": 1475.919255000008,
+    "wall_seconds": 295.1677932120001
+  },
+  {
+    "source": "/mnt/hgfs/vm_share/phase3_corrected_20260911-181503.mp4",
+    "output": "outputs/phase3_4x3_training_20260911/full_video_inference_t065/phase3_corrected_20260911-181503__phase3_4x3_inference.mp4",
+    "csv": "outputs/phase3_4x3_training_20260911/full_video_inference_t065/phase3_corrected_20260911-181503__phase3_4x3_inference.csv",
+    "expected": "positive",
+    "frames": 2292,
+    "fps": 29.523400601116357,
+    "duration_sec": 77.63333333333334,
+    "valid_frames": 2292,
+    "valid_rate": 1.0,
+    "mask_ratio_mean": 0.4437830974585515,
+    "mask_ratio_max": 0.5041666666666667,
+    "pipeline_ms_median": 147.20015849979973,
+    "pipeline_ms_p95": 252.24346434961242,
+    "pipeline_ms_max": 1524.9469110003702,
+    "wall_seconds": 392.7326787080001
+  },
+  {
+    "source": "/mnt/hgfs/vm_share/phase3_corrected_20260911-182025.mp4",
+    "output": "outputs/phase3_4x3_training_20260911/full_video_inference_t065/phase3_corrected_20260911-182025__phase3_4x3_inference.mp4",
+    "csv": "outputs/phase3_4x3_training_20260911/full_video_inference_t065/phase3_corrected_20260911-182025__phase3_4x3_inference.csv",
+    "expected": "negative",
+    "frames": 1314,
+    "fps": 29.286775631500742,
+    "duration_sec": 44.86666666666667,
+    "valid_frames": 0,
+    "valid_rate": 0.0,
+    "mask_ratio_mean": 0.0007161260147133435,
+    "mask_ratio_max": 0.035520833333333335,
+    "pipeline_ms_median": 95.56235849959194,
+    "pipeline_ms_p95": 150.79108010068012,
+    "pipeline_ms_max": 1189.6341529991332,
+    "wall_seconds": 150.79145698699904
+  }
+]
