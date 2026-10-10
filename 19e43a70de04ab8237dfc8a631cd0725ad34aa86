@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "createdAt": "2026-07-26T16:49:51.578Z",
+  "updatedAt": "2026-07-26T16:50:00.273Z",
+  "briefPath": ".omx/ultragoal/brief.md",
+  "goalsPath": ".omx/ultragoal/goals.json",
+  "ledgerPath": ".omx/ultragoal/ledger.jsonl",
+  "codexGoalMode": "aggregate",
+  "goals": [
+    {
+      "id": "G001-p4-0a-fixture-and-read-only-evidence",
+      "title": "P4-0A fixture and read-only evidence schema",
+      "objective": "Freeze the exact SIMULATION_RUNBOOK.md non-zero-yaw fixture, pre-run manifest, declared bounce signature, and read-only recorder/reducer contract. Dependency: first P4-0 branch. Hard constraints: Phase 3 frozen at THROTTLE_RAMP; exact launch only; manual QGC fixture; no external controls.",
+      "status": "in_progress",
+      "attempt": 1,
+      "createdAt": "2026-07-26T16:49:51.578Z",
+      "updatedAt": "2026-07-26T16:50:00.273Z",
+      "startedAt": "2026-07-26T16:50:00.273Z"
+    },
+    {
+      "id": "G002-p4-0b-diagnostic-only-px4-gazebo-cha",
+      "title": "P4-0B diagnostic-only PX4/Gazebo chain",
+      "objective": "Implement and test only atomic single-lock ActuatorSnapshot, deduplicated applied-command trace, passive post-physics trace, 20 ms logger registrations, plugin load/SDF provenance synchronization, and time-calibration gates. Dependency: may run in parallel with P4-0A; must finish before P4-0C. No behavioral/control change.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-07-26T16:49:51.578Z",
+      "updatedAt": "2026-07-26T16:49:51.578Z"
+    },
+    {
+      "id": "G003-p4-0c-calibrated-reproduction-and-cl",
+      "title": "P4-0C calibrated reproduction and classification hard gate",
+      "objective": "After P4-0A and P4-0B, use the exact baseline fixture with manual QGC Arm/Mission to archive a single same-run calibrated evidence bundle and one exclusion-backed cause classification. Missing, gapped, identity-mismatched, or uncalibrated evidence is insufficient_evidence: add only minimal read-only visibility and repeat P4-0; block P4-1 and P4-2.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-07-26T16:49:51.578Z",
+      "updatedAt": "2026-07-26T16:49:51.578Z"
+    },
+    {
+      "id": "G004-p4-1-classified-minimal-repair",
+      "title": "P4-1 classified minimal repair",
+      "objective": "Hard dependency: P4-0C must have a non-insufficient_evidence classification. Repair only the selected cause surface, rerun the identical fixture, and prove bounce signature removal plus sustained native forward ground motion before liftoff. Never use P4-2 bearing precedence to mask the anomaly.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-07-26T16:49:51.578Z",
+      "updatedAt": "2026-07-26T16:49:51.578Z"
+    },
+    {
+      "id": "G005-p4-2-px4-internal-completed-handoff",
+      "title": "P4-2 PX4-internal completed-handoff bearing",
+      "objective": "Hard dependency: P4-1 pass. Add the PX4 session/boot-scoped latch only at stable Active-to-ThrottleRamp; after RunwayTakeoff update in control_auto_takeoff only, choose it solely for states 0/1/2 and return stock Mission bearing/path in the first same-cycle FLYING state. Preserve all reset paths, no-handoff behavior, control ownership, versioned PX4-only diagnostic, and compiled tests.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-07-26T16:49:51.578Z",
+      "updatedAt": "2026-07-26T16:49:51.578Z"
+    },
+    {
+      "id": "G006-p4-3-full-regression-and-acceptance",
+      "title": "P4-3 full regression and acceptance",
+      "objective": "Hard dependency: P4-2 pass. Execute no-handoff, matching-TAKEOFF, and conflicting-TAKEOFF fixtures; prove <=0.046 rad heading through clearance altitude, native state progression, same-cycle stock restoration, final ordinary MissionResult.seq_reached, Phase 1-3 non-regression, builds, and generated-SDF synchronization. LAND is out of scope.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-07-26T16:49:51.578Z",
+      "updatedAt": "2026-07-26T16:49:51.578Z"
+    },
+    {
+      "id": "G007-p4-review-independent-final-gate",
+      "title": "P4-review independent final gate",
+      "objective": "Hard dependency: P4-3 complete. Run independent code-reviewer and fresh architect final gates; completion requires APPROVE plus CLEAR. Any non-clean result becomes a durable blocker-resolution story; never final-complete beforehand.",
+      "status": "pending",
+      "attempt": 0,
+      "createdAt": "2026-07-26T16:49:51.578Z",
+      "updatedAt": "2026-07-26T16:49:51.578Z"
+    }
+  ],
+  "codexObjective": "Complete the durable ultragoal plan in .omx/ultragoal/goals.json, including later accepted/appended stories, under the original brief constraints; use .omx/ultragoal/ledger.jsonl as the audit trail.",
+  "activeGoalId": "G001-p4-0a-fixture-and-read-only-evidence"
+}

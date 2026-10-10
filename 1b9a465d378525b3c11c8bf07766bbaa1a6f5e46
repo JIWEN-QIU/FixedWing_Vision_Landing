@@ -1,0 +1,56 @@
+# 增量 Deep Interview 上下文：原生 PX4 仿真自动化
+
+## 任务陈述
+
+在后续原生 PX4 SDF 恢复/物理调试阶段，以 Ultragoal 领导的全自动 SITL 流程替代人工 QGC：自动启动、任务夹具、解锁、切入 Mission、受控结束、证据归档，并在每轮后分析本轮 ULog。
+
+## 期望结果
+
+形成一份可交由 Ralplan 与 Ultragoal 使用的增量规格，清晰限定自动化 GCS/任务控制的授权、单次运行状态机、故障退出、证据链、子智能体职责与原有 SDF 实验约束。
+
+## 已知事实（证据，不是决策）
+
+- 用户声明曾在另一 Codex 对话验证“自主 QGC 解锁并 Mission”的可行性；本会话尚未获得该对话的可审计命令/日志。
+- `scripts/auto_sitl_test.py` 当前通过 pymavlink 上传任务、发送 arm 与 `AUTO.MISSION`，但它启动 `phase3_ground_alignment_sitl.launch`，并非所要求的直接原生 PX4 target；其实现未匹配自动 runbook 所声称的参数、oracle、归档和安全收尾。
+- 当前 `SIMULATION_RUNBOOK.md` 与 Phase4 handoff 把 QGC 定义为人工夹具，并禁止自动 QGC；用户的新请求意图是为后续阶段显式取代该限制。
+- 已有 native SDF recovery spec 要求第一步恢复三份模型文件到 frozen Phase3，stock `plane` 参考只运行一次，随后每轮项目模型只改一个可归属 SDF 假设组；比较 ULog/Gazebo 只读事件链而非逐样本。
+
+## 已知约束（待增量决策确认）
+
+- 仍禁止 Offboard、MAVROS control、virtual RC、MANUAL_CONTROL、RC/PWM override、Gazebo truth control；自动 GCS 仅能使用明确批准的 MAVLink mission/arm/mode 协议。
+- 每次运行的 Mission identity、参数、SDF digest、ULog 和只读 Gazebo 轨迹必须可审计；证据缺失为 hard stop。
+- 一个运行只能有一个自动化主控；子智能体不能同时控制同一 SITL，且 Ultragoal ledger 仍是唯一 durable 状态。
+- 本增量不自动执行、不改脚本、不启动 SITL；完成后需 Ralplan consensus 才能改变执行边界。
+
+## 未决问题
+
+1. 自动化控制器的权威接口与任务来源：复用已验证方案，还是新建最小 MAVLink GCS；Mission 是否是不可变导入 artifact。
+2. 哪些流程被称为“全套”：启动/预检/上传/回读/arm/mode/监控/Hold-disarm/进程回收/证据归档/ULog 分析的明确范围。
+3. 失败和成功的停止状态机、超时、允许的自动安全命令、以及绝不使用的破坏性进程清理行为。
+4. 自动化适用范围：仅 native-SDF branch，还是要覆盖/替换既有 Phase3/Phase4 manual fixtures。
+5. Ultragoal 与子智能体的可并行工作界限、各自可写入的工件与 checkpoint 审核方式。
+
+## 可能触点
+
+- `scripts/auto_sitl_test.py`（现有但未可信任）
+- `docs/SIMULATION_RUNBOOK_AUTO.md`（现有但与实现不一致）
+- 新的自动运行主控、Mission fixture/manifest、证据收集器和 ULog reducer（具体路径留待计划）
+- `SIMULATION_RUNBOOK.md`、native SDF recovery spec/plan 与 Ultragoal brief/ledger 的增量交接
+
+## 已检查的规则与上下文
+
+- 根 `AGENTS.md`
+- `SIMULATION_RUNBOOK.md`
+- `docs/phase4_runtime_handoff_2026-07-27.md`
+- `.omx/specs/deep-interview-native-sdf-recovery.md`
+- `.omx/plans/ralplan-consensus-native-px4-sdf-recovery.md`
+- `scripts/auto_sitl_test.py` 与 `docs/SIMULATION_RUNBOOK_AUTO.md`
+- `/home/raychill/.codex/memories/MEMORY.md`
+
+## 术语冲突
+
+“自主 QGC”需要澄清：技术实现可能是 MAVLink GCS 客户端而非操纵 QGC GUI。规格须采用准确术语并规定它是否替代 QGC heartbeat/任务夹具。
+
+## Prompt-safe 初始摘要
+
+not_needed

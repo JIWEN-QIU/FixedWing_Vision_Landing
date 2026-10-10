@@ -1,0 +1,154 @@
+# Structured passive transport evidence-gap proposal
+
+## Status
+
+Design only.  It does not authorize a SITL run, an SDF hypothesis reservation,
+or any edit to PX4, Gazebo Classic, a world, a plugin, mission, parameter, or
+control path.  It exists solely to close the evidence gap recorded after sealed
+`project-applied-codex-20260729T081000Z`.
+
+## Narrow scope
+
+Only the existing run-owned passive sidecars and their offline reader/tests may
+change.  They may invoke only `gz topic -l`, `gz topic -i`, and `gz topic -e`
+against the already-existing `/physics/contacts` and `~/phase4/applied_sequence`
+topics.  No raw Gazebo request, publish, service, or MAVLink operation is added.
+
+## Required persisted facts
+
+Each parsed *individual* contact must persist, under its own Gazebo source time:
+
+- collision pair, depth, and body-1 force/torque vector;
+- an explicit finite-value contract for every number; and
+- its own delimited-payload digest and byte count, local-capture sequence, and
+  contact ordinal for provenance.
+
+The parser must structurally delimit nested `contact { ... }` instances before
+interpreting wrench.  A source time is valid only when exactly one outer
+`time { sec, nsec }` occurs in the complete Contacts message containing that
+delimited contact payload; a missing or duplicate outer time rejects the frame.
+A whole echo chunk is never a physics tick.  Each record must also prove
+`body_1_name == collision1`; its digest and byte count cover that one delimited
+contact payload, never a larger echo chunk.
+`body_2_wrench` is excluded entirely: it has been observed to contain subnormal
+garbage and must not be used to infer ground reaction, friction, net force, or
+solver behavior.
+
+A separate bounded raw-source artifact retains each complete transport source
+message, before parsing, with its *local capture* sequence, digest, byte count,
+and the parser version.  Parsed contact records refer back to that capture
+sequence and to their ordinal in it.  This permits independent replay without
+pretending that a digest alone is replayable.  The raw artifact is evidence
+only: a parser failure rejects the run rather than falling back to unparsed raw
+text.  Local capture sequence is never described as a Gazebo publisher sequence
+and proves no absence of transport loss.
+
+The source-message grammar is fixed to Gazebo Classic 11 `gz topic -e -u`.
+Its `TopicCommand::EchoCB` parses one transport callback, writes that callback's
+`ShortDebugString()`, then appends exactly one LF.  The sidecar accumulates
+bytes, requires strict UTF-8, and accepts one nonempty LF-terminated line as
+one source message; a final unterminated tail at EOF is a capture failure.
+Protobuf quoted newlines are escaped by `ShortDebugString`, so an LF is not a
+field delimiter.  The structural parser then verifies exactly one outer
+`gazebo.msgs.Contacts` message and one outer time; an empty-contact outer
+message is retained as an epoch/continuity witness but yields no contact record.
+
+Each front-steer applied record must persist target/current/error/applied values
+from the existing GzString message, with `position_kinematic` current/error
+represented explicitly as unavailable only when the producer emits `nan`.
+Target and applied must be finite.  Missing, malformed, infinite, ambiguous, or
+unexpected-NaN values are a fail-closed capture failure.
+It must also retain the complete escaped GzString `data` payload in a separate
+sealed applied-raw artifact, with its local-capture sequence, digest, byte
+count, and parser version.  The parsed applied record carries that artifact's
+local-capture back-reference.  This permits independent replay; a digest alone
+is not sufficient.  The applied-raw artifact uses the same one-callback/one-LF
+framing rule as the Contacts capture.
+The only eligible applied identity is the already-verified `channel=7` and
+`joint_control_type=position_kinematic`; every other channel/type is excluded
+from evidence and any identity drift is a capture failure.
+
+## Ordering and association
+
+Capture sequence and receive monotonic time remain strictly increasing.  Source
+time may be transport-reordered only if recorded as such; offline association
+must sort source time first.  The sole allowed association key is an exact
+Gazebo simulation timestamp, predeclared before a run.  A missing timestamp on
+either stream is `insufficient_evidence`.  ROS link-state samples remain
+low-frequency motion corroboration only and cannot be represented as same-tick
+joint state or post-physics proof.
+
+Multiple contact records at one timestamp remain separate.  They are neither
+summed nor converted into a net force.  A front-steer applied record may be
+associated only if the timestamp identifies exactly one eligible applied record;
+zero or multiple eligible records are `insufficient_evidence`.
+
+The canonical exact-time representation is signed integer nanoseconds computed
+without floating point as `sec * 1_000_000_000 + nsec`, from the unique outer
+Contacts-message time.  Every record carries the local-capture sequence and
+contact ordinal; equal-time contacts sort by those two integers.  The shared epoch is
+the Gazebo Classic `/physics/contacts` message clock, while an applied record
+uses its producer's `sim_time_usec * 1_000` with no epoch conversion.
+
+## Boundedness gates
+
+Before any live run, fakes must prove structural framing, multiple contacts in
+one echo chunk, split chunks, nested braces, independent timestamps, NaN/Inf
+semantics, source reorder, missing exact-time match, malformed fields, and
+capture-limit rejection.  A measured worst-case serialized record must cover
+three simultaneous wheel contacts for the full approved observation window;
+the producer and reader limits must both exceed that calculation with explicit
+headroom.  Any truncation, rejected frame, record cap, byte cap, or topic/type
+mismatch rejects the run's causal audit.
+
+The approved maximum observer wall time for this proposal is 120 seconds at a
+250 Hz source rate.  The final schema uses a run/topic/parser dictionary in
+the header, collision-name IDs in that dictionary, short fixed keys, exact
+finite numeric text, local-capture sequence/ordinal, and a 64-hex payload digest.  A
+format test must serialize the longest run ID, topic, collision name dictionary
+and finite numeric spellings before any live approval.  It must prove a
+per-contact parsed record at most 512 bytes and a front-steer applied record at
+most 512 bytes.  The resulting parsed-contact worst case is exactly
+`3 × 250 × 120 × 512 = 46,080,000` bytes and 90,000 records; its bounds are
+64 MiB/100,000 records, leaving 21,028,864 bytes and 10,000 records headroom.
+Applied worst case is `250 × 120 × 512 = 15,360,000` bytes and 30,000 records;
+its bounds are 24 MiB/40,000 records, leaving 9,805,824 bytes and 10,000
+records headroom.  The raw source-message artifact is one message per physics
+step, capped at 3,072 measured bytes: `250 × 120 × 3,072 = 92,160,000` bytes
+and 30,000 records, with fixed 128 MiB/40,000-record bounds.  A larger measured
+record rejects the design rather than silently raising a limit.
+
+The separate applied-raw artifact has its own format gate: its complete
+LF-framed escaped GzString message is capped at 1,024 measured bytes, including
+the longest run/topic/parser identity, finite target/applied spelling, exact
+`current=nan,error=nan`, 64-hex digest, and parsed-record back-reference.
+Its worst case is `250 × 120 × 1,024 = 30,720,000` bytes and 30,000 records;
+its independent producer/reader bounds are 40 MiB/40,000 records, leaving
+11,223,040 bytes and 10,000 records headroom.  The format test and every
+capture-limit rejection apply to this artifact independently of parsed applied
+records.
+
+Fakes additionally cover quoted/escaped braces, body-1/collision-1 mismatch,
+multiple or external contact times, multi-tick echo chunks, negative depth,
+negative zero and scientific notation, body-1 NaN/Inf, and position-kinematic
+applied messages.  The latter accept `current` and `error` only as the exact
+unavailable `nan` producer values; `target` and `applied` must be finite.
+They also cover sidecar restart/epoch changes, stdout
+loss, and any raw/parsed reference mismatch; all are capture failure rather
+than best-effort evidence.  More precisely, no publisher sequence makes total
+transport loss unobservable and it must never be claimed detected.  Detectable
+loss is limited to malformed/invalid UTF-8 framing, unterminated EOF tail,
+local-capture restart, parser/raw-reference mismatch, an outer-clock duplicate
+or regression, and a gap from the predeclared 4 ms outer-clock continuity.
+The fakes must include an empty Contacts message, pause and clock-jump cases,
+and each listed detectable-loss result.  Any unobservable-loss caveat remains
+in the final audit as an evidence limitation, not a best-effort pass.
+
+## Allowed conclusion after a future approved run
+
+At most: a front-steer `SetPosition` API request and a body-1 contact report
+were contemporaneous at an exact Gazebo source time, with low-frequency motion
+corroboration.  This does not prove realized joint angle, joint wrench, solver
+state, tire force, a causal chain, or an SDF defect.  An SDF group becomes
+eligible only if the post-run dual-source audit ranks one group with a
+falsifiable prediction under the governing Ralplan stop rules.

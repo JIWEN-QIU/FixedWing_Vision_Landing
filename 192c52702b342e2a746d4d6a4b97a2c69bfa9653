@@ -1,0 +1,141 @@
+{
+  "active": false,
+  "mode": "deep-interview",
+  "current_phase": "complete",
+  "started_at": "2026-07-26T13:57:16.493Z",
+  "updated_at": "2026-07-26T13:58:48.451Z",
+  "session_id": "",
+  "thread_id": "019f9eb5-f5fc-7090-8d69-2e892dc759bd",
+  "turn_id": "019f9eb7-22b4-7a43-96fd-f295d3f74cba",
+  "input_lock": {
+    "active": false,
+    "scope": "deep-interview-auto-approval",
+    "acquired_at": "2026-07-26T13:58:48.438Z",
+    "released_at": "2026-07-26T14:20:27.754Z",
+    "blocked_inputs": [
+      "yes",
+      "y",
+      "proceed",
+      "continue",
+      "ok",
+      "sure",
+      "go ahead",
+      "next i should"
+    ],
+    "message": "Deep interview is active; auto-approval shortcuts are blocked until the interview finishes.",
+    "exit_reason": "",
+    "locked": false,
+    "pending": false,
+    "status": "released",
+    "release_reason": "terminal_state_normalization"
+  },
+  "interview_id": "phase4-native-mission-continuity-20260726",
+  "profile": "standard",
+  "type": "brownfield",
+  "initial_idea": "进入项目 Phase 4；阅读 phase4_planning_handoff.md 并展开 deep interview。",
+  "rounds": [
+    {
+      "round": 1,
+      "target": "outcome-and-scope",
+      "source": "from-user",
+      "question": "请精确定义一次通过的 Phase 4 在 Mission 末端应停在哪里？",
+      "answer": "最后一个普通 waypoint 完成即可。原生 PX4 本应继续完成起飞、waypoint 和指定 landing 点降落；但项目后续还需单独完成降落阶段的视觉辅助对准，因此 Phase 4 不验收 LAND/触地。",
+      "resolution": "Success ends at final ordinary waypoint; LAND and touchdown are deferred."
+    },
+    {
+      "round": 2,
+      "target": "handoff-heading-boundary",
+      "source": "from-user",
+      "question": "从 THROTTLE_RAMP 交接起，航向保持应到 PX4 开始 rotation 还是实际离地？贴地滑跑偏航是否失败？",
+      "answer": "保持到实际离地。",
+      "resolution": "The handoff heading must remain held through the entire native ground roll, until actual liftoff; observable ground-roll yaw drift is a failure."
+    },
+    {
+      "round": 3,
+      "target": "acceptance-arbitration",
+      "source": "from-user",
+      "question": "PX4 log and Gazebo read-only observation should both confirm control-state and physical result, with any mismatch failing and being classified?",
+      "answer": "认可。",
+      "resolution": "Dual confirmation is mandatory; either source missing/contradictory fails and requires classification."
+    },
+    {
+      "round": 4,
+      "target": "mission-fixture-boundary",
+      "source": "from-user",
+      "question": "Should the QGC fixture omit LAND or allow LAND but stop oracle at final ordinary waypoint?",
+      "answer": "允许包含Land，但普通Waypoint达成后后面的阶段都不计入验收。",
+      "resolution": "The fixture may include LAND. Phase 4 acceptance ends at completion of the last ordinary waypoint; all subsequent Mission behavior is excluded."
+    },
+    {
+      "round": 5,
+      "target": "safe-failure-exit",
+      "source": "from-user",
+      "question": "On failure before final ordinary waypoint, should observer remain read-only while the operator manually selects QGC Hold and follows the existing safety procedure?",
+      "answer": "认可。",
+      "resolution": "Observer records evidence only and sends no control command; the operator manually selects QGC Hold and follows the existing safety procedure."
+    }
+  ],
+  "current_ambiguity": 0.08,
+  "dimension_scores": {
+    "intent": 0.9,
+    "outcome": 0.93,
+    "scope": 0.9,
+    "constraints": 0.92,
+    "success": 0.84,
+    "context": 0.9
+  },
+  "threshold": 0.2,
+  "max_rounds": 12,
+  "challenge_modes_used": [
+    "contrarian",
+    "simplifier"
+  ],
+  "codebase_context": "Phase 1-3 documentation, current Phase 3 ledger, runbook, and supplied Phase 4 handoff inspected; worktree clean.",
+  "current_stage": "feasibility",
+  "current_focus": "heading-hold-tolerance",
+  "context_snapshot_path": ".omx/context/phase4-native-mission-continuity-20260726T135749Z.md",
+  "prompt_safe_initial_context_summary": "not_needed",
+  "non_goals": {
+    "native_land_and_touchdown": "deferred to later vision-assisted landing phase",
+    "post-final-normal-waypoint-mission-behavior": "not part of Phase 4 acceptance"
+  },
+  "docs_terminology_ledger": {
+    "inspected": [
+      "docs/phase3_completion_handoff.md",
+      "docs/phase3_nonzero_yaw_sitl_acceptance.md",
+      "SIMULATION_RUNBOOK.md",
+      "docs/phase2_takeoff_heading_guidance_contract.md",
+      ".omx/ultragoal/goals.json",
+      ".omx/ultragoal/ledger.jsonl",
+      "attachment:phase4_planning_handoff.md"
+    ],
+    "conflicts": []
+  },
+  "pressure_pass": {
+    "status": "complete",
+    "revisited_round": 1,
+    "finding": "The initially broad concept of seamless native continuation was constrained by a stricter, testable handoff-heading requirement lasting to physical liftoff."
+  },
+  "decision_boundaries": {
+    "heading_hold_end": "actual_liftoff",
+    "ground_roll_yaw_drift": "failure",
+    "acceptance_arbitration": "PX4 log plus Gazebo read-only result; mismatch fails",
+    "mission_fixture": "LAND allowed; stop acceptance at last ordinary waypoint",
+    "failure_exit": "observer read-only; operator QGC Hold"
+  },
+  "round_count": 6,
+  "final_ambiguity": 0.04,
+  "readiness_gates": {
+    "non_goals": "explicit",
+    "decision_boundaries": "explicit",
+    "pressure_pass": "complete",
+    "closure_audit": "passed"
+  },
+  "transcript_path": ".omx/interviews/phase4-native-mission-continuity-20260726T140000Z.md",
+  "spec_path": ".omx/specs/deep-interview-phase4-native-mission-continuity.md",
+  "handoff_recommendation": "ralplan then ultragoal",
+  "residual_risk": "none; implementation-specific observer signals and mission geometry require architecture/test-shape planning but do not reopen requirements.",
+  "run_outcome": "finish",
+  "lifecycle_outcome": "finished",
+  "completed_at": "2026-07-26T14:20:27.754Z"
+}

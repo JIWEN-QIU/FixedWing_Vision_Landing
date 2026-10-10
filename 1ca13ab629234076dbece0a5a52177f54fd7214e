@@ -1,0 +1,17 @@
+{
+  "session_id": "01a0f2e0-961b-7ae2-8411-409e2b2f940e",
+  "native_session_id": "01a0f2e0-961b-7ae2-8411-409e2b2f940e",
+  "started_at": "2026-10-10T04:29:41.690Z",
+  "cwd": "/home/raychill/FixedWing_Vision_Landing",
+  "state_root": "/home/raychill/FixedWing_Vision_Landing/.omx/state/sessions/01a0f2e0-961b-7ae2-8411-409e2b2f940e",
+  "pid": 2496685,
+  "platform": "linux",
+  "identity_schema_version": 2,
+  "process_identity": {
+    "platform": "linux",
+    "birth": "80687177",
+    "cmdline_hash": "d93adc60332608f6c5a68b8c9305d64c02b867c6ee68f0b81d95b4646265ba39"
+  },
+  "pid_start_ticks": 80687177,
+  "pid_cmdline": "/home/raychill/.npm-global/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex exec resume --json --skip-git-repo-check --output-schema /tmp/bridge-schema-kni7xpl_/schema.json 01a0f2e0-961b-7ae2-8411-409e2b2f940e -"
+}
