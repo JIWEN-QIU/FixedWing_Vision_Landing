@@ -1,0 +1,104 @@
+In file included from /tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.hpp:51,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:78,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_g005_production_driver.cpp:71:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_g005_production_driver.cpp:71:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:2540:8: warning: ‘RefusalCase’ has a field ‘RefusalCase::mutate’ whose type uses the anonymous namespace [-Wsubobject-linkage]
+ 2540 | struct RefusalCase {
+      |        ^~~~~~~~~~~
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/navigator/rtl_direct.cpp: In member function ‘void RtlDirect::set_rtl_item()’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/navigator/rtl_direct.cpp:239:4: warning: missing initializer for member ‘PositionYawSetpoint::yaw’ [-Wmissing-field-initializers]
+  239 |    };
+      |    ^
+In file included from /tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.hpp:51,
+                 from /tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:34:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:65:156: warning: missing initializer for member ‘fixed_wing_lateral_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+   65 | const fixed_wing_lateral_setpoint_s empty_lateral_control_setpoint = {.timestamp = 0, .course = NAN, .airspeed_direction = NAN, .lateral_acceleration = NAN};
+      |                                                                                                                                                            ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:66:205: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+   66 | const fixed_wing_longitudinal_setpoint_s empty_longitudinal_control_setpoint = {.timestamp = 0, .altitude = NAN, .height_rate = NAN, .equivalent_airspeed = NAN, .pitch_direct = NAN, .throttle_direct = NAN};
+      |                                                                                                                                                                                                             ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_fixed_bank_alt_hold()’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:685:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  685 |  };
+      |  ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_descend()’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:722:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  722 |  };
+      |  ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_position(float, const Vector2d&, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:836:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  836 |  };
+      |  ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_velocity(float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:899:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  899 |  };
+      |  ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_loiter(float, const Vector2d&, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:993:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  993 |  };
+      |  ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_path(float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1098:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1098 |  };
+      |  ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_takeoff(const hrt_abstime&, float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1160:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1160 |    };
+      |    ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1195:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1195 |    };
+      |    ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1292:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1292 |   };
+      |   ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1409:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1409 |    };
+      |    ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_takeoff_no_nav(const hrt_abstime&, float, float)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1535:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1535 |   };
+      |   ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1597:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1597 |   };
+      |   ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_landing_straight(const hrt_abstime&, float, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1748:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1748 |   };
+      |   ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1793:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1793 |   };
+      |   ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_landing_circular(const hrt_abstime&, float, const Vector2f&, const position_setpoint_s&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1938:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1938 |   };
+      |   ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1976:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1976 |   };
+      |   ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_manual_altitude(float, const Vector2d&, const Vector2f&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:2045:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 2045 |  };
+      |  ^
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_manual_position(hrt_abstime, float, const Vector2d&, const Vector2f&)’:
+/tmp/phase5_g005_step9_stage_1_m8y8wi/src/modules/fw_mode_manager/FixedWingModeManager.cpp:2141:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 2141 |  };
+      |  ^
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.cpp:39:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^

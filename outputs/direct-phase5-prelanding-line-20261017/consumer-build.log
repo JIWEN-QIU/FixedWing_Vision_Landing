@@ -1,0 +1,110 @@
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp:53,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:80,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_locked_line_consumer_driver.cpp:3:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_locked_line_consumer_driver.cpp:3:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:2542:8: warning: ‘RefusalCase’ has a field ‘RefusalCase::mutate’ whose type uses the anonymous namespace [-Wsubobject-linkage]
+ 2542 | struct RefusalCase {
+      |        ^~~~~~~~~~~
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/navigator/rtl_direct.cpp: In member function ‘void RtlDirect::set_rtl_item()’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/navigator/rtl_direct.cpp:239:4: warning: missing initializer for member ‘PositionYawSetpoint::yaw’ [-Wmissing-field-initializers]
+  239 |    };
+      |    ^
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp:53,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:35:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:66:156: warning: missing initializer for member ‘fixed_wing_lateral_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+   66 | const fixed_wing_lateral_setpoint_s empty_lateral_control_setpoint = {.timestamp = 0, .course = NAN, .airspeed_direction = NAN, .lateral_acceleration = NAN};
+      |                                                                                                                                                            ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:67:205: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+   67 | const fixed_wing_longitudinal_setpoint_s empty_longitudinal_control_setpoint = {.timestamp = 0, .altitude = NAN, .height_rate = NAN, .equivalent_airspeed = NAN, .pitch_direct = NAN, .throttle_direct = NAN};
+      |                                                                                                                                                                                                             ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_fixed_bank_alt_hold()’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:693:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  693 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_descend()’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:730:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  730 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_position(float, const Vector2d&, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:844:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  844 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_velocity(float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:907:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  907 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_loiter(float, const Vector2d&, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1001:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1001 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_path(float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1106:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1106 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_takeoff(const hrt_abstime&, float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1168:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1168 |    };
+      |    ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1203:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1203 |    };
+      |    ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1254:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1254 |    };
+      |    ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1351:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1351 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1468:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1468 |    };
+      |    ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_takeoff_no_nav(const hrt_abstime&, float, float)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1583:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1583 |    };
+      |    ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1629:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1629 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1691:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1691 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_landing_straight(const hrt_abstime&, float, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1842:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1842 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1887:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1887 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_landing_circular(const hrt_abstime&, float, const Vector2f&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:2033:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 2033 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:2071:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 2071 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_manual_altitude(float, const Vector2d&, const Vector2f&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:2141:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 2141 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_manual_position(hrt_abstime, float, const Vector2d&, const Vector2f&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:2237:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 2237 |  };
+      |  ^
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.cpp:39:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^

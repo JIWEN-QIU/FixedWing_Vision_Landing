@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "make",
+    "px4_sitl_mavlink-dev",
+    "-j2"
+  ],
+  "exit_code": 0,
+  "duration_s": 14.071795483934693
+}

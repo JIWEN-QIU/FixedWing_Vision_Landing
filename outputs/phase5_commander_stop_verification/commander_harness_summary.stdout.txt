@@ -1,0 +1,7 @@
+the production Commander disarm harness, compiled and run directly by the round-8 executor
+from the delivered tree, by calling this suite's own `build_and_run_harness()` so the count
+is the one the suite executes rather than one derived from the number of `report(` call sites
+in the source. The harness is built into a temporary directory on every call and the file
+above records that, so a stale binary cannot be what produced this number.
+
+SUMMARY checks=95 failures=0

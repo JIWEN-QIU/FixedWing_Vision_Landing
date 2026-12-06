@@ -1,0 +1,19 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=ninja -C build/px4_sitl_test functional-Phase5G005Lifecycle
+started_utc=2026-10-09T17:09:33Z
+ninja: Entering directory `build/px4_sitl_test'
+[1/13] Linking CXX static library test/fuzztest/fuzztest/internal/domains/libfuzztest_regexp_dfa.a
+[2/13] Linking CXX static library test/fuzztest/fuzztest/internal/domains/libfuzztest_in_regexp_impl.a
+[3/13] Linking CXX static library test/fuzztest/fuzztest/internal/libfuzztest_runtime.a
+[4/13] Linking CXX static library test/fuzztest/fuzztest/internal/domains/libfuzztest_in_grammar_impl.a
+[5/13] Linking CXX static library test/fuzztest/fuzztest/internal/libfuzztest_compatibility_mode.a
+[6/13] Linking CXX static library test/fuzztest/fuzztest/internal/libfuzztest_registry.a
+[7/13] Linking CXX static library lib/libgtest.a
+[8/13] Linking CXX static library test/fuzztest/fuzztest/libfuzztest_fuzztest_macros.a
+[9/13] Linking CXX static library test/fuzztest/fuzztest/internal/libfuzztest_googletest_adaptor.a
+[10/13] Linking CXX static library test/fuzztest/fuzztest/libfuzztest_init_fuzztest.a
+[11/13] Linking CXX static library platforms/posix/src/px4/common/gtest_runner/libgtest_functional_main.a
+[12/13] Building CXX object src/modules/fw_att_control/CMakeFiles/functional-Phase5G005Lifecycle.dir/Phase5G005LifecycleTest.cpp.o
+[13/13] Linking CXX executable functional-Phase5G005Lifecycle
+exit_code=0
+finished_utc=2026-10-09T17:09:44Z

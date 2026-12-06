@@ -1,0 +1,17 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-Phase5G005Lifecycle --gtest_filter=Phase5G005Lifecycle.consumer_and_manager_rebuilt_in_either_order
+exit_code=0
+ERROR [px4_work_queue] not running
+ERROR [px4_work_queue] wq:lp_default not available
+ERROR [px4_work_queue] init failed
+Note: Google Test filter = Phase5G005Lifecycle.consumer_and_manager_rebuilt_in_either_order
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Phase5G005Lifecycle
+[ RUN      ] Phase5G005Lifecycle.consumer_and_manager_rebuilt_in_either_order
+[       OK ] Phase5G005Lifecycle.consumer_and_manager_rebuilt_in_either_order (145 ms)
+[----------] 1 test from Phase5G005Lifecycle (145 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (145 ms total)
+[  PASSED  ] 1 test.

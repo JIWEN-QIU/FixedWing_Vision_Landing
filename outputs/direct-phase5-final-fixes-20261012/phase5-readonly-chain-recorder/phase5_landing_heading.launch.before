@@ -1,0 +1,160 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- =====================================================================
+       Phase 5 landing-rollout heading chain.
+
+       (a) This launch starts NO simulator and NO PX4.  It contains no
+           gazebo, no SITL, no roscore and no MAVROS process.  The Phase 3
+           SITL session (bringup/phase3_ground_alignment_sitl.launch) remains
+           the owner of /use_sim_time, of the camera, and of PX4; this launch
+           deliberately does not touch that global parameter.
+
+       (b) The Phase 5 bridge needs a SECOND PX4 MAVLink instance listening on
+           its own endpoints (defaults udp://127.0.0.1:14581 for PX4 tx and
+           udp://127.0.0.1:14541 for the companion rx).  Two processes cannot
+           bind the same companion rx port, so the Phase 3 endpoints
+           (14580/14540) cannot be reused.  Starting that second PX4 MAVLink
+           instance is a deployment / SITL wiring step OUTSIDE this goal's
+           authorization; this launch only configures the companion side.
+
+       (c) The Phase 3 chain keeps running UNMODIFIED alongside this one.  The
+           Phase 5 vision node is a NEW instance with its own parameters
+           (notably disable_after_handoff=false) - Phase 3's launch is not
+           edited, and the Phase 3 executables are imported, never forked.
+
+       Every node below lives under <group ns="phase5">, so the Phase 5 chain
+       never publishes on a Phase 3 topic name.  The only Phase 3 topic it
+       touches is a read-only subscription to the Phase 3 bridge status, used
+       to observe the takeoff handoff (hazard H1).  The estimator and guidance
+       nodes mirror bringup/launch/phase2_takeoff_heading_guidance.launch with
+       the same program and the same parameter names, deliberately not via
+       <include>: that launch nests its own ns="phase2", which would push the
+       guidance command to /phase5/phase2/takeoff_heading_guidance/... .
+
+       Naming note: a node named phase5_landing_heading_gate inside this group
+       resolves its private names under /phase5/phase5_landing_heading_gate/,
+       so the two topics another process must agree on - the gate output and
+       the gate status - are pinned as explicit absolute names below and in the
+       bridge parameters (verified with a roslaunch parameter dump).
+       ===================================================================== -->
+
+  <!-- Phase 5 vision input.  The Phase 3 instance already owns
+       /front_camera/image_raw, so the Phase 5 instance is given its own
+       stream name; providing that stream (for example a relay of the camera
+       topic) is deployment wiring outside this goal's authorization. -->
+  <arg name="phase5_image_topic" default="/phase5/front_camera/image_raw"/>
+  <!-- Mirrors the Phase 3 SITL end-to-end observation-age gate. -->
+  <arg name="phase5_observation_max_age_sec" default="0.75"/>
+  <arg name="calibrated_yaw_sign" default="0"/>
+  <arg name="dialect_xml" default="$(find px4_interface)/../../../PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/development.xml"/>
+  <arg name="target_system" default="1"/>
+  <arg name="target_component" default="1"/>
+  <!-- Phase 5-scoped MAVLink endpoints: distinct from the Phase 3 14580/14540. -->
+  <arg name="mavlink_tx_endpoint" default="udp://127.0.0.1:14581"/>
+  <arg name="mavlink_rx_endpoint" default="udp://127.0.0.1:14541"/>
+
+  <group ns="phase5">
+
+    <!-- The UNCHANGED Phase 3 vision executable, as a NEW Phase 5 instance
+         with the same inference resolution / checkpoint / cleaning parameters
+         as bringup/launch/phase3_ground_alignment_sitl.launch. -->
+    <node pkg="phase5_landing_heading" type="phase5_runway_vision_launcher.py" name="runway_vision" output="screen">
+      <param name="image_topic" value="$(arg phase5_image_topic)"/>
+      <param name="checkpoint" value="$(find runway_vision)/models/fixed_wing_vm_bundle/models/best.pt"/>
+      <param name="config" value=""/>
+      <param name="device" value="cpu"/>
+      <param name="publish_overlay" value="false"/>
+      <param name="publish_mask" value="false"/>
+      <param name="max_fps" value="15"/>
+      <param name="inference_width" value="384"/>
+      <param name="inference_height" value="168"/>
+      <param name="mask_cleaning" value="bottom_anchor"/>
+      <param name="mask_anchor_row_ratio" value="0.65"/>
+      <param name="mask_bottom_row_ratio" value="0.98"/>
+      <param name="temporal_smoothing" value="true"/>
+      <param name="control_row_ratio" value="0.82"/>
+      <param name="search_radius" value="16"/>
+      <param name="prefer_observed_span_for_lateral" value="true"/>
+      <param name="heading_error_source" value="auto"/>
+      <!-- THIS IS A PARAMETER OF THE NEW PHASE 5 INSTANCE, NOT A CHANGE TO
+           PHASE 3'S LAUNCH.  The Phase 3 vision node latches a one-way pause
+           (and releases the model) when it observes px4_handoff_eligible, so
+           it can never serve the landing rollout.  The Phase 5 instance must
+           survive the takeoff handoff, therefore its own copy of the
+           one-way pause is disabled here.  Phase 3's instance keeps its
+           default (true) and is untouched. -->
+      <param name="disable_after_handoff" value="false"/>
+    </node>
+
+    <!-- RunwayState contract, Phase 5 input topics (same executable and same
+         parameter names as bringup/launch/phase2_takeoff_heading_guidance.launch). -->
+    <node pkg="runway_state_estimator" type="runway_state_estimation.py"
+          name="runway_state_estimation" output="screen">
+      <param name="interface_valid_topic" value="/phase5/runway_vision/interface_valid"/>
+      <param name="heading_topic" value="/phase5/runway_vision/heading_error_deg"/>
+      <param name="lateral_topic" value="/phase5/runway_vision/lateral_error_runway_half_width"/>
+      <param name="confidence_topic" value="/phase5/runway_vision/confidence"/>
+      <param name="heading_source_topic" value="/phase5/runway_vision/heading_error_source"/>
+      <!-- End-to-end age marker, exactly as the Phase 3 SITL launch selects. -->
+      <param name="image_age_topic" value="/phase5/runway_vision/pipeline_latency_ms"/>
+      <param name="max_age_sec" value="$(arg phase5_observation_max_age_sec)"/>
+    </node>
+
+    <!-- GuidanceCommand contract at /phase5/takeoff_heading_guidance/guidance_command. -->
+    <node pkg="fixedwing_visual_guidance" type="takeoff_heading_guidance_node.py"
+          name="takeoff_heading_guidance" output="screen">
+      <param name="runway_state_topic" value="/phase5/runway_state_estimation/state"/>
+      <param name="max_visual_correction_deg" value="12.0"/>
+    </node>
+
+    <!-- Fail-closed transmit gate (hazard H1).  It withholds the Phase 5
+         guidance from the bridge until the Phase 3 handoff has been observed
+         in the Phase 3 bridge status, and it publishes nothing at all while
+         closed. -->
+    <node pkg="phase5_landing_heading" type="phase5_landing_heading_gate.py"
+          name="phase5_landing_heading_gate" output="screen">
+      <param name="guidance_command_topic" value="/phase5/takeoff_heading_guidance/guidance_command"/>
+      <!-- Read-only observation of the Phase 3 bridge: this is the handoff
+           evidence, and the only Phase 3 topic the Phase 5 chain touches. -->
+      <param name="phase3_status_topic" value="/phase3_ground_alignment_bridge/status"/>
+      <!-- Read-only observation of the Phase 5 bridge, which is where a live
+           PX4 is evidenced.  The Phase 3 bridge re-publishes a cached status
+           on a timer, so its receipt time cannot prove PX4 is still there; the
+           Phase 5 bridge's px4_status_age_sec is measured at the transport's
+           frame-parse time and cannot be refreshed by a replay. -->
+      <param name="px4_status_topic" value="/phase5/phase5_landing_heading_bridge/status"/>
+      <param name="gated_guidance_command_topic" value="/phase5/landing_heading_gate/gated_guidance_command"/>
+      <param name="handoff_status_max_age_sec" value="0.5"/>
+      <param name="px4_status_max_age_sec" value="0.5"/>
+    </node>
+
+    <!-- Phase 5 bridge: the SAME SemanticAdapter (imported, never forked),
+         with a Phase 5 transport and a Phase 5 lifecycle of its own.  It
+         subscribes the GATED topic, never the raw Phase 5 guidance topic, and
+         it never imports or instantiates GroundAlignmentBridge. -->
+    <node pkg="phase5_landing_heading" type="phase5_landing_heading_bridge.py"
+          name="phase5_landing_heading_bridge" output="screen">
+      <param name="guidance_command_topic" value="/phase5/landing_heading_gate/gated_guidance_command"/>
+      <param name="gate_status_topic" value="/phase5/phase5_landing_heading_gate/status"/>
+      <param name="mavlink_tx_endpoint" value="$(arg mavlink_tx_endpoint)"/>
+      <param name="mavlink_rx_endpoint" value="$(arg mavlink_rx_endpoint)"/>
+      <param name="dialect_xml" value="$(arg dialect_xml)"/>
+      <param name="calibrated_yaw_sign" value="$(arg calibrated_yaw_sign)"/>
+      <param name="target_system" value="$(arg target_system)"/>
+      <param name="target_component" value="$(arg target_component)"/>
+      <!-- Required: without it this bridge is silently inert.  Sending is
+           additionally gated on PX4's own landing_eligible handshake; this
+           parameter only arms the transmit path, it does not authorize it. -->
+      <param name="request_tx_enabled" value="true"/>
+      <param name="max_visual_correction_deg" value="12.0"/>
+      <param name="heading_status_max_age_sec" value="0.25"/>
+      <param name="cached_advice_timeout_sec" value="0.60"/>
+      <param name="relative_ttl_us" value="150000"/>
+      <param name="aligned_correction_tolerance_deg" value="1.0"/>
+      <!-- Local receipt-age bound on PHASE5_LANDING_STATUS, measured against
+           this machine's monotonic clock (see the bridge module docstring). -->
+      <param name="handoff_status_max_age_sec" value="0.5"/>
+    </node>
+
+  </group>
+</launch>

@@ -1,0 +1,25 @@
+==============================================================================
+SEAM MUTATION alignment_proof_bounded_by_freshness_alone
+  file:     src/modules/commander/Commander.cpp
+  removed:  '\tif (_phase3_alignment_sequence_us == 0 || now < _phase3_alignment_sequence_us\n\t    || now - _phase3_alignment_sequence_us > kPhase3ProgressMaxAgeUs) {\n\t\treturn false;\n\t}\n\n'
+  test:     Phase5CommanderDisarmTest.test_the_phase3_activity_proof_is_bounded_and_local
+==============================================================================
+
+$ /usr/bin/python3 test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_the_phase3_activity_proof_is_bounded_and_local
+F
+======================================================================
+FAIL: test_the_phase3_activity_proof_is_bounded_and_local (__main__.Phase5CommanderDisarmTest)
+The preflight correction reads Phase 3's own state, with a finite age bound. It is not a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/phase5_commander_disarm_test.py", line 727, in test_the_phase3_activity_proof_is_bounded_and_local
+    self.assertNotEqual(stalled, -1, "the progress bound has to be applied to the watermark")
+AssertionError: -1 == -1 : the progress bound has to be applied to the watermark
+
+----------------------------------------------------------------------
+Ran 1 test in 1.313s
+
+FAILED (failures=1)
+
+(exit 1)
+

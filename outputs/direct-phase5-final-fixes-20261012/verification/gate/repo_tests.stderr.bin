@@ -1,0 +1,93 @@
+............................................................................................................................................................................./home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py:347: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp8nc14imy/not-a-log.ulg'>
+  load_ulog(path)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...FFFFF..F..FFFF..
+======================================================================
+FAIL: test_a_complete_log_reconstructs_and_reports_every_section (test_phase5_reconstruct_contracts.Phase5ReconstructNominalTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 164, in test_a_complete_log_reconstructs_and_reports_every_section
+    self.assertTrue(result.reconstructed, codes(result))
+AssertionError: False is not true : ['missing_topic']
+
+======================================================================
+FAIL: test_evidence_changes_carry_the_age_the_quality_was_judged_at (test_phase5_reconstruct_contracts.Phase5ReconstructNominalTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 203, in test_evidence_changes_carry_the_age_the_quality_was_judged_at
+    self.assertTrue(result.reconstructed, codes(result))
+AssertionError: False is not true : ['missing_topic']
+
+======================================================================
+FAIL: test_ownership_is_reported_as_changes_and_not_as_a_level (test_phase5_reconstruct_contracts.Phase5ReconstructNominalTest)
+A level cannot say who owned the wheel; only the change can.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 182, in test_ownership_is_reported_as_changes_and_not_as_a_level
+    self.assertTrue(result.reconstructed, codes(result))
+AssertionError: False is not true : ['missing_topic']
+
+======================================================================
+FAIL: test_the_disarm_separates_the_request_the_approval_and_the_act (test_phase5_reconstruct_contracts.Phase5ReconstructNominalTest)
+`disarm_ready` is a request, `disarm_authorized` is Commander's answer, execution is a fact.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 222, in test_the_disarm_separates_the_request_the_approval_and_the_act
+    self.assertTrue(result.reconstructed, codes(result))
+AssertionError: False is not true : ['missing_topic']
+
+======================================================================
+FAIL: test_the_uploaded_and_effective_geometry_stay_apart_and_the_tangent_has_no_uploaded_side (test_phase5_reconstruct_contracts.Phase5ReconstructNominalTest)
+T is derived; there is no uploaded T to put beside it, and the effective one is never
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 235, in test_the_uploaded_and_effective_geometry_stay_apart_and_the_tangent_has_no_uploaded_side
+    self.assertTrue(result.reconstructed, codes(result))
+AssertionError: False is not true : ['session_change']
+
+======================================================================
+FAIL: test_a_phase_five_disarm_nothing_authorized_is_refused (test_phase5_reconstruct_contracts.Phase5ReconstructRefusalTest)
+`disarm_transition` exists to keep a Phase 5 stop apart from an ordinary landing disarm.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 286, in test_a_phase_five_disarm_nothing_authorized_is_refused
+    self.assertIn(REFUSAL_DISARM_UNACCOUNTED, codes(result))
+AssertionError: 'disarm_unaccounted' not found in ['missing_topic']
+
+======================================================================
+FAIL: test_an_absent_optional_topic_is_reported_and_not_refused (test_phase5_reconstruct_contracts.Phase5ReconstructRefusalTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 330, in test_an_absent_optional_topic_is_reported_and_not_refused
+    self.assertTrue(result.reconstructed, codes(result))
+AssertionError: False is not true : ['missing_topic']
+
+======================================================================
+FAIL: test_an_operator_capture_that_agrees_is_not_a_refusal (test_phase5_reconstruct_contracts.Phase5ReconstructRefusalTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 312, in test_an_operator_capture_that_agrees_is_not_a_refusal
+    self.assertTrue(result.reconstructed, codes(result))
+AssertionError: False is not true : ['missing_topic']
+
+======================================================================
+FAIL: test_an_operator_capture_that_disagrees_with_the_log_is_refused (test_phase5_reconstruct_contracts.Phase5ReconstructRefusalTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 304, in test_an_operator_capture_that_disagrees_with_the_log_is_refused
+    self.assertIn(REFUSAL_OPERATOR_DISAGREEMENT, codes(result))
+AssertionError: 'operator_disagreement' not found in ['missing_topic']
+
+======================================================================
+FAIL: test_an_ordinary_landing_disarm_needs_no_phase_five_authorization (test_phase5_reconstruct_contracts.Phase5ReconstructRefusalTest)
+The refusal above must not fire on the native path, or it would refuse every non-Phase-5
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py", line 296, in test_an_ordinary_landing_disarm_needs_no_phase_five_authorization
+    self.assertTrue(result.reconstructed, codes(result))
+AssertionError: False is not true : ['missing_topic']
+
+----------------------------------------------------------------------
+Ran 192 tests in 13.175s
+
+FAILED (failures=10)

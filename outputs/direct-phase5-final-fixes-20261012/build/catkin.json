@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "catkin_make",
+    "--pkg",
+    "bringup",
+    "phase5_landing_heading"
+  ],
+  "exit_code": 0,
+  "duration_sec": 8.431956848013215,
+  "ros_nodes_started": false
+}

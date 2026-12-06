@@ -15,6 +15,7 @@ from ground_alignment_mavlink import (  # noqa: E402
     REQUEST_MESSAGE_NAME,
     STATUS_MESSAGE_NAME,
     _load_project_dialect,
+    _message_matches_target,
     _parse_udp_endpoint,
 )
 from ground_alignment_mavlink import GroundAlignmentMavlinkTransport  # noqa: E402
@@ -50,6 +51,9 @@ class GroundAlignmentMavlinkTest(unittest.TestCase):
                 self.bound = None
                 self.connected = None
 
+            def setsockopt(self, *_args):
+                pass
+
             def bind(self, endpoint):
                 self.bound = endpoint
 
@@ -72,6 +76,7 @@ class GroundAlignmentMavlinkTest(unittest.TestCase):
 
     def test_request_targets_are_explicitly_configured_and_checked(self):
         class FakeSocket:
+            def setsockopt(self, *_args): pass
             def bind(self, _endpoint): pass
             def connect(self, _endpoint): pass
             def setblocking(self, _enabled): pass
@@ -89,8 +94,68 @@ class GroundAlignmentMavlinkTest(unittest.TestCase):
         self.assertEqual(transport._target_system, 42)
         self.assertEqual(transport._target_component, 7)
 
+    def test_status_identity_must_match_the_configured_px4(self):
+        class Message:
+            def __init__(self, system, component):
+                self.system = system
+                self.component = component
+
+            def get_srcSystem(self):
+                return self.system
+
+            def get_srcComponent(self):
+                return self.component
+
+        self.assertTrue(_message_matches_target(Message(42, 7), 42, 7))
+        self.assertFalse(_message_matches_target(Message(41, 7), 42, 7))
+        self.assertFalse(_message_matches_target(Message(42, 6), 42, 7))
+        self.assertFalse(_message_matches_target(object(), 42, 7))
+
+    def test_poll_discards_status_from_another_mavlink_identity(self):
+        class FakeSocket:
+            def __init__(self):
+                self.calls = 0
+
+            def setsockopt(self, *_args): pass
+            def bind(self, _endpoint): pass
+            def connect(self, _endpoint): pass
+            def setblocking(self, _enabled): pass
+            def send(self, data): return len(data)
+
+            def recv(self, _size):
+                self.calls += 1
+                if self.calls == 1:
+                    return b"x"
+                raise BlockingIOError()
+
+        class ForeignStatus:
+            def get_type(self):
+                return STATUS_MESSAGE_NAME
+
+            def get_srcSystem(self):
+                return 99
+
+            def get_srcComponent(self):
+                return 1
+
+        class Parser:
+            def parse_char(self, _byte):
+                return ForeignStatus()
+
+        with patch("ground_alignment_mavlink.socket.socket", return_value=FakeSocket()):
+            transport = GroundAlignmentMavlinkTransport(
+                "udp://127.0.0.1:14580", "udp://127.0.0.1:14540", str(DIALECT_XML),
+                target_system=1, target_component=1,
+            )
+        transport._mavlink = Parser()
+
+        self.assertIsNone(transport.poll_status(10.0))
+
     def test_transport_emits_only_rate_limited_standard_gcs_liveness(self):
         class FakeSocket:
+            def setsockopt(self, *_args):
+                pass
+
             def bind(self, _endpoint):
                 pass
 
@@ -123,6 +188,9 @@ class GroundAlignmentMavlinkTest(unittest.TestCase):
 
     def test_startup_udp_refusal_is_fail_closed_absent_status_not_callback_error(self):
         class FakeSocket:
+            def setsockopt(self, *_args):
+                pass
+
             def bind(self, _endpoint):
                 pass
 
@@ -150,6 +218,9 @@ class GroundAlignmentMavlinkTest(unittest.TestCase):
         class FakeSocket:
             def __init__(self):
                 self.calls = 0
+
+            def setsockopt(self, *_args):
+                pass
 
             def bind(self, _endpoint):
                 pass

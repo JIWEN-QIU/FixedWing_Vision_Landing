@@ -1,0 +1,42 @@
+ M ROMFS/px4fmu_common/init.d-posix/airframes/22000_gazebo-classic_phase3_steerable_plane
+ M Tools/simulation/gazebo-classic/sitl_gazebo-classic
+ M msg/CMakeLists.txt
+ M msg/GroundAlignmentRequest.msg
+ M msg/GroundAlignmentStatus.msg
+ M src/modules/fw_mode_manager/FixedWingModeManager.cpp
+ M src/modules/fw_mode_manager/FixedWingModeManager.hpp
+ M src/modules/fw_mode_manager/fw_mode_manager_params.c
+ M src/modules/fw_mode_manager/runway_takeoff/CMakeLists.txt
+ M src/modules/logger/logged_topics.cpp
+ M src/modules/navigator/CMakeLists.txt
+ M src/modules/navigator/mission.cpp
+ M src/modules/navigator/mission.h
+ M test/phase3_ground_alignment_state_test.py
+?? msg/Phase5LandingFault.msg
+?? msg/Phase5LandingTarget.msg
+?? msg/Phase5SessionRecord.msg
+?? src/modules/fw_mode_manager/runway_takeoff/LandingAbort.cpp
+?? src/modules/fw_mode_manager/runway_takeoff/LandingAbort.h
+?? src/modules/fw_mode_manager/runway_takeoff/LandingGeometry.cpp
+?? src/modules/fw_mode_manager/runway_takeoff/LandingGeometry.h
+?? src/modules/fw_mode_manager/runway_takeoff/LandingSession.cpp
+?? src/modules/fw_mode_manager/runway_takeoff/LandingSession.h
+?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingFault.cpp
+?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingFault.h
+?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingPlan.cpp
+?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingPlan.h
+?? src/modules/fw_mode_manager/runway_takeoff/Phase5MissionOverlay.cpp
+?? src/modules/fw_mode_manager/runway_takeoff/Phase5MissionOverlay.h
+?? test/phase5_landing_fault_snapshot_harness.cpp
+?? test/phase5_landing_fault_snapshot_test.py
+?? test/phase5_landing_geometry_native_conformance_harness.cpp
+?? test/phase5_landing_geometry_native_conformance_test.py
+?? test/phase5_landing_geometry_snapshot_harness.cpp
+?? test/phase5_landing_geometry_snapshot_test.py
+?? test/phase5_mission_overlay_snapshot_harness.cpp
+?? test/phase5_mission_overlay_snapshot_test.py
+?? test/phase5_navigator_landing_binding_harness.cpp
+?? test/phase5_navigator_landing_binding_test.py
+?? test/phase5_session_record_mutation_probe.py
+?? test/phase5_session_record_snapshot_harness.cpp
+?? test/phase5_session_record_snapshot_test.py

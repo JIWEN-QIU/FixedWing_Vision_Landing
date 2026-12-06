@@ -1,0 +1,19 @@
+mutation: mutation_28_a_session_that_closed_before_takeoff_stays_accepted (finding R2)
+means:    before takeoff `session_active` is false for a session that has closed and for one that has not latched yet, so with the record unread the pre-takeoff case has no ending at all: the accepted session survives the abort, survives the takeoff that follows it, and suppresses the landing auto-disarm of a flight Phase 5 never released -- on a landing whose stop it is not the supervisor of
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\t\t} else if (session_ended_at_the_boundary) {\n'
+with:     "\t\t\t} else if (false) {\n\t\t\t\t/* MUTATION (finding R2): the landing session's own record is not read for an ending, so\n\t\t\t\t * a session that closed before takeoff has no ending on this side at all. */\n\t\t\t\t(void)session_ended_at_the_boundary;\n"
+
+suite:    test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds exit=1
+    FAIL: test_every_claim_holds (__main__.Phase5CommanderDisarmTest) (claim='the_session_clears_on_local_lifecycle_and_on_a_verified_exit_only', check='a_session_that_ends_before_takeoff_is_not_still_accepted')
+    AssertionError: False is not true : a_session_that_ends_before_takeoff_is_not_still_accepted: a current, identity-matched record saying no session is open, and the session has to be over -- not held until a takeoff that may make it load-bearing
+    FAIL: test_every_claim_holds (__main__.Phase5CommanderDisarmTest) (claim='the_session_clears_on_local_lifecycle_and_on_a_verified_exit_only', check='a_takeoff_after_an_exit_before_takeoff_is_the_stock_path')
+    AssertionError: False is not true : a_takeoff_after_an_exit_before_takeoff_is_the_stock_path: an accepted session that ended before the flight took off must not govern the landing of the takeoff that follows it
+    FAILED (failures=2)
+
+checks that went false in test/phase5_commander_disarm_test.py: a_session_that_ends_before_takeoff_is_not_still_accepted, a_takeoff_after_an_exit_before_takeoff_is_the_stock_path, test_every_claim_holds
+
+restore:  src/modules/commander/Phase5DisarmAcceptance.h sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8 (verified)
+

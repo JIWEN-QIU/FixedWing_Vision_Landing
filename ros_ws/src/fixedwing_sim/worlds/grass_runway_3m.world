@@ -70,7 +70,7 @@
           <pose>0 0 0.001 0 0 0</pose>
           <geometry>
             <box>
-              <size>60 2.8 0.002</size>
+              <size>150 2.8 0.002</size>
             </box>
           </geometry>
           <material>
@@ -84,7 +84,7 @@
           <pose>0 1.32 0.002 0 0 0</pose>
           <geometry>
             <box>
-              <size>60 0.12 0.002</size>
+              <size>150 0.12 0.002</size>
             </box>
           </geometry>
           <material>
@@ -98,7 +98,7 @@
           <pose>0 -1.32 0.002 0 0 0</pose>
           <geometry>
             <box>
-              <size>60 0.12 0.002</size>
+              <size>150 0.12 0.002</size>
             </box>
           </geometry>
           <material>

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/raychill/FixedWing_Vision_Landing/scripts/verify_phase5.py",
+    "--evidence-dir",
+    "/home/raychill/FixedWing_Vision_Landing/outputs/direct-phase5-final-fixes-20261012/verification/gate"
+  ],
+  "cwd": "/home/raychill/FixedWing_Vision_Landing",
+  "exit_code": 1,
+  "duration_sec": 537.1640345159685,
+  "simulator_started": false
+}

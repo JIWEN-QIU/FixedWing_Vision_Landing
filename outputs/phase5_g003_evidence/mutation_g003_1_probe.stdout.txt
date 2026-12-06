@@ -1,0 +1,11 @@
+mutation: remove the `!_phase5_plan.enabled` guard from Mission::applyPhase5LandingOverlay()
+          (mission.cpp), so a disabled plan's overlay is applied to the working items
+mission.cpp sha256 before: 9c1e17fe87e9f82c69baf54250408b4d5cf3077ff8f32eaa32325059c8a43f0f
+mission.cpp sha256 mutated: e075a5dc502ccd378f069ca732aeabe0088b4443efe1e88637dc733ffd52feeb
+
+CHECK disabled_flight_loiter_setpoint_is_the_uploaded_center FAIL setpoint=(-597.576416,100.000000) uploaded=(700.000000,0.000000) captured=1 cycles=2 projected=1
+CHECK disabled_flight_loiter_setpoint_not_the_effective_center FAIL setpoint=(-597.576416,100.000000) effective=(-597.576416,100.000000) gap_m=0.000000
+CHECK disabled_flight_land_setpoint_is_the_uploaded_land FAIL next=(0.000000,0.000000) uploaded_land=(-100.000000,0.000000) type=4 next_valid=1 projected=1
+CHECK disabled_flight_proceeds_to_the_uploaded_land FAIL loiter_reached=1 land_seq=3 expected=3 reached=(0.000000,0.000000) uploaded_land=(-100.000000,0.000000) cycles=2 projected=1
+
+SUMMARY checks=1204 failures=4

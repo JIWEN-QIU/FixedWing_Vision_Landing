@@ -1,0 +1,4 @@
+#pragma once
+#define BOARD_NUM_IO_TIMERS 0
+#define PX4_NUMBER_I2C_BUSES 0
+#define BOARD_NUM_SPI_CFG_HW_VERSIONS 0

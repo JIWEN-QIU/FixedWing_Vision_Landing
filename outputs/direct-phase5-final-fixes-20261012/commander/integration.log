@@ -1,0 +1,29 @@
+test_a_scenario_name_that_does_not_exist_runs_nothing (__main__.Phase5CommanderDisarmIntegrationTest)
+The negative control for the filter, without which every launch below proves nothing. ... ok
+test_every_scenario_runs_alone_and_passes (__main__.Phase5CommanderDisarmIntegrationTest)
+Each scenario in its own process, with its own bound, its own exit status and its own log. ... ok
+test_the_binary_lists_exactly_the_planned_scenarios (__main__.Phase5CommanderDisarmIntegrationTest)
+Both directions. A missing scenario is uncovered work; an extra one is a changed claim. ... FAIL
+test_the_source_is_the_one_the_target_builds (__main__.Phase5CommanderDisarmIntegrationTest)
+The binary and the source have to be the same build, or the run proves another revision. ... ok
+
+======================================================================
+FAIL: test_the_binary_lists_exactly_the_planned_scenarios (__main__.Phase5CommanderDisarmIntegrationTest)
+Both directions. A missing scenario is uncovered work; an extra one is a changed claim.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "PX4-Autopilot/test/phase5_commander_disarm_integration_test.py", line 268, in test_the_binary_lists_exactly_the_planned_scenarios
+    self.assertEqual(
+AssertionError: Lists differ: ['the_stock_landing_dwell_disarms_with_no_p[1310 chars]ion'] != ['mission_completion_after_stop_consumes_on[1310 chars]sed']
+
+First differing element 0:
+'the_stock_landing_dwell_disarms_with_no_phase5_session'
+'mission_completion_after_stop_consumes_only_fresh_approval'
+
+Diff is 1943 characters long. Set self.maxDiff to None to see it. : the binary's scenario list is not the declared list; listed=['the_stock_landing_dwell_disarms_with_no_phase5_session', 'a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell', 'the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground', 'a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down', 'a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop', 'a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell', 'a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell', 'the_kill_switch_disarms_through_an_active_phase5_hold', 'a_commanded_disarm_is_not_gated_on_the_rollout', 'an_unmeasurable_stop_holds_the_dwell_with_no_way_through', 'an_approval_bound_to_another_release_does_not_disarm', 'an_approval_resting_on_a_stale_sample_does_not_disarm', 'the_release_is_answered_with_both_auto_disarms_disabled', 'a_republished_alignment_frame_does_not_hold_the_preflight_window', 'a_new_alignment_is_proven_again_after_a_new_arm_cycle', 'an_earlier_attempt_does_not_replace_the_installed_release', 'a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed', 'a_transaction_that_does_not_derive_from_its_attempt_is_refused', 'mission_completion_after_stop_consumes_only_fresh_approval', 'stop_after_mission_completion_never_uses_stock_dwell', 'mission_completion_does_not_revive_stale_stop_approval', 'stock_dwell_waits_for_actual_mission_completion'] declared=['mission_completion_after_stop_consumes_only_fresh_approval', 'stop_after_mission_completion_never_uses_stock_dwell', 'mission_completion_does_not_revive_stale_stop_approval', 'stock_dwell_waits_for_actual_mission_completion', 'the_stock_landing_dwell_disarms_with_no_phase5_session', 'a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell', 'the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground', 'a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down', 'a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop', 'a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell', 'a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell', 'the_kill_switch_disarms_through_an_active_phase5_hold', 'a_commanded_disarm_is_not_gated_on_the_rollout', 'an_unmeasurable_stop_holds_the_dwell_with_no_way_through', 'an_approval_bound_to_another_release_does_not_disarm', 'an_approval_resting_on_a_stale_sample_does_not_disarm', 'the_release_is_answered_with_both_auto_disarms_disabled', 'a_republished_alignment_frame_does_not_hold_the_preflight_window', 'a_new_alignment_is_proven_again_after_a_new_arm_cycle', 'an_earlier_attempt_does_not_replace_the_installed_release', 'a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed', 'a_transaction_that_does_not_derive_from_its_attempt_is_refused']
+
+----------------------------------------------------------------------
+Ran 4 tests in 73.012s
+
+FAILED (failures=1)
+ran 22 Commander disarm scenarios, one process each, from /home/raychill/FixedWing_Vision_Landing/outputs/direct-phase5-final-fixes-20261012/commander/scenarios

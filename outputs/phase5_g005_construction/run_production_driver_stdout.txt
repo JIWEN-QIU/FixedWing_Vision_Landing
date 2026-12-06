@@ -1,0 +1,29 @@
+
+=== current: building and running the driver
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/production_driver_current.log (32989 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/production_driver_current_build.log (14745 bytes)
+
+=== prechange: building and running the driver
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/production_driver_prechange.log (32989 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/production_driver_prechange_build.log (14160 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/production_driver_staged_tree.json (2504 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/production_driver_commands.json (156389 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/production_driver_record.txt (139527 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/production_driver_diff.txt (1594 bytes)
+
+current exit=0, prechange exit=0
+stdout lines: current=625 prechange=625, diff lines=36
+SUMMARY current:
+  ENTRY FixedWingModeManager::Run battery=mgr_p5r_off calls=25
+  ENTRY FixedWingModeManager::Run battery=mgr_p5r_on calls=25
+  ENTRY FixedwingAttitudeControl::Run calls=10 wheel_branch_frames=7
+  ENTRY WheelController::control_attitude calls=7
+  ENTRY WheelController::control_bodyrate calls=7
+  SUMMARY manager_run_calls=50 attitude_run_calls=10 attitude_wheel_frames=7 control_attitude_calls=7 control_bodyrate_calls=7
+SUMMARY prechange:
+  ENTRY FixedWingModeManager::Run battery=mgr_p5r_off calls=25
+  ENTRY FixedWingModeManager::Run battery=mgr_p5r_on calls=25
+  ENTRY FixedwingAttitudeControl::Run calls=10 wheel_branch_frames=7
+  ENTRY WheelController::control_attitude calls=7
+  ENTRY WheelController::control_bodyrate calls=7
+  SUMMARY manager_run_calls=50 attitude_run_calls=10 attitude_wheel_frames=7 control_attitude_calls=7 control_bodyrate_calls=7

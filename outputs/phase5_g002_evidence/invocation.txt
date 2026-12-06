@@ -1,0 +1,5 @@
+cwd: /home/raychill/FixedWing_Vision_Landing
+argv: python3 scripts/verify_phase5.py
+started_utc: 2026-09-29T15:43:38Z
+EXIT=0
+finished_utc: 2026-09-29T15:44:01Z

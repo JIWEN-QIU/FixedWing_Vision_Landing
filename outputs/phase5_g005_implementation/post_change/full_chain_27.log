@@ -1,0 +1,359 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_landing_full_chain_test.py]
+test_every_declared_mutation_has_a_test_that_runs_it (__main__.Phase5FullChainMutationTest) ... ok
+test_the_carried_obligation_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The finding this rework answers, and the check that has to catch its return. ... FAIL
+/usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_1zwzc3ze'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_the_consumer_heartbeat_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The evidence that the release was read, and nothing else, is what ends the hold. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_05_1qkxx'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_evidence_lane_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The bridge addressing the Phase 3 companion link instead of the Phase 5 one. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_j3l1x4u8'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_hold_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The release has to outlive the cycle it is published on. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_1mlja4z0'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_landed_gate_is_load_bearing (__main__.Phase5FullChainMutationTest) ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_2_h6kma3'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_owed_neutral_is_load_bearing (__main__.Phase5FullChainMutationTest)
+R1's own guard. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_g304oqxz'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_session_gate_is_load_bearing (__main__.Phase5FullChainMutationTest) ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_zs66cjzk'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_a_second_message_takes_the_wheel_with_nothing_owed (__main__.Phase5FullChainTest)
+The other half of R1: once spent, the obligation does not come back. ... ok
+test_every_declared_check_ran_and_passed (__main__.Phase5FullChainTest)
+Coverage first: the group assertions below are only meaningful if the run reached everything. ... ok
+test_new_evidence_cannot_skip_the_owed_neutral (__main__.Phase5FullChainTest)
+R1, executed rather than unit-tested: the cleanup precedes the heading, exactly once. ... ok
+test_the_bridge_ran_the_shipped_adapter_from_the_shipped_file (__main__.Phase5FullChainTest)
+The chain's left end is the Phase 3 adapter, unchanged. ... ok
+test_the_bridges_own_bytes_were_admitted (__main__.Phase5FullChainTest)
+The seam no other suite can see: the encoding and the decoding agree. ... ok
+test_the_chain_reached_a_flight_that_had_been_airborne_and_landed (__main__.Phase5FullChainTest) ... ok
+test_the_chain_reached_a_real_phase3_handoff (__main__.Phase5FullChainTest) ... ok
+test_the_controller_clears_itself_without_a_publish (__main__.Phase5FullChainTest)
+The other way the obligation ends, and the one that costs nothing. ... ok
+test_the_lease_runs_out_and_the_wheel_goes_back_to_native (__main__.Phase5FullChainTest) ... ok
+test_the_obligation_survives_an_exit_the_consumer_skipped (__main__.Phase5FullChainTest)
+The reviewed defect, run on the production path rather than argued about. ... ok
+test_the_original_wheel_controller_acted_on_the_wire_heading (__main__.Phase5FullChainTest) ... ok
+test_the_phase3_request_path_stayed_out_of_the_evidence_lane (__main__.Phase5FullChainTest) ... ok
+test_the_production_bridge_really_drove_the_exchange (__main__.Phase5FullChainTest)
+The negative control for the whole suite. ... ok
+test_the_send_bound_fails_closed_and_reaches_the_operator (__main__.Phase5FullChainTest)
+The state the operator has to act on. ... ok
+test_the_evidence_decode_matches_the_production_receiver (__main__.Phase5FullChainTranscodeDriftTest)
+`MavlinkReceiver::handle_message_phase5_landing_evidence` is the other direction. ... ok
+test_the_expiry_advance_outlives_the_lease_it_means_to_run_out (__main__.Phase5FullChainTranscodeDriftTest)
+The one number that makes the expiry scenario mean what it says. ... ok
+test_the_guidance_this_suite_feeds_is_one_the_adapter_accepts (__main__.Phase5FullChainTranscodeDriftTest)
+The driver's JSON, validated by the production validator rather than by this file. ... ok
+test_the_harness_gives_the_bridge_a_real_wait (__main__.Phase5FullChainTranscodeDriftTest)
+The wait bound, read from the harness rather than restated, and required to be a real one. ... ok
+test_the_status_transcode_matches_the_production_stream (__main__.Phase5FullChainTranscodeDriftTest)
+`streams/PHASE5_LANDING_STATUS.hpp` is the bridge's whole view of the flight. ... ok
+
+======================================================================
+FAIL: test_the_carried_obligation_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The finding this rework answers, and the check that has to catch its return.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/phase5_landing_full_chain_test.py", line 848, in test_the_carried_obligation_is_load_bearing
+    name, failed = self._run_manager_mutant(5)
+  File "test/phase5_landing_full_chain_test.py", line 793, in _run_manager_mutant
+    result, driver = run_full_chain(source_overrides=overrides)
+  File "test/phase5_landing_full_chain_test.py", line 398, in run_full_chain
+    result = binding.build_and_run_harness(
+  File "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_test.py", line 963, in build_and_run_harness
+    raise AssertionError(
+AssertionError: the Phase 5 navigator-landing-binding harness did not compile against the production navigator:
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp:51,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:78:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:629,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/./mavlink_msg_radio_rc_channels.h: In function ‘uint16_t mavlink_msg_radio_rc_channels_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_radio_rc_channels_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/./mavlink_msg_radio_rc_channels.h:200:259: warning: taking address of packed member of ‘__mavlink_radio_rc_channels_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  200 |     return mavlink_msg_radio_rc_channels_pack(system_id, component_id, msg, radio_rc_channels->target_system, radio_rc_channels->target_component, radio_rc_channels->time_last_update_ms, radio_rc_channels->flags, radio_rc_channels->count, radio_rc_channels->channels);
+      |                                                                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/./mavlink_msg_radio_rc_channels.h: In function ‘uint16_t mavlink_msg_radio_rc_channels_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_radio_rc_channels_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/./mavlink_msg_radio_rc_channels.h:214:270: warning: taking address of packed member of ‘__mavlink_radio_rc_channels_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  214 |     return mavlink_msg_radio_rc_channels_pack_chan(system_id, component_id, chan, msg, radio_rc_channels->target_system, radio_rc_channels->target_component, radio_rc_channels->time_last_update_ms, radio_rc_channels->flags, radio_rc_channels->count, radio_rc_channels->channels);
+      |                                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/./mavlink_msg_radio_rc_channels.h: In function ‘uint16_t mavlink_msg_radio_rc_channels_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_radio_rc_channels_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/./mavlink_msg_radio_rc_channels.h:228:276: warning: taking address of packed member of ‘__mavlink_radio_rc_channels_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  228 |     return mavlink_msg_radio_rc_channels_pack_status(system_id, component_id, _status, msg,  radio_rc_channels->target_system, radio_rc_channels->target_component, radio_rc_channels->time_last_update_ms, radio_rc_channels->flags, radio_rc_channels->count, radio_rc_channels->channels);
+      |                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~^~~~~~~~
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2673,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h: In function ‘uint16_t mavlink_msg_set_attitude_target_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_set_attitude_target_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h:241:242: warning: taking address of packed member of ‘__mavlink_set_attitude_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  241 |     return mavlink_msg_set_attitude_target_pack(system_id, component_id, msg, set_attitude_target->time_boot_ms, set_attitude_target->target_system, set_attitude_target->target_component, set_attitude_target->type_mask, set_attitude_target->q, set_attitude_target->body_roll_rate, set_attitude_target->body_pitch_rate, set_attitude_target->body_yaw_rate, set_attitude_target->thrust, set_attitude_target->thrust_body);
+      |                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~^
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2673,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h:241:406: warning: taking address of packed member of ‘__mavlink_set_attitude_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  241 |     return mavlink_msg_set_attitude_target_pack(system_id, component_id, msg, set_attitude_target->time_boot_ms, set_attitude_target->target_system, set_attitude_target->target_component, set_attitude_target->type_mask, set_attitude_target->q, set_attitude_target->body_roll_rate, set_attitude_target->body_pitch_rate, set_attitude_target->body_yaw_rate, set_attitude_target->thrust, set_attitude_target->thrust_body);
+      |                                                                                                                                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h: In function ‘uint16_t mavlink_msg_set_attitude_target_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_set_attitude_target_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h:255:253: warning: taking address of packed member of ‘__mavlink_set_attitude_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  255 |     return mavlink_msg_set_attitude_target_pack_chan(system_id, component_id, chan, msg, set_attitude_target->time_boot_ms, set_attitude_target->target_system, set_attitude_target->target_component, set_attitude_target->type_mask, set_attitude_target->q, set_attitude_target->body_roll_rate, set_attitude_target->body_pitch_rate, set_attitude_target->body_yaw_rate, set_attitude_target->thrust, set_attitude_target->thrust_body);
+      |                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~^
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h:255:417: warning: taking address of packed member of ‘__mavlink_set_attitude_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  255 |     return mavlink_msg_set_attitude_target_pack_chan(system_id, component_id, chan, msg, set_attitude_target->time_boot_ms, set_attitude_target->target_system, set_attitude_target->target_component, set_attitude_target->type_mask, set_attitude_target->q, set_attitude_target->body_roll_rate, set_attitude_target->body_pitch_rate, set_attitude_target->body_yaw_rate, set_attitude_target->thrust, set_attitude_target->thrust_body);
+      |                                                                                                                                                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h: In function ‘uint16_t mavlink_msg_set_attitude_target_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_set_attitude_target_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h:269:259: warning: taking address of packed member of ‘__mavlink_set_attitude_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  269 |     return mavlink_msg_set_attitude_target_pack_status(system_id, component_id, _status, msg,  set_attitude_target->time_boot_ms, set_attitude_target->target_system, set_attitude_target->target_component, set_attitude_target->type_mask, set_attitude_target->q, set_attitude_target->body_roll_rate, set_attitude_target->body_pitch_rate, set_attitude_target->body_yaw_rate, set_attitude_target->thrust, set_attitude_target->thrust_body);
+      |                                                                                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~^
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_attitude_target.h:269:423: warning: taking address of packed member of ‘__mavlink_set_attitude_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  269 |     return mavlink_msg_set_attitude_target_pack_status(system_id, component_id, _status, msg,  set_attitude_target->time_boot_ms, set_attitude_target->target_system, set_attitude_target->target_component, set_attitude_target->type_mask, set_attitude_target->q, set_attitude_target->body_roll_rate, set_attitude_target->body_pitch_rate, set_attitude_target->body_yaw_rate, set_attitude_target->thrust, set_attitude_target->thrust_body);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2716,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_distance_sensor.h: In function ‘uint16_t mavlink_msg_distance_sensor_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_distance_sensor_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_distance_sensor.h:264:387: warning: taking address of packed member of ‘__mavlink_distance_sensor_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  264 |     return mavlink_msg_distance_sensor_pack(system_id, component_id, msg, distance_sensor->time_boot_ms, distance_sensor->min_distance, distance_sensor->max_distance, distance_sensor->current_distance, distance_sensor->type, distance_sensor->id, distance_sensor->orientation, distance_sensor->covariance, distance_sensor->horizontal_fov, distance_sensor->vertical_fov, distance_sensor->quaternion, distance_sensor->signal_quality);
+      |                                                                                                                                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_distance_sensor.h: In function ‘uint16_t mavlink_msg_distance_sensor_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_distance_sensor_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_distance_sensor.h:278:398: warning: taking address of packed member of ‘__mavlink_distance_sensor_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  278 |     return mavlink_msg_distance_sensor_pack_chan(system_id, component_id, chan, msg, distance_sensor->time_boot_ms, distance_sensor->min_distance, distance_sensor->max_distance, distance_sensor->current_distance, distance_sensor->type, distance_sensor->id, distance_sensor->orientation, distance_sensor->covariance, distance_sensor->horizontal_fov, distance_sensor->vertical_fov, distance_sensor->quaternion, distance_sensor->signal_quality);
+      |                                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_distance_sensor.h: In function ‘uint16_t mavlink_msg_distance_sensor_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_distance_sensor_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_distance_sensor.h:292:404: warning: taking address of packed member of ‘__mavlink_distance_sensor_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  292 |     return mavlink_msg_distance_sensor_pack_status(system_id, component_id, _status, msg,  distance_sensor->time_boot_ms, distance_sensor->min_distance, distance_sensor->max_distance, distance_sensor->current_distance, distance_sensor->type, distance_sensor->id, distance_sensor->orientation, distance_sensor->covariance, distance_sensor->horizontal_fov, distance_sensor->vertical_fov, distance_sensor->quaternion, distance_sensor->signal_quality);
+      |                                                                                                                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2730,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h: In function ‘uint16_t mavlink_msg_battery_status_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_battery_status_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h:289:195: warning: taking address of packed member of ‘__mavlink_battery_status_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  289 |     return mavlink_msg_battery_status_pack(system_id, component_id, msg, battery_status->id, battery_status->battery_function, battery_status->type, battery_status->temperature, battery_status->voltages, battery_status->current_battery, battery_status->current_consumed, battery_status->energy_consumed, battery_status->battery_remaining, battery_status->time_remaining, battery_status->charge_state, battery_status->voltages_ext, battery_status->mode, battery_status->fault_bitmask);
+      |                                                                                                                                                                                   ~~~~~~~~~~~~~~~~^~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h:289:418: warning: taking address of packed member of ‘__mavlink_battery_status_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  289 |     return mavlink_msg_battery_status_pack(system_id, component_id, msg, battery_status->id, battery_status->battery_function, battery_status->type, battery_status->temperature, battery_status->voltages, battery_status->current_battery, battery_status->current_consumed, battery_status->energy_consumed, battery_status->battery_remaining, battery_status->time_remaining, battery_status->charge_state, battery_status->voltages_ext, battery_status->mode, battery_status->fault_bitmask);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                  ~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h: In function ‘uint16_t mavlink_msg_battery_status_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_battery_status_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h:303:206: warning: taking address of packed member of ‘__mavlink_battery_status_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  303 |     return mavlink_msg_battery_status_pack_chan(system_id, component_id, chan, msg, battery_status->id, battery_status->battery_function, battery_status->type, battery_status->temperature, battery_status->voltages, battery_status->current_battery, battery_status->current_consumed, battery_status->energy_consumed, battery_status->battery_remaining, battery_status->time_remaining, battery_status->charge_state, battery_status->voltages_ext, battery_status->mode, battery_status->fault_bitmask);
+      |                                                                                                                                                                                              ~~~~~~~~~~~~~~~~^~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h:303:429: warning: taking address of packed member of ‘__mavlink_battery_status_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  303 |     return mavlink_msg_battery_status_pack_chan(system_id, component_id, chan, msg, battery_status->id, battery_status->battery_function, battery_status->type, battery_status->temperature, battery_status->voltages, battery_status->current_battery, battery_status->current_consumed, battery_status->energy_consumed, battery_status->battery_remaining, battery_status->time_remaining, battery_status->charge_state, battery_status->voltages_ext, battery_status->mode, battery_status->fault_bitmask);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h: In function ‘uint16_t mavlink_msg_battery_status_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_battery_status_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h:317:212: warning: taking address of packed member of ‘__mavlink_battery_status_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  317 |     return mavlink_msg_battery_status_pack_status(system_id, component_id, _status, msg,  battery_status->id, battery_status->battery_function, battery_status->type, battery_status->temperature, battery_status->voltages, battery_status->current_battery, battery_status->current_consumed, battery_status->energy_consumed, battery_status->battery_remaining, battery_status->time_remaining, battery_status->charge_state, battery_status->voltages_ext, battery_status->mode, battery_status->fault_bitmask);
+      |                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~^~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_battery_status.h:317:435: warning: taking address of packed member of ‘__mavlink_battery_status_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  317 |     return mavlink_msg_battery_status_pack_status(system_id, component_id, _status, msg,  battery_status->id, battery_status->battery_function, battery_status->type, battery_status->temperature, battery_status->voltages, battery_status->current_battery, battery_status->current_consumed, battery_status->energy_consumed, battery_status->battery_remaining, battery_status->time_remaining, battery_status->charge_state, battery_status->voltages_ext, battery_status->mode, battery_status->fault_bitmask);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2731,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_landing_target.h: In function ‘uint16_t mavlink_msg_landing_target_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_landing_target_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_landing_target.h:288:349: warning: taking address of packed member of ‘__mavlink_landing_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  288 |     return mavlink_msg_landing_target_pack(system_id, component_id, msg, landing_target->time_usec, landing_target->target_num, landing_target->frame, landing_target->angle_x, landing_target->angle_y, landing_target->distance, landing_target->size_x, landing_target->size_y, landing_target->x, landing_target->y, landing_target->z, landing_target->q, landing_target->type, landing_target->position_valid);
+      |                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~^
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_landing_target.h: In function ‘uint16_t mavlink_msg_landing_target_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_landing_target_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_landing_target.h:302:360: warning: taking address of packed member of ‘__mavlink_landing_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  302 |     return mavlink_msg_landing_target_pack_chan(system_id, component_id, chan, msg, landing_target->time_usec, landing_target->target_num, landing_target->frame, landing_target->angle_x, landing_target->angle_y, landing_target->distance, landing_target->size_x, landing_target->size_y, landing_target->x, landing_target->y, landing_target->z, landing_target->q, landing_target->type, landing_target->position_valid);
+      |                                                                                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~^
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_landing_target.h: In function ‘uint16_t mavlink_msg_landing_target_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_landing_target_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_landing_target.h:316:366: warning: taking address of packed member of ‘__mavlink_landing_target_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  316 |     return mavlink_msg_landing_target_pack_status(system_id, component_id, _status, msg,  landing_target->time_usec, landing_target->target_num, landing_target->frame, landing_target->angle_x, landing_target->angle_y, landing_target->distance, landing_target->size_x, landing_target->size_y, landing_target->x, landing_target->y, landing_target->z, landing_target->q, landing_target->type, landing_target->position_valid);
+      |                                                                                                                                                                                                                                                                                                                                                              ~~~~~~~~~~~~~~~~^
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2742,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_home_position.h: In function ‘uint16_t mavlink_msg_home_position_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_home_position_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_home_position.h:268:218: warning: taking address of packed member of ‘__mavlink_home_position_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  268 |     return mavlink_msg_home_position_pack(system_id, component_id, msg, home_position->latitude, home_position->longitude, home_position->altitude, home_position->x, home_position->y, home_position->z, home_position->q, home_position->approach_x, home_position->approach_y, home_position->approach_z, home_position->time_usec);
+      |                                                                                                                                                                                                           ~~~~~~~~~~~~~~~^
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_home_position.h: In function ‘uint16_t mavlink_msg_home_position_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_home_position_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_home_position.h:282:229: warning: taking address of packed member of ‘__mavlink_home_position_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  282 |     return mavlink_msg_home_position_pack_chan(system_id, component_id, chan, msg, home_position->latitude, home_position->longitude, home_position->altitude, home_position->x, home_position->y, home_position->z, home_position->q, home_position->approach_x, home_position->approach_y, home_position->approach_z, home_position->time_usec);
+      |                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~^
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_home_position.h: In function ‘uint16_t mavlink_msg_home_position_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_home_position_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_home_position.h:296:235: warning: taking address of packed member of ‘__mavlink_home_position_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  296 |     return mavlink_msg_home_position_pack_status(system_id, component_id, _status, msg,  home_position->latitude, home_position->longitude, home_position->altitude, home_position->x, home_position->y, home_position->z, home_position->q, home_position->approach_x, home_position->approach_y, home_position->approach_z, home_position->time_usec);
+      |                                                                                                                                                                                                                            ~~~~~~~~~~~~~~~^
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2743,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_home_position.h: In function ‘uint16_t mavlink_msg_set_home_position_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_set_home_position_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_home_position.h:264:284: warning: taking address of packed member of ‘__mavlink_set_home_position_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  264 |     return mavlink_msg_set_home_position_pack(system_id, component_id, msg, set_home_position->target_system, set_home_position->latitude, set_home_position->longitude, set_home_position->altitude, set_home_position->x, set_home_position->y, set_home_position->z, set_home_position->q, set_home_position->approach_x, set_home_position->approach_y, set_home_position->approach_z, set_home_position->time_usec);
+      |                                                                                                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~^
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_home_position.h: In function ‘uint16_t mavlink_msg_set_home_position_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_set_home_position_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_home_position.h:278:295: warning: taking address of packed member of ‘__mavlink_set_home_position_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  278 |     return mavlink_msg_set_home_position_pack_chan(system_id, component_id, chan, msg, set_home_position->target_system, set_home_position->latitude, set_home_position->longitude, set_home_position->altitude, set_home_position->x, set_home_position->y, set_home_position->z, set_home_position->q, set_home_position->approach_x, set_home_position->approach_y, set_home_position->approach_z, set_home_position->time_usec);
+      |                                                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~^
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_home_position.h: In function ‘uint16_t mavlink_msg_set_home_position_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_set_home_position_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_set_home_position.h:292:301: warning: taking address of packed member of ‘__mavlink_set_home_position_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  292 |     return mavlink_msg_set_home_position_pack_status(system_id, component_id, _status, msg,  set_home_position->target_system, set_home_position->latitude, set_home_position->longitude, set_home_position->altitude, set_home_position->x, set_home_position->y, set_home_position->z, set_home_position->q, set_home_position->approach_x, set_home_position->approach_y, set_home_position->approach_z, set_home_position->time_usec);
+      |                                                                                                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~^
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2780,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_autopilot_state_for_gimbal_device.h: In function ‘uint16_t mavlink_msg_autopilot_state_for_gimbal_device_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_autopilot_state_for_gimbal_device_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_autopilot_state_for_gimbal_device.h:276:280: warning: taking address of packed member of ‘__mavlink_autopilot_state_for_gimbal_device_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  276 |     return mavlink_msg_autopilot_state_for_gimbal_device_pack(system_id, component_id, msg, autopilot_state_for_gimbal_device->target_system, autopilot_state_for_gimbal_device->target_component, autopilot_state_for_gimbal_device->time_boot_us, autopilot_state_for_gimbal_device->q, autopilot_state_for_gimbal_device->q_estimated_delay_us, autopilot_state_for_gimbal_device->vx, autopilot_state_for_gimbal_device->vy, autopilot_state_for_gimbal_device->vz, autopilot_state_for_gimbal_device->v_estimated_delay_us, autopilot_state_for_gimbal_device->feed_forward_angular_velocity_z, autopilot_state_for_gimbal_device->estimator_status, autopilot_state_for_gimbal_device->landed_state, autopilot_state_for_gimbal_device->angular_velocity_z);
+      |                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2780,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_autopilot_state_for_gimbal_device.h: In function ‘uint16_t mavlink_msg_autopilot_state_for_gimbal_device_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_autopilot_state_for_gimbal_device_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_autopilot_state_for_gimbal_device.h:290:291: warning: taking address of packed member of ‘__mavlink_autopilot_state_for_gimbal_device_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  290 |     return mavlink_msg_autopilot_state_for_gimbal_device_pack_chan(system_id, component_id, chan, msg, autopilot_state_for_gimbal_device->target_system, autopilot_state_for_gimbal_device->target_component, autopilot_state_for_gimbal_device->time_boot_us, autopilot_state_for_gimbal_device->q, autopilot_state_for_gimbal_device->q_estimated_delay_us, autopilot_state_for_gimbal_device->vx, autopilot_state_for_gimbal_device->vy, autopilot_state_for_gimbal_device->vz, autopilot_state_for_gimbal_device->v_estimated_delay_us, autopilot_state_for_gimbal_device->feed_forward_angular_velocity_z, autopilot_state_for_gimbal_device->estimator_status, autopilot_state_for_gimbal_device->landed_state, autopilot_state_for_gimbal_device->angular_velocity_z);
+      |                                                                                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2780,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_autopilot_state_for_gimbal_device.h: In function ‘uint16_t mavlink_msg_autopilot_state_for_gimbal_device_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_autopilot_state_for_gimbal_device_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_autopilot_state_for_gimbal_device.h:304:297: warning: taking address of packed member of ‘__mavlink_autopilot_state_for_gimbal_device_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  304 |     return mavlink_msg_autopilot_state_for_gimbal_device_pack_status(system_id, component_id, _status, msg,  autopilot_state_for_gimbal_device->target_system, autopilot_state_for_gimbal_device->target_component, autopilot_state_for_gimbal_device->time_boot_us, autopilot_state_for_gimbal_device->q, autopilot_state_for_gimbal_device->q_estimated_delay_us, autopilot_state_for_gimbal_device->vx, autopilot_state_for_gimbal_device->vy, autopilot_state_for_gimbal_device->vz, autopilot_state_for_gimbal_device->v_estimated_delay_us, autopilot_state_for_gimbal_device->feed_forward_angular_velocity_z, autopilot_state_for_gimbal_device->estimator_status, autopilot_state_for_gimbal_device->landed_state, autopilot_state_for_gimbal_device->angular_velocity_z);
+      |                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+In file included from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/common.h:2797,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/development.h:641,
+                 from /tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/mavlink.h:32,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:90:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_obstacle_distance.h: In function ‘uint16_t mavlink_msg_obstacle_distance_encode(uint8_t, uint8_t, mavlink_message_t*, const mavlink_obstacle_distance_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_obstacle_distance.h:228:158: warning: taking address of packed member of ‘__mavlink_obstacle_distance_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  228 |     return mavlink_msg_obstacle_distance_pack(system_id, component_id, msg, obstacle_distance->time_usec, obstacle_distance->sensor_type, obstacle_distance->distances, obstacle_distance->increment, obstacle_distance->min_distance, obstacle_distance->max_distance, obstacle_distance->increment_f, obstacle_distance->angle_offset, obstacle_distance->frame);
+      |                                                                                                                                           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_obstacle_distance.h: In function ‘uint16_t mavlink_msg_obstacle_distance_encode_chan(uint8_t, uint8_t, uint8_t, mavlink_message_t*, const mavlink_obstacle_distance_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_obstacle_distance.h:242:169: warning: taking address of packed member of ‘__mavlink_obstacle_distance_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  242 |     return mavlink_msg_obstacle_distance_pack_chan(system_id, component_id, chan, msg, obstacle_distance->time_usec, obstacle_distance->sensor_type, obstacle_distance->distances, obstacle_distance->increment, obstacle_distance->min_distance, obstacle_distance->max_distance, obstacle_distance->increment_f, obstacle_distance->angle_offset, obstacle_distance->frame);
+      |                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_obstacle_distance.h: In function ‘uint16_t mavlink_msg_obstacle_distance_encode_status(uint8_t, uint8_t, mavlink_status_t*, mavlink_message_t*, const mavlink_obstacle_distance_t*)’:
+/tmp/phase5_navigator_landing_binding_1zwzc3ze/mavlink/development/../common/./mavlink_msg_obstacle_distance.h:256:175: warning: taking address of packed member of ‘__mavlink_obstacle_distance_t’ may result in an unaligned pointer value [-Waddress-of-packed-member]
+  256 |     return mavlink_msg_obstacle_distance_pack_status(system_id, component_id, _status, msg,  obstacle_distance->time_usec, obstacle_distance->sensor_type, obstacle_distance->distances, obstacle_distance->increment, obstacle_distance->min_distance, obstacle_distance->max_distance, obstacle_distance->increment_f, obstacle_distance->angle_offset, obstacle_distance->frame);
+      |                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/navigator/rtl_direct.cpp: In member function ‘void RtlDirect::set_rtl_item()’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/navigator/rtl_direct.cpp:239:4: warning: missing initializer for member ‘PositionYawSetpoint::yaw’ [-Wmissing-field-initializers]
+  239 |    };
+      |    ^
+/tmp/phase5_full_chain_mutant_the_obligation_is_dropped_on_the_inactive_branch__lcz7duh/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp: In static member function ‘static runwaytakeoff::Phase5Rollout::Verdict runwaytakeoff::Phase5Rollout::evaluate(const runwaytakeoff::Phase5Rollout::Inputs&, uint64_t, runwaytakeoff::Phase5Rollout::State&)’:
+/tmp/phase5_full_chain_mutant_the_obligation_is_dropped_on_the_inactive_branch__lcz7duh/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp:1060:7: error: ‘was_latched’ was not declared in this scope
+ 1060 |   if (was_latched || state.cleanup_fault) {
+      |       ^~~~~~~~~~~
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp:51,
+                 from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:34:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:65:156: warning: missing initializer for member ‘fixed_wing_lateral_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+   65 | const fixed_wing_lateral_setpoint_s empty_lateral_control_setpoint = {.timestamp = 0, .course = NAN, .airspeed_direction = NAN, .lateral_acceleration = NAN};
+      |                                                                                                                                                            ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:66:205: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+   66 | const fixed_wing_longitudinal_setpoint_s empty_longitudinal_control_setpoint = {.timestamp = 0, .altitude = NAN, .height_rate = NAN, .equivalent_airspeed = NAN, .pitch_direct = NAN, .throttle_direct = NAN};
+      |                                                                                                                                                                                                             ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_fixed_bank_alt_hold()’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:685:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  685 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_descend()’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:722:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  722 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_position(float, const Vector2d&, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:836:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  836 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_velocity(float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:899:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  899 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_loiter(float, const Vector2d&, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:993:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+  993 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_path(float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1098:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1098 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_takeoff(const hrt_abstime&, float, const Vector2d&, const Vector2f&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1160:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1160 |    };
+      |    ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1195:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1195 |    };
+      |    ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1292:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1292 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1409:4: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1409 |    };
+      |    ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_takeoff_no_nav(const hrt_abstime&, float, float)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1535:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1535 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1597:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1597 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_landing_straight(const hrt_abstime&, float, const Vector2f&, const position_setpoint_s&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1748:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1748 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1793:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1793 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_auto_landing_circular(const hrt_abstime&, float, const Vector2f&, const position_setpoint_s&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1938:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1938 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1976:3: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 1976 |   };
+      |   ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_manual_altitude(float, const Vector2d&, const Vector2f&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:2045:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 2045 |  };
+      |  ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp: In member function ‘void FixedWingModeManager::control_manual_position(hrt_abstime, float, const Vector2d&, const Vector2f&)’:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:2141:2: warning: missing initializer for member ‘fixed_wing_longitudinal_setpoint_s::_padding0’ [-Wmissing-field-initializers]
+ 2141 |  };
+      |  ^
+In file included from /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.cpp:39:
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:46:343: warning: missing initializer for member ‘longitudinal_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   46 | static constexpr longitudinal_control_configuration_s empty_longitudinal_control_configuration = {.timestamp = 0, .pitch_min = NAN, .pitch_max = NAN, .throttle_min = NAN, .throttle_max = NAN, .climb_rate_target = NAN, .sink_rate_target = NAN, .speed_weight = NAN, .enforce_low_height_condition = false, .disable_underspeed_protection = false };
+      |                                                                                                                                                                                                                                                                                                                                                       ^
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/ControllerConfigurationHandler.hpp:47:129: warning: missing initializer for member ‘lateral_control_configuration_s::_padding0’ [-Wmissing-field-initializers]
+   47 | static constexpr lateral_control_configuration_s empty_lateral_control_configuration = {.timestamp = 0, .lateral_accel_max = NAN};
+      |                                                                                                                                 ^
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 258.646s
+
+FAILED (failures=1)
+exit=1

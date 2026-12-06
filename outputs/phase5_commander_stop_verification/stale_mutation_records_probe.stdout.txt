@@ -1,0 +1,51 @@
+no hash named  mutation_10_session_ended_by_a_single_message.stdout.txt
+no hash named  mutation_11_ack_published_before_the_decision.stdout.txt
+no hash named  mutation_12_binding_from_the_request.stdout.txt
+ok             mutation_13_hold_keyed_on_the_publisher_deferral.stdout.txt (1 claim)
+ok             mutation_14_dwell_clock_compared_with_the_start_only.stdout.txt (1 claim)
+ok             mutation_15_release_gate_landed_condition_restored.stdout.txt (1 claim)
+ok             mutation_16_identity_reset_removed.stdout.txt (1 claim)
+ok             mutation_17_mission_latch_gated_on_the_current_state.stdout.txt (1 claim)
+ok             mutation_18_loiter_ordering_comparison_dropped.stdout.txt (1 claim)
+ok             mutation_19_geometry_boot_restored_as_reboot_evidence.stdout.txt (4 claims)
+no hash named  mutation_1_suppression_removed.stdout.txt
+ok             mutation_20_message_end_stops_requiring_identity.stdout.txt (1 claim)
+ok             mutation_21_repeat_path_overwrites_the_installed_binding.stdout.txt (1 claim)
+ok             mutation_22_admission_coherence_check_removed.stdout.txt (1 claim)
+ok             mutation_23_the_completion_outlives_the_loiter_it_answered.stdout.txt (1 claim)
+ok             mutation_24_the_loiter_stamp_taken_from_the_cycle_sample.stdout.txt (1 claim)
+ok             mutation_25_the_stop_dwell_credited_across_an_unmeasured_interval.stdout.txt (1 claim)
+ok             mutation_26_a_dwell_kept_across_a_stamp_that_walked_backwards.stdout.txt (1 claim)
+ok             mutation_27_a_deferral_over_a_stop_this_side_cannot_read.stdout.txt (3 claims)
+ok             mutation_28_a_session_that_closed_before_takeoff_stays_accepted.stdout.txt (1 claim)
+ok             mutation_29_a_held_installation_outlives_its_arm_cycle.stdout.txt (1 claim)
+no hash named  mutation_2_suppression_narrowed.stdout.txt
+ok             mutation_30_an_acceptance_from_an_arm_cycle_that_ended_installs.stdout.txt (1 claim)
+ok             mutation_31_the_hold_is_judged_against_the_callers_cached_answer.stdout.txt (1 claim)
+ok             mutation_32_the_session_record_read_as_a_one_shot.stdout.txt (1 claim)
+ok             mutation_33_the_message_ending_stops_requiring_identity.stdout.txt (1 claim)
+ok             mutation_34_the_hold_stops_holding_the_timer.stdout.txt (1 claim)
+ok             mutation_35_the_confirmation_window_is_bypassed.stdout.txt (1 claim)
+ok             mutation_36_the_fixed_scenario_list_is_not_updated_in_step.stdout.txt (1 claim)
+no hash named  mutation_3_seam_silent_cycle.stdout.txt
+no hash named  mutation_4_release_binding_ignored.stdout.txt
+no hash named  mutation_5_stop_not_revalidated.stdout.txt
+no hash named  mutation_6_handshake_gated.stdout.txt
+no hash named  mutation_7_no_progress_bound.stdout.txt
+no hash named  mutation_8_latch_not_reset.stdout.txt
+no hash named  mutation_9_seam_activity_unbounded.stdout.txt
+ok             mutation_evidence.stdout.txt (1 claim)
+ok             mutation_evidence_rework_round2.stdout.txt (4 claims)
+ok             mutation_evidence_rework_round3.stdout.txt (9 claims)
+ok             mutation_evidence_rework_round4.stdout.txt (1 claim)
+ok             mutation_evidence_rework_round5.stdout.txt (1 claim)
+ok             mutation_evidence_rework_round6.stdout.txt (1 claim)
+ok             mutation_evidence_rework_round7.stdout.txt (4 claims)
+ok             mutation_evidence_rework_round8.stdout.txt (5 claims)
+ok             mutation_evidence_rework_round9.stdout.txt (4 claims)
+
+not a record   mutation_run.log names 2 hashes (src/modules/commander/Phase5DisarmAcceptance.h=61573b1d303c, src/modules/commander/Commander.cpp=d78d26eec4cb)
+               src/modules/commander/Phase5DisarmAcceptance.h 61573b1d303c is not 3f8726c85c44
+               src/modules/commander/Commander.cpp d78d26eec4cb is not e145c3805ac2
+33 records name a hash and 12 name none; 0 are stale, 0 name a file that is gone
+VERDICT: every hash every record names is the delivered file's

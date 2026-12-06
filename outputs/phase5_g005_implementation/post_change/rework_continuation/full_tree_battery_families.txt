@@ -1,0 +1,33 @@
+SUMMARY 1698 0
+returncode 0
+check lines 1698 non-pass 0
+fault_       438
+refuse_      225
+heading_     196
+accept_      144
+clearance_   54
+runway_      54
+reupload_    53
+gate_        52
+ground_      41
+approach_    36
+exit_        36
+pre_         36
+refusal_     28
+disabled_    27
+adapter_     23
+manager_     20
+force_       18
+frame_       18
+glide_       18
+handoff_     18
+limits_      18
+not_         18
+pattern_     18
+predecessor_ 18
+radius_      18
+rollout_     18
+session_     18
+stale_       18
+too_         18
+enabled_     1

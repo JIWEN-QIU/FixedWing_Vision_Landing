@@ -1,0 +1,9 @@
+{
+  "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/GroundAlignment.cpp": "de0dbe0bd6aaa633b14a8878000d31ee27324d2fba62e2ee8923c8df62b85718",
+  "PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.cpp": "c70e9d8dbd33f2103393ad3ff55ce411133b59bb74ffafea224be6098599e0cd",
+  "PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.h": "e6ef9af302e3200a3355994024e74d4aba050b03102508a746db569543db6a53",
+  "ros_ws/src/runway_vision/scripts/runway_vision_node.py": "aed878217bc2e57b2f7f3a5571a37fc91dd2b51c753072e90648a183a6a16ae4",
+  "ros_ws/src/runway_vision/scripts/runway_inference.py": "c2f9c014d8382626150167f25d45aa0e086fb7edc05e8d62a2ae41cb436c8c2b",
+  "ros_ws/src/px4_interface/scripts/semantic_adapter.py": "67d3e759342418cff76a9b789b71cbcc0e00d139486fcd7da4ec00de70d6a9a9",
+  "ros_ws/src/bringup/launch/phase3_ground_alignment_sitl.launch": "1759595da461dd2e12897036050b1a3bb6705560e5a43b79fbe340ec3f4a89f1"
+}

@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "actual_sources": [
+    "Phase5Rollout.cpp",
+    "FixedwingAttitudeControl.cpp"
+  ],
+  "simulation_started": false
+}

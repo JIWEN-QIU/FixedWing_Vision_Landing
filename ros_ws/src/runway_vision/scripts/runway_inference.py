@@ -137,6 +137,14 @@ def stabilize_video_geometry(
     if not current_trend and not previous_trend:
         return copy.deepcopy(current)
 
+    # A two-boundary centerline and a single-boundary fallback are different
+    # measurements, not noisy observations of the same line. Switch sources
+    # atomically; ordinary smoothing still applies within one source type.
+    current_source = current_trend.get("source")
+    previous_source = previous_trend.get("source")
+    if current_source and previous_source and current_source != previous_source:
+        return copy.deepcopy(current)
+
     stabilized = copy.deepcopy(current)
 
     if should_hold_previous_trend(current, previous):
@@ -211,7 +219,6 @@ def clean_mask_by_bottom_anchor(
     anchored_labels = anchored_labels[anchored_labels > 0]
     if anchored_labels.size == 0:
         return np.zeros_like(binary, dtype=np.uint8)
-
     return np.isin(labels, anchored_labels).astype(np.uint8)
 
 

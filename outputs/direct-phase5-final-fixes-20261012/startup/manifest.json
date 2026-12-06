@@ -1,0 +1,22 @@
+[
+  {
+    "path": "ros_ws/src/bringup/scripts/start_phase5_full_sitl.py",
+    "before_sha256": null,
+    "after_sha256": "f92ea6b1426ab137935913895a6135051254c5a3cbba69de1936d37d06bb374e"
+  },
+  {
+    "path": "ros_ws/src/bringup/launch/phase5_full_sitl.launch",
+    "before_sha256": null,
+    "after_sha256": "f24f394b82bbd78e13ae0182ead24388019abd7a264bbcbdb8a1599657335b9e"
+  },
+  {
+    "path": "run.sh",
+    "before_sha256": "1ce78e11530b245b7cdce1722456365206930da27aae73ff39f1cac8395ea084",
+    "after_sha256": "7a89df46dca9e4961fa5c0f77de491a2c540f0e83d1ef1e571650a315f98a3d3"
+  },
+  {
+    "path": "ros_ws/src/bringup/CMakeLists.txt",
+    "before_sha256": "a5b5e0a8120cc21784d6934d63eb926b74c1f97f881fd2f53ba2c63360cdcb8d",
+    "after_sha256": "039dca17f6b35353b4634efe84d041a4e1985c95d2bb0a61d5ee9e24f4043407"
+  }
+]

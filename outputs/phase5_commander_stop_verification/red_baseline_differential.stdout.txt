@@ -1,0 +1,104 @@
+==============================================================================
+GAP PROBE: what the deferral predicate answers when it cannot account for the status
+==============================================================================
+-- against the baseline Phase5Rollout.h --
+PROBE a_status_nobody_published deferLandingDisarm=false
+PROBE a_status_from_a_publisher_that_stopped deferLandingDisarm=false
+PROBE a_status_from_another_build deferLandingDisarm=false
+PROBE a_live_status_asking_for_the_hold deferLandingDisarm=true
+
+-- against the working-tree Phase5Rollout.h --
+PROBE a_status_nobody_published deferLandingDisarm=false
+PROBE a_status_from_a_publisher_that_stopped deferLandingDisarm=false
+PROBE a_status_from_another_build deferLandingDisarm=false
+PROBE a_live_status_asking_for_the_hold deferLandingDisarm=true
+
+
+==============================================================================
+RED RUN commander: phase5_commander_disarm_test.py against the baseline sources
+==============================================================================
+E
+======================================================================
+ERROR: setUpClass (__main__.Phase5CommanderDisarmTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_commander_disarm_test.py", line 312, in setUpClass
+    cls.harness = build_and_run_harness()
+  File "/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_commander_disarm_test.py", line 292, in build_and_run_harness
+    raise AssertionError(
+AssertionError: the Phase 5 Commander disarm harness did not compile against the production policies and the production Hysteresis:
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_commander_disarm_harness.cpp:31:10: fatal error: Phase5DisarmAcceptance.h: No such file or directory
+   31 | #include "Phase5DisarmAcceptance.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.112s
+
+FAILED (errors=1)
+
+exit code: 1
+
+as expected: phase5_commander_disarm_test.py fails against the baseline sources
+
+==============================================================================
+RED RUN rollout: phase5_rollout_snapshot_test.py against the baseline sources
+==============================================================================
+E
+======================================================================
+ERROR: setUpClass (__main__.Phase5RolloutSnapshotTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_test.py", line 330, in setUpClass
+    cls.harness = build_and_run_harness()
+  File "/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_test.py", line 312, in build_and_run_harness
+    raise AssertionError(
+AssertionError: the Phase 5 rollout harness did not compile against the production arbiter:
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp: In function ‘runwaytakeoff::Phase5Rollout::Inputs {anonymous}::liveSession()’:
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:134:9: error: ‘struct runwaytakeoff::Phase5Rollout::Inputs’ has no member named ‘speed_sample_us’
+  134 |  inputs.speed_sample_us = kSpeedSampleBaseUs;
+      |         ^~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp: In member function ‘runwaytakeoff::Phase5Rollout::Verdict {anonymous}::Rig::step(uint64_t)’:
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:223:10: error: ‘struct runwaytakeoff::Phase5Rollout::Inputs’ has no member named ‘speed_sample_us’
+  223 |   inputs.speed_sample_us = speed_sample_us;
+      |          ^~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp: In function ‘void {anonymous}::checkSpeedSampleFreshness()’:
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1552:56: error: ‘kSpeedSampleMaxAgeUs’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1552 |   while (frozen.now_us - frozen_at_us < Phase5Rollout::kSpeedSampleMaxAgeUs - 2 * kCycleUs) {
+      |                                                        ^~~~~~~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1567:48: error: ‘kSpeedSampleMaxAgeUs’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1567 |          age_at_last_fresh_us < Phase5Rollout::kSpeedSampleMaxAgeUs
+      |                                                ^~~~~~~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1568:59: error: ‘kSpeedSampleMaxAgeUs’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1568 |          && frozen.now_us - frozen_at_us > Phase5Rollout::kSpeedSampleMaxAgeUs,
+      |                                                           ^~~~~~~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1579:41: error: ‘kSpeedSampleMaxAgeUs’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1579 |   const uint64_t bound = Phase5Rollout::kSpeedSampleMaxAgeUs;
+      |                                         ^~~~~~~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1582:25: error: ‘speedSampleFresh’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1582 |          Phase5Rollout::speedSampleFresh(now_us - bound, now_us)
+      |                         ^~~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1583:29: error: ‘speedSampleFresh’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1583 |          && !Phase5Rollout::speedSampleFresh(now_us - bound - 1, now_us),
+      |                             ^~~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1586:26: error: ‘speedSampleFresh’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1586 |          !Phase5Rollout::speedSampleFresh(0, now_us)
+      |                          ^~~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1587:29: error: ‘speedSampleFresh’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1587 |          && !Phase5Rollout::speedSampleFresh(0, 0),
+      |                             ^~~~~~~~~~~~~~~~
+/tmp/phase5_baseline_differential_38q0ql1e/PX4-Autopilot/test/phase5_rollout_snapshot_harness.cpp:1590:26: error: ‘speedSampleFresh’ is not a member of ‘runwaytakeoff::Phase5Rollout’
+ 1590 |          !Phase5Rollout::speedSampleFresh(now_us + 1, now_us),
+      |                          ^~~~~~~~~~~~~~~~
+
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.691s
+
+FAILED (errors=1)
+
+exit code: 1
+
+as expected: phase5_rollout_snapshot_test.py fails against the baseline sources
+

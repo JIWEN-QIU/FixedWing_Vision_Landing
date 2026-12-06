@@ -1,0 +1,66 @@
+test_every_declared_mutation_has_a_test_that_runs_it (__main__.Phase5FullChainMutationTest) ... ok
+test_the_carried_obligation_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The finding this rework answers, and the check that has to catch its return. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_qjizs6z2'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_consumer_heartbeat_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The evidence that the release was read, and nothing else, is what ends the hold. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_4q9v5g7j'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_evidence_lane_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The bridge addressing the Phase 3 companion link instead of the Phase 5 one. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding__xi5pybq'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_hold_is_load_bearing (__main__.Phase5FullChainMutationTest)
+The release has to outlive the cycle it is published on. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_fog85as_'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_landed_gate_is_load_bearing (__main__.Phase5FullChainMutationTest) ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_gv35sh9v'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_owed_neutral_is_load_bearing (__main__.Phase5FullChainMutationTest)
+R1's own guard. ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_4k3orxiu'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_the_session_gate_is_load_bearing (__main__.Phase5FullChainMutationTest) ... /usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_hkfa10dd'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+test_a_second_message_takes_the_wheel_with_nothing_owed (__main__.Phase5FullChainTest)
+The other half of R1: once spent, the obligation does not come back. ... ok
+test_every_declared_check_ran_and_passed (__main__.Phase5FullChainTest)
+Coverage first: the group assertions below are only meaningful if the run reached everything. ... ok
+test_new_evidence_cannot_skip_the_owed_neutral (__main__.Phase5FullChainTest)
+R1, executed rather than unit-tested: the cleanup precedes the heading, exactly once. ... ok
+test_the_bridge_ran_the_shipped_adapter_from_the_shipped_file (__main__.Phase5FullChainTest)
+The chain's left end is the Phase 3 adapter, unchanged. ... ok
+test_the_bridges_own_bytes_were_admitted (__main__.Phase5FullChainTest)
+The seam no other suite can see: the encoding and the decoding agree. ... ok
+test_the_chain_reached_a_flight_that_had_been_airborne_and_landed (__main__.Phase5FullChainTest) ... ok
+test_the_chain_reached_a_real_phase3_handoff (__main__.Phase5FullChainTest) ... ok
+test_the_controller_clears_itself_without_a_publish (__main__.Phase5FullChainTest)
+The other way the obligation ends, and the one that costs nothing. ... ok
+test_the_lease_runs_out_and_the_wheel_goes_back_to_native (__main__.Phase5FullChainTest) ... ok
+test_the_obligation_survives_an_exit_the_consumer_skipped (__main__.Phase5FullChainTest)
+The reviewed defect, run on the production path rather than argued about. ... ok
+test_the_original_wheel_controller_acted_on_the_wire_heading (__main__.Phase5FullChainTest) ... ok
+test_the_phase3_request_path_stayed_out_of_the_evidence_lane (__main__.Phase5FullChainTest) ... ok
+test_the_production_bridge_really_drove_the_exchange (__main__.Phase5FullChainTest)
+The negative control for the whole suite. ... ok
+test_the_send_bound_fails_closed_and_reaches_the_operator (__main__.Phase5FullChainTest)
+The state the operator has to act on. ... ok
+test_the_evidence_decode_matches_the_production_receiver (__main__.Phase5FullChainTranscodeDriftTest)
+`MavlinkReceiver::handle_message_phase5_landing_evidence` is the other direction. ... ok
+test_the_expiry_advance_outlives_the_lease_it_means_to_run_out (__main__.Phase5FullChainTranscodeDriftTest)
+The one number that makes the expiry scenario mean what it says. ... ok
+test_the_guidance_this_suite_feeds_is_one_the_adapter_accepts (__main__.Phase5FullChainTranscodeDriftTest)
+The driver's JSON, validated by the production validator rather than by this file. ... ok
+test_the_harness_gives_the_bridge_a_real_wait (__main__.Phase5FullChainTranscodeDriftTest)
+The wait bound, read from the harness rather than restated, and required to be a real one. ... ok
+test_the_status_transcode_matches_the_production_stream (__main__.Phase5FullChainTranscodeDriftTest)
+`streams/PHASE5_LANDING_STATUS.hpp` is the bridge's whole view of the flight. ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 202.306s
+
+OK
+EXIT=0

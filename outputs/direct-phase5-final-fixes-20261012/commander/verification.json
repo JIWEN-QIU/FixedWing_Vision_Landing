@@ -1,0 +1,22 @@
+{
+  "wrapper_tests": 4,
+  "real_commander_scenarios": 22,
+  "passed": true,
+  "simulation_started": false,
+  "production_commander_changed": false,
+  "files": [
+    {
+      "path": "PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp",
+      "sha256": "8ca4d104b4c20633e31eeeb8889008c565bcad76d008f16922e3916b196895c9",
+      "after_sha256": "ce5f1f56f428ca8f47867d9604b85a6ad0bd72874bd657b9030cf9851e174609",
+      "after_bytes": 90314
+    },
+    {
+      "path": "PX4-Autopilot/test/phase5_commander_disarm_integration_test.py",
+      "sha256": "2f96c736638f18e36103f28313a5c57e885e2ad60c9bece324ac126b3380adb8",
+      "after_sha256": "8c35714771c091d9a8917e100e7c1c382937247eb3b5fe26fc491f7928460c4c",
+      "after_bytes": 17560
+    }
+  ],
+  "raw_log": "integration-final.log"
+}

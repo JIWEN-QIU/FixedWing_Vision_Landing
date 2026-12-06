@@ -1,0 +1,134 @@
+--- current
++++ prechange
+@@ -66,89 +66,89 @@
+ CYCLE p5ctl 8 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1
+ VALUE p5ctl 8 yaw_rad 3f666666
+ VALUE p5ctl 8 frame_heading_rad 3e800000
+-VALUE p5ctl 8 setpoint 3f666666
+-VALUE p5ctl 8 last_output bd68ccdb
+-VALUE p5ctl 8 integrator bbe0006d
+-VALUE p5ctl 8 body_rate_setpoint 00000000
+-VALUE p5ctl 8 normalized_wheel_setpoint bd68ccdb
++VALUE p5ctl 8 setpoint 3e800000
++VALUE p5ctl 8 last_output bed94b44
++VALUE p5ctl 8 integrator bc01287a
++VALUE p5ctl 8 body_rate_setpoint bf060a92
++VALUE p5ctl 8 normalized_wheel_setpoint bed94b44
+ CYCLE p5ctl 9 yaw=1 enabled=1 neutral=0 status=1 bound=0 published=1
+ VALUE p5ctl 9 yaw_rad 3f800000
+ VALUE p5ctl 9 frame_heading_rad 3e800000
+-VALUE p5ctl 9 setpoint 3f800000
+-VALUE p5ctl 9 last_output bd699e92
+-VALUE p5ctl 9 integrator bbe68e26
+-VALUE p5ctl 9 body_rate_setpoint 00000000
+-VALUE p5ctl 9 normalized_wheel_setpoint bd699e92
++VALUE p5ctl 9 setpoint 3e800000
++VALUE p5ctl 9 last_output bed9eebd
++VALUE p5ctl 9 integrator bc15979a
++VALUE p5ctl 9 body_rate_setpoint bf060a92
++VALUE p5ctl 9 normalized_wheel_setpoint bed9eebd
+ CYCLE p5ctl 10 yaw=1 enabled=1 neutral=0 status=1 bound=0 published=1
+ VALUE p5ctl 10 yaw_rad 3f8ccccd
+ VALUE p5ctl 10 frame_heading_rad 3e800000
+ VALUE p5ctl 10 setpoint 3e800000
+-VALUE p5ctl 10 last_output bed97fb2
+-VALUE p5ctl 10 integrator bc07b633
++VALUE p5ctl 10 last_output beda9236
++VALUE p5ctl 10 integrator bc2a06ba
+ VALUE p5ctl 10 body_rate_setpoint bf060a92
+-VALUE p5ctl 10 normalized_wheel_setpoint bed97fb2
++VALUE p5ctl 10 normalized_wheel_setpoint beda9236
+ CYCLE stale 11 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1
+ VALUE stale 11 yaw_rad 3f99999a
+ VALUE stale 11 frame_heading_rad 3e800000
+-VALUE stale 11 setpoint 3f99999a
+-VALUE stale 11 last_output bd6f8c11
+-VALUE stale 11 integrator bc0afd0f
+-VALUE stale 11 body_rate_setpoint 00000000
+-VALUE stale 11 normalized_wheel_setpoint bd6f8c11
++VALUE stale 11 setpoint 3e800000
++VALUE stale 11 last_output bedb35af
++VALUE stale 11 integrator bc3e75da
++VALUE stale 11 body_rate_setpoint bf060a92
++VALUE stale 11 normalized_wheel_setpoint bedb35af
+ CYCLE stale 12 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1
+ VALUE stale 12 yaw_rad 3fa66666
+ VALUE stale 12 frame_heading_rad 3e800000
+ VALUE stale 12 setpoint 3e800000
+-VALUE stale 12 last_output beda3d61
+-VALUE stale 12 integrator bc1f6c2f
++VALUE stale 12 last_output bedbd928
++VALUE stale 12 integrator bc52e4fa
+ VALUE stale 12 body_rate_setpoint bf060a92
+-VALUE stale 12 normalized_wheel_setpoint beda3d61
++VALUE stale 12 normalized_wheel_setpoint bedbd928
+ CYCLE stale 13 yaw=1 enabled=1 neutral=0 status=0 bound=0 published=1
+ VALUE stale 13 yaw_rad 3fb33333
+ VALUE stale 13 frame_heading_rad 3e800000
+ VALUE stale 13 setpoint 3e800000
+-VALUE stale 13 last_output bedae0da
+-VALUE stale 13 integrator bc33db4f
++VALUE stale 13 last_output bedc7ca1
++VALUE stale 13 integrator bc67541a
+ VALUE stale 13 body_rate_setpoint bf060a92
+-VALUE stale 13 normalized_wheel_setpoint bedae0da
++VALUE stale 13 normalized_wheel_setpoint bedc7ca1
+ CYCLE stale 14 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1
+ VALUE stale 14 yaw_rad 3fc00000
+ VALUE stale 14 frame_heading_rad 3e800000
+-VALUE stale 14 setpoint 3fc00000
+-VALUE stale 14 last_output bd7a9558
+-VALUE stale 14 integrator bc37222b
+-VALUE stale 14 body_rate_setpoint 00000000
+-VALUE stale 14 normalized_wheel_setpoint bd7a9558
++VALUE stale 14 setpoint 3e800000
++VALUE stale 14 last_output bedd201a
++VALUE stale 14 integrator bc7bc33a
++VALUE stale 14 body_rate_setpoint bf060a92
++VALUE stale 14 normalized_wheel_setpoint bedd201a
+ CYCLE stale 15 yaw=1 enabled=1 neutral=0 status=0 bound=0 published=1
+ VALUE stale 15 yaw_rad 3fcccccd
+ VALUE stale 15 frame_heading_rad 3e800000
+ VALUE stale 15 setpoint 3e800000
+-VALUE stale 15 last_output bedb9e8a
+-VALUE stale 15 integrator bc4b914b
++VALUE stale 15 last_output beddc393
++VALUE stale 15 integrator bc88192d
+ VALUE stale 15 body_rate_setpoint bf060a92
+-VALUE stale 15 normalized_wheel_setpoint bedb9e8a
++VALUE stale 15 normalized_wheel_setpoint beddc393
+ CYCLE stale 16 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1
+ VALUE stale 16 yaw_rad 3fd9999a
+ VALUE stale 16 frame_heading_rad 3e800000
+ VALUE stale 16 setpoint 3e800000
+-VALUE stale 16 last_output bedc4203
+-VALUE stale 16 integrator bc60006b
++VALUE stale 16 last_output bede670c
++VALUE stale 16 integrator bc9250bd
+ VALUE stale 16 body_rate_setpoint bf060a92
+-VALUE stale 16 normalized_wheel_setpoint bedc4203
++VALUE stale 16 normalized_wheel_setpoint bede670c
+ CYCLE stale 17 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1
+ VALUE stale 17 yaw_rad 3fe66666
+ VALUE stale 17 frame_heading_rad 3e800000
+-VALUE stale 17 setpoint 3fe66667
+-VALUE stale 17 last_output bd82cf4f
+-VALUE stale 17 integrator bc634747
+-VALUE stale 17 body_rate_setpoint 00000000
+-VALUE stale 17 normalized_wheel_setpoint bd82cf4f
++VALUE stale 17 setpoint 3e800000
++VALUE stale 17 last_output bedf0a85
++VALUE stale 17 integrator bc9c884d
++VALUE stale 17 body_rate_setpoint bf060a92
++VALUE stale 17 normalized_wheel_setpoint bedf0a85
+ CYCLE stale 18 yaw=1 enabled=1 neutral=1 status=0 bound=0 published=1
+ VALUE stale 18 yaw_rad 3ff33333
+ VALUE stale 18 frame_heading_rad 7fc00000
+ VALUE stale 18 setpoint 7fc00000
+-VALUE stale 18 last_output bd82cf4f
++VALUE stale 18 last_output bedf0a85
+ VALUE stale 18 integrator 00000000
+-VALUE stale 18 body_rate_setpoint 00000000
++VALUE stale 18 body_rate_setpoint bf060a92
+ VALUE stale 18 normalized_wheel_setpoint 00000000
+ ENTRY FixedwingAttitudeControl::Run calls=19

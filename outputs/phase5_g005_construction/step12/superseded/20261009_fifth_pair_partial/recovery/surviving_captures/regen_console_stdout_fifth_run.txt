@@ -1,0 +1,27 @@
+
+guard_row:
+  pre_image=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre
+  pre_image_bytes=33294 pre_image_lines=597
+5e318e65a7cb554fb6dc83a173bf816a30dc44779d89d769008c5f2a3ca501d2  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre
+  reverse_restores_pre_image=yes (cmp, staged tree above)
+  forward_block_equals_standalone_guard_patch=yes
+  reverse_block_equals_standalone_guard_patch=yes
+  guard_pair_forward_bytes=3285
+  guard_pair_reverse_bytes=3285
+da5b9836dfa9c5683c88fd7d9c45dc6423e1081bd032a372c028691a8dfe3b54  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/forward.patch
+ac9e99d7f927cd5306774fbd8f023975f8c4e1ac4e7bcb94d18ed531335fbf4d  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/reverse.patch
+final_rc=0
+
+ROLLBACK LIMITATION
+  Baselines of this pair: /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/baseline (18 files), plus the step-5 guard capture for the guard row.
+  Round-trip success proves fidelity to THOSE baselines, not restoration of a file's own history.
+  - PX4-Autopilot/test/phase5_session_record_snapshot_test.py
+      pre-image: /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre
+      the reverse patch restores it byte-for-byte (cmp, staged tree above), so this revision's
+      own edit to the guard is exactly reversible.
+  - PX4-Autopilot/test/phase5_navigator_landing_binding_test.py
+      NO pre-image anywhere reachable from this VM (hunt recorded in
+      guard_admission/pre_image_hunt.md). Its reverse patch EMPTIES a pre-existing file.
+      This is NOT a full rollback; do not report it as one, and do not waive it as
+      acceptance-complete.
+roundtrip_dir kept at /tmp/phase5_step12_roundtrip.8nf3DU (this round's temp; remove after the record is written)

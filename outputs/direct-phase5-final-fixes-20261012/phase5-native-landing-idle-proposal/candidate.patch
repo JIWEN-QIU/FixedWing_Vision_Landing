@@ -1,0 +1,131 @@
+--- a/PX4-Autopilot/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.hpp
++++ b/PX4-Autopilot/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.hpp
+@@ -71,6 +71,8 @@
+ #include <uORB/topics/lateral_control_configuration.h>
+ #include <uORB/topics/longitudinal_control_configuration.h>
+ #include <uORB/topics/parameter_update.h>
++#include <uORB/topics/phase5_rollout_status.h>
++#include <uORB/topics/phase5_session_record.h>
+ #include <uORB/topics/tecs_status.h>
+ #include <uORB/topics/vehicle_air_data.h>
+ #include <uORB/topics/vehicle_attitude.h>
+@@ -119,6 +121,12 @@
+ 	uORB::SubscriptionData<vehicle_air_data_s> _vehicle_air_data_sub{ORB_ID(vehicle_air_data)};
+ 	uORB::Subscription _vehicle_attitude_sub{ORB_ID(vehicle_attitude)};
+ 	uORB::Subscription _vehicle_landed_sub{ORB_ID(vehicle_land_detected)};
++	uORB::SubscriptionData<vehicle_land_detected_s> _phase5_idle_land_sub{ORB_ID(vehicle_land_detected)};
++	uORB::SubscriptionData<phase5_rollout_status_s> _phase5_idle_rollout_sub{ORB_ID(phase5_rollout_status)};
++	uORB::SubscriptionData<phase5_session_record_s> _phase5_idle_session_sub{ORB_ID(phase5_session_record)};
++	bool _phase5_native_zero_request{false};
++	bool phase5NativeLandingIdleAllowed(hrt_abstime now);
++
+ 	uORB::SubscriptionData<vehicle_status_s> _vehicle_status_sub{ORB_ID(vehicle_status)};
+ 	uORB::Subscription _fw_lateral_ctrl_sub{ORB_ID(fixed_wing_lateral_setpoint)};
+ 	uORB::Subscription _fw_longitudinal_ctrl_sub{ORB_ID(fixed_wing_longitudinal_setpoint)};
+--- a/PX4-Autopilot/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp
++++ b/PX4-Autopilot/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp
+@@ -32,6 +32,7 @@
+  ****************************************************************************/
+ 
+ #include "FwLateralLongitudinalControl.hpp"
++#include "Phase5NativeLandingIdle.hpp"
+ #include <px4_platform_common/events.h>
+ 
+ using math::constrain;
+@@ -211,12 +212,15 @@
+ 			// If the both altitude and height rate are set, set altitude setpoint to NAN
+ 			const float altitude_sp = PX4_ISFINITE(_long_control_sp.height_rate) ? NAN : _long_control_sp.altitude;
+ 
++			// Honour native LAND's zero request only in a verified post-landed Phase5 window.
++			const bool phase5_native_idle = phase5NativeLandingIdleAllowed(hrt_absolute_time());
++
+ 			current_flight_phase = tecs_update_pitch_throttle(control_interval, altitude_sp,
+ 					       airspeed_sp_eas,
+ 					       _long_configuration.pitch_min,
+ 					       _long_configuration.pitch_max,
+-					       _long_configuration.throttle_min,
+-					       _long_configuration.throttle_max,
++					       phase5_native_idle ? 0.f : _long_configuration.throttle_min,
++					       phase5_native_idle ? 0.f : _long_configuration.throttle_max,
+ 					       _long_configuration.sink_rate_target,
+ 					       _long_configuration.climb_rate_target,
+ 					       _long_configuration.disable_underspeed_protection,
+@@ -804,6 +808,11 @@
+ 
+ void FwLateralLongitudinalControl::updateLongitudinalControlConfiguration(const longitudinal_control_configuration_s &configuration_in) {
+ 	_long_configuration.timestamp = configuration_in.timestamp;
++	_phase5_native_zero_request = PX4_ISFINITE(configuration_in.throttle_min)
++		&& PX4_ISFINITE(configuration_in.throttle_max)
++		&& fabsf(configuration_in.throttle_min) <= FLT_EPSILON
++		&& fabsf(configuration_in.throttle_max) <= FLT_EPSILON;
++
+ 
+ 	if (PX4_ISFINITE(configuration_in.pitch_min)) {
+ 		_long_configuration.pitch_min = math::constrain(configuration_in.pitch_min, radians(_param_fw_p_lim_min.get()), radians(_param_fw_p_lim_max.get()));
+@@ -848,6 +857,37 @@
+ 	}
+ }
+ 
++bool FwLateralLongitudinalControl::phase5NativeLandingIdleAllowed(hrt_abstime now)
++{
++	_phase5_idle_land_sub.update();
++	_phase5_idle_rollout_sub.update();
++	_phase5_idle_session_sub.update();
++	const auto &land = _phase5_idle_land_sub.get();
++	const auto &rollout = _phase5_idle_rollout_sub.get();
++	const auto &record = _phase5_idle_session_sub.get();
++	phase5_native_idle::Inputs i{};
++	i.native_zero_request = _phase5_native_zero_request && !PX4_ISFINITE(_long_control_sp.throttle_direct);
++	i.armed = _control_mode_sub.get().flag_armed;
++	i.automatic = _control_mode_sub.get().flag_control_auto_enabled;
++	i.land_detected = land.landed && _landed;
++	i.record_valid = record.valid;
++	i.rollout_enabled = rollout.enabled;
++	i.rollout_active = rollout.session_active;
++	i.rollout_landed = rollout.landed;
++	i.armed_time = _vehicle_status_sub.get().armed_time;
++	i.record_arm_time = record.arm_timestamp;
++	i.record_timestamp = record.timestamp;
++	i.record_boot = record.px4_boot_nonce;
++	i.record_session = record.armed_session_id;
++	i.rollout_timestamp = rollout.timestamp;
++	i.rollout_boot = rollout.px4_boot_nonce;
++	i.rollout_session = rollout.armed_session_id;
++	i.landed_transition = rollout.landed_transition_us;
++	i.land_timestamp = land.timestamp;
++	i.configuration_timestamp = _long_configuration.timestamp;
++	return phase5_native_idle::allowed(i, now);
++}
++
+ float FwLateralLongitudinalControl::getLoadFactor() const
+ {
+ 	float load_factor_from_bank_angle = 1.f;
+--- /dev/null
++++ b/PX4-Autopilot/src/modules/fw_lateral_longitudinal_control/Phase5NativeLandingIdle.hpp
+@@ -0,0 +1,26 @@
++#pragma once
++#include <cstdint>
++namespace phase5_native_idle {
++struct Inputs {
++ bool native_zero_request{false}, armed{false}, automatic{false}, land_detected{false};
++ bool record_valid{false}, rollout_enabled{false}, rollout_active{false}, rollout_landed{false};
++ uint64_t armed_time{0}, record_arm_time{0}, record_timestamp{0}, record_boot{0}, record_session{0};
++ uint64_t rollout_timestamp{0}, rollout_boot{0}, rollout_session{0}, landed_transition{0};
++ uint64_t land_timestamp{0}, configuration_timestamp{0};
++};
++inline bool fresh(uint64_t stamp, uint64_t now, uint64_t max_age) {
++ return stamp != 0 && stamp <= now && now - stamp <= max_age;
++}
++inline bool allowed(const Inputs &i, uint64_t now) {
++ // Native LAND/configuration topics publish at 1Hz when unchanged.
++ return i.native_zero_request && i.armed && i.automatic && i.land_detected
++   && i.record_valid && i.rollout_enabled && i.rollout_active && i.rollout_landed
++   && i.armed_time != 0 && i.record_arm_time >= i.armed_time && i.record_arm_time <= now
++   && i.record_boot != 0 && i.record_session != 0
++   && i.record_boot == i.rollout_boot && i.record_session == i.rollout_session
++   && i.landed_transition >= i.record_arm_time && i.landed_transition <= now
++   && i.land_timestamp >= i.armed_time && i.configuration_timestamp >= i.armed_time
++   && fresh(i.record_timestamp, now, 500000) && fresh(i.rollout_timestamp, now, 500000)
++   && fresh(i.land_timestamp, now, 1500000) && fresh(i.configuration_timestamp, now, 1500000);
++}
++}

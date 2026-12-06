@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "PX4-Autopilot/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp",
+      "sha256": "afe4fbbce9a6c1aeaef973b87e2e47c3ee913fe014cb9c01f3738e382a7d4d5b"
+    },
+    {
+      "path": "PX4-Autopilot/src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.hpp",
+      "sha256": "830be2a92cbd06805e9f492162a9b4a81dbb69ea36ddbc7c9cd0c3f66ae6b329"
+    },
+    {
+      "path": "PX4-Autopilot/src/modules/fw_lateral_longitudinal_control/Phase5NativeLandingIdle.hpp",
+      "sha256": "dc3be12e2ddea838365b20a151f13ee26df377a11db4dcdc6a8b0f69fcd3df68"
+    },
+    {
+      "path": "PX4-Autopilot/test/phase5_native_landing_idle_test.py",
+      "sha256": "1037b29407e2bd739559f49cd6470b2dc714eed277233aec9fd495bddaeb8854"
+    }
+  ],
+  "firmware_build_exit": 0,
+  "global_min_throttle_changed": false,
+  "simulation_started": false,
+  "real_motor_zero_verified": false
+}

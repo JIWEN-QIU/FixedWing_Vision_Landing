@@ -1,0 +1,66 @@
+mutation: mutation_22_admission_coherence_check_removed (finding R4)
+means:    a request whose transaction does not derive from the attempt on it is admitted, so the pair stops naming a release and a fabricated id is installed under whichever field was read first
+
+file:     src/modules/fw_mode_manager/runway_takeoff/Phase5DisarmHandshake.h
+before:   sha256=5855ee0a790928613208370a78f3032b1dec877c4509a29b2460fea7e47a0821
+replaced: '\t\tif (!attemptIsCoherent(request.identity, request.transaction_id, request.attempt)) {\n\t\t\treturn REFUSAL_TRANSACTION_ORDER;\n\t\t}\n\n\t\treturn REFUSAL_NONE;\n'
+with:     '\t\treturn REFUSAL_NONE;\n'
+
+build:    exit=0
+ninja: Entering directory `build/px4_sitl_test'
+[1/4] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/4] Linking CXX static library src/modules/commander/libmodules__commander.a
+[3/4] Building CXX object src/modules/commander/CMakeFiles/functional-Phase5CommanderDisarm.dir/Phase5CommanderDisarmTest.cpp.o
+[4/4] Linking CXX executable functional-Phase5CommanderDisarm
+
+scenario: the_stock_landing_dwell_disarms_with_no_phase5_session exit=0
+
+scenario: a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell exit=0
+
+scenario: the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground exit=0
+
+scenario: a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down exit=0
+
+scenario: a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop exit=0
+
+scenario: a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell exit=0
+
+scenario: the_kill_switch_disarms_through_an_active_phase5_hold exit=0
+
+scenario: a_commanded_disarm_is_not_gated_on_the_rollout exit=0
+
+scenario: an_unmeasurable_stop_holds_the_dwell_with_no_way_through exit=0
+
+scenario: an_approval_bound_to_another_release_does_not_disarm exit=0
+
+scenario: an_approval_resting_on_a_stale_sample_does_not_disarm exit=0
+
+scenario: the_release_is_answered_with_both_auto_disarms_disabled exit=0
+
+scenario: a_republished_alignment_frame_does_not_hold_the_preflight_window exit=0
+
+scenario: a_new_alignment_is_proven_again_after_a_new_arm_cycle exit=0
+
+scenario: an_earlier_attempt_does_not_replace_the_installed_release exit=0
+
+scenario: a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed exit=0
+
+scenario: a_transaction_that_does_not_derive_from_its_attempt_is_refused exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1638: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1639: Failure
+    Expected equality of these values:
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:551: Failure
+    Expected: true
+    [  FAILED  ] CommanderFixture.a_transaction_that_does_not_derive_from_its_attempt_is_refused (5038 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.a_transaction_that_does_not_derive_from_its_attempt_is_refused
+
+suite:    test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds exit=1
+    AssertionError: False is not true : a_transaction_that_does_not_derive_from_its_attempt_is_refused: the id and the attempt have to agree, or the pair names no release at all
+    FAILED (failures=1)
+
+checks that went false: a_transaction_that_does_not_derive_from_its_attempt_is_refused
+
+restore:  src/modules/fw_mode_manager/runway_takeoff/Phase5DisarmHandshake.h sha256=5855ee0a790928613208370a78f3032b1dec877c4509a29b2460fea7e47a0821 (verified)
+

@@ -1,0 +1,17 @@
+cwd:      /home/raychill/FixedWing_Vision_Landing
+argv:     python3 scripts/verify_phase5.py --evidence-dir outputs/phase5_g003_evidence/gate_rework
+date_utc: 2026-09-30T02:49:44Z
+python:   Python 3.8.10
+g++:      g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+HEAD:     3fa2d9e82100cd49e5d5db4fdf486d654f532761
+script sha256: c3b3597942463dd7e7cceb8bc16d1182c4bde272ef8eb2356330107cab4e82d1
+note: rework-2 gate run for the four bounded review findings:
+      G003-1 the disabled overlay is gated on P5G_EN (mission.cpp), with the disabled mission's
+             flown setpoints asserted by the navigator binding suite;
+      G003-2 the ground-release gate carries the verdict's session identity and receipt time and
+             re-checks both against the current flight (FixedWingModeManager.cpp);
+      G003-3 an enabled refusal ends the mission instead of converting the uploaded items;
+      G003-4 the mode manager's own release branch, hold outputs and alarm are executed by the
+             navigator binding harness, which now links FixedWingModeManager.cpp.
+      Run on the delivered tree after the G003-1 mutation control was reverted and verified
+      byte-identical (mission.cpp sha256 9c1e17fe87e9f82c69baf54250408b4d5cf3077ff8f32eaa32325059c8a43f0f).

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>phase5_landing_heading</name>
+  <version>0.1.0</version>
+  <description>Phase 5 landing-rollout heading chain: separately namespaced instance of the unchanged Phase 3 vision/estimator/guidance/bridge executables, behind a fail-closed handoff gate.</description>
+  <maintainer email="raychill@example.invalid">raychill</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>runway_vision</exec_depend>
+  <exec_depend>runway_state_estimator</exec_depend>
+  <exec_depend>fixedwing_visual_guidance</exec_depend>
+  <exec_depend>px4_interface</exec_depend>
+  <exec_depend>python3-pymavlink</exec_depend>
+</package>

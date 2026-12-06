@@ -1,0 +1,28 @@
+mutation: mutation_16_identity_reset_removed
+finding:  identity reset removed
+file:     src/modules/fw_mode_manager/FixedWingModeManager.cpp
+before:   sha256=594a0b6deff041e1317386cd2ba9fc2d5f54f1aacbccd4e0a3a74477de3ac438
+replaced: "\tif (!_phase5_release_identity.matches(identity)) {\n\t\t// A different flight. The attempt counter restarts with it, so the transaction this flight\n\t\t// asks under is not a transaction the previous flight's answer can be mistaken for.\n\t\t_phase5_release_identity = identity;\n\t\t_phase5_release_attempt = 0;\n\t\t_phase5_release_transaction = 0;\n\t\t_phase5_release_generation = 0;\n\t\t_phase5_release_arm_edge = 0;\n\t\t_phase5_release_installed_us = 0;\n\t\t_phase5_release_alarm_sent = false;\n\t}\n"
+with:     '\t_phase5_release_identity = identity;\n'
+means:    a change of armed session no longer clears the held release, so the previous flight's confirmation is still standing when the next flight asks
+
+build:    exit=0
+ninja: Entering directory `build/px4_sitl_test'
+[1/3] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/FixedWingModeManager.cpp.o
+[2/3] Linking CXX static library src/modules/fw_mode_manager/libmodules__fw_mode_manager.a
+[3/3] Linking CXX executable functional-Phase5ReleaseOrdering
+
+scenario: a_matching_geometry_alone_never_starts_the_roll exit=0
+
+scenario: the_confirmation_the_real_commander_gives_is_what_starts_the_roll exit=0
+
+scenario: a_refused_installation_never_starts_the_roll exit=0
+
+scenario: a_confirmation_that_outlives_its_flight_never_starts_the_roll exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1436: Failure
+    Expected: (second_request.transaction_id) != (stale.transaction_id), actual: 11706051118980393264 vs 11706051118980393264
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1463: Failure
+    Expected: true
+
+restore:  sha256=594a0b6deff041e1317386cd2ba9fc2d5f54f1aacbccd4e0a3a74477de3ac438 (verified against the pre-mutation hash)
+

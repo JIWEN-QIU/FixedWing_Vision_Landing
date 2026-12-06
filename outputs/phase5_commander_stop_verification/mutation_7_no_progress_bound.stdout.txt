@@ -1,0 +1,35 @@
+==============================================================================
+MUTATION alignment_proof_has_no_progress_bound
+  file:     src/modules/commander/Commander.cpp
+  replaced: now - _phase3_alignment_sequence_us > kPhase3ProgressMaxAgeUs
+  with:     now - _phase3_alignment_sequence_us > 100'000'000ull
+  scenario: a_republished_alignment_frame_does_not_hold_the_preflight_window
+==============================================================================
+
+$ make px4_sitl_test && ninja -C build/px4_sitl_test functional-Phase5CommanderDisarm
+[1/11] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/11] Linking CXX static library src/modules/commander/libmodules__commander.a
+[3/11] Generating px4 event json file from source
+[4/11] Generating combined event json file
+[5/11] Generating component_general.json and checksums.h
+[6/11] ROMFS: copying extras
+[7/11] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_messages.cpp.o
+[8/11] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logger.cpp.o
+[9/11] Linking CXX static library src/modules/logger/libmodules__logger.a
+[10/11] Linking CXX static library src/modules/mavlink/libmodules__mavlink.a
+[11/11] Linking CXX executable bin/px4
+ninja: Entering directory `build/px4_sitl_test'
+[1/1] Linking CXX executable functional-Phase5CommanderDisarm
+
+(exit 0)
+
+$ /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-Phase5CommanderDisarm --gtest_filter=CommanderFixture.a_republished_alignment_frame_does_not_hold_the_preflight_window
+[ RUN      ] CommanderFixture.a_republished_alignment_frame_does_not_hold_the_preflight_window
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1252: Failure
+[  FAILED  ] CommanderFixture.a_republished_alignment_frame_does_not_hold_the_preflight_window (9512 ms)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CommanderFixture.a_republished_alignment_frame_does_not_hold_the_preflight_window
+ 1 FAILED TEST
+(exit 1)
+

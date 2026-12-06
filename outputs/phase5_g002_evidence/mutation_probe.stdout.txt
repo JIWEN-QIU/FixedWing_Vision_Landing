@@ -1,0 +1,25 @@
+baseline: clean, 22 mutations to apply
+  home_as_the_pre_arm_latitude       caught
+  home_as_the_pre_arm_longitude      caught
+  arming_input_removed               caught
+  chain_set_inverted                 caught
+  handoff_gate_disabled              caught
+  origin_usability_forced            caught
+  phase3_alignment_source_edited     caught
+  write_once_guard_deleted           caught
+  capture_timing_arm_cycle_sample_becomes_the_capture caught
+  capture_timing_arm_cycle_sample_fills_a_missing_capture caught
+  capture_timing_disarmed_candidate_freshness_ignored caught
+  capture_timing_armed_observations_enter_the_candidate_store caught
+  handoff_timing_position_from_the_observing_cycle caught
+  handoff_timing_cycle_binding_removed caught
+  handoff_timing_manager_stamps_the_claim_with_the_observing_cycle caught
+  handoff_timing_manager_evaluates_the_record_on_a_separate_clock caught
+  handoff_timing_takeoff_dispatch_gets_a_separate_clock caught
+  handoff_timing_no_nav_dispatch_gets_a_separate_clock caught
+  disarmed_tracking_first_wins       caught
+  disarmed_tracking_deleted          caught
+  refresh_invalidates_the_record     caught
+  refresh_clears_the_captures        caught
+
+OK: all 22 mutations were caught by the snapshot suite

@@ -1,0 +1,74 @@
+[
+  {
+    "path": "PX4-Autopilot/msg/CMakeLists.txt",
+    "sha256": "6cc7626bf87337617c31ce4e578c3152e74f4f7925c37609c40844359899b636"
+  },
+  {
+    "path": "PX4-Autopilot/msg/LandingGearWheel.msg",
+    "sha256": "238a072d4b0f9e245219d2ee29a2bdfd220e4da082eaf13c579bc4803025ad8c"
+  },
+  {
+    "path": "PX4-Autopilot/msg/Phase5RolloutLineStatus.msg",
+    "sha256": "fb75c237a21afce06d8f6cd34dc99a7da352278ac7a2626836c10e13380db7d7"
+  },
+  {
+    "path": "PX4-Autopilot/msg/Phase5RolloutStatus.msg",
+    "sha256": "493dd128c7be40cab4213340588762778ed2cecc6ea8d87a96857dad1b74af9e"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp",
+    "sha256": "0057d38e6333337dd383d11220c125a0569076d18abad3a307040e7f46211dec"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp",
+    "sha256": "29f3f710d9b160ce6298222f10f35e3d8ce7cffc241641f512d5047fd4e8436e"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp",
+    "sha256": "957fe74ebce043e80fb8fe20c076faa61600b5502ab2d78751878a3e82064229"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/fw_mode_manager_params.c",
+    "sha256": "a3aa789b29f58b289ab993b64ee9c2092338fd9915298ae41520dd9887b1d32d"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp",
+    "sha256": "17041b8388ecfdadddd814949694a62f46c2fec94d12dbdba69a6c9c99773bd9"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h",
+    "sha256": "fb8d052b5cecb76215ff7a06967e8c3704175c535e09d4ce22546aa73acf9ece"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5RolloutLine.hpp",
+    "sha256": "3c18a9bd7e97f6126e961e6b817f0314d5b68f1b1bff3cd27368fb8c654c41d2"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/logger/logged_topics.cpp",
+    "sha256": "231a304e9fafbdd5112186b1540f66369ae943c3c5ba0759530402e1ef1cc6f3"
+  },
+  {
+    "path": "PX4-Autopilot/test/phase5_locked_line_arbitration_test.py",
+    "sha256": "45a2341c48d8c2ec1f64af3676c190befcc76a7cc7b203faaf8c61a5140f6e14"
+  },
+  {
+    "path": "PX4-Autopilot/test/phase5_locked_line_consumer_driver.cpp",
+    "sha256": "8ee7616b420ab4e9533d8a24fc7050bb0194da5ff91b656956189b3b11e80e26"
+  },
+  {
+    "path": "PX4-Autopilot/test/phase5_locked_line_test.py",
+    "sha256": "a9a3bb265f3106ccdc4263ca85cb7c75c2b4fbba22791e3b5ab875429e2b329e"
+  },
+  {
+    "path": "ros_ws/src/bringup/launch/phase5_full_sitl.launch",
+    "sha256": "e7ced4bc0c5abdf98d7496d46c6b8288247acb6717a3aa346e9a7dfd35f2f623"
+  },
+  {
+    "path": "ros_ws/src/bringup/scripts/start_phase5_full_sitl.py",
+    "sha256": "c21fa0511050ac6d2686f5b7ffd8b7c53afc9bdbb6965b6deec70809430a366a"
+  },
+  {
+    "path": "run.sh",
+    "sha256": "89edd22f50adbf8b301e8ed1d3d7c8bf3a8f68d4bd15cf6cdc32eb2568ef80ac"
+  }
+]

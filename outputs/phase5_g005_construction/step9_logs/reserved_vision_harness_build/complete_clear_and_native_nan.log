@@ -1,0 +1,26 @@
+=== cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/reserved_vision_harness_build argv=./reserved_vision_harness complete_clear_and_native_nan ===
+SCENARIO_BEGIN complete_clear_and_native_nan
+CHECK a_reserved_heading_produces_a_wheel_command PASS
+CHECK a_reserved_heading_produces_a_rate_setpoint PASS
+CHECK a_nan_heading_preserves_the_cached_setpoint PASS expected=700 actual=700
+CHECK a_nan_rate_input_returns_the_last_output PASS expected=423 actual=423
+CHECK reset_integrator_alone_does_not_remove_the_old_output PASS expected=423 actual=423
+CHECK the_old_state_carries_a_non_zero_integrator PASS
+CHECK the_old_state_carries_a_non_zero_output PASS
+CHECK the_complete_clear_removes_the_old_output PASS expected=0 actual=0
+CHECK the_complete_clear_removes_the_cached_setpoint PASS expected=0 actual=0
+CHECK the_complete_clear_removes_the_integrator PASS expected=0 actual=0
+CHECK the_native_current_heading_takes_over_with_no_residue PASS expected=0 actual=0
+CHECK a_cleared_controller_behaves_as_one_that_was_cleared_before_anything PASS
+CHECK consumer_registers_grantable PASS
+CHECK the_reserved_obligation_is_owed PASS expected=owed actual=owed
+CHECK the_cleanup_receipt_names_the_reserved_token PASS expected=1 actual=1
+CHECK the_cleanup_is_reported_completed PASS expected=2 actual=2
+CHECK the_cleanup_receipt_is_accepted PASS
+CHECK the_cleanup_receipt_is_not_refused PASS expected=ok actual=ok
+CHECK the_obligation_is_closed_by_the_clear PASS expected=closed_ack actual=closed_ack
+CHECK the_ledger_no_longer_marks_a_live_wheel_state PASS
+CHECK no_fault_was_latched_by_the_clear PASS
+CHECK ledger_invariants_hold PASS
+SUMMARY scenario=complete_clear_and_native_nan checks=22 failures=0
+EXIT=0

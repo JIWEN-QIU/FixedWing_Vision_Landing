@@ -1,0 +1,6 @@
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 scripts/verify_phase5.py --evidence-dir outputs/phase5_g005_implementation/gate_rework
+exit=0
+result=aggregate_acceptance.accepted=true, reasons=[]; continuing_waiver_fingerprint.matches=true
+evidence=outputs/phase5_g005_implementation/gate_rework/report.json (+ the raw stdout/stderr bundle),
+         console log outputs/phase5_g005_implementation/gate_rework.log

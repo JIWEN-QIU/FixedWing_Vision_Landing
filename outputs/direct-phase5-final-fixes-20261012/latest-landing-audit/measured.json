@@ -1,0 +1,37 @@
+{
+  "ulog": "PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-12/09_24_06.ulg",
+  "A": [
+    47.39774145522347,
+    8.544261321755947
+  ],
+  "effective_land": [
+    47.39774195971828,
+    8.54426129934406
+  ],
+  "target_offset_from_release_NE_m": [
+    0.056097263826877165,
+    -0.001686906914278982
+  ],
+  "locked_heading_deg": 88.27757222977353,
+  "approach_bearing_deg": 88.27757263183594,
+  "land_setpoint_start_us": 167156000,
+  "landed": {
+    "timestamp_us": 203908000,
+    "position": [
+      47.39783590536269,
+      8.545448722132326
+    ],
+    "from_release_NE_m": [
+      10.502376302425544,
+      89.37372672313043
+    ],
+    "from_target_distance_m": 89.98382803200722,
+    "along_target_m": 89.64902034449065,
+    "right_target_m": -7.755156901504389,
+    "yaw_deg": 82.3191685830945,
+    "yaw_error_deg": -5.958403646679017,
+    "velocity_course_deg": 82.84369639656758
+  },
+  "rollout_vision_authority_samples": 0,
+  "rollout_evidence_received_samples": 0
+}

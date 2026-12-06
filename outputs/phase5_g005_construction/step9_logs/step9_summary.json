@@ -1,0 +1,665 @@
+{
+  "probe": {
+    "changed_lines": [
+      "-VALUE p5ctl 8 setpoint 3f666666",
+      "-VALUE p5ctl 8 last_output bd68ccdb",
+      "-VALUE p5ctl 8 integrator bbe0006d",
+      "-VALUE p5ctl 8 body_rate_setpoint 00000000",
+      "-VALUE p5ctl 8 normalized_wheel_setpoint bd68ccdb",
+      "+VALUE p5ctl 8 setpoint 3e800000",
+      "+VALUE p5ctl 8 last_output bed94b44",
+      "+VALUE p5ctl 8 integrator bc01287a",
+      "+VALUE p5ctl 8 body_rate_setpoint bf060a92",
+      "+VALUE p5ctl 8 normalized_wheel_setpoint bed94b44",
+      "-VALUE p5ctl 9 setpoint 3f800000",
+      "-VALUE p5ctl 9 last_output bd699e92",
+      "-VALUE p5ctl 9 integrator bbe68e26",
+      "-VALUE p5ctl 9 body_rate_setpoint 00000000",
+      "-VALUE p5ctl 9 normalized_wheel_setpoint bd699e92",
+      "+VALUE p5ctl 9 setpoint 3e800000",
+      "+VALUE p5ctl 9 last_output bed9eebd",
+      "+VALUE p5ctl 9 integrator bc15979a",
+      "+VALUE p5ctl 9 body_rate_setpoint bf060a92",
+      "+VALUE p5ctl 9 normalized_wheel_setpoint bed9eebd",
+      "-VALUE p5ctl 10 last_output bed97fb2",
+      "-VALUE p5ctl 10 integrator bc07b633",
+      "+VALUE p5ctl 10 last_output beda9236",
+      "+VALUE p5ctl 10 integrator bc2a06ba",
+      "-VALUE p5ctl 10 normalized_wheel_setpoint bed97fb2",
+      "+VALUE p5ctl 10 normalized_wheel_setpoint beda9236",
+      "-VALUE stale 11 setpoint 3f99999a",
+      "-VALUE stale 11 last_output bd6f8c11",
+      "-VALUE stale 11 integrator bc0afd0f",
+      "-VALUE stale 11 body_rate_setpoint 00000000",
+      "-VALUE stale 11 normalized_wheel_setpoint bd6f8c11",
+      "+VALUE stale 11 setpoint 3e800000",
+      "+VALUE stale 11 last_output bedb35af",
+      "+VALUE stale 11 integrator bc3e75da",
+      "+VALUE stale 11 body_rate_setpoint bf060a92",
+      "+VALUE stale 11 normalized_wheel_setpoint bedb35af",
+      "-VALUE stale 12 last_output beda3d61",
+      "-VALUE stale 12 integrator bc1f6c2f",
+      "+VALUE stale 12 last_output bedbd928",
+      "+VALUE stale 12 integrator bc52e4fa",
+      "-VALUE stale 12 normalized_wheel_setpoint beda3d61",
+      "+VALUE stale 12 normalized_wheel_setpoint bedbd928",
+      "-VALUE stale 13 last_output bedae0da",
+      "-VALUE stale 13 integrator bc33db4f",
+      "+VALUE stale 13 last_output bedc7ca1",
+      "+VALUE stale 13 integrator bc67541a",
+      "-VALUE stale 13 normalized_wheel_setpoint bedae0da",
+      "+VALUE stale 13 normalized_wheel_setpoint bedc7ca1",
+      "-VALUE stale 14 setpoint 3fc00000",
+      "-VALUE stale 14 last_output bd7a9558",
+      "-VALUE stale 14 integrator bc37222b",
+      "-VALUE stale 14 body_rate_setpoint 00000000",
+      "-VALUE stale 14 normalized_wheel_setpoint bd7a9558",
+      "+VALUE stale 14 setpoint 3e800000",
+      "+VALUE stale 14 last_output bedd201a",
+      "+VALUE stale 14 integrator bc7bc33a",
+      "+VALUE stale 14 body_rate_setpoint bf060a92",
+      "+VALUE stale 14 normalized_wheel_setpoint bedd201a",
+      "-VALUE stale 15 last_output bedb9e8a",
+      "-VALUE stale 15 integrator bc4b914b",
+      "+VALUE stale 15 last_output beddc393",
+      "+VALUE stale 15 integrator bc88192d",
+      "-VALUE stale 15 normalized_wheel_setpoint bedb9e8a",
+      "+VALUE stale 15 normalized_wheel_setpoint beddc393",
+      "-VALUE stale 16 last_output bedc4203",
+      "-VALUE stale 16 integrator bc60006b",
+      "+VALUE stale 16 last_output bede670c",
+      "+VALUE stale 16 integrator bc9250bd",
+      "-VALUE stale 16 normalized_wheel_setpoint bedc4203",
+      "+VALUE stale 16 normalized_wheel_setpoint bede670c",
+      "-VALUE stale 17 setpoint 3fe66667",
+      "-VALUE stale 17 last_output bd82cf4f",
+      "-VALUE stale 17 integrator bc634747",
+      "-VALUE stale 17 body_rate_setpoint 00000000",
+      "-VALUE stale 17 normalized_wheel_setpoint bd82cf4f",
+      "+VALUE stale 17 setpoint 3e800000",
+      "+VALUE stale 17 last_output bedf0a85",
+      "+VALUE stale 17 integrator bc9c884d",
+      "+VALUE stale 17 body_rate_setpoint bf060a92",
+      "+VALUE stale 17 normalized_wheel_setpoint bedf0a85",
+      "-VALUE stale 18 last_output bd82cf4f",
+      "+VALUE stale 18 last_output bedf0a85",
+      "-VALUE stale 18 body_rate_setpoint 00000000",
+      "+VALUE stale 18 body_rate_setpoint bf060a92"
+    ],
+    "current_exit_code": 0,
+    "current_stdout_lines": 154,
+    "diff_line_count": 134,
+    "prechange_exit_code": 0,
+    "prechange_stdout_lines": 154,
+    "sections": {
+      "p3": {
+        "current": [
+          {
+            "arm_taken": null,
+            "cycle_line": "CYCLE p3 0 yaw=1 enabled=1 neutral=1 status=0 bound=0 published=1",
+            "heading": "7fc00000",
+            "index": 0,
+            "setpoint": "7fc00000",
+            "values": {
+              "body_rate_setpoint": "3f3f3f3f",
+              "frame_heading_rad": "7fc00000",
+              "integrator": "00000000",
+              "last_output": "3f3f3f3f",
+              "normalized_wheel_setpoint": "00000000",
+              "setpoint": "7fc00000",
+              "yaw_rad": "3dcccccd"
+            },
+            "yaw": "3dcccccd"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE p3 1 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 1,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "3efffffa",
+              "frame_heading_rad": "3e800000",
+              "integrator": "3a51b712",
+              "last_output": "3e9a0272",
+              "normalized_wheel_setpoint": "3ecd35a5",
+              "setpoint": "3e800000",
+              "yaw_rad": "3e4ccccd"
+            },
+            "yaw": "3e4ccccd"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE p3 2 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 2,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf000002",
+              "frame_heading_rad": "3e800000",
+              "integrator": "b9d1b72c",
+              "last_output": "becd013e",
+              "normalized_wheel_setpoint": "be99ce0b",
+              "setpoint": "3e800000",
+              "yaw_rad": "3e99999a"
+            },
+            "yaw": "3e99999a"
+          },
+          {
+            "arm_taken": null,
+            "cycle_line": "CYCLE p3 3 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "7fc00000",
+            "index": 3,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "7fc00000",
+              "integrator": "bad7e6cd",
+              "last_output": "bed619e7",
+              "normalized_wheel_setpoint": "bed619e7",
+              "setpoint": "3e800000",
+              "yaw_rad": "3ecccccd"
+            },
+            "yaw": "3ecccccd"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE p3 4 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 4,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bb3dafe8",
+              "last_output": "bed6bd60",
+              "normalized_wheel_setpoint": "bea38a2d",
+              "setpoint": "3e800000",
+              "yaw_rad": "3f000000"
+            },
+            "yaw": "3f000000"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE p3 5 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 5,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bb87b634",
+              "last_output": "bed760d9",
+              "normalized_wheel_setpoint": "bea42da6",
+              "setpoint": "3e800000",
+              "yaw_rad": "3f19999a"
+            },
+            "yaw": "3f19999a"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE p3 6 yaw=1 enabled=1 neutral=0 status=0 bound=0 published=1",
+            "heading": "3e800000",
+            "index": 6,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bbb09474",
+              "last_output": "bed80452",
+              "normalized_wheel_setpoint": "bea4d11f",
+              "setpoint": "3e800000",
+              "yaw_rad": "3f333333"
+            },
+            "yaw": "3f333333"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE p3 7 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 7,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bbd972b4",
+              "last_output": "bed8a7cb",
+              "normalized_wheel_setpoint": "bea57498",
+              "setpoint": "3e800000",
+              "yaw_rad": "3f4ccccd"
+            },
+            "yaw": "3f4ccccd"
+          }
+        ],
+        "identical_across_trees": true,
+        "prechange_arm_taken": [
+          null,
+          false,
+          false,
+          null,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "p5ctl": {
+        "current": [
+          {
+            "arm_taken": true,
+            "cycle_line": "CYCLE p5ctl 8 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 8,
+            "setpoint": "3f666666",
+            "values": {
+              "body_rate_setpoint": "00000000",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bbe0006d",
+              "last_output": "bd68ccdb",
+              "normalized_wheel_setpoint": "bd68ccdb",
+              "setpoint": "3f666666",
+              "yaw_rad": "3f666666"
+            },
+            "yaw": "3f666666"
+          },
+          {
+            "arm_taken": true,
+            "cycle_line": "CYCLE p5ctl 9 yaw=1 enabled=1 neutral=0 status=1 bound=0 published=1",
+            "heading": "3e800000",
+            "index": 9,
+            "setpoint": "3f800000",
+            "values": {
+              "body_rate_setpoint": "00000000",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bbe68e26",
+              "last_output": "bd699e92",
+              "normalized_wheel_setpoint": "bd699e92",
+              "setpoint": "3f800000",
+              "yaw_rad": "3f800000"
+            },
+            "yaw": "3f800000"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE p5ctl 10 yaw=1 enabled=1 neutral=0 status=1 bound=0 published=1",
+            "heading": "3e800000",
+            "index": 10,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bc07b633",
+              "last_output": "bed97fb2",
+              "normalized_wheel_setpoint": "bed97fb2",
+              "setpoint": "3e800000",
+              "yaw_rad": "3f8ccccd"
+            },
+            "yaw": "3f8ccccd"
+          }
+        ],
+        "identical_across_trees": false,
+        "prechange_arm_taken": [
+          false,
+          false,
+          false
+        ]
+      },
+      "stale": {
+        "current": [
+          {
+            "arm_taken": true,
+            "cycle_line": "CYCLE stale 11 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 11,
+            "setpoint": "3f99999a",
+            "values": {
+              "body_rate_setpoint": "00000000",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bc0afd0f",
+              "last_output": "bd6f8c11",
+              "normalized_wheel_setpoint": "bd6f8c11",
+              "setpoint": "3f99999a",
+              "yaw_rad": "3f99999a"
+            },
+            "yaw": "3f99999a"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE stale 12 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 12,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bc1f6c2f",
+              "last_output": "beda3d61",
+              "normalized_wheel_setpoint": "beda3d61",
+              "setpoint": "3e800000",
+              "yaw_rad": "3fa66666"
+            },
+            "yaw": "3fa66666"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE stale 13 yaw=1 enabled=1 neutral=0 status=0 bound=0 published=1",
+            "heading": "3e800000",
+            "index": 13,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bc33db4f",
+              "last_output": "bedae0da",
+              "normalized_wheel_setpoint": "bedae0da",
+              "setpoint": "3e800000",
+              "yaw_rad": "3fb33333"
+            },
+            "yaw": "3fb33333"
+          },
+          {
+            "arm_taken": true,
+            "cycle_line": "CYCLE stale 14 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 14,
+            "setpoint": "3fc00000",
+            "values": {
+              "body_rate_setpoint": "00000000",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bc37222b",
+              "last_output": "bd7a9558",
+              "normalized_wheel_setpoint": "bd7a9558",
+              "setpoint": "3fc00000",
+              "yaw_rad": "3fc00000"
+            },
+            "yaw": "3fc00000"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE stale 15 yaw=1 enabled=1 neutral=0 status=0 bound=0 published=1",
+            "heading": "3e800000",
+            "index": 15,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bc4b914b",
+              "last_output": "bedb9e8a",
+              "normalized_wheel_setpoint": "bedb9e8a",
+              "setpoint": "3e800000",
+              "yaw_rad": "3fcccccd"
+            },
+            "yaw": "3fcccccd"
+          },
+          {
+            "arm_taken": false,
+            "cycle_line": "CYCLE stale 16 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 16,
+            "setpoint": "3e800000",
+            "values": {
+              "body_rate_setpoint": "bf060a92",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bc60006b",
+              "last_output": "bedc4203",
+              "normalized_wheel_setpoint": "bedc4203",
+              "setpoint": "3e800000",
+              "yaw_rad": "3fd9999a"
+            },
+            "yaw": "3fd9999a"
+          },
+          {
+            "arm_taken": true,
+            "cycle_line": "CYCLE stale 17 yaw=1 enabled=1 neutral=0 status=1 bound=1 published=1",
+            "heading": "3e800000",
+            "index": 17,
+            "setpoint": "3fe66667",
+            "values": {
+              "body_rate_setpoint": "00000000",
+              "frame_heading_rad": "3e800000",
+              "integrator": "bc634747",
+              "last_output": "bd82cf4f",
+              "normalized_wheel_setpoint": "bd82cf4f",
+              "setpoint": "3fe66667",
+              "yaw_rad": "3fe66666"
+            },
+            "yaw": "3fe66666"
+          },
+          {
+            "arm_taken": null,
+            "cycle_line": "CYCLE stale 18 yaw=1 enabled=1 neutral=1 status=0 bound=0 published=1",
+            "heading": "7fc00000",
+            "index": 18,
+            "setpoint": "7fc00000",
+            "values": {
+              "body_rate_setpoint": "00000000",
+              "frame_heading_rad": "7fc00000",
+              "integrator": "00000000",
+              "last_output": "bd82cf4f",
+              "normalized_wheel_setpoint": "00000000",
+              "setpoint": "7fc00000",
+              "yaw_rad": "3ff33333"
+            },
+            "yaw": "3ff33333"
+          }
+        ],
+        "identical_across_trees": false,
+        "prechange_arm_taken": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          null
+        ]
+      }
+    }
+  },
+  "probe_source_sha256": "b67b63e2fc11de8ec1fbe9ba3df03be1df96316a1c26077b7cea44defb785239",
+  "production_driver": {
+    "changed_lines": [
+      "-VALUE wheel 8 steering_wheel_yaw_setpoint 3f333332",
+      "-VALUE wheel 8 wheel_ctrl_last_output bd4d9e84",
+      "-VALUE wheel 8 wheel_ctrl_integrator b951b718",
+      "-VALUE wheel 8 wheel_ctrl_body_rate_setpoint 00000000",
+      "-VALUE wheel 8 normalized_wheel_setpoint bd4d9e84",
+      "+VALUE wheel 8 steering_wheel_yaw_setpoint 3e800000",
+      "+VALUE wheel 8 wheel_ctrl_last_output bed5e579",
+      "+VALUE wheel 8 wheel_ctrl_integrator baa37902",
+      "+VALUE wheel 8 wheel_ctrl_body_rate_setpoint bf060a92",
+      "+VALUE wheel 8 normalized_wheel_setpoint bed5e579",
+      "-VALUE wheel 9 steering_wheel_yaw_setpoint 3f4ccccd",
+      "-VALUE wheel 9 wheel_ctrl_last_output bd4e703b",
+      "-VALUE wheel 9 wheel_ctrl_integrator b9d1b718",
+      "-VALUE wheel 9 wheel_ctrl_body_rate_setpoint 00000000",
+      "-VALUE wheel 9 normalized_wheel_setpoint bd4e703b",
+      "+VALUE wheel 9 steering_wheel_yaw_setpoint 3e800000",
+      "+VALUE wheel 9 wheel_ctrl_last_output bed688f2",
+      "+VALUE wheel 9 wheel_ctrl_integrator bb237902",
+      "+VALUE wheel 9 wheel_ctrl_body_rate_setpoint bf060a92",
+      "+VALUE wheel 9 normalized_wheel_setpoint bed688f2"
+    ],
+    "current_exit_code": 0,
+    "current_stdout_lines": 625,
+    "diff_line_count": 36,
+    "phase3_shaped_manager_battery_identical": true,
+    "phase3_shaped_manager_battery_lines": 226,
+    "prechange_exit_code": 0,
+    "prechange_stdout_lines": 625,
+    "wheel_cycles_with_differing_traces": [
+      [
+        "VALUE",
+        "8"
+      ],
+      [
+        "VALUE",
+        "9"
+      ]
+    ],
+    "wheel_cycles_with_identical_traces": [
+      [
+        "REPORT",
+        "0"
+      ],
+      [
+        "REPORT",
+        "1"
+      ],
+      [
+        "REPORT",
+        "2"
+      ],
+      [
+        "REPORT",
+        "3"
+      ],
+      [
+        "REPORT",
+        "4"
+      ],
+      [
+        "REPORT",
+        "5"
+      ],
+      [
+        "REPORT",
+        "6"
+      ],
+      [
+        "REPORT",
+        "7"
+      ],
+      [
+        "REPORT",
+        "8"
+      ],
+      [
+        "REPORT",
+        "9"
+      ],
+      [
+        "VALUE",
+        "0"
+      ],
+      [
+        "VALUE",
+        "1"
+      ],
+      [
+        "VALUE",
+        "2"
+      ],
+      [
+        "VALUE",
+        "3"
+      ],
+      [
+        "VALUE",
+        "4"
+      ],
+      [
+        "VALUE",
+        "5"
+      ],
+      [
+        "VALUE",
+        "6"
+      ],
+      [
+        "VALUE",
+        "7"
+      ],
+      [
+        "WCYCLE",
+        "0"
+      ],
+      [
+        "WCYCLE",
+        "1"
+      ],
+      [
+        "WCYCLE",
+        "2"
+      ],
+      [
+        "WCYCLE",
+        "3"
+      ],
+      [
+        "WCYCLE",
+        "4"
+      ],
+      [
+        "WCYCLE",
+        "5"
+      ],
+      [
+        "WCYCLE",
+        "6"
+      ],
+      [
+        "WCYCLE",
+        "7"
+      ],
+      [
+        "WCYCLE",
+        "8"
+      ],
+      [
+        "WCYCLE",
+        "9"
+      ]
+    ]
+  },
+  "production_driver_source_sha256": "36f21ba5477d5e2881c33b55f6c82c76742125b44b266bb89d8ff977da4011d4",
+  "reanalyse": false,
+  "reference_artifacts_left_untouched": [
+    "outputs/phase5_g005_construction/production_driver_current.log",
+    "outputs/phase5_g005_construction/production_driver_prechange.log",
+    "outputs/phase5_g005_construction/production_driver_diff.txt"
+  ],
+  "staged_tree_digests": {
+    "src/modules/fw_att_control/FixedwingAttitudeControl.cpp": {
+      "live": "43858950463aab5b8262af532a642192deab0490b7be2bfadf715d6d1f5e2fdc",
+      "preserved": "b7e25e8497619ca1c591ce00ed9bd6b7ffd60a9bebe4796ec44a8e0143807039",
+      "staged": "b7e25e8497619ca1c591ce00ed9bd6b7ffd60a9bebe4796ec44a8e0143807039"
+    },
+    "src/modules/fw_att_control/FixedwingAttitudeControl.hpp": {
+      "live": "a1fea251ba9d6bf7ab7f2844505f97808723bb8248427678150d92bf9957c216",
+      "preserved": "27b0cbe385373c183facbf1c98ab57b886a1979d17b487e3079c95c65bcd3c88",
+      "staged": "27b0cbe385373c183facbf1c98ab57b886a1979d17b487e3079c95c65bcd3c88"
+    },
+    "src/modules/fw_att_control/fw_wheel_controller.cpp": {
+      "live": "c70e9d8dbd33f2103393ad3ff55ce411133b59bb74ffafea224be6098599e0cd",
+      "preserved": "c70e9d8dbd33f2103393ad3ff55ce411133b59bb74ffafea224be6098599e0cd",
+      "staged": "c70e9d8dbd33f2103393ad3ff55ce411133b59bb74ffafea224be6098599e0cd"
+    },
+    "src/modules/fw_att_control/fw_wheel_controller.h": {
+      "live": "e6ef9af302e3200a3355994024e74d4aba050b03102508a746db569543db6a53",
+      "preserved": "9c382c965a479be7d1b201990d156a1b274f2dcf5bcbef7e24f0758607c72bbe",
+      "staged": "9c382c965a479be7d1b201990d156a1b274f2dcf5bcbef7e24f0758607c72bbe"
+    },
+    "src/modules/fw_mode_manager/FixedWingModeManager.cpp": {
+      "live": "3f8aad388e40e8b858ae97788f67d9f8f32a5ad8f54cf60166375b57c7260259",
+      "preserved": "a3a23032eb5a867b1271c35c27126865b563c6bd43fed43f088eb2ec453b98ab",
+      "staged": "a3a23032eb5a867b1271c35c27126865b563c6bd43fed43f088eb2ec453b98ab"
+    },
+    "src/modules/fw_mode_manager/FixedWingModeManager.hpp": {
+      "live": "7f1e18b83eb82e7a1b45afe4ef5910105f33513cb8da90f13c4de93530109d3d",
+      "preserved": "4d3ec4a25ab0bc810cf5eb33cc11b1cf1d582e32f7fefed8ba3c0ff22d479e3d",
+      "staged": "4d3ec4a25ab0bc810cf5eb33cc11b1cf1d582e32f7fefed8ba3c0ff22d479e3d"
+    },
+    "src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp": {
+      "live": "0aa54cb1a7274b3badccca04504f178ecfc1ff95e955a1f3a1584ac6cd67a5e9",
+      "preserved": "c48a894d55a4f2dd37a0b5dc2f779e2ee6c197a3e3d6b665447e1e218d27aeba",
+      "staged": "c48a894d55a4f2dd37a0b5dc2f779e2ee6c197a3e3d6b665447e1e218d27aeba"
+    },
+    "src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h": {
+      "live": "eba2d188463800a517b7561c54cbc6f42a2f5dcd413468a4131157017010ae24",
+      "preserved": "e4a5444b4ce55a9e94f207cb4059baa474e79455668214d0a2c0ccf69cbcd895",
+      "staged": "e4a5444b4ce55a9e94f207cb4059baa474e79455668214d0a2c0ccf69cbcd895"
+    }
+  }
+}

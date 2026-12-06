@@ -1,0 +1,42 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_reconstruct_identity_test.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "247be433023057868e65b354979c32376108119f53c8073024e42847b4f7e6ca"
+    },
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_operator_reconstruction_test.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2c550f9f0f1ab48b1da1dd59f6990437fbb59b1fe2264e1377b95588ff8068d6"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "scripts/phase5_reconstruct.py",
+        "PX4-Autopilot/test/phase5_reconstruct_identity_test.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_hashes": {
+    "scripts/phase5_reconstruct.py": "049fc05ce95ac8d78c98c18b9a804281c1cb20e6f95ff48bbb95787c774b91c1",
+    "PX4-Autopilot/test/phase5_reconstruct_identity_test.py": "25ca3317583e0edceb69ed6c2a1eae825e791b979b4983dcd710e9a424b43108",
+    "PX4-Autopilot/test/phase5_operator_reconstruction_test.py": "103b0627d47749cd79907fb9f7c6af94c8eb202b35e69643fa0683bd8fd35bba"
+  }
+}

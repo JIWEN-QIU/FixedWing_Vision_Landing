@@ -1,0 +1,32 @@
+#!/bin/sh
+phase5_startup_fail() { param set P5G_EN 0; param set P5R_EN 0; exit 1; }
+. "${R}etc/init.d-posix/px4-rc.mavlink" || phase5_startup_fail
+param select "${PHASE5_PARAMETER_FILE:?}" || phase5_startup_fail
+param select-backup "${PHASE5_PARAMETER_BACKUP:?}" || phase5_startup_fail
+param set P5G_EN 0 || phase5_startup_fail
+param set P5R_EN 0 || phase5_startup_fail
+param set P5G_RWY_LAT 473977420 || phase5_startup_fail
+param set P5G_RWY_LON 85455940 || phase5_startup_fail
+param set P5G_RWY_HDG 90.0 || phase5_startup_fail
+param set P5G_RWY_LEN 150.0 || phase5_startup_fail
+param set P5G_RWY_WID 2.8 || phase5_startup_fail
+param set P5G_RWY_LMAR 0.0 || phase5_startup_fail
+param set P5G_RWY_LOMAR 0.0 || phase5_startup_fail
+param set P5G_RWY_ROLL 0.0 || phase5_startup_fail
+param set P5G_CLR_ELEV 488.0 || phase5_startup_fail
+param set P5G_CLR_ZONE 0.0 || phase5_startup_fail
+param set P5G_CLR_REQ 0.0 || phase5_startup_fail
+param set P5G_LIM_SEP 0.0 || phase5_startup_fail
+param set P5G_LIM_APPR 100000.0 || phase5_startup_fail
+param set P5G_ABRT_WDOG 0.0 || phase5_startup_fail
+param set P5G_RWY_DECL 1 || phase5_startup_fail
+param set P5G_CLR_DECL 1 || phase5_startup_fail
+param set P5G_LIM_DECL 1 || phase5_startup_fail
+mavlink start -x -u 14581 -r 4000000 -f -m onboard -o 14541 || phase5_startup_fail
+mavlink stream -r 20 -s PHASE5_LANDING_STATUS -u 14581 || phase5_startup_fail
+mavlink stream -r 20 -s PHASE5_OPERATOR_GEOMETRY -u 14581 || phase5_startup_fail
+mavlink stream -r 20 -s PHASE5_OPERATOR_ROLLOUT -u 14581 || phase5_startup_fail
+mavlink stream -r 20 -s PHASE5_OPERATOR_DISARM -u 14581 || phase5_startup_fail
+mavlink stream -r 5 -s PHASE5_OPERATOR_ORIGIN -u 14581 || phase5_startup_fail
+param set P5G_EN 1 || phase5_startup_fail
+param set P5R_EN 1 || phase5_startup_fail

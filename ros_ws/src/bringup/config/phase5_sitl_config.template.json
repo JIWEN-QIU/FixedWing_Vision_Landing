@@ -1,0 +1,19 @@
+{
+  "parameters": {
+    "P5G_RWY_LAT": null,
+    "P5G_RWY_LON": null,
+    "P5G_RWY_HDG": null,
+    "P5G_RWY_LEN": null,
+    "P5G_RWY_WID": null,
+    "P5G_RWY_LMAR": null,
+    "P5G_RWY_LOMAR": null,
+    "P5G_RWY_ROLL": null,
+    "P5G_CLR_ELEV": null,
+    "P5G_CLR_ZONE": null,
+    "P5G_CLR_REQ": null,
+    "P5G_LIM_SEP": null,
+    "P5G_LIM_APPR": null,
+    "P5G_ABRT_WDOG": null
+  },
+  "abort_watchdog_evidence": null
+}

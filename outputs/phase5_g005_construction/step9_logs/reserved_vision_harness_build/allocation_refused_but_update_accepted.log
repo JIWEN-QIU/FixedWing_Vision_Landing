@@ -1,0 +1,21 @@
+=== cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/reserved_vision_harness_build argv=./reserved_vision_harness allocation_refused_but_update_accepted ===
+SCENARIO_BEGIN allocation_refused_but_update_accepted
+CHECK consumer_registers_grantable PASS
+CHECK reserved_heading_is_consumed PASS expected=ok actual=ok
+CHECK the_same_caller_reaffirms_its_reservation PASS expected=ok actual=ok
+CHECK reaffirmation_is_not_an_allocation PASS
+CHECK reaffirmation_keeps_the_token PASS expected=1 actual=1
+CHECK a_sessionless_caller_is_refused PASS expected=purpose actual=purpose
+CHECK the_sessionless_refusal_allocated_nothing PASS expected=1 actual=1
+CHECK a_different_owner_is_refused_over_the_open_obligation PASS expected=obligation_open actual=obligation_open
+CHECK another_session_is_refused_over_the_open_obligation PASS expected=obligation_open actual=obligation_open
+CHECK the_reserved_heading_is_still_consumable PASS expected=ok actual=ok
+CHECK the_ledger_minted_no_second_token PASS expected=1 actual=1
+CHECK the_obligation_is_unchanged_by_the_refusals PASS expected=active actual=active
+CHECK arbiter_keeps_the_token_under_an_open_obligation PASS expected=1 actual=1
+CHECK arbiter_does_not_reallocate PASS
+CHECK arbiter_is_not_refused PASS
+CHECK arbiter_still_names_the_vision_purpose PASS expected=1 actual=1
+CHECK ledger_invariants_hold PASS
+SUMMARY scenario=allocation_refused_but_update_accepted checks=17 failures=0
+EXIT=0

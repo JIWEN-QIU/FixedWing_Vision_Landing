@@ -1,0 +1,32 @@
+test_an_unresolved_bound_is_exercised_and_is_not_a_silent_pass (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+The unresolved path is reachable and observable, not merely defaulted. ... ok
+test_every_fault_check_passed (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest) ... ok
+test_every_fault_claim_has_coverage (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest) ... ok
+test_harness_exited_cleanly (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest) ... ok
+test_no_simulator_entrypoint (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest) ... ok
+test_the_declared_and_emitted_check_sets_are_identical (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest) ... ok
+test_the_fault_status_topic_is_published_and_declared (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+The operator only sees this if it reaches a uORB topic in the firmware's message list. ... ok
+test_the_go_around_decisions_are_the_modules_own_and_their_mirrors_are_pinned (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+The handler's decisions are executed off-target, which is two claims and not one. ... ok
+test_the_navigator_evaluates_the_policy_on_every_active_cycle (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+A policy nobody calls is a document, not a behaviour. ... ok
+test_the_parameter_documents_that_zero_means_unresolved (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+A bare 0 would read as "disabled"; the heading above it is what makes it "unmeasured". ... ok
+test_the_policy_does_not_touch_the_stored_mission_or_the_flight_mode_directly (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+Structural guard on the blast radius. ... ok
+test_the_policy_is_part_of_the_runway_takeoff_library (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+Compiling it in is what makes it reachable from the navigator. ... ok
+test_the_policy_remains_host_compilable (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+Its include set is why it can be executed off-target, so it is pinned like its siblings. ... ok
+test_the_touchdown_does_not_end_a_decision_taken_in_the_air (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+The latch is the flight's; the ground branch is not allowed to unlatch it. ... ok
+test_the_unconfirmed_case_does_not_claim_the_descent_was_prevented (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+Guards the boundary over the whole unit, not just the sentences the harness samples. ... ok
+test_the_watchdog_parameter_ships_unresolved (phase5_landing_fault_snapshot_test.Phase5LandingFaultSnapshotTest)
+The binding constraint, as an assertion. ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.622s
+
+OK

@@ -1,0 +1,17 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=python3 test/phase5_g005_production_test.py -v
+test_a_scenario_name_that_does_not_exist_runs_nothing (__main__.Phase5G005LifecycleWrapperTest)
+The negative control for the filter, without which every launch below proves nothing. ... ok
+test_every_scenario_runs_alone_and_passes (__main__.Phase5G005LifecycleWrapperTest)
+Each scenario in its own process, with its own bound, its own exit status and its own log. ... ok
+test_the_binary_lists_exactly_the_planned_scenarios (__main__.Phase5G005LifecycleWrapperTest)
+Both directions. A missing scenario is uncovered work; an extra one is a changed claim. ... ok
+test_the_source_is_the_one_the_target_builds (__main__.Phase5G005LifecycleWrapperTest)
+The binary and the source have to be the same build, or the run proves another revision. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.975s
+
+OK
+ran 6 lifecycle scenarios, one process each, from /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/g005_lifecycle
+exit_code=0

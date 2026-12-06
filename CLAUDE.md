@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Goal
 
-Use monocular vision to assist a fixed-wing aircraft in achieving runway heading alignment (heading only, not centerline) through low-speed ground steering **before** takeoff. Once aligned, hand off control to native PX4-Autopilot for autonomous takeoff and subsequent waypoint flight.
+Use monocular vision to assist a fixed-wing aircraft with runway heading alignment (heading only, not centerline) through low-speed ground steering **before** takeoff. Once aligned, hand off control to native PX4-Autopilot for autonomous takeoff and subsequent waypoint flight.
 
-**Current status**: Low-speed ground heading alignment via vision is complete (Phase 3). Phase 4 (handoff/recovery) is in progress — native PX4 takeoff of the SDF model `phase3_steerable_plane`. Layered root causes already fixed: (1) `PWM_MAIN_FUNC10` unassigned, (2) front-steer sign reversal, (3) wheel-joint damping numerical explosion.
+**Current status**: Phase 3 (vision ground heading alignment) and Phase 4 (native PX4 takeoff handoff/recovery) are complete.
 
-**Active tuning**: Ground-roll heading stability. `G3_ALIGN_THR` and `P3A_TOL` (see "Phase 3 tuning surface") are being swept live by the user — do not assume the current airframe values are final. See `docs/phase4_sdf_recovery_handoff_2026-07-30.md` for the full SDF iteration history, triad hashes, and simulation commands.
+**Phase 4 (closed)**: Layered root causes already fixed: (1) `PWM_MAIN_FUNC10` unassigned, (2) front-steer sign reversal, (3) wheel-joint damping numerical explosion. See `docs/phase4_sdf_recovery_handoff_2026-07-30.md` for the full SDF iteration history, triad hashes, and simulation commands.
 
 ## Architecture
 

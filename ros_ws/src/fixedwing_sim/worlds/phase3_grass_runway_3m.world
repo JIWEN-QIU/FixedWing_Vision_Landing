@@ -73,7 +73,7 @@
           <pose>0 0 0.001 0 0 0</pose>
           <geometry>
             <box>
-              <size>60 2.8 0.002</size>
+              <size>300 4.3 0.002</size>
             </box>
           </geometry>
           <material>
@@ -84,10 +84,10 @@
         </visual>
 
         <visual name="runway_left_edge_visual">
-          <pose>0 1.32 0.002 0 0 0</pose>
+          <pose>0 2.07 0.002 0 0 0</pose>
           <geometry>
             <box>
-              <size>60 0.12 0.002</size>
+              <size>300 0.12 0.002</size>
             </box>
           </geometry>
           <material>
@@ -98,10 +98,10 @@
         </visual>
 
         <visual name="runway_right_edge_visual">
-          <pose>0 -1.32 0.002 0 0 0</pose>
+          <pose>0 -2.07 0.002 0 0 0</pose>
           <geometry>
             <box>
-              <size>60 0.12 0.002</size>
+              <size>300 0.12 0.002</size>
             </box>
           </geometry>
           <material>

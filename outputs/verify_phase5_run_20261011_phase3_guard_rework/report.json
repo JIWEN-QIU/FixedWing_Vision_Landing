@@ -1,0 +1,2537 @@
+{
+  "aggregate_acceptance": {
+    "accepted": true,
+    "reasons": []
+  },
+  "continuing_waiver_fingerprint": {
+    "matches": true,
+    "observed": {
+      "gazebo_submodule_revision": "8b972f4360f4db8327932ee134383baa6b15dd2c",
+      "phase3_sdf_last_generated_sha256": "833e52ef4b7f76b7dfe272445f27af248862640b0a6ae501465a183ed6449df3",
+      "phase3_sdf_sha256": "833e52ef4b7f76b7dfe272445f27af248862640b0a6ae501465a183ed6449df3",
+      "phase3_state_test_sha256": "9dc5f72e23002bcb4a9dd313b0ad2098ff46a2d0199add9bc35c2d3df53e9aab"
+    },
+    "reviewed": {
+      "gazebo_submodule_revision": "8b972f4360f4db8327932ee134383baa6b15dd2c",
+      "phase3_sdf_last_generated_sha256": "833e52ef4b7f76b7dfe272445f27af248862640b0a6ae501465a183ed6449df3",
+      "phase3_sdf_sha256": "833e52ef4b7f76b7dfe272445f27af248862640b0a6ae501465a183ed6449df3",
+      "phase3_state_test_sha256": "9dc5f72e23002bcb4a9dd313b0ad2098ff46a2d0199add9bc35c2d3df53e9aab"
+    }
+  },
+  "entrypoints": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "test/phase3_ground_alignment_state_test.py"
+      ],
+      "baseline_waiver_eligible": true,
+      "covers": "Phase 3 PX4 static host contract checks over GroundAlignment, fw_mode_manager, attitude control, MAVLink, msg and the Phase 3 SDF triad.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "execution_error": null,
+      "exit_code": 1,
+      "minimum_tests": 27,
+      "name": "px4_phase3_ground_alignment_state",
+      "stderr_bytes": 38016,
+      "stderr_evidence_file": "px4_phase3_ground_alignment_state.stderr.bin",
+      "stderr_sha256": "114faa2d399fdccf4fa3697af578e10671cf12e038858724f2416a1e6a82455e",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "px4_phase3_ground_alignment_state.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "waived_baseline",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [
+            "test_front_contact_plane_matches_the_measured_rear_contact_depth",
+            "test_front_steer_mapping_preserves_the_verified_phase3_sign",
+            "test_phase4_passive_trace_is_built_and_sdf_is_synchronized"
+          ],
+          "failures": 3,
+          "outcome": "FAILED",
+          "ran": 27,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": [
+          "front_collision carries <max_contacts>1</max_contacts> and <min_depth>0.005</min_depth>, so the reviewed assertion for <max_contacts>8</max_contacts> at line 120 fails (operator_addendum item 1).",
+          "the front_steer channel's actual <input_scaling> is -0.75, so the reviewed assertion for <input_scaling>0.60</input_scaling> at line 115 fails (operator_addendum item 2).",
+          "the reviewed self.assertIn(token, sdf) iteration fails for the exact token 'frontWheelLink' at line 109; this is not a general waiver for other missing SDF symbols or different assertions (operator_addendum item 3)."
+        ],
+        "waived_ids": [
+          "test_front_contact_plane_matches_the_measured_rear_contact_depth",
+          "test_front_steer_mapping_preserves_the_verified_phase3_sign",
+          "test_phase4_passive_trace_is_built_and_sdf_is_synchronized"
+        ]
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "test/phase3_ground_alignment_protocol_test.py"
+      ],
+      "baseline_waiver_eligible": false,
+      "covers": "Phase 3 ground-alignment MAVLink protocol/round-trip contract.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "execution_error": null,
+      "exit_code": 0,
+      "minimum_tests": 4,
+      "name": "px4_phase3_ground_alignment_protocol",
+      "stderr_bytes": 102,
+      "stderr_evidence_file": "px4_phase3_ground_alignment_protocol.stderr.bin",
+      "stderr_sha256": "5610bb341ae4df72930d9f88afd8d925eec567770a8ccf6387603ee214544c29",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "px4_phase3_ground_alignment_protocol.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "passed",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [],
+          "failures": 0,
+          "outcome": "OK",
+          "ran": 4,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": []
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "baseline_waiver_eligible": false,
+      "covers": "RunwayState contract: freshness, stability, validity, edge risk.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_state_estimator",
+      "execution_error": null,
+      "exit_code": 0,
+      "minimum_tests": 18,
+      "name": "ros_runway_state_estimator",
+      "stderr_bytes": 117,
+      "stderr_evidence_file": "ros_runway_state_estimator.stderr.bin",
+      "stderr_sha256": "cd280f15a749e8538add25387a6b69322e8640b23c5e83faa6d85fb13471ff42",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "ros_runway_state_estimator.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "passed",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [],
+          "failures": 0,
+          "outcome": "OK",
+          "ran": 18,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": []
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "baseline_waiver_eligible": false,
+      "covers": "GuidanceCommand contract and heading controller.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/fixedwing_visual_guidance",
+      "execution_error": null,
+      "exit_code": 0,
+      "minimum_tests": 20,
+      "name": "ros_fixedwing_visual_guidance",
+      "stderr_bytes": 119,
+      "stderr_evidence_file": "ros_fixedwing_visual_guidance.stderr.bin",
+      "stderr_sha256": "93a2f135ece9fb410e80da036e9155fd095a090dcde213e64868a6550efa79cc",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "ros_fixedwing_visual_guidance.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "passed",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [],
+          "failures": 0,
+          "outcome": "OK",
+          "ran": 20,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": []
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "baseline_waiver_eligible": false,
+      "covers": "ROS-to-MAVLink bridge, semantic adapter and custom messages.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/px4_interface",
+      "execution_error": null,
+      "exit_code": 0,
+      "minimum_tests": 27,
+      "name": "ros_px4_interface",
+      "stderr_bytes": 126,
+      "stderr_evidence_file": "ros_px4_interface.stderr.bin",
+      "stderr_sha256": "3ee3b4a5e5bbf40562afe0cdbbc51e13e8975dfb65d674e03a24265d0bb3b9fe",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "ros_px4_interface.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "passed",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [],
+          "failures": 0,
+          "outcome": "OK",
+          "ran": 27,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": []
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "baseline_waiver_eligible": false,
+      "covers": "Runway vision inference and centreline selection contracts.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_vision",
+      "execution_error": null,
+      "exit_code": 0,
+      "minimum_tests": 7,
+      "name": "ros_runway_vision",
+      "stderr_bytes": 105,
+      "stderr_evidence_file": "ros_runway_vision.stderr.bin",
+      "stderr_sha256": "0b18ef9edd873b7239e14f464a0d8e351398c5fdef9e298df264aaeb46c85b6f",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "ros_runway_vision.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "passed",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [],
+          "failures": 0,
+          "outcome": "OK",
+          "ran": 7,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": []
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "test"
+      ],
+      "baseline_waiver_eligible": false,
+      "covers": "Bringup evidence recorders and Phase 3/4 launch wiring.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup",
+      "execution_error": null,
+      "exit_code": 0,
+      "minimum_tests": 14,
+      "name": "ros_bringup",
+      "stderr_bytes": 113,
+      "stderr_evidence_file": "ros_bringup.stderr.bin",
+      "stderr_sha256": "c85e44116f14ff1dd26195049beb85bb5d7d7acc141cfd198d549bea399f2258",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "ros_bringup.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "passed",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [],
+          "failures": 0,
+          "outcome": "OK",
+          "ran": 14,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": []
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "baseline_waiver_eligible": false,
+      "covers": "Top-level Phase 1-4 contract, separation and SITL wiring suites.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "execution_error": null,
+      "exit_code": 0,
+      "minimum_tests": 155,
+      "name": "repo_tests",
+      "stderr_bytes": 564,
+      "stderr_evidence_file": "repo_tests.stderr.bin",
+      "stderr_sha256": "53ed164be30c444074159df48bd8b94758f2c0aa214dfc052ac3e563492b825d",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "repo_tests.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "passed",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [],
+          "failures": 0,
+          "outcome": "OK",
+          "ran": 192,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": []
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "scripts/tests"
+      ],
+      "baseline_waiver_eligible": false,
+      "covers": "Phase 4 native takeoff automation contract suites.",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "execution_error": null,
+      "exit_code": 0,
+      "minimum_tests": 187,
+      "name": "repo_scripts_tests",
+      "stderr_bytes": 287,
+      "stderr_evidence_file": "repo_scripts_tests.stderr.bin",
+      "stderr_sha256": "9ea077afec13bcf0d453dd4d423e3c66616ac971f1023a2d8ecc9056e6a51355",
+      "stdout_bytes": 0,
+      "stdout_evidence_file": "repo_scripts_tests.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "streams_complete": true,
+      "timed_out": false,
+      "verdict": {
+        "acceptable": true,
+        "classification": "passed",
+        "parsed": {
+          "error_ids": [],
+          "errors": 0,
+          "failing_ids": [],
+          "failures": 0,
+          "outcome": "OK",
+          "ran": 187,
+          "skips": 0,
+          "unexpected_summary_keys": []
+        },
+        "reasons": []
+      }
+    }
+  ],
+  "environment": {
+    "python": "/usr/bin/python3",
+    "ros_pythonpath": "/opt/ros/noetic/lib/python3/dist-packages"
+  },
+  "evidence_bundle": {
+    "complete": true,
+    "directory": "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework",
+    "files": [
+      "phase5_00_phase5_commander_disarm_integration_test.driver.json",
+      "phase5_00_phase5_commander_disarm_integration_test.stderr.bin",
+      "phase5_00_phase5_commander_disarm_integration_test.stdout.bin",
+      "phase5_01_phase5_commander_disarm_test.driver.json",
+      "phase5_01_phase5_commander_disarm_test.stderr.bin",
+      "phase5_01_phase5_commander_disarm_test.stdout.bin",
+      "phase5_02_phase5_consumer_rebuild_proof_test.driver.json",
+      "phase5_02_phase5_consumer_rebuild_proof_test.stderr.bin",
+      "phase5_02_phase5_consumer_rebuild_proof_test.stdout.bin",
+      "phase5_03_phase5_evidence_admission_test.driver.json",
+      "phase5_03_phase5_evidence_admission_test.stderr.bin",
+      "phase5_03_phase5_evidence_admission_test.stdout.bin",
+      "phase5_04_phase5_evidence_validity_state_test.driver.json",
+      "phase5_04_phase5_evidence_validity_state_test.stderr.bin",
+      "phase5_04_phase5_evidence_validity_state_test.stdout.bin",
+      "phase5_05_phase5_g005_production_test.driver.json",
+      "phase5_05_phase5_g005_production_test.stderr.bin",
+      "phase5_05_phase5_g005_production_test.stdout.bin",
+      "phase5_06_phase5_landing_fault_snapshot_test.driver.json",
+      "phase5_06_phase5_landing_fault_snapshot_test.stderr.bin",
+      "phase5_06_phase5_landing_fault_snapshot_test.stdout.bin",
+      "phase5_07_phase5_landing_full_chain_test.driver.json",
+      "phase5_07_phase5_landing_full_chain_test.stderr.bin",
+      "phase5_07_phase5_landing_full_chain_test.stdout.bin",
+      "phase5_08_phase5_landing_geometry_native_conformance_test.driver.json",
+      "phase5_08_phase5_landing_geometry_native_conformance_test.stderr.bin",
+      "phase5_08_phase5_landing_geometry_native_conformance_test.stdout.bin",
+      "phase5_09_phase5_landing_geometry_snapshot_test.driver.json",
+      "phase5_09_phase5_landing_geometry_snapshot_test.stderr.bin",
+      "phase5_09_phase5_landing_geometry_snapshot_test.stdout.bin",
+      "phase5_10_phase5_mission_overlay_snapshot_test.driver.json",
+      "phase5_10_phase5_mission_overlay_snapshot_test.stderr.bin",
+      "phase5_10_phase5_mission_overlay_snapshot_test.stdout.bin",
+      "phase5_11_phase5_navigator_landing_binding_test.driver.json",
+      "phase5_11_phase5_navigator_landing_binding_test.stderr.bin",
+      "phase5_11_phase5_navigator_landing_binding_test.stdout.bin",
+      "phase5_12_phase5_neutral_reset_composition_test.driver.json",
+      "phase5_12_phase5_neutral_reset_composition_test.stderr.bin",
+      "phase5_12_phase5_neutral_reset_composition_test.stdout.bin",
+      "phase5_13_phase5_operator_reconstruction_test.driver.json",
+      "phase5_13_phase5_operator_reconstruction_test.stderr.bin",
+      "phase5_13_phase5_operator_reconstruction_test.stdout.bin",
+      "phase5_14_phase5_operator_status_stream_test.driver.json",
+      "phase5_14_phase5_operator_status_stream_test.stderr.bin",
+      "phase5_14_phase5_operator_status_stream_test.stdout.bin",
+      "phase5_15_phase5_phase3_differential_test.driver.json",
+      "phase5_15_phase5_phase3_differential_test.stderr.bin",
+      "phase5_15_phase5_phase3_differential_test.stdout.bin",
+      "phase5_16_phase5_release_ordering_test.driver.json",
+      "phase5_16_phase5_release_ordering_test.stderr.bin",
+      "phase5_16_phase5_release_ordering_test.stdout.bin",
+      "phase5_17_phase5_reserved_vision_production_test.driver.json",
+      "phase5_17_phase5_reserved_vision_production_test.stderr.bin",
+      "phase5_17_phase5_reserved_vision_production_test.stdout.bin",
+      "phase5_18_phase5_rollout_snapshot_test.driver.json",
+      "phase5_18_phase5_rollout_snapshot_test.stderr.bin",
+      "phase5_18_phase5_rollout_snapshot_test.stdout.bin",
+      "phase5_19_phase5_session_record_snapshot_test.driver.json",
+      "phase5_19_phase5_session_record_snapshot_test.stderr.bin",
+      "phase5_19_phase5_session_record_snapshot_test.stdout.bin",
+      "phase5_20_test_phase5_bridge_adapter_contract.driver.json",
+      "phase5_20_test_phase5_bridge_adapter_contract.stderr.bin",
+      "phase5_20_test_phase5_bridge_adapter_contract.stdout.bin",
+      "phase5_21_test_phase5_heading_gate.driver.json",
+      "phase5_21_test_phase5_heading_gate.stderr.bin",
+      "phase5_21_test_phase5_heading_gate.stdout.bin",
+      "phase5_22_test_phase5_landing_heading_lifecycle.driver.json",
+      "phase5_22_test_phase5_landing_heading_lifecycle.stderr.bin",
+      "phase5_22_test_phase5_landing_heading_lifecycle.stdout.bin",
+      "phase5_23_test_phase5_landing_heading_wiring.driver.json",
+      "phase5_23_test_phase5_landing_heading_wiring.stderr.bin",
+      "phase5_23_test_phase5_landing_heading_wiring.stdout.bin",
+      "phase5_24_test_phase5_operator_status_transport.driver.json",
+      "phase5_24_test_phase5_operator_status_transport.stderr.bin",
+      "phase5_24_test_phase5_operator_status_transport.stdout.bin",
+      "phase5_25_test_phase5_phase3_isolation.driver.json",
+      "phase5_25_test_phase5_phase3_isolation.stderr.bin",
+      "phase5_25_test_phase5_phase3_isolation.stdout.bin",
+      "phase5_26_test_phase5_quality_edge_transport_matrix.driver.json",
+      "phase5_26_test_phase5_quality_edge_transport_matrix.stderr.bin",
+      "phase5_26_test_phase5_quality_edge_transport_matrix.stdout.bin",
+      "phase5_27_test_phase5_protection_boundaries.driver.json",
+      "phase5_27_test_phase5_protection_boundaries.stderr.bin",
+      "phase5_27_test_phase5_protection_boundaries.stdout.bin",
+      "phase5_28_test_phase5_reconstruct_contracts.driver.json",
+      "phase5_28_test_phase5_reconstruct_contracts.stderr.bin",
+      "phase5_28_test_phase5_reconstruct_contracts.stdout.bin",
+      "px4_phase3_ground_alignment_protocol.stderr.bin",
+      "px4_phase3_ground_alignment_protocol.stdout.bin",
+      "px4_phase3_ground_alignment_state.stderr.bin",
+      "px4_phase3_ground_alignment_state.stdout.bin",
+      "repo_scripts_tests.stderr.bin",
+      "repo_scripts_tests.stdout.bin",
+      "repo_tests.stderr.bin",
+      "repo_tests.stdout.bin",
+      "report.json",
+      "ros_bringup.stderr.bin",
+      "ros_bringup.stdout.bin",
+      "ros_fixedwing_visual_guidance.stderr.bin",
+      "ros_fixedwing_visual_guidance.stdout.bin",
+      "ros_px4_interface.stderr.bin",
+      "ros_px4_interface.stdout.bin",
+      "ros_runway_state_estimator.stderr.bin",
+      "ros_runway_state_estimator.stdout.bin",
+      "ros_runway_vision.stderr.bin",
+      "ros_runway_vision.stdout.bin"
+    ],
+    "note": "complete only while run_incomplete is absent; see evidence_bundle_is_complete",
+    "stale_files_removed": []
+  },
+  "generated_at_utc": "2026-10-11T16:19:26Z",
+  "phase5_coverage": {
+    "discovered_modules": [
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_commander_disarm_integration_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_commander_disarm_integration_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_commander_disarm_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_commander_disarm_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_consumer_rebuild_proof_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_consumer_rebuild_proof_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_evidence_admission_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_evidence_admission_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_evidence_validity_state_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_evidence_validity_state_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_g005_production_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_g005_production_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_landing_fault_snapshot_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_landing_fault_snapshot_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_landing_full_chain_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_landing_full_chain_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_landing_geometry_native_conformance_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_landing_geometry_native_conformance_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_landing_geometry_snapshot_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_landing_geometry_snapshot_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_mission_overlay_snapshot_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_mission_overlay_snapshot_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_navigator_landing_binding_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_neutral_reset_composition_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_neutral_reset_composition_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_operator_reconstruction_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_operator_reconstruction_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_operator_status_stream_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_operator_status_stream_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_phase3_differential_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_phase3_differential_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_release_ordering_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_release_ordering_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_reserved_vision_production_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_reserved_vision_production_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_rollout_snapshot_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_rollout_snapshot_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+        "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_session_record_snapshot_test.py",
+        "relpath": "PX4-Autopilot/test/phase5_session_record_snapshot_test.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_bridge_adapter_contract.py",
+        "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_bridge_adapter_contract.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_heading_gate.py",
+        "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_heading_gate.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_lifecycle.py",
+        "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_lifecycle.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_wiring.py",
+        "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_wiring.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_operator_status_transport.py",
+        "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_operator_status_transport.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_phase3_isolation.py",
+        "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_phase3_isolation.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_quality_edge_transport_matrix.py",
+        "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_quality_edge_transport_matrix.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_protection_boundaries.py",
+        "relpath": "tests/test_phase5_protection_boundaries.py",
+        "rule": "phase5_named_test_module"
+      },
+      {
+        "directory": "/home/raychill/FixedWing_Vision_Landing/tests",
+        "path": "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py",
+        "relpath": "tests/test_phase5_reconstruct_contracts.py",
+        "rule": "phase5_named_test_module"
+      }
+    ],
+    "passed": true,
+    "present": true,
+    "runs": [
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_commander_disarm_integration_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_00_phase5_commander_disarm_integration_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 4,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 4
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_00_phase5_commander_disarm_integration_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_commander_disarm_integration_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_commander_disarm_integration_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 103,
+        "stderr_evidence_file": "phase5_00_phase5_commander_disarm_integration_test.stderr.bin",
+        "stderr_sha256": "3f4d5d4075d8ba1ebbca907d36f4d998a301f39f48afc2bcf67a19e12f990dad",
+        "stdout_bytes": 168,
+        "stdout_evidence_file": "phase5_00_phase5_commander_disarm_integration_test.stdout.bin",
+        "stdout_sha256": "3efc7ee7818ad1191bb24b138ea8f295a9c1213e3204e304e19c5b7055b6357b",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 4,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_commander_disarm_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_01_phase5_commander_disarm_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 23,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 23
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_01_phase5_commander_disarm_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_commander_disarm_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_commander_disarm_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 122,
+        "stderr_evidence_file": "phase5_01_phase5_commander_disarm_test.stderr.bin",
+        "stderr_sha256": "99eb985d9ef89b9cc40d2dc228c728ac82fb3b1c73b13d0031524224ac19a9a9",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_01_phase5_commander_disarm_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 23,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_consumer_rebuild_proof_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_02_phase5_consumer_rebuild_proof_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 15,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 15
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_02_phase5_consumer_rebuild_proof_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_consumer_rebuild_proof_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_consumer_rebuild_proof_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 114,
+        "stderr_evidence_file": "phase5_02_phase5_consumer_rebuild_proof_test.stderr.bin",
+        "stderr_sha256": "7b8e143bc7160f78079309c67337898851a6c398a1824e9fba9ba6d021fd49e7",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_02_phase5_consumer_rebuild_proof_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 15,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_evidence_admission_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_03_phase5_evidence_admission_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 34,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 34
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_03_phase5_evidence_admission_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_evidence_admission_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_evidence_admission_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 134,
+        "stderr_evidence_file": "phase5_03_phase5_evidence_admission_test.stderr.bin",
+        "stderr_sha256": "dc43484902191d3014a9461c57e4a32c3bdd4cbf138042b1df05330777f48903",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_03_phase5_evidence_admission_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 34,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_evidence_validity_state_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_04_phase5_evidence_validity_state_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 27,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 27
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_04_phase5_evidence_validity_state_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_evidence_validity_state_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_evidence_validity_state_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 126,
+        "stderr_evidence_file": "phase5_04_phase5_evidence_validity_state_test.stderr.bin",
+        "stderr_sha256": "aa9dd78d92e14002f754fc96dbcb6205d1b53ce50a819e16969defb646e02367",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_04_phase5_evidence_validity_state_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 27,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_g005_production_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_05_phase5_g005_production_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 4,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 4
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_05_phase5_g005_production_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_g005_production_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_g005_production_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 102,
+        "stderr_evidence_file": "phase5_05_phase5_g005_production_test.stderr.bin",
+        "stderr_sha256": "a1521643663ad2d4116e8c0e12ba7dceef7664a548bce9971e973c30164f8fe7",
+        "stdout_bytes": 154,
+        "stdout_evidence_file": "phase5_05_phase5_g005_production_test.stdout.bin",
+        "stdout_sha256": "36ca0f53da1c36983c18a95da7fe03e76f75fdd28dce6eae0ed01e5e881addba",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 4,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_landing_fault_snapshot_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_06_phase5_landing_fault_snapshot_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 16,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 16
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_06_phase5_landing_fault_snapshot_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_landing_fault_snapshot_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_landing_fault_snapshot_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 115,
+        "stderr_evidence_file": "phase5_06_phase5_landing_fault_snapshot_test.stderr.bin",
+        "stderr_sha256": "2f2bf6e3479b29f24b49618b75f6660a17741a7334be09e6e14aab316679a3eb",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_06_phase5_landing_fault_snapshot_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 16,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_landing_full_chain_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_07_phase5_landing_full_chain_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 27,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 27
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_07_phase5_landing_full_chain_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_landing_full_chain_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_landing_full_chain_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 128,
+        "stderr_evidence_file": "phase5_07_phase5_landing_full_chain_test.stderr.bin",
+        "stderr_sha256": "ef946e5fe383f6b454ccae78a9b75b55978792187e1b5b62b7a08ba20d532324",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_07_phase5_landing_full_chain_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 27,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_landing_geometry_native_conformance_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_08_phase5_landing_geometry_native_conformance_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 20,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 20
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_08_phase5_landing_geometry_native_conformance_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_landing_geometry_native_conformance_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_landing_geometry_native_conformance_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 119,
+        "stderr_evidence_file": "phase5_08_phase5_landing_geometry_native_conformance_test.stderr.bin",
+        "stderr_sha256": "336842abf8c4b29d09fbd5f311755b99bf206811896625d186cac5f3e7f9916a",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_08_phase5_landing_geometry_native_conformance_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 20,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_landing_geometry_snapshot_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_09_phase5_landing_geometry_snapshot_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 12,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 12
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_09_phase5_landing_geometry_snapshot_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_landing_geometry_snapshot_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_landing_geometry_snapshot_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 111,
+        "stderr_evidence_file": "phase5_09_phase5_landing_geometry_snapshot_test.stderr.bin",
+        "stderr_sha256": "5917196f74d6bdf6ca2d4b79b8374e80a9948ddf7c6c984a3465ade754500c85",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_09_phase5_landing_geometry_snapshot_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 12,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_mission_overlay_snapshot_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_10_phase5_mission_overlay_snapshot_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 10,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 10
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_10_phase5_mission_overlay_snapshot_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_mission_overlay_snapshot_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_mission_overlay_snapshot_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 109,
+        "stderr_evidence_file": "phase5_10_phase5_mission_overlay_snapshot_test.stderr.bin",
+        "stderr_sha256": "b98e0f57f77131a0da848e104973e14f5fb17b328ab28f5da69f572ee36b49c2",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_10_phase5_mission_overlay_snapshot_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 10,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_navigator_landing_binding_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_11_phase5_navigator_landing_binding_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 57,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 57
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_11_phase5_navigator_landing_binding_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_navigator_landing_binding_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_navigator_landing_binding_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 157,
+        "stderr_evidence_file": "phase5_11_phase5_navigator_landing_binding_test.stderr.bin",
+        "stderr_sha256": "aa8a36353f4689b3a2d617118238254872b116da301399fc0d9a8c06e7249b42",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_11_phase5_navigator_landing_binding_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 57,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_neutral_reset_composition_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_12_phase5_neutral_reset_composition_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 20,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 20
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_12_phase5_neutral_reset_composition_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_neutral_reset_composition_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_neutral_reset_composition_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 119,
+        "stderr_evidence_file": "phase5_12_phase5_neutral_reset_composition_test.stderr.bin",
+        "stderr_sha256": "2cdff169c8c7a459593ceb3d2a707cfcc6acb7bd79da75fd1837085b83b9bb84",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_12_phase5_neutral_reset_composition_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 20,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_operator_reconstruction_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_13_phase5_operator_reconstruction_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 35,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 35
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_13_phase5_operator_reconstruction_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_operator_reconstruction_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_operator_reconstruction_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 134,
+        "stderr_evidence_file": "phase5_13_phase5_operator_reconstruction_test.stderr.bin",
+        "stderr_sha256": "7e3733d9b6268996f403a5ab2eff12e3d9762227fb8dd36d22b4bda0e9523895",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_13_phase5_operator_reconstruction_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 35,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_operator_status_stream_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_14_phase5_operator_status_stream_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 19,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 19
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_14_phase5_operator_status_stream_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_operator_status_stream_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_operator_status_stream_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 118,
+        "stderr_evidence_file": "phase5_14_phase5_operator_status_stream_test.stderr.bin",
+        "stderr_sha256": "a77f3820843dc27715cf5582005eb789c468602298315a927a0f2fd11b8689ce",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_14_phase5_operator_status_stream_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 19,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_phase3_differential_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_15_phase5_phase3_differential_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 35,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 35
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_15_phase5_phase3_differential_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_phase3_differential_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_phase3_differential_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 135,
+        "stderr_evidence_file": "phase5_15_phase5_phase3_differential_test.stderr.bin",
+        "stderr_sha256": "9a77257e244d4ed4ea70eefdb16cbb70f8e4c297e91cc1f8da73e2c76f349a10",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_15_phase5_phase3_differential_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 35,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_release_ordering_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_16_phase5_release_ordering_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 4,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 4
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_16_phase5_release_ordering_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_release_ordering_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_release_ordering_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 102,
+        "stderr_evidence_file": "phase5_16_phase5_release_ordering_test.stderr.bin",
+        "stderr_sha256": "c0ea80f1f4549f7e88c1a88c8810ea6a1952d5c7a0ebd6736fc7397a1d24a9ef",
+        "stdout_bytes": 167,
+        "stdout_evidence_file": "phase5_16_phase5_release_ordering_test.stdout.bin",
+        "stdout_sha256": "b2ba20154dbb548c4931855c8149ece3caa9e2ecde9d4577b7e742bca422c61e",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 4,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_reserved_vision_production_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_17_phase5_reserved_vision_production_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 24,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 24
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_17_phase5_reserved_vision_production_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_reserved_vision_production_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_reserved_vision_production_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 123,
+        "stderr_evidence_file": "phase5_17_phase5_reserved_vision_production_test.stderr.bin",
+        "stderr_sha256": "bb8ce764ba7d599aee506c4b5a313b02633b5b0d0068d36194982a76f52e6a1b",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_17_phase5_reserved_vision_production_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 24,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_rollout_snapshot_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_18_phase5_rollout_snapshot_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 19,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 19
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_18_phase5_rollout_snapshot_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_rollout_snapshot_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_rollout_snapshot_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 118,
+        "stderr_evidence_file": "phase5_18_phase5_rollout_snapshot_test.stderr.bin",
+        "stderr_sha256": "0b9b56da0c72c854d3ccf168228d38f657445415c3bca7f48ef4fdc52aa29f0e",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_18_phase5_rollout_snapshot_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 19,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "PX4-Autopilot/test/phase5_session_record_snapshot_test.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_19_phase5_session_record_snapshot_test.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 16,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 16
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_19_phase5_session_record_snapshot_test",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test",
+          "path": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/test/phase5_session_record_snapshot_test.py",
+          "relpath": "PX4-Autopilot/test/phase5_session_record_snapshot_test.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 115,
+        "stderr_evidence_file": "phase5_19_phase5_session_record_snapshot_test.stderr.bin",
+        "stderr_sha256": "7bc15b60b6ee2db3cde016c097f830cd215b9eadc4628f36963a20627fc3a5cf",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_19_phase5_session_record_snapshot_test.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 16,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "ros_ws/src/phase5_landing_heading/tests/test_phase5_bridge_adapter_contract.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_20_test_phase5_bridge_adapter_contract.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 10,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 10
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_20_test_phase5_bridge_adapter_contract",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_bridge_adapter_contract.py",
+          "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_bridge_adapter_contract.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 109,
+        "stderr_evidence_file": "phase5_20_test_phase5_bridge_adapter_contract.stderr.bin",
+        "stderr_sha256": "b16c2d37f8720077a281358023a1ae49c385415ecb8a4149a4a55f0a91241625",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_20_test_phase5_bridge_adapter_contract.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 10,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "ros_ws/src/phase5_landing_heading/tests/test_phase5_heading_gate.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_21_test_phase5_heading_gate.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 52,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 52
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_21_test_phase5_heading_gate",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_heading_gate.py",
+          "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_heading_gate.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 151,
+        "stderr_evidence_file": "phase5_21_test_phase5_heading_gate.stderr.bin",
+        "stderr_sha256": "f3f37cd64226d83aed290b906f49c750593186e9da1c51ffaf341b67385c0c5c",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_21_test_phase5_heading_gate.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 52,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_lifecycle.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_22_test_phase5_landing_heading_lifecycle.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 15,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 15
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_22_test_phase5_landing_heading_lifecycle",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_lifecycle.py",
+          "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_lifecycle.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 114,
+        "stderr_evidence_file": "phase5_22_test_phase5_landing_heading_lifecycle.stderr.bin",
+        "stderr_sha256": "afae4b31062ee74e07f3c0b1281ae5546eec16e0ba38cbbda9b5433ba14598aa",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_22_test_phase5_landing_heading_lifecycle.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 15,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_wiring.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_23_test_phase5_landing_heading_wiring.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 40,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 40
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_23_test_phase5_landing_heading_wiring",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_wiring.py",
+          "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_wiring.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 139,
+        "stderr_evidence_file": "phase5_23_test_phase5_landing_heading_wiring.stderr.bin",
+        "stderr_sha256": "f8578a8173a6d1f138c937224704803f70b51f69fa482f6f913b03317458bd0c",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_23_test_phase5_landing_heading_wiring.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 40,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "ros_ws/src/phase5_landing_heading/tests/test_phase5_operator_status_transport.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_24_test_phase5_operator_status_transport.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 29,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 29
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_24_test_phase5_operator_status_transport",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_operator_status_transport.py",
+          "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_operator_status_transport.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 128,
+        "stderr_evidence_file": "phase5_24_test_phase5_operator_status_transport.stderr.bin",
+        "stderr_sha256": "d163c7d644c1de93162fd519f40f15a075201f6d486d63cee98c4e05fa758ec9",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_24_test_phase5_operator_status_transport.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 29,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "ros_ws/src/phase5_landing_heading/tests/test_phase5_phase3_isolation.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_25_test_phase5_phase3_isolation.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 16,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 16
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_25_test_phase5_phase3_isolation",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_phase3_isolation.py",
+          "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_phase3_isolation.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 115,
+        "stderr_evidence_file": "phase5_25_test_phase5_phase3_isolation.stderr.bin",
+        "stderr_sha256": "3731e2da957034773e501d26b7ef0f3f837bb55db7993364dc148776e8a910d8",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_25_test_phase5_phase3_isolation.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 16,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "ros_ws/src/phase5_landing_heading/tests/test_phase5_quality_edge_transport_matrix.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_26_test_phase5_quality_edge_transport_matrix.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 21,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 21
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_26_test_phase5_quality_edge_transport_matrix",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_quality_edge_transport_matrix.py",
+          "relpath": "ros_ws/src/phase5_landing_heading/tests/test_phase5_quality_edge_transport_matrix.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 120,
+        "stderr_evidence_file": "phase5_26_test_phase5_quality_edge_transport_matrix.stderr.bin",
+        "stderr_sha256": "3cab2fcf2d072652f17982a5774f74101ad4afcfb27baeea68d5a9c9d3fdf57b",
+        "stdout_bytes": 1622,
+        "stdout_evidence_file": "phase5_26_test_phase5_quality_edge_transport_matrix.stdout.bin",
+        "stdout_sha256": "ab15d1851a97ce4f87a1930cade970941b6f46134c4fd4cf74390400fa609efd",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 21,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "tests/test_phase5_protection_boundaries.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_27_test_phase5_protection_boundaries.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 18,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 18
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_27_test_phase5_protection_boundaries",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_protection_boundaries.py",
+          "relpath": "tests/test_phase5_protection_boundaries.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 117,
+        "stderr_evidence_file": "phase5_27_test_phase5_protection_boundaries.stderr.bin",
+        "stderr_sha256": "be6e3cda00ddfc2aa884f93a157fbc9abb314413ece0acbd8be324824506a4a8",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_27_test_phase5_protection_boundaries.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 18,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "\nimport importlib.util, json, os, sys, unittest\n\ntarget, result_path = sys.argv[1], sys.argv[2]\npayload = {\"loaded\": 0, \"tests_run\": 0, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"success\": False}\n\n# Loaded by file path rather than by dotted name: discovery returns paths, and a test root such\n# as `PX4-Autopilot/test` is not a valid dotted module path at all. Loading by path also mirrors\n# what `python -m unittest <path>` does, so import-time code still runs exactly as it would.\ntarget = os.path.abspath(target)\nfor entry in (os.getcwd(), os.path.dirname(target)):\n    if entry not in sys.path:\n        sys.path.insert(0, entry)\n\ntry:\n    spec = importlib.util.spec_from_file_location(\"_phase5_target_under_test\", target)\n    module = importlib.util.module_from_spec(spec)\n    sys.modules[\"_phase5_target_under_test\"] = module\n    spec.loader.exec_module(module)\n    suite = unittest.TestLoader().loadTestsFromModule(module)\n    payload[\"loaded\"] = suite.countTestCases()\nexcept BaseException as error:\n    # Includes SystemExit: a module that bails out during import must not look like a pass.\n    payload[\"load_error\"] = \"%s: %s\" % (type(error).__name__, error)\nelse:\n    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)\n    payload[\"tests_run\"] = result.testsRun\n    payload[\"failures\"] = len(result.failures)\n    payload[\"errors\"] = len(result.errors)\n    payload[\"skipped\"] = len(result.skipped)\n    payload[\"success\"] = result.wasSuccessful()\n\nwith open(result_path, \"w\", encoding=\"utf-8\") as handle:\n    json.dump(payload, handle, sort_keys=True)\nsys.exit(0 if payload.get(\"success\") else 1)\n",
+          "tests/test_phase5_reconstruct_contracts.py",
+          "/home/raychill/FixedWing_Vision_Landing/outputs/verify_phase5_run_20261011_phase3_guard_rework/phase5_28_test_phase5_reconstruct_contracts.driver.json"
+        ],
+        "baseline_waiver_eligible": false,
+        "covers": "Phase 5-specific landing/rollout heading automated tests.",
+        "cwd": "/home/raychill/FixedWing_Vision_Landing",
+        "driver_result": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 19,
+          "skipped": 0,
+          "success": true,
+          "tests_run": 19
+        },
+        "execution_error": null,
+        "exit_code": 0,
+        "name": "phase5_28_test_phase5_reconstruct_contracts",
+        "phase5_module": {
+          "directory": "/home/raychill/FixedWing_Vision_Landing/tests",
+          "path": "/home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py",
+          "relpath": "tests/test_phase5_reconstruct_contracts.py",
+          "rule": "phase5_named_test_module"
+        },
+        "stderr_bytes": 118,
+        "stderr_evidence_file": "phase5_28_test_phase5_reconstruct_contracts.stderr.bin",
+        "stderr_sha256": "14128088d86a0ff01620be43c97251b9feff60200b1d14fe6ed3f7db9124282f",
+        "stdout_bytes": 0,
+        "stdout_evidence_file": "phase5_28_test_phase5_reconstruct_contracts.stdout.bin",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams_complete": true,
+        "timed_out": false,
+        "verdict": {
+          "acceptable": true,
+          "classification": "passed",
+          "parsed": {
+            "error_ids": [],
+            "errors": 0,
+            "failing_ids": [],
+            "failures": 0,
+            "outcome": "OK",
+            "ran": 19,
+            "skips": 0,
+            "unexpected_summary_keys": []
+          },
+          "reasons": []
+        }
+      }
+    ]
+  },
+  "revisions": {
+    "kickoff": {
+      "gazebo_submodule_revision": "8b972f4360f4db8327932ee134383baa6b15dd2c",
+      "project_head": "3fa2d9e82100cd49e5d5db4fdf486d654f532761",
+      "px4_head": "d2da5c6aff70c98deca17329032f42747dd1a791"
+    },
+    "note": "kickoff provenance only; HEAD and dirty state are not freeze points",
+    "observed": {
+      "dirty_state": {
+        "available": true,
+        "entries": [
+          "D .omx/ultragoal/brief.md",
+          " D .omx/ultragoal/goals.json",
+          " M CLAUDE.md",
+          " M PX4-Autopilot",
+          " M ros_ws/src/bringup/launch/phase3_ground_alignment_sitl.launch",
+          " M ros_ws/src/fixedwing_sim/worlds/grass_runway_3m.world",
+          " M ros_ws/src/fixedwing_sim/worlds/phase3_grass_runway_3m.world",
+          " M ros_ws/src/px4_interface/README.md",
+          " M ros_ws/src/px4_interface/launch/phase3_ground_alignment_bridge.launch",
+          " M ros_ws/src/px4_interface/scripts/ground_alignment_bridge.py",
+          " M ros_ws/src/px4_interface/scripts/ground_alignment_mavlink.py",
+          " M ros_ws/src/px4_interface/tests/test_ground_alignment_bridge.py",
+          " M ros_ws/src/px4_interface/tests/test_ground_alignment_mavlink.py",
+          " M ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/control_interface.py",
+          " M ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/utils.py",
+          " M ros_ws/src/runway_vision/scripts/runway_inference.py",
+          " M ros_ws/src/runway_vision/scripts/runway_vision_node.py",
+          " M run.sh",
+          " M tests/test_phase2_contract_and_separation.py",
+          " M tests/test_phase3_sitl_wiring.py",
+          "?? .omx-state-locks.identity.json",
+          "?? .omx-state-locks/",
+          "?? PX4-Autopilot-hw-phase34/",
+          "?? bridge-snapshot-assignment-review-20261002.json",
+          "?? bridge-snapshot-assignment-review-G005-20261010-v4.json",
+          "?? bridge-snapshot-assignment-review-G005-20261010-v5.json",
+          "?? bridge-snapshot-assignment-review-G005-20261010.json",
+          "?? bridge-snapshot-baseline-staging-20261002.json",
+          "?? docs/phase3_hardware_migration.md",
+          "?? docs/phase5_g001_verification_gate.md",
+          "?? docs/phase5_g002_session_record.md",
+          "?? docs/phase5_g003_landing_geometry.md",
+          "?? docs/phase5_g004_landing_faults.md",
+          "?? docs/phase5_g005_corrected_execution_record.md",
+          "?? docs/phase5_g005_implementation_delivery.md",
+          "?? docs/phase5_g005_review_addendum.md",
+          "?? docs/phase5_g005_rollout_arbitration.md",
+          "?? docs/phase5_g005_ros_handoff_freshness_rework.md",
+          "?? docs/phase5_g006_stop_evidence_alarm.md",
+          "?? docs/phase5_g007_post_land_rollout_publisher.md",
+          "?? docs/phase5_g008_evidence_validity_state.md",
+          "?? docs/phase5_reconstructability_delivery_20261011.md",
+          "?? g005-prestop-audit-20261001.json",
+          "?? out.json",
+          "?? outputs/",
+          "?? ros_ws/src/bringup/launch/phase3_ground_alignment_real.launch",
+          "?? ros_ws/src/phase5_landing_heading/",
+          "?? ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/models/phase3_4x3_candidate.pt",
+          "?? ros_ws/src/runway_vision/tests/",
+          "?? scripts/build_phase3_annotation_dataset.py",
+          "?? scripts/build_phase3_annotation_dataset_20260911.py",
+          "?? scripts/compare_phase3_far_field_recall.py",
+          "?? scripts/evaluate_phase3_4x3_candidate.py",
+          "?? scripts/extract_preview_frame.py",
+          "?? scripts/native_sdf_recovery/runtime_evidence.py.bak",
+          "?? scripts/native_sdf_recovery/runtime_observer.py.bak",
+          "?? scripts/package_phase3_checkpoint.py",
+          "?? scripts/phase5_reconstruct.py",
+          "?? scripts/prepare_phase3_4x3_dataset.py",
+          "?? scripts/prepare_phase3_4x3_dataset_20260911.py",
+          "?? scripts/render_phase3_candidate_videos.py",
+          "?? scripts/run_video_centerline.py",
+          "?? scripts/train_phase3_4x3.py",
+          "?? scripts/train_phase3_4x3_20260911.py",
+          "?? scripts/verify_phase3_dataset_artifact.py",
+          "?? scripts/verify_phase5.py",
+          "?? tests/test_g001_phase5_verifier_gate.py",
+          "?? tests/test_phase3_real_wiring.py",
+          "?? tests/test_phase3_temporal_split.py",
+          "?? tests/test_phase5_protection_boundaries.py",
+          "?? tests/test_phase5_reconstruct_contracts.py"
+        ],
+        "entry_count": 71,
+        "sha256": "157c2f4f5d3b119a5a8de81cc2b1ec854c35cc71c35d5503ac13813ae321b069"
+      },
+      "dirty_state_by_worktree": {
+        "gazebo": {
+          "available": true,
+          "entries": [
+            "?? .omx/"
+          ],
+          "entry_count": 1,
+          "sha256": "cc3a4395c0f559db225c27cb88b86560abca651aac4808da6a8fdbbec13de237"
+        },
+        "project": {
+          "available": true,
+          "entries": [
+            "D .omx/ultragoal/brief.md",
+            " D .omx/ultragoal/goals.json",
+            " M CLAUDE.md",
+            " M PX4-Autopilot",
+            " M ros_ws/src/bringup/launch/phase3_ground_alignment_sitl.launch",
+            " M ros_ws/src/fixedwing_sim/worlds/grass_runway_3m.world",
+            " M ros_ws/src/fixedwing_sim/worlds/phase3_grass_runway_3m.world",
+            " M ros_ws/src/px4_interface/README.md",
+            " M ros_ws/src/px4_interface/launch/phase3_ground_alignment_bridge.launch",
+            " M ros_ws/src/px4_interface/scripts/ground_alignment_bridge.py",
+            " M ros_ws/src/px4_interface/scripts/ground_alignment_mavlink.py",
+            " M ros_ws/src/px4_interface/tests/test_ground_alignment_bridge.py",
+            " M ros_ws/src/px4_interface/tests/test_ground_alignment_mavlink.py",
+            " M ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/control_interface.py",
+            " M ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/utils.py",
+            " M ros_ws/src/runway_vision/scripts/runway_inference.py",
+            " M ros_ws/src/runway_vision/scripts/runway_vision_node.py",
+            " M run.sh",
+            " M tests/test_phase2_contract_and_separation.py",
+            " M tests/test_phase3_sitl_wiring.py",
+            "?? .omx-state-locks.identity.json",
+            "?? .omx-state-locks/",
+            "?? PX4-Autopilot-hw-phase34/",
+            "?? bridge-snapshot-assignment-review-20261002.json",
+            "?? bridge-snapshot-assignment-review-G005-20261010-v4.json",
+            "?? bridge-snapshot-assignment-review-G005-20261010-v5.json",
+            "?? bridge-snapshot-assignment-review-G005-20261010.json",
+            "?? bridge-snapshot-baseline-staging-20261002.json",
+            "?? docs/phase3_hardware_migration.md",
+            "?? docs/phase5_g001_verification_gate.md",
+            "?? docs/phase5_g002_session_record.md",
+            "?? docs/phase5_g003_landing_geometry.md",
+            "?? docs/phase5_g004_landing_faults.md",
+            "?? docs/phase5_g005_corrected_execution_record.md",
+            "?? docs/phase5_g005_implementation_delivery.md",
+            "?? docs/phase5_g005_review_addendum.md",
+            "?? docs/phase5_g005_rollout_arbitration.md",
+            "?? docs/phase5_g005_ros_handoff_freshness_rework.md",
+            "?? docs/phase5_g006_stop_evidence_alarm.md",
+            "?? docs/phase5_g007_post_land_rollout_publisher.md",
+            "?? docs/phase5_g008_evidence_validity_state.md",
+            "?? docs/phase5_reconstructability_delivery_20261011.md",
+            "?? g005-prestop-audit-20261001.json",
+            "?? out.json",
+            "?? outputs/",
+            "?? ros_ws/src/bringup/launch/phase3_ground_alignment_real.launch",
+            "?? ros_ws/src/phase5_landing_heading/",
+            "?? ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/models/phase3_4x3_candidate.pt",
+            "?? ros_ws/src/runway_vision/tests/",
+            "?? scripts/build_phase3_annotation_dataset.py",
+            "?? scripts/build_phase3_annotation_dataset_20260911.py",
+            "?? scripts/compare_phase3_far_field_recall.py",
+            "?? scripts/evaluate_phase3_4x3_candidate.py",
+            "?? scripts/extract_preview_frame.py",
+            "?? scripts/native_sdf_recovery/runtime_evidence.py.bak",
+            "?? scripts/native_sdf_recovery/runtime_observer.py.bak",
+            "?? scripts/package_phase3_checkpoint.py",
+            "?? scripts/phase5_reconstruct.py",
+            "?? scripts/prepare_phase3_4x3_dataset.py",
+            "?? scripts/prepare_phase3_4x3_dataset_20260911.py",
+            "?? scripts/render_phase3_candidate_videos.py",
+            "?? scripts/run_video_centerline.py",
+            "?? scripts/train_phase3_4x3.py",
+            "?? scripts/train_phase3_4x3_20260911.py",
+            "?? scripts/verify_phase3_dataset_artifact.py",
+            "?? scripts/verify_phase5.py",
+            "?? tests/test_g001_phase5_verifier_gate.py",
+            "?? tests/test_phase3_real_wiring.py",
+            "?? tests/test_phase3_temporal_split.py",
+            "?? tests/test_phase5_protection_boundaries.py",
+            "?? tests/test_phase5_reconstruct_contracts.py"
+          ],
+          "entry_count": 71,
+          "sha256": "157c2f4f5d3b119a5a8de81cc2b1ec854c35cc71c35d5503ac13813ae321b069"
+        },
+        "px4": {
+          "available": true,
+          "entries": [
+            "M ROMFS/px4fmu_common/init.d-posix/airframes/22000_gazebo-classic_phase3_steerable_plane",
+            " M Tools/simulation/gazebo-classic/sitl_gazebo-classic",
+            " M msg/CMakeLists.txt",
+            " M msg/GroundAlignmentRequest.msg",
+            " M msg/GroundAlignmentStatus.msg",
+            " M msg/LandingGearWheel.msg",
+            " M src/modules/commander/CMakeLists.txt",
+            " M src/modules/commander/Commander.cpp",
+            " M src/modules/commander/Commander.hpp",
+            " M src/modules/fw_att_control/CMakeLists.txt",
+            " M src/modules/fw_att_control/FixedwingAttitudeControl.cpp",
+            " M src/modules/fw_att_control/FixedwingAttitudeControl.hpp",
+            " M src/modules/fw_att_control/fw_wheel_controller.h",
+            " M src/modules/fw_mode_manager/CMakeLists.txt",
+            " M src/modules/fw_mode_manager/FixedWingModeManager.cpp",
+            " M src/modules/fw_mode_manager/FixedWingModeManager.hpp",
+            " M src/modules/fw_mode_manager/fw_mode_manager_params.c",
+            " M src/modules/fw_mode_manager/runway_takeoff/CMakeLists.txt",
+            " M src/modules/logger/logged_topics.cpp",
+            " M src/modules/mavlink/mavlink",
+            " M src/modules/mavlink/mavlink_main.cpp",
+            " M src/modules/mavlink/mavlink_messages.cpp",
+            " M src/modules/mavlink/mavlink_receiver.cpp",
+            " M src/modules/mavlink/mavlink_receiver.h",
+            " M src/modules/navigator/CMakeLists.txt",
+            " M src/modules/navigator/mission.cpp",
+            " M src/modules/navigator/mission.h",
+            " M test/phase3_ground_alignment_protocol_test.py",
+            " M test/phase3_ground_alignment_state_test.py",
+            "?? docs/phase5_g005_implementation_delivery.md",
+            "?? msg/Phase5DisarmDecision.msg",
+            "?? msg/Phase5DisarmHandshakeAck.msg",
+            "?? msg/Phase5DisarmHandshakeRequest.msg",
+            "?? msg/Phase5LandingEvidence.msg",
+            "?? msg/Phase5LandingEvidenceStatus.msg",
+            "?? msg/Phase5LandingFault.msg",
+            "?? msg/Phase5LandingTarget.msg",
+            "?? msg/Phase5RolloutStatus.msg",
+            "?? msg/Phase5SessionRecord.msg",
+            "?? src/modules/commander/Phase5CommanderDisarmTest.cpp",
+            "?? src/modules/commander/Phase5DisarmAcceptance.h",
+            "?? src/modules/fw_att_control/Phase5G005LifecycleTest.cpp",
+            "?? src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/LandingAbort.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/LandingAbort.h",
+            "?? src/modules/fw_mode_manager/runway_takeoff/LandingGeometry.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/LandingGeometry.h",
+            "?? src/modules/fw_mode_manager/runway_takeoff/LandingSession.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/LandingSession.h",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5DisarmHandshake.h",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5Evidence.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5Evidence.h",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingFault.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingFault.h",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingPlan.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingPlan.h",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5MissionOverlay.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5MissionOverlay.h",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp",
+            "?? src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h",
+            "?? src/modules/mavlink/streams/PHASE5_LANDING_STATUS.hpp",
+            "?? src/modules/mavlink/streams/PHASE5_OPERATOR_DISARM.hpp",
+            "?? src/modules/mavlink/streams/PHASE5_OPERATOR_GEOMETRY.hpp",
+            "?? src/modules/mavlink/streams/PHASE5_OPERATOR_ROLLOUT.hpp",
+            "?? test/phase5_commander_disarm_harness.cpp",
+            "?? test/phase5_commander_disarm_integration_test.py",
+            "?? test/phase5_commander_disarm_test.py",
+            "?? test/phase5_consumer_rebuild_proof_harness.cpp",
+            "?? test/phase5_consumer_rebuild_proof_test.py",
+            "?? test/phase5_evidence_admission_harness.cpp",
+            "?? test/phase5_evidence_admission_test.py",
+            "?? test/phase5_evidence_validity_state_test.py",
+            "?? test/phase5_g005_consumer_boundary_driver.cpp",
+            "?? test/phase5_g005_phase3_legacy_status_probe.cpp",
+            "?? test/phase5_g005_production_driver.cpp",
+            "?? test/phase5_g005_production_test.py",
+            "?? test/phase5_landing_fault_snapshot_harness.cpp",
+            "?? test/phase5_landing_fault_snapshot_test.py",
+            "?? test/phase5_landing_full_chain_test.py",
+            "?? test/phase5_landing_geometry_native_conformance_harness.cpp",
+            "?? test/phase5_landing_geometry_native_conformance_test.py",
+            "?? test/phase5_landing_geometry_snapshot_harness.cpp",
+            "?? test/phase5_landing_geometry_snapshot_test.py",
+            "?? test/phase5_mission_overlay_snapshot_harness.cpp",
+            "?? test/phase5_mission_overlay_snapshot_test.py",
+            "?? test/phase5_navigator_landing_binding_harness.cpp",
+            "?? test/phase5_navigator_landing_binding_test.py",
+            "?? test/phase5_neutral_reset_composition_harness.cpp",
+            "?? test/phase5_neutral_reset_composition_test.py",
+            "?? test/phase5_operator_reconstruction_driver.cpp",
+            "?? test/phase5_operator_reconstruction_test.py",
+            "?? test/phase5_operator_status_stream_test.py",
+            "?? test/phase5_phase3_differential_harness.cpp",
+            "?? test/phase5_phase3_differential_test.py",
+            "?? test/phase5_phase3_wheel_differential_harness.cpp",
+            "?? test/phase5_registry_harness.cpp",
+            "?? test/phase5_release_ordering_test.py",
+            "?? test/phase5_reserved_vision_harness.cpp",
+            "?? test/phase5_reserved_vision_production_test.py",
+            "?? test/phase5_rollout_snapshot_harness.cpp",
+            "?? test/phase5_rollout_snapshot_test.py",
+            "?? test/phase5_session_record_mutation_probe.py",
+            "?? test/phase5_session_record_snapshot_harness.cpp",
+            "?? test/phase5_session_record_snapshot_test.py"
+          ],
+          "entry_count": 104,
+          "sha256": "af4537190b46da4c931984a31ad4e3a5405e0c01ed763588c578f7d537cc19cf"
+        }
+      },
+      "gazebo_submodule_revision": "8b972f4360f4db8327932ee134383baa6b15dd2c",
+      "project_head": "3fa2d9e82100cd49e5d5db4fdf486d654f532761",
+      "px4_head": "d2da5c6aff70c98deca17329032f42747dd1a791"
+    }
+  },
+  "schema": "phase5_verification_report/v1",
+  "sources": {
+    "operator_addendum": ".omx/plans/phase5-g001-baseline-waiver-20260929.md",
+    "plan": ".omx/plans/ralplan-handoff-phase5-landing-heading-v3.json",
+    "test_spec": ".omx/plans/test-spec-phase5-landing-heading.md"
+  },
+  "underlying_suite_status": {
+    "entrypoint_exit_codes": {
+      "px4_phase3_ground_alignment_protocol": 0,
+      "px4_phase3_ground_alignment_state": 1,
+      "repo_scripts_tests": 0,
+      "repo_tests": 0,
+      "ros_bringup": 0,
+      "ros_fixedwing_visual_guidance": 0,
+      "ros_px4_interface": 0,
+      "ros_runway_state_estimator": 0,
+      "ros_runway_vision": 0
+    },
+    "px3_state_raw_exit_code_nonzero": true,
+    "waived_failures_still_visible": [
+      {
+        "classification_reasons": [
+          "front_collision carries <max_contacts>1</max_contacts> and <min_depth>0.005</min_depth>, so the reviewed assertion for <max_contacts>8</max_contacts> at line 120 fails (operator_addendum item 1).",
+          "the front_steer channel's actual <input_scaling> is -0.75, so the reviewed assertion for <input_scaling>0.60</input_scaling> at line 115 fails (operator_addendum item 2).",
+          "the reviewed self.assertIn(token, sdf) iteration fails for the exact token 'frontWheelLink' at line 109; this is not a general waiver for other missing SDF symbols or different assertions (operator_addendum item 3)."
+        ],
+        "entrypoint": "px4_phase3_ground_alignment_state",
+        "raw_exit_code": 1,
+        "waived_failure_ids": [
+          "test_front_contact_plane_matches_the_measured_rear_contact_depth",
+          "test_front_steer_mapping_preserves_the_verified_phase3_sign",
+          "test_phase4_passive_trace_is_built_and_sdf_is_synchronized"
+        ]
+      }
+    ]
+  }
+}

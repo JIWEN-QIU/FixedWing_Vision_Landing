@@ -1,0 +1,645 @@
+{
+  "at": "2026-10-12T07:24:59.966Z",
+  "source": "read-only Bridge ledger; historical evidence only, no new approval",
+  "decisions": [
+    {
+      "request_id": "3ba76e33-f545-46b4-b963-d2624a9353fd",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "status": "decided",
+      "request_digest": "7295ab5a3fa48d9a99cd9ca0636f6ab77cf9d5ce324238b9062827c32a41abf5",
+      "decision_digest": "f9fd774439af75a59ff8cceee8935f5f743d00c28382af621806b5f464808dba",
+      "decided_at": "2026-10-03T05:54:37.256Z",
+      "request": {
+        "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+        "question": "Envelope plan_ref plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-8262da25 arrived with intent Execute the approved plan and provenance.authority=true, but it carries no render_hash field, its own constraint text states that the input provided no render_hash and that the result is only a plan candidate (do not dispatch Claude implementation), its plan_ref and correlation_id resolve to no artifact or approval record on disk, and the embedded audit concludes attribution_uncertain. The Bridge guard fails closed on a missing render_hash, and my role treats an envelope as authority only when it validates against the active prompt version. The plan is also a large expansion: a new PHASE5_HEADING_EVIDENCE MAVLink message plus uORB topic, a new PX4 receiver branch, replacing the Phase-5 evidence subscription in FixedWingModeManager, replacing the ROS transport, and replacing existing test assertions. I have edited no file this turn. Is this envelope an authorized execution handoff, or a plan candidate only?",
+        "options": [
+          {
+            "id": "not_authorized_plan_candidate",
+            "label": "Treat as plan candidate only (the envelope's own wording) and stop",
+            "description": "Matches the envelope's own constraint text and the Bridge fail-closed guard. No file is edited. The G005 replan stays a proposal until a render_hash-validated handoff and an approval record exist. This is the default I have applied."
+          },
+          {
+            "id": "authorized_execute_full",
+            "label": "Authorize: execute all 12 steps of the replan as written",
+            "description": "Overrides the missing render_hash. I would add the PHASE5_HEADING_EVIDENCE MAVLink message and uORB topic, add the PX4 receiver branch, replace the Phase-5 evidence subscription and the kPhase5EvidenceValidityPredicateAvailable placeholder, replace the Phase-5 ROS transport, and replace the superseded assertions, then run verify_phase5.py into outputs/phase5_g005_replan_acceptance. Large multi-package change; SITL stays out of scope."
+          },
+          {
+            "id": "supply_render_hash",
+            "label": "Supply the render_hash and approval record so the envelope validates",
+            "description": "Paste the current render_hash for this task_id and prompt_version plus the matching approval; I will re-validate the envelope against the active prompt version and proceed if it validates. Provide the value as free text.",
+            "input_required": true
+          },
+          {
+            "id": "snapshot_only",
+            "label": "Authorize step 2 only: read-only pre-execution snapshot, no code changes",
+            "description": "Record project/PX4/MAVLink/Gazebo revisions, dirty diffs, relevant file hashes and the G001 continuing-waiver fingerprint into a fresh evidence directory, and mark prior-snapshot-less changes attribution_uncertain as the audit requires. Writes no source file."
+          },
+          {
+            "id": "keep_g007_scope",
+            "label": "Keep the previously authorized scope: G007 stands, replan stays escalated",
+            "description": "G007 post-LAND publisher is complete and gate-accepted. The remaining blockers (evidence-validity predicate, dead Phase-5 ROS transport, stale-true px4_handoff_eligible) stay open as the escalated scope decision rather than being expanded into this replan."
+          }
+        ],
+        "evidence_refs": [
+          "Handoff envelope key set as received: acceptance_criteria, constraints, correlation_id, evidence_refs, from_role, intent, plan_ref, prompt_version, provenance, requirements, signature_hash, task_id, to_role. No render_hash key is present.",
+          "Envelope constraint, verbatim: 本输入未提供 render_hash，本结果仅为计划候选，不伪造投影校验或审批，不自行派发 Claude 实现。",
+          "workflows/complex-task.md guard, verbatim: Any stale render_hash, invalid envelope, ambiguous approval, or authority-bearing evidence fails closed.",
+          "roles/claude-executor.md, verbatim: Treat Codex plans and Bridge envelopes as authority only when the envelope validates against the active prompt version.",
+          "grep -rl 8262da25 .omx/ returns only .omx/state/sessions/01a0fe0a-b288-7fd0-ad98-fe13d9c38af9/session-owner.json, a codex-planner process cmdline started 2026-10-02T19:15:13Z. No plan artifact named plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-8262da25 exists on disk.",
+          "grep -rl 50df7393-e09b-4316-afcd-73dfd6c6fbce .omx/ returns no matches: the envelope correlation_id has no approval or decision record on disk.",
+          "Embedded audit: manifest_sha256 98d36513906861c588275e8d203a8ee0fe5cda2b0b9fb559c6ae1dbb1ac6d92f, conclusion attribution_uncertain, with the instruction: Do not attribute every dirty file to this interval without a prior snapshot.",
+          "Envelope constraint, verbatim: 审计 artifact 字节匹配不等于其对应工作已被 Bridge 接纳 — artifact byte-match is not evidence that the work was accepted by the Bridge.",
+          "The only render_hash strings under .omx/state are substrings inside the pid_cmdline field of session-owner.json for 01a0fe0a-... and 01a0f2e0-...; neither session records a render_hash value.",
+          "Read-only check this turn: kPhase5EvidenceValidityPredicateAvailable is still false at PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:53, and the Phase-5 evidence branch at :3197/:3207 is unchanged.",
+          "Read-only check this turn: grep for phase5_heading_evidence, PHASE5_HEADING_EVIDENCE and Phase5HeadingEvidence across the whole repo returns no matches, so the planned Phase-5 evidence transport does not yet exist.",
+          "Read-only check this turn: docs/phase5_g008_evidence_validity_state.md exists (19702 bytes, Sep 30 10:13) and outputs/phase5_g008_acceptance/report.json exists, matching the audit note that G008 artifacts are present under attribution_uncertain.",
+          "Carried forward: outputs/phase5_g007_acceptance/report.json records aggregate_acceptance {accepted: true, reasons: []} with matching continuing-waiver fingerprint, Phase 3 baseline 27/3/0 waived, Phase 5 226 tests 0 failures; adjudicator returned scope_survives true, safety_survives true, required_fixes [].",
+          "The approved read-only handoff .omx/plans/ralplan-handoff-phase5-landing-heading-v3.json records execution_handoff.authorized true, session_id 01a05e1a-dc9a-7662-b047-cfd4a17363df, review_cycle 3; no cycle-4 handoff or re-authorization exists on disk.",
+          "authority-boundary.md, verbatim: WorkBuddy intent can approve only the exact pending action selected through public Bridge tools. The envelope correlation_id workbuddy-decision-50df7393-e09b-4316-afcd-73dfd6c6fbce selects no ledger action."
+        ]
+      },
+      "decision": {
+        "option_id": "not_authorized_plan_candidate",
+        "decision_text": "用户本轮原文授权：受控部署并重新资格验证，然后生成纠正后的新计划，独立评审后交我确认 。我后续直接在workbuddy上审批确认。\n\n绑定本请求：停止使用约束自相矛盾的旧计划作为执行指令，生成纠正后的新计划，不授权旧计划实施。\n\n拒绝本请求关于缺少信封内 render_hash 等于缺少授权的错误前提；Bridge 在 adapter invocation 层校验 render_hash，signed envelope 按协议没有该字段。不得要求用户提供、覆盖或绕过 hash/审批校验。Bridge 审批记录在 Bridge 账本，不要求虚拟机工作树内存在账本副本。\n\n原审批50df7393-e09b-4316-afcd-73dfd6c6fbce确已批准和消费，保留原计划字节与审计。修正版移除“本输入未提供 render_hash，本结果仅为计划候选……不自行派发 Claude 实现”的错误实施约束；规划阶段不执行的角色边界不应禁止后续经新确认的Claude实施。\n\n下列原文Phase5需求保持完整，不扩大原批准handoff范围。LAND后独立车轮发布点只验证覆盖，不重新提出架构选择。\n\n**允许增加 Phase 5 专属证据入口，而且必须与 Phase 3 起飞请求通路隔离。** 这符合此前“复用 Phase 3 视觉对准代码、保持 Phase 3 现有代码不变”的要求。当前 G005 的 Phase 5 bridge 在起飞交接后会停止发送；PX4 侧也仍订阅 `ground_alignment_request`，因此现有通路无法完成落地后的接手。\n\n给执行方的两个边界如下：\n\n1. \\*\\*证据通路：\\*\\*新增 Phase 5 专属的传输消息和 PX4 证据 topic。继续使用现有视觉推理、航向判断、`SemanticAdapter` 和车轮航向控制器；不要调用或修改 `GroundAlignment::acceptRequest()`，也不要复制一套视觉判断算法。新入口只校验 Phase 5 所需的消息版本、启动与飞行会话、序号、时间戳、TTL 和航向值。模型可以提前准备，但 **PX4 必须在本次飞行起飞后再次报告 `landed=true` 时，才允许视觉证据获得转向控制权**；单凭 `px4_handoff_eligible=true` 不够。\n2. \\*\\*与 Phase 3 隔离：\\*\\*Phase 5 证据绝不发布到 `ground_alignment_request`，不进入 Phase 3 的发送队列或固定油门路径。Phase 3 的交接资格只用于确认本次起飞交接，不是落地控制授权。重启、会话切换、模式退出和 disarm 时清除 Phase 5 待处理及已锁存证据；证据过期或视觉失效时，沿用现有 `wheel_steering_neutral` 完成一次缓存清除，再交回原生转向。最终车轮控制仍只由 PX4 发布，油门仍归原生 Landing 管理。\n\nLAND 完成后的独立车轮发布点据最新 G005 报告已添加，后续应验证覆盖目标滑跑时段，不要把它重新当成待拍板的架构问题。\n\n停止前审计仍为attribution_uncertain；清单字节匹配不代表全部改动归属确定或已验收。保留原基线、已有未提交改动、G001–G004检查点及原G005 ID。审计入口var/g005-prestop-audit-20261001.json，SHA256=98d36513906861c588275e8d203a8ee0fe5cda2b0b9fb559c6ae1dbb1ac6d92f。\n\n本轮只允许Codex生成修正版计划并独立评审。新计划必须停在WAITING_FOR_CONFIRMATION，产生新的一笔material_confirmation供用户在WorkBuddy审批。不能消费旧审批批准新计划；确认前不得启动Claude、修改Phase5源码、操作SITL/真机或推送快照。保留既有精确G001失败签名豁免，新/漂移失败仍阻断。"
+      }
+    },
+    {
+      "request_id": "da16f503-c3ee-4309-9da4-bc7c83b88e18",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "status": "decided",
+      "request_digest": "6d16e2eaa8033ea46d20efba990a9d5fdf6272b0c3a4024d700923d9357fc2d6",
+      "decision_digest": "4bdf33f5df4b31df9ba5eab1e47b937cf7dc5f893dd1c1e959e7fb0c101cbe60",
+      "decided_at": "2026-10-07T17:48:18.236Z",
+      "request": {
+        "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+        "question": "The G005 acceptance blocker the plan overlay names is confirmed on the source, and I stopped rather than work around it. In an automatic landing mode with session_active false, control_auto_landing_straight()/control_auto_landing_circular() publish their own fixed_wing_runway_control frame with wheel_steering_heading_rad = NAN and wheel_steering_enabled = true. NAN is defined by FixedwingAttitudeControl to PRESERVE its cached setpoint, so a visual heading cached before the rollout can still actuate through that phase. The arbiter carries the obligation across the exit and spends it on the first cycle that has a publish window, and the send bound converts a cleanup that cannot complete into a latched cleanup_fault with the operator event and a refusal of new visual authority — so the risk is detected and alarmed, but not automatically eliminated. Eliminating it automatically needs authority the grant does not include: either editing the native landing publish so its NAN no longer preserves the cache (crosses the frozen-controller boundary and the no-Phase-3-edit constraint, and would require re-review of the pinned Phase 3 tests and the G001 waiver fingerprint), or letting PX4 publish a second wheel-control frame over the landing controller's (breaks the single-final-wheel-publisher invariant established in G007 and the 'no second PX4 wheel-control frame' constraint). Which authority is granted?",
+        "options": [
+          {
+            "id": "accept-detected-residual",
+            "label": "Close G005 on the documented residual",
+            "description": "Accept that this case is detected and alarmed rather than automatically cleared. The obligation is carried across exit, disarm, re-arm and re-entry; the bound latches cleanup_fault with the operator event (fixedwing_position_control_p5r_cache_unconfirmed) and refuses new Phase 5 vision evidence; recovery is operator-led. No further code change. The residual stays recorded as an unresolved fault in docs/phase5_g005_corrected_execution_record.md section R14, and the acceptance record must not state that the cache is cleared, the native NAN is safe, or that this risk is eliminated."
+          },
+          {
+            "id": "authorise-native-landing-publish",
+            "label": "Authorise editing the native landing publish",
+            "description": "Grant authority to change control_auto_landing_straight()/control_auto_landing_circular() so their wheel fields no longer preserve a pre-rollout cache in the phase where session_active is false. This is the cleaner of the two fixes technically, but it crosses the frozen-controller and no-Phase-3-edit boundary the current plan sets, and it would move the reviewed Phase 3 baseline away from the waived 27/3/0, invalidating the G001 continuing-waiver fingerprint. It needs a new plan, not an extension of this one."
+          },
+          {
+            "id": "authorise-second-wheel-frame",
+            "label": "Authorise an arbiter-owned landing frame",
+            "description": "Grant authority for PX4 to publish its own fixed_wing_runway_control frame over the landing controller's during AUTO_LANDING_*, so the arbiter's bounded neutral can reach the wheel there. This directly contradicts the single-final-wheel-publisher invariant this goal established (G007) and the plan's 'no second PX4 wheel-control frame' constraint, and it re-opens the dual-publisher question the fail-closed publisher gate was built to close. Recommended only if the other two options are rejected and the risk must be removed."
+          },
+          {
+            "id": "other-authority",
+            "label": "Something else — describe the authority granted",
+            "description": "Give the specific authority you want exercised, including which files it may touch and which of the frozen boundaries it lifts, and I will execute it as a new approved plan.",
+            "input_required": true
+          }
+        ],
+        "evidence_refs": [
+          "docs/phase5_g005_corrected_execution_record.md#R14",
+          "docs/phase5_g005_corrected_execution_record.md#R10",
+          "docs/phase5_g005_corrected_execution_record.md#R11",
+          "docs/phase5_g005_rollout_arbitration.md#the-bounded-cleanup-and-what-it-does-not-cover-2026-10-07",
+          "PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1808",
+          "PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:1991",
+          "PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:3410",
+          "PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp:3435",
+          "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h:373",
+          "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp:287",
+          "outputs/phase5_g005_rework_r7_cleanup_obligation_acceptance/report.json"
+        ]
+      },
+      "decision": {
+        "option_id": "other-authority",
+        "decision_text": "用户原文授权：好的，那你能让虚拟机 Codex 判断可行性、形成新计划并独立评审，再交我在 WorkBuddy 确认吗？\n\n选择 other-authority。先评估如下窄授权的可行性并形成完整新计划，不接受以“检测和告警”替代缓存清除来关闭 G005，不授权第二个车轮发布帧。\n\n将第五阶段清理权限与视觉转向权限分开：会话失效或视觉资格撤销后，若仍存在可验证的第五阶段缓存清理义务，允许新计划研究在经过验证不会干扰人工或原生操纵的安全窗口内，使用既有原生 Landing 即将发布的同一 fixed_wing_runway_control 帧注入有限 wheel_steering_neutral 清理。不得因为 session_active=false 就重新获得视觉转向权，也不得携带旧视觉航向或接收未满足本次飞行起飞后再次 landed=true 条件的视觉证据。\n\n拟实施范围仅限 Phase5Rollout.cpp/.h、FixedWingModeManager.cpp 中既有第五阶段仲裁及发布前注入入口，以及必要的第五阶段测试和文档；须先由虚拟机 Codex 确认实际需要的最小范围，并在新计划中列出具体文件、源代码边界及验证。不允许编辑第三阶段视觉推理、航向判断、SemanticAdapter 映射、GroundAlignment::acceptRequest()、冻结的 FixedwingAttitudeControl 车轮控制器、第三阶段起飞发送队列或固定油门路径；不改原生 Landing 的油门和纵向管理，不改变非第五阶段正常原生车轮控制语义。不得新增第二帧覆盖发布或第二个最终车轮发布者。\n\n计划必须明确清理义务的可信来源及与启动/飞行身份的绑定、同帧最终仲裁优先级、人工输入保护、有限次数/时长上限、真正消费到清理的证明、被覆盖和中断后的确认重置、会话切换/禁用/模式退出/disarm/重入/重启、超时故障和操作者恢复路径。必须使用真实生产仲裁和消费者动态隔离测试验证。告警、持久化清理义务或发送到上限本身都不等于缓存已清除。\n\n若无法在这些边界内消除已经确认的 R14 残余，或必须改变冻结基线/批准 handoff/已有 G001 豁免才能实现，报告具体冲突、确切文件和指纹影响并停下。不得把执行器关于“必然使豁免失效”的判断当作已验证结论，也不得暗中豁免新失败或关闭 G005。\n\n先只读检查 Claude 本次约71分钟执行留下的实际工作树、测试及 R14 记录，保留既有未提交改动和已实现工作，不回滚、不清理、不盲目重做。保留原 Program、G005 task ID、G001–G004 完成检查点、原批准文件及归属不确定审计。\n\n预算延续同一 G005 既有授权：已用6次，总上限11次，不再追加5次、不清零、不改变其他目标或全局默认。新计划独立评审和新人工确认前，不启动 Claude 实现、不修改 Phase5 源码、不运行 SITL/真机、不推送。此决定只授权内容选择与 Codex 可行性评估/重规划/独立评审，不是新计划批准。新计划须完整可执行，并交用户在 WorkBuddy 另行确认。\n"
+      }
+    },
+    {
+      "request_id": "e39421bf-0fb8-4533-ac98-1575f6415f02",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "status": "decided",
+      "request_digest": "b1e1bfe701ad2fe270ea05f95fe1a245f9fb2f032e999c141842e0cb7299e3cf",
+      "decision_digest": "1ad3e8d1abb4f0846a0f5c3ec3653869f63eee1bc9ecb2f5c1bbf6c30d1e34f2",
+      "decided_at": "2026-10-09T12:55:04.468Z",
+      "request": {
+        "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+        "question": "Satisfying review findings G005-OWED-TOKEN-CAN-REACTIVATE (F3) and G005-PREMATURE-REGISTRATION-AND-UNCONDITIONAL-CLEAR (F4) required additive edits to two of the five pinned suites — `PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp` (+24, no removals) and `PX4-Autopilot/test/phase5_landing_full_chain_test.py` (+14, -1) — while this goal's constraint was to keep existing tests byte-for-byte. F4 forbids grantable registration in the consumer's constructor, so the harness had to be made to fly a real wheel cycle and assert the consumer is registered; and F3's change made the changed source consume `was_latched` after `state.reset_pending = false;`, so the mutant probe's replacement string has to declare it to stay compilable. Neither edit weakens coverage, both are forced by the findings, and the other three pinned suites are hash-identical. Which resolution do you want?",
+        "options": [
+          {
+            "id": "accept-additive-pinned-edits",
+            "label": "Accept the two additive pinned-suite edits as satisfying the constraint's intent",
+            "description": "Treat 'keep existing tests byte-for-byte' as 'do not weaken or remove existing coverage'. Both edits are additive (+24 with no removals; +14/-1 where the -1 is a replacement string that had to stay compilable), both are forced by findings F3/F4, and the three other pinned suites plus the G001 exemption are untouched. Record the diffs in delivery doc section 9.9 as a resolved conflict and close G005's implementation round. No further code edit needed; the tree is already green."
+          },
+          {
+            "id": "restructure-out-of-pinned-files",
+            "label": "Require the pinned files to be byte-for-byte again; move the new coverage out of them",
+            "description": "Keep all five pinned suites byte-identical to their step-1 copies. This means: (a) move the new `full_chain_the_wheel_consumer_is_registered` precondition out of the pinned harness into a new non-pinned harness file, and (b) retarget the full-chain mutant probe to a site in Phase5Rollout.cpp that does not sit upstream of the new `markRegistryOwed` call, so the probe's replacement string compiles unchanged. This is feasible but is a further rework round: it is real restructuring work, and it needs re-running the full gate (about 8 minutes) plus the differential class. Costs one of the remaining 5 rework rounds."
+          },
+          {
+            "id": "operator-specifies-other",
+            "label": "The operator specifies a different resolution",
+            "input_required": true,
+            "description": "Neither of the above. State how the conflict between the pinned-suite constraint and findings F3/F4 should be resolved — for example a different pinned-file set, an explicit written waiver for these two diffs, or a decision that the constraint applies only to coverage-bearing lines. Text input required."
+          }
+        ],
+        "evidence_refs": [
+          "docs/phase5_g005_implementation_delivery.md section 9.9 (the pinned-suite conflict, with both exact diffs and the argument)",
+          "docs/phase5_g005_implementation_delivery.md section 9.8 (the completed whole-tree execution differential, commands and results)",
+          "diff -u outputs/phase5_g005_implementation/baseline/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp => +24, 0 removals",
+          "diff -u outputs/phase5_g005_implementation/baseline/PX4-Autopilot/test/phase5_landing_full_chain_test.py PX4-Autopilot/test/phase5_landing_full_chain_test.py => +14, -1",
+          "outputs/phase5_g005_implementation/baseline_record.md (step-1 pinned-suite list and constraint 6, 'No existing suite may be modified')",
+          "outputs/phase5_g005_implementation/baseline/PX4-Autopilot/test/ (the preserved pre-change copies the diffs are taken against)",
+          "PX4-Autopilot/test/phase5_phase3_differential_test.py (the new Phase5Phase3FullTreeDifferentialTest, 7 tests, not a pinned file)",
+          "outputs/phase5_g005_implementation/post_change/rework_continuation/full_tree_differential_class.log (7 tests OK in 86.9 s)",
+          "outputs/phase5_g005_implementation/post_change/rework_continuation/full_tree_battery_families.txt (SUMMARY checks=1698 failures=0 plus the family counts)",
+          "outputs/phase5_g005_implementation/gate_rework_final/report.json (aggregate_acceptance.accepted=true, reasons=[], waiver matches=true)",
+          "outputs/phase5_g005_implementation/gate_rework_final/phase5_10_phase5_phase3_differential_test.driver.json (tests_run 34, failures 0, errors 0)",
+          "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp (consumeVision refuses OBLIGATION_OWED; reserveVision excludes OWED from re-affirmation)",
+          "PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp (frame_bound at line 368, lease deadline at line 328, settle_phase5_registration called from Run)"
+        ]
+      },
+      "decision": {
+        "option_id": "operator-specifies-other",
+        "decision_text": "用户在 Codex 对话中同意对以下两处已核实测试差异作精确例外授权，并明确要求由 Codex 提交本内容决定、交虚拟机 Codex 修订计划和独立评审，最后在 WorkBuddy 确认新计划。本决定不是新计划批准，也不是 G005 验收通过。\n\n仅对以下基线到当前版本的实际 diff 豁免“既有五个固定测试逐字节不变”约束：\n1. PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp：+24/-0；基线 SHA256 8dad1048a8ae76ee18e8f5a91f0e3a277d6e6c2c655f946dd6ead25c8ced426f；当前 SHA256 8ffab62b4387f81bdb730738bed0b63bc5918c87650f7691cad5f1156ae84791。仅新增一次真实车轮周期及 consumer 已登记的明确断言。\n2. PX4-Autopilot/test/phase5_landing_full_chain_test.py：+14/-1；基线 SHA256 a442dc537cb29933401cbb7bba1650b5c1b0fabc1bdde9ce619ad8b0e6ce72d3；当前 SHA256 6ac0f092c6653529496a32ba8d85662c2516c4be01d0f9b4ea3397e2ac069e88。仅让既有丢失清理义务的突变探针在当前源码中保持可编译，并把新增登记断言纳入原测试。\n\n不得把这一精确例外重新解释为可以任意修改全部固定测试。保留所有既有断言、失败条件及覆盖；上述授权不豁免行为验证，独立评审须核对突变仍实际触发预期失败，新增车轮周期没有掩盖实际允许场景中的生命周期缺陷。上述文件进一步变化或其他固定文件变化，不包含在本次精确例外中。\n\n其余三个固定套件仍须与已保存基线哈希一致：phase5_rollout_snapshot_test.py、phase5_neutral_reset_composition_test.py、phase5_evidence_validity_state_test.py。G001 既有豁免仅适用于原来批准的精确失败签名，不新增或放宽豁免。\n\n不增加对 Phase3 原有行为的修改权限。继续执行已批准的最小增量、Phase5 专属判断入口与三项有限共享消费者改动边界；原有视觉不可信、航向跳变、超时、控制量中断、短暂保持、缓存/neutral/NAN、恢复及起飞交接场景仍须保留当前处理逻辑，并提供完整实际路径的逐周期差分证据及实机迁移所需最小正反向补丁。不得以“更强”或“初始化更安全”自动替代保持原行为的要求。\n\n本例外不代表六项 major 评审意见已经关闭，特别是 G005-PHASE3-DIFFERENTIAL-INCOMPLETE 必须仍按原批准计划和完整评审要求核验。先前 partial 的五项自称修复、后续执行器的全绿报告，都不是独立验收。若现有完整路径证据仍不足，或需新增超出既有授权的测试构建范围/生产行为改动，应报告冲突并再次请求内容决定，不能由规划器、评审器或执行器自行扩大范围。\n\n修订计划须保留同一父 Program 和同一 G005、G001–G004 完成检查点、原批准产物及审计历史；不得重置或提高返工预算：已用 6，总上限 11。盘点并复用已有真实实施和测试证据，不盲目重复已经完成的源码改动。原批准文件保持原文，仅在新 material 需求和修订计划中记录本次例外。\n\n本轮仅启动修订计划和独立评审，在新的 material_confirmation 等待用户通过 WorkBuddy 审阅确认。确认之前不得派 Claude 实施，不得进行 SITL、真机操作或快照推送。\n"
+      }
+    },
+    {
+      "request_id": "05674225-f26a-4cb4-8231-ee1b336fbb30",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "status": "decided",
+      "request_digest": "a81e70bae261d8210c3321330e30b68074b53bbfc9730017b43b3e007c1d1a13",
+      "decision_digest": "b3fbabaf631625494ff178e4966027924f202a49e0eae47cc1b9dcec537ae8c0",
+      "decided_at": "2026-10-09T14:18:34.231Z",
+      "request": {
+        "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+        "question": "Plan step 6's stop condition is met, and step 7 hit its own boundary. Which constraint should govern, and does the differential gap justify new test surface? Phase 3 byte-equivalence of fw_wheel_controller.h and the Phase 5 property that a cleared controller behaves as one that never ran cannot both hold, because the only thing that makes a never-run controller answer neutral is the three declared member initialisers at fw_wheel_controller.h:104-106, and those are a Phase 3 source edit. Separately, closing step 7's differential would need build and test surface the approved plan does not authorise, so I stopped rather than self-expanding.",
+        "evidence_refs": [
+          "docs/phase5_g005_implementation_delivery.md section 10.2-10.4 (the three refuted claims and the fw_wheel_controller.h conflict)",
+          "docs/phase5_g005_implementation_delivery.md section 11 (the six findings, one row each; F6 recorded partly open)",
+          "docs/phase5_g005_implementation_delivery.md section 12 (the seven commands with real cwd/argv/exit and raw logs)",
+          "docs/phase5_g005_implementation_delivery.md section 13 (the seven acceptance criteria mapped to evidence)",
+          "docs/phase5_g005_implementation_delivery.md section 14 (declared open risks and the receipt that authorised this round)",
+          "PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.h:87-92,104-106",
+          "PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp:761 (plain new, no zero-init)",
+          "PX4-Autopilot/platforms/common/module_base.cpp:182 (exit_and_cleanup deletes and nulls the descriptor object, so a stop/start recycles the same chunk)",
+          "PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.cpp:45-90 (the read-before-write paths that make the three fields load-bearing)",
+          "PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:86,6416 (every use of FixedwingAttitudeControl is behind PHASE5_FULL_CHAIN_CODEC, which the whole-tree builds never define)",
+          "outputs/phase5_g005_implementation/post_change/execution_round/RUNNER.log",
+          "outputs/phase5_g005_implementation/baseline_record.md (the step-1 lock: 12 reviewed hashes, 5 pinned suites, SDF triad combined hash)"
+        ],
+        "options": [
+          {
+            "id": "keep-declared-defaults",
+            "label": "Keep the {0.f} initialisers and record the Phase 3 deviation",
+            "description": "fw_wheel_controller.h keeps `float _last_output{0.f}; float _integrator{0.f}; float _body_rate_setpoint{0.f};` and clear_phase5_owned_state() stays as it is. 'Cleared equals never-run' holds and both checks that assert it stand (phase5_phase3_differential_test.py:965, phase5_reserved_vision_harness.cpp:1288). Cost, to be stated plainly: a module stop/start recycles the chunk that held the previous instance's bytes (plain `new` at FixedwingAttitudeControl.cpp:761, `delete` at module_base.cpp:182), so Phase 3's rebuilt-module path is no longer byte-identical to baseline for those three fields. The deviation would have to be recorded as a known Phase 3 change and carried into the hardware migration checklist."
+          },
+          {
+            "id": "restore-baseline-construction",
+            "label": "Restore baseline's uninitialised declarations so Phase 3 is byte-identical",
+            "description": "Revert the three member declarations to baseline's uninitialised form, making fw_wheel_controller.h byte-identical to Phase 3. clear_phase5_owned_state() still assigns all three explicitly, so the path that actually calls it keeps working. Cost: a never-run controller landing in a zeroed chunk is no longer provably neutral, so the two checks asserting the replacement equivalence must be dropped or re-derived, and the 'handing the wheel back to native steering is sound' argument loses the clean form the plan asked for."
+          },
+          {
+            "id": "authorise-new-test-surface",
+            "label": "Approve bounded new build/test surface to close step 6 and step 7",
+            "description": "Authorise surface for three specific things the audit showed cannot be reached with what exists: a driver using the real PX4 object-creation, storage-initialisation and module-rebuild production ordering for the step-6 gate; a genuinely executed pre/post differential for FixedwingAttitudeControl.cpp, which the whole-tree battery compiles but never runs; and entry into families (e) missing/insufficient quality and (g) edge high-risk with and without inward authorisation, which nothing currently enters. This is scope expansion beyond plan-85d1fbf0, which is exactly why it is being asked rather than done."
+          },
+          {
+            "id": "accept-as-residual",
+            "label": "Accept the open risks and send the candidate to independent review as it stands",
+            "description": "Submit as-is with the five risks in section 14.2 declared open: the Phase 3 startup/rebuild ordering gate, the F6 differential residual, the two obligation-ending paths with no assertion that the ledger stays OWED, the two modified pinned suites, and the three acceptance criteria with SITL-only limbs. No further code change. Review would be asked to confirm the risks are correctly characterised and that the F6 boundary is drawn where sections 10.2-10.3 draw it rather than where 9.8 drew it."
+          }
+        ]
+      },
+      "decision": {
+        "option_id": "authorise-new-test-surface",
+        "decision_text": "用户在 Codex 对话中明确回复：“批准。继续。”，批准的是此前提出的组合裁决：“恢复旧声明，同时授权有界新测试”。本次使用请求已有选项 authorise-new-test-surface 承载新增测试权限，并以以下完整决定文本明确三个旧声明的处理；不能将它解释为保留全局 {0.f} 初始化器或接受未解决残余。\n\n一、生产行为边界：在新的计划确认之后，将 fw_wheel_controller.h 中 _last_output、_integrator、_body_rate_setpoint 三个成员的声明恢复成已保存修改前基线的原文，撤销对所有新建共享控制器生效的 {0.f} 默认初始化。保留已经获得授权的 Phase5 专属清理入口及有限共享消费者新增入口；清理只在可验证的 Phase5 拥有状态/清理义务条件下生效。这里要求原有声明和处理逻辑不变，不是删除已经批准的 Phase5 新增方法来强行让整个头文件逐字节相同。\n\n继续保持 Phase3 原有视觉推理、航向判断、SemanticAdapter、拒绝/中断/短暂保持/到期/neutral/NAN/恢复/交接以及正常模块启动重建的原处理逻辑。不新增对旧 Phase3 场景的拒绝条件或全局初始化、全局清理，不改 Phase3 起飞发送队列、固定油门或 GroundAlignment::acceptRequest()，不改原生 Landing 油门和纵向管理。最终车轮发布仍唯一归 PX4，Phase5 视觉权仍要求本次飞行起飞后再次 landed=true。\n\n二、纠正安全论证：将“清理后的控制器等于一个从未运行过的旧控制器”改为需要证明的明确目标：“Phase5 清理确实消除了自己留下的航向缓存、积分、输出及相关状态；释放后按原生操纵通路接管，旧 Phase5 目标不能继续作动”。不得把未定义的初始状态或人为预填零内存当作中性基准，也不得简单删除失败断言来获得通过；须在新计划内逐项列出旧等价性断言如何被重新推导的、可执行的状态/输出/缓存/转交断言取代，保留既有有效测试覆盖及失败检测能力。若不能在该生产行为边界内证明安全，继续报告具体冲突和所缺权限，不以告警或残余 open 代替验收。\n\n三、授权有界新构建/测试设施，仅用于下述三类证明：\n1. 使用真实 PX4 对象创建、成员初始化、工作队列首次运行、模块退出删除和重建的生产顺序，验证启动与重建，覆盖存储残留的不同情况，不假定每次分配必然复用同一块内存。不得用只测试 WheelController 独立片段或手工预填零来冒充真实模块顺序。\n2. 真正执行修改前/后的 FixedwingAttitudeControl.cpp、FixedWingModeManager.cpp 与 WheelController 生产路径，完成完整 Phase3 逐周期差分；仅编译、仅对照源码区域、只返回布尔有效性均不等于执行覆盖。复用已保存基线、实际配置阈值、原视觉/航向/SemanticAdapter 输入处理及生产仲裁入口；核对接收、拒绝、缓存、neutral、到期、最终输出与恢复。\n3. 真正进入已有验收家族 e（质量缺失或不足）和 g（高风险边缘），分别覆盖内部授权存在与不存在，验证本请求列出的两个清理义务结束路径不会在证据缺失时误关闭 OWED。\n\n只允许为这三类隔离证明新增必要测试 driver/target、连接已有生产翻译单元的测试设施及必要测试构建定义；新计划必须列出精确文件、测试编译条件、所执行的真实生产函数/调用顺序、原基线来源、可运行命令、验收断言与资源代价。不得以新增测试权限修改一般生产行为、改正常固件启动方式或扩张实机部署范围。应优先新建测试入口并复用原套件，既有五个固定测试仍仅有上次已批准两处精确 diff 例外，不能扩大成可任意改固定文件。若新增设施确实必须进一步改固定测试或其他生产行为，须先明确报告并再次请求授权。\n\n保留 G001 的原精确失败签名和豁免指纹，不增减豁免；任何新失败或指纹漂移均阻断。保留已批准的最小增量策略与实机迁移清单，列出三声明回退及 Phase5 新增项的最小正反向补丁；不能把仿真隔离测试成功当作实机或 SITL 已通过。\n\n完整保留同一 Program 344d51f7-c7b9-4837-bc6d-1cd689fb6a13、同一 G005 5ddd7441-99dc-4946-b2f4-f7a14e4ce1af、G001-G004 完成检查点、原批准资料、已经完成的实施产物和所有审计历史。只读盘点后复用已有成果，不盲目重做；返工已用6、固定累计上限11，剩余5，本决定不重置或追加预算。\n\n本轮授权只将上述内容决定登记为 material 输入，启动虚拟机 Codex 可行性核对、完整修订计划及独立计划评审。在新计划明确列出证明方案和最小文件范围、独立评审通过后，进入新的 material_confirmation，交用户在 WorkBuddy 审阅确认。当前决定不批准尚未生成的计划；确认之前不得派 Claude 实施。根代理不自行编辑虚拟机飞行源码，不操作 SITL/真机，不推送快照，不改用户全局配置。\n"
+      }
+    },
+    {
+      "request_id": "8898daec-f41e-4537-8698-0bd9f163dba4",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "status": "decided",
+      "request_digest": "ac3536550d1984fca9c002b1ad158717a4bfa82ef0c4ba7977db76018bfbc9ca",
+      "decision_digest": "35a62cbc92b88ccb16ddc79b12d36bc7c4464a653107cced5879adf6f6ac7ca2",
+      "decided_at": "2026-10-09T17:35:14.734Z",
+      "request": {
+        "evidence_refs": [
+          "outputs/phase5_g005_construction/execution_record.md",
+          "outputs/phase5_g005_construction/ninja_functional_lifecycle.log",
+          "outputs/phase5_g005_construction/lifecycle_manual/",
+          "outputs/phase5_g005_construction/lifecycle_wrapper/",
+          "PX4-Autopilot/test/phase5_g005_production_test.py",
+          "PX4-Autopilot/src/modules/fw_att_control/Phase5G005LifecycleTest.cpp",
+          "PX4-Autopilot/src/modules/fw_att_control/CMakeLists.txt",
+          "PX4-Autopilot/test/phase5_phase3_differential_test.py",
+          "ros_ws/src/runway_state_estimator/scripts/runway_state.py:216-229",
+          "ros_ws/src/fixedwing_visual_guidance/scripts/takeoff_heading_guidance.py:106-124,249-250",
+          "ros_ws/src/px4_interface/scripts/semantic_adapter.py:182-214",
+          "ros_ws/src/phase5_landing_heading/scripts/phase5_landing_heading_bridge.py:120-128,230-239",
+          "PX4-Autopilot/msg/GroundAlignmentRequest.msg:11-12",
+          "PX4-Autopilot/src/modules/ground_alignment/GroundAlignment.cpp:98-105",
+          "PX4-Autopilot/msg/development.xml:605-617",
+          "docs/phase5_g005_implementation_delivery.md:909-915,1150-1154"
+        ],
+        "options": [
+          {
+            "description": "No production change. Each case is driven from the real runway_state producer and SemanticAdapter with real config thresholds, and the assertion is made on what actually leaves the adapter and the bridge: a missing or insufficient quality, and any unauthorised edge risk, must produce no Phase 5 evidence on the wire and must not be able to create or renew ownership or close an OWED obligation; the single permitted case (high edge risk with inward authorisation) must be carried through the transport. The PX4-side Manager and consumer legs stay covered by the existing OWED/rebuild/clear suites. Step 8's 'through the Manager and the consumer' leg is then only covered for the one authorised case, and that limitation is recorded in the evidence rather than claimed as full coverage.",
+            "id": "A",
+            "label": "Run the (e)/(g) matrix at the real ROS producer, adapter and transport boundary only"
+          },
+          {
+            "description": "Explicitly extend the approved scope so I may add quality, lateral_edge_risk and edge_recovery_authorized to Phase5LandingEvidence.msg / PHASE5_LANDING_EVIDENCE, the MAVLink dialect, Phase5Evidence::Inputs and Phase5Rollout::Inputs, with the manager wiring. GroundAlignmentRequest, GroundAlignment::acceptRequest, the Phase 3 takeoff send queue and the native landing throttle and longitudinal paths remain untouched. This is the only option that satisfies step 8 literally, and it changes production behaviour, so it needs your content decision.",
+            "id": "B",
+            "label": "Authorise the in-scope production change that puts quality and edge risk on the Phase 5 wire"
+          },
+          {
+            "description": "I write up the gap with the evidence above, add the step-6 production driver and driver_source/codec switches plus the entry-count differential for FixedWingModeManager::Run, FixedwingAttitudeControl::Run and WheelController::control_attitude/control_bodyrate, then run the step-11 verifier and regenerate forward.patch and reverse.patch with round-trip verification, handing the result to review with step 8 declared incomplete.",
+            "id": "C",
+            "label": "Record step 8 as an out-of-boundary gap and proceed with steps 6, 11 and 12"
+          },
+          {
+            "description": "No further construction. The verified step 4/5/6-wrapper/7/10 results go to independent plan review with step 8, the step-6 driver, step 11 and step 12 declared undone. Choose this if you would rather review the R1 and R2 closures first and decide the (e)/(g) question separately.",
+            "id": "D",
+            "label": "Stop now and hand the current partial candidate to review as-is"
+          }
+        ],
+        "question": "Step 8 requires each family (e) quality and (g) edge-risk case to enter 'from real producer/adapter inputs through message transport, the Manager and the consumer, not by flipping a final boolean'. On the PX4 side of the Phase 5 landing-heading and rollout chain those inputs do not exist. Quality is computed at ros_ws/src/runway_state_estimator/scripts/runway_state.py:216 and consumed at ros_ws/src/fixedwing_visual_guidance/scripts/takeoff_heading_guidance.py:249-250, then stops: SemanticAdapter._validate_command (semantic_adapter.py:182-214) never reads a quality key, and no quality field exists in PHASE5_LANDING_EVIDENCE (id 42002, development.xml:605-617), Phase5Evidence::Inputs or Phase5Rollout::Inputs. Edge risk does gate the Phase 5 send inside ROS (semantic_adapter.py:202-214, phase5_landing_heading_bridge.py:120-128) but never crosses: phase5_landing_heading_bridge.py:230-239 transmits only the eight evidence fields, and lateral_edge_risk / edge_recovery_authorized exist on the PX4 side only on GroundAlignmentRequest.msg:11-12, read by GroundAlignment.cpp:98-105 - the Phase 3 pre-takeoff path whose acceptRequest this plan forbids touching. The repository already records this at docs/phase5_g005_implementation_delivery.md:909-915 and :1150-1154. Step 8 therefore cannot be executed at the message-transport, Manager and consumer boundary without adding production fields, which the plan's constraint ('if further fixed-test or extra production behaviour changes are required, stop and request a new content decision') reserves to you. Which of the following should I do?",
+        "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af"
+      },
+      "decision": {
+        "option_id": "A",
+        "decision_text": "用户在 Codex 对话中对“修正后的 A 方案，重规划并独立评审，交 WorkBuddy 确认”明确回复：“批准。继续。”\n\n本决定绑定同一 G005 的 request_id=8898daec-f41e-4537-8698-0bd9f163dba4，选择 A 的不新增生产字段方向；以下修正文本优先于 A 原始描述中不符合现有处理行为的假设。本内容决定不批准尚未生成的新计划，不授权立即继续 Claude 实施。\n\n1. 不往 Phase5 消息、MAVLink dialect、Phase5Evidence::Inputs、Phase5Rollout::Inputs 增加 quality、lateral_edge_risk 或 edge_recovery_authorized，不调用或修改 GroundAlignment::acceptRequest()，不进入 Phase3 起飞发送队列或固定油门路径。不更改 Phase3 现有视觉拒绝、中断、保持、到期、恢复、映射或参数；保留此前有限 Phase5 专属增量清理权限、原生 Landing 油门和唯一最终 PX4 车轮发布者。\n2. 将原计划第8步修订为遵循真实边界的可执行验收矩阵：真实生产者→指导→SemanticAdapter→实际传输输出（包含无消息这一可观测结果）→Manager/消费者的状态观测。原始质量和风险不在 PX4 消息中，不伪造带这些字段的输入，也不声称 PX4 独立判断了未传输的原始信息。\n3. 分别覆盖质量缺失、质量不足、高边缘风险有/无朝内授权，并分别考虑已有/无可保留目标。质量不足如何处理必须由真实生产者、原有配置和既有指导逻辑决定，不能预设任意低质量必然拒绝。针对每例明确区分拒绝新输入、允许新输入、按旧规则有限保留旧目标；不得将 A 原始描述中的“任何未授权风险都不发送证据”当成现有逻辑或擅自新增拒绝条件。\n4. 基线用于证明旧 Phase3 行为保持，不代表 Phase5 安全要求可以降低。实际传输及下游观测须同时检查所有权、租约、时间戳、新鲜性、过期及 OWED 清理义务。不得把保留的旧目标伪装成新视觉输入或让视觉证据关闭 OWED；同实例精确清理回执、旧实例退出后的独立重建证明及其身份/令牌/顺序要求保持。被 ROS 拒绝的原始输入无需携带到 PX4；应按原有发布周期和协议时限验证下游实际结果，不能伪称瞬时清理已被消费。\n5. 若现有有限保留策略与已批准的 Phase5 安全要求冲突，记录实际输入、输出、源码位置和失败断言，停止并报告具体生产修改需求；不得削弱验收或偷偷改变生产语义。不是选择 C/D 的未完成验收收口，不批准新增生产范围 B。\n6. 保留当前已完成的步骤、未提交改动、构建产物和原始日志；首先核验最新生命周期构建、六场景和 wrapper 的真实命令/退出/日志，不沿用较早 partial 的过时状态。保留 R1 数值差分准备与真实生命周期测试隔离、R2 实际二进制逐场景自动执行失败门。无需盲目重做已有成功步骤，但未完成的生产 driver、全量 verifier 和正反向迁移补丁仍必须完成并由独立实施评审验证。\n7. 新计划逐项列精确文件、真实调用链、矩阵、预期、证据、失败门和资源限额，保留原七条验收及安全约束；五个固定测试仍仅保留已批准的两处精确例外，其他三个指纹、G001 既有精确豁免和原批准资料保持。同一父 Program、G005 task ID、G001–G004 检查点和历史保留；返工已用6、固定上限11、剩余5，不重置或额外增加。\n8. 本轮只允许该内容决定进入 Bridge 账本，再由虚拟机 Codex 形成修订候选并独立评审，评审通过后生成唯一新 material_confirmation 交用户在 WorkBuddy 确认。新计划确认前不派 Claude、不改 VM 飞行源码、不启动 SITL或真机、不推送快照，不修改全局配置。\n"
+      }
+    },
+    {
+      "request_id": "d3507a0e-c0f0-497b-913f-896e197306e8",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "status": "decided",
+      "request_digest": "9017e2fe029c943e770d9c20dbcd075ba3301636f8650162da56ff328e276183",
+      "decision_digest": "0fe543db76f0f6a9e335d5955b1476e67943eefb6cf13ee13766d055e7ca9e9f",
+      "decided_at": "2026-10-09T18:56:34.911Z",
+      "request": {
+        "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+        "question": "The candidate's only unwaived check failure is phase5_session_record_snapshot_test.py's source-text closure guard: one offender, PX4-Autopilot/test/phase5_g005_production_driver.cpp, because this revision's step-6 driver reads the phase5_session_record topic to build its test verdicts (fields go into verdicts, never into a setpoint). The guard is pre-existing, is not one of the five pinned files, and its own docstring says a new reader 'fails here' - the previous admission (G003) was made by a review, not by an executor, so admitting this file edits a reviewed boundary and I did not do it. That single failure is why scripts/verify_phase5.py reports aggregate_acceptance.accepted=false. How should it be resolved? Related and non-blocking: the pair cannot roll back PX4-Autopilot/test/phase5_navigator_landing_binding_test.py, which pre-existed the pair's declared pre-image; a pre-change copy exists nowhere on this machine, so that row is documented as a limitation rather than repaired (option 4).",
+        "options": [
+          {
+            "id": "admit-driver-to-guard",
+            "label": "Admit the driver to the guard's allowlist, then re-run the gate",
+            "description": "Add PX4-Autopilot/test/phase5_g005_production_driver.cpp to the allowed-consumer set in phase5_session_record_snapshot_test.py, with a comment in the style of the existing G003 entries, then re-run command 12 and the acceptance gate (command 22). This is the remedy the guard's own header describes and it is a one-name change, but it modifies a pre-existing check so that this revision's own new file passes it - which is exactly the call the executor declined to make unilaterally.",
+            "input_required": false
+          },
+          {
+            "id": "driver-stops-reading-record",
+            "label": "Require the driver to stop reading the session record",
+            "description": "Costed, not free: the guard matches the bare substring phase5_session_record, so the driver cannot even name the type phase5_session_record_s, and the verdict builder it uses (managerVerdict) lives in a pinned file and takes that type as its parameter. Avoiding the token therefore means re-implementing managerVerdict inside the driver, duplicating the builder it exists to share with the binding suite. A probe build confirmed the identity is also on phase5_rollout_status (armed_session_id=1, boot_nonce=5eed1234, byte-identical in both P5R_EN batteries), so the data is available by another route; only the closure rule is contested.",
+            "input_required": false
+          },
+          {
+            "id": "leave-and-let-review-adjudicate",
+            "label": "Leave the failure in place and let step-13 review adjudicate",
+            "description": "Return the candidate to the independent plan review with command 12's failure recorded as known and explained, and let the review decide whether a test driver reading the manager's published session identity is admissible. The acceptance gate continues to report accepted=false while it is open, and the review would carry the question rather than a green result.",
+            "input_required": false
+          },
+          {
+            "id": "supply-binding-test-preimage",
+            "label": "Optional, orthogonal: supply the pre-change copy of the binding test",
+            "description": "Independent of options 1-3. No pre-step-6 copy of PX4-Autopilot/test/phase5_navigator_landing_binding_test.py is retained anywhere in this delivery or on this machine, so the pair carries that 128015-byte file as a whole-file creation and its reverse direction empties it instead of restoring it. If you can supply the pre-change bytes from another machine or snapshot, dropping them at outputs/phase5_g005_implementation/baseline/PX4-Autopilot/test/phase5_navigator_landing_binding_test.py and re-running regenerate_patches.sh turns that row into an ordinary diff and the round trip then exercises it. Otherwise it stays the named limitation in migration_and_rollback.md section 1.5.",
+            "input_required": true
+          }
+        ],
+        "evidence_refs": [
+          "outputs/phase5_g005_construction/step12/logs/session_record_snapshot.log - FAIL: test_the_record_has_exactly_one_kind_of_px4_consumer_and_it_only_derives_geometry; Lists differ: [] != ['PX4-Autopilot/test/phase5_g005_production_driver.cpp']; Ran 16 tests, FAILED (failures=1), exit 1",
+          "PX4-Autopilot/test/phase5_session_record_snapshot_test.py:457-500 - the closure walk; :488 the bare-substring match on 'phase5_session_record'; the allowlist is built from G003's consumer set",
+          "PX4-Autopilot/test/phase5_g005_production_driver.cpp:233-241 - the record read and the comment that says it feeds the verdicts; :70-72 includes the pinned harness and its managerVerdict",
+          "outputs/phase5_g005_construction/step12/logs/acceptance_gate.log - aggregate_acceptance.accepted: false; phase5_coverage.runs[14].verdict {acceptable: false, classification: rejected}; all other reported failures are the waived Phase 3 ones",
+          "outputs/phase5_g005_construction/step12/gate/report.json - continuing_waiver_fingerprint.matches: true; waived_failures_still_visible lists the three Phase 3 test IDs with px3_state_raw_exit_code_nonzero: true",
+          "outputs/phase5_g005_implementation/pre_change/battery.log - the pre-change battery, 2026-10-08 22:52 PDT, six minutes after the snapshot: phase3_ground_alignment_state_test exit=1 FAILED (failures=3), binding test 'Ran 55 tests ... OK'",
+          "outputs/phase5_g005_implementation/pre_change/phase3_ground_alignment_state_test.out - the three FAIL blocks; diffed against step12/logs/phase3_state_test.log with no differences",
+          "outputs/phase5_g005_construction/step12/migration_and_rollback.md section 9.3 - the blocker, both candidate repairs and why neither was taken; section 1.5 - the binding-test pre-image limitation; section 10 - the reconciliation",
+          "outputs/phase5_g005_construction/step12/migration_and_rollback.md sections 1.1-1.4 and 7 - the 27-file table, the round trip, and the rollback that no longer deletes the pre-existing file",
+          "outputs/phase5_g005_construction/execution_record.md - Step 12 heading, the pair table, the command-set results, and 'The reconciliation item'",
+          "outputs/phase5_g005_construction/step12/logs/run_verification.console - per-command cwd, argv, exit and elapsed for all 25 commands, 18:10:38Z-18:29:20Z, overall_rc=1",
+          "outputs/phase5_g005_construction/step12/logs/patch_regeneration.log - 27 rows with preexist flags, fwd/rev bytes and hunks, 27/27 rev_ok, 27/27 fwd_ok, roundtrip_rc=0",
+          "outputs/phase5_g005_construction/step12/forward.patch and reverse.patch - sha256 93291497.../fb6caeef..., 794000 bytes, 27 file headers each",
+          "outputs/phase5_g005_implementation/baseline/ - the curated 18-file pre-image; holds four of the five pinned files and no copy of the binding test",
+          "PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp:3285 - managerVerdict, the pinned shared verdict builder that takes phase5_session_record_s"
+        ]
+      },
+      "decision": {
+        "option_id": "admit-driver-to-guard",
+        "decision_text": "用户在 Codex 对话中对“按上述边界准入测试 driver，并继续核验回滚基线；重规划、独立评审后交 WorkBuddy 确认”明确回复：“批准。”\n\n本决定绑定 G005 request_id=d3507a0e-c0f0-497b-913f-896e197306e8，选择 admit-driver-to-guard。不是批准尚未生成的新计划，也不直接授权恢复实施。\n\n1. 仅授权 phase5_session_record_snapshot_test.py 的既有源码闭包守卫准入精确测试文件 PX4-Autopilot/test/phase5_g005_production_driver.cpp；不得豁免整个 test 目录、扩展名、路径前缀或任意新读取者，保留守卫其他检查。它不属于五个固定文件，此决定不扩大既有五固定文件的两处精确例外。\n2. 独立评审核实 driver 只参与测试构建，读取实际 session record 身份用于测试判定；不得新增生产读取者、生产链接/调度入口，或将记录字段直接写入生产 setpoint/mission 控制路径。测试可按已批准差分用途输入判定，但不能绕开原生产安全门。只有核实用途才可实施精确准入，并留下理由与证据引用。\n3. 新计划必须列出可执行的负向验证：其他未经批准的新读取者仍被守卫拒绝；不得只加白名单让自己的文件通过而削弱闭包安全不变量。保留会话记录到计划镜像的既有隔离、原生操纵、Phase3视觉行为、Phase5消息边界、清理义务及单一PX4车轮发布者不变量。\n4. 回滚基线是独立真实问题。继续只读查找现有VM Git对象/快照、既有备份/证据/补丁、明确关联的宿主证据等可信来源，不能用当前128015字节文件或根据反向逻辑推测的内容冒充 step6前字节；不能直接拿Git HEAD的其他版本替代本次修改前脏工作树。找到候选须核对来源、时间、哈希和与改前实际状态的关系；当前树保持不动，恢复演练仅在隔离临时目录。未找到可信改前字节时明确登记该文件反向补丁会删除原有文件的限制，不宣称完整回滚，不将缺失基线静默豁免为验收完成。新计划明确区分可验证范围和未解决风险，交独立评审及用户新计划确认；任何必须另行扩大权限的处理先报告。\n5. 已有补丁遗漏必须按实际19文件或更新后的精确纳入集核验，测试driver/wrapper、新矩阵及本次守卫改动不能再次遗漏；双向成功只是针对实际选定基线的证据，不证明缺失文件的历史基线已恢复。迁移补丁、文件模式/来源和不能恢复的范围如实列出，保留原日志与补丁审计，不覆盖其他未提交修改。\n6. 实施后须重跑守卫、相关负向验证和全量 verify_phase5.py，保留真实命令/退出/日志、G001精确豁免、五个固定文件哈希及原七条验收。不因之前全绿或本轮准入自动关闭仍open的F1归因问题；其“reached but not uniquely attributed”须按真实生产路径证据重新验证，未解决就明确保持open并由独立实施评审裁定。\n7. 保留最新已完成步骤和真实产物，不盲目重做；不新增生产字段、不改Phase3视觉拒绝/保持/到期/恢复处理、不进入acceptRequest或起飞发送队列。保留本次起飞后再次landed=true、原生Landing油门及有限Phase5专属增量权限。\n8. 同一父Program和G005 task ID、G001–G004完成检查点、会话历史和批准资料保持；返工已用6、上限11、剩余5，retry历史保持，不重置或增加。本轮仅提交内容决定、由虚拟机Codex重规划及独立评审，随后生成新material_confirmation交用户在WorkBuddy确认。确认前不派Claude、不改VM源码、不构建、不运行SITL/真机、不推送，不修改全局配置或生产数据库。\n"
+      }
+    },
+    {
+      "request_id": "255fbbea-2582-4e85-8e4e-c5ce649430fc",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "status": "decided",
+      "request_digest": "fd09db933caaff3686763f8af970e63b9148d6d64f011bafd8463e54805ebafd",
+      "decision_digest": "9ce759bf063b28ddbac7fa0d8eb21ba6f57820313a455a45f7060c167db29419",
+      "decided_at": "2026-10-10T04:29:10.364Z",
+      "request": {
+        "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+        "question": "Plan step 8's requirement to preserve the superseded pairs and their audit is now half-discharged for the fifth pair. The reverse.patch half is repaired and verified against a pre-loss commitment (797285 B / 59 hunks / sha256 0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4, the digest the fifth run printed for itself at 19:35:55.738Z and 19:37:56.688Z, both before the truncating run at 19:43:07Z). The regeneration-log half cannot be restored to that standard: a log is not a diff, so no mirroring law recovers it, and no pre-loss digest of it was ever recorded - a box-wide search finds only patch digests for the fifth pair, while the same search does surface the fourth log's recorded digest 58fd0d57..., so the method is not the limitation. The original is additionally run-ambiguous, since two fifth runs printed the identical 797285 pair and differ only in their random roundtrip_dir value. The audit content the log carried (guard row, both guard_admission digests, final_rc, ROLLBACK LIMITATION) is preserved verbatim as a labelled stdout capture, which is deliberately not renamed patch_regeneration.log. The rework rule forbids me from registering this as a limitation and closing the task, so: how should the Bridge adjudicate plan step 8 for that one file, and may the finding close?",
+        "options": [
+          {
+            "id": "accept-documented-loss",
+            "label": "Accept the log loss on the record and close the finding",
+            "description": "Treat the fifth regeneration log as permanently unrecoverable. The loss is documented in step12/superseded/20261009_fifth_pair_partial/README.md, section 10.3 of migration_and_rollback.md, and the execution record; the audit content the log carried is preserved verbatim as recovery/surviving_captures/regen_console_stdout_fifth_run.txt (sha256 261f48e6...). Plan step 8 is then satisfied for both patch halves of every archived pair, with one log file accepted as lost."
+          },
+          {
+            "id": "authorize-labelled-reconstruction",
+            "label": "Authorize a best-effort reconstruction, filed explicitly as one",
+            "description": "The Bridge authorizes rendering the fifth log as faithfully as the two pre-loss captures allow, filed under a name that marks it a reconstruction (never patch_regeneration.log) with a header stating it is not the original and cannot be checked against any commitment. This buys audit completeness at the cost of introducing a derived file into the archive - the trade the fifth-pair README currently refuses to make on its own authority."
+          },
+          {
+            "id": "rule-infeasible-in-ledger",
+            "label": "Rule the requirement infeasible for that one file, on the Bridge ledger",
+            "description": "The Bridge records in its own ledger that plan step 8's preservation requirement is infeasible for the fifth regeneration log, rather than having the executor register a limitation. The task closes on a Bridge ruling, and the archive stays exactly as it now is: both patch halves of the fourth and fifth pairs preserved and verified, one log file ruled lost."
+          },
+          {
+            "id": "other-instruct",
+            "label": "Other / instruct differently",
+            "description": "Return a different disposition, or ask for more evidence before ruling - for example a broader host-level search (including the VMware host share), or a check of a specific artifact not surveyed here. State what should be done with the fifth regeneration log and whether the finding may close.",
+            "input_required": true
+          }
+        ],
+        "evidence_refs": [
+          "outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/reverse.patch - restored: 797285 B, 15687 lines, 59 hunks, 28 file headers, sha256 0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4 (equals the pre-loss commitment)",
+          "outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/forward.patch - surviving half that the derivation starts from: 797285 B, 59 hunks, sha256 522637c11f86157ac9720dd7ba37d711eb1f2dc5aab699c70b167b1ec29590dd",
+          "outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/recovery/verify_recovery.sh and verify_recovery.log - reads the pre-loss commitment back from the machine record, two positive controls, involution check, digest gate before filing; exit 0",
+          "/home/raychill/.claude/projects/-home-raychill-FixedWing-Vision-Landing/abad3df1-7db8-4784-a488-4f947cc114e3.jsonl line 13383 ts=2026-10-09T19:35:55.738Z - the fifth run's own sha256sum of both halves with absolute paths (start=2026-10-09T19:35:46Z)",
+          "/home/raychill/.claude/projects/-home-raychill-FixedWing-Vision-Landing/abad3df1-7db8-4784-a488-4f947cc114e3.jsonl line 13472 ts=2026-10-09T19:37:56.688Z - a second, independent pre-loss capture of the same two digests (start=2026-10-09T19:36:16Z)",
+          "/home/raychill/.claude/projects/-home-raychill-FixedWing-Vision-Landing/abad3df1-7db8-4784-a488-4f947cc114e3.jsonl line 13399 ts=2026-10-09T19:36:18.689Z - a direct sha256sum of the then-live files, agreeing, so the commitment is not one log's claim about itself",
+          "outputs/phase5_g005_construction/step12/logs/patch_regeneration.log - the truncating sixth run: start=2026-10-09T19:43:07Z, later than every record above; the loss mechanism is regenerate_patches.sh lines 151-152 and 159 (in-place truncation)",
+          "outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/recovery/surviving_captures/regen_console_stdout_fifth_run.txt - sha256 261f48e6319a2a79b38cbf0a64cd3a58e3d2cfbe2bef638a2a1599874286ff78, 2092 B; fifth run stdout carrying the guard row and the ROLLBACK LIMITATION block verbatim",
+          "outputs/phase5_g005_construction/step12/superseded/20261009_pre_guard_preimage_fix/logs/patch_regeneration.log - the FOURTH log, which does survive; its recorded digest 58fd0d57984c1d5894afe28e89559a37cbdf53a8fd9dfd970a3ee4fdd37cf113 is the positive control proving the search finds log digests when they exist",
+          "outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/README.md - rewritten this round; records the restoration, the four checks, and the escalated log half; the superseded 8-hex argument is marked wrong",
+          "outputs/phase5_g005_construction/step12/migration_and_rollback.md section 10.3 - the fifth pair restored and escalated; section 10.2's 'archive is whole again' claim scoped",
+          "outputs/phase5_g005_construction/execution_record.md - 'The fifth pair, and what could not come back' plus the acceptance-gate record, at the end of the file",
+          "outputs/phase5_g005_construction/step12_after_fifth_pair_restoration/gate/report.json - aggregate_acceptance accepted:true reasons:[], run_incomplete absent, evidence_bundle.complete true, waiver fingerprint matches; all 9 entrypoints identical to the prior run",
+          "outputs/phase5_g005_construction/step12_after_fifth_pair_restoration/logs/acceptance_gate.log - real cwd, argv, PATH, PYTHONPATH, start=2026-10-09T20:44:51Z end=2026-10-09T20:51:15Z elapsed=384s exit=0"
+        ]
+      },
+      "decision": {
+        "option_id": "accept-documented-loss",
+        "decision_text": "用户在Codex对话中批准以下有限处置：“仅接受第五次生成日志无法验证恢复；保留捕获、缺失说明及补丁校验记录，不冒充原日志。该项finding可交独立评审关闭，但不自动宣布G005完成，也不豁免其他回滚或安全问题。” 用户明确回复：“批准。”\n\n本决定绑定同一G005 request_id=255fbbea-2582-4e85-8e4e-c5ce649430fc，选择accept-documented-loss，以下精确文本限制该选项的关闭范围；不批准尚未生成的新计划，不直接授权立即恢复Claude实施。\n\n1. 仅对outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/logs/patch_regeneration.log接受“原文件未保留、目前无法验证恢复”的审计例外。日志原始字节和原件哈希缺失仍明确登记，不声称原日志已恢复、已完整保留，不能从有限搜索推导绝对不存在任何其他副本。\n2. 保留带标签的原始stdout捕获recovery/surviving_captures/regen_console_stdout_fifth_run.txt，sha256=261f48e6319a2a79b38cbf0a64cd3a58e3d2cfbe2bef638a2a1599874286ff78，2092字节；不重命名为patch_regeneration.log、不制造仿原件或隐去两个同补丁生成轮次的身份歧义。不需要为本裁决增加一个无法验证为原件的重建日志。\n3. 第五对forward.patch sha256=522637c11f86157ac9720dd7ba37d711eb1f2dc5aab699c70b167b1ec29590dd；reverse.patch sha256=0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4；两者797285字节、59hunks。保留完整丢失前承诺、恢复脚本/验证日志、归档说明及原始账本。后续独立评审须核验完整哈希、丢失前承诺与恢复结果的绑定，不能只以8位前缀、大小或互为镜像视为证明。其他历史补丁及其审计的保留义务不放宽。\n4. 将本单文件例外及来源/决定ID如实记入第五对README、migration_and_rollback.md和execution_record以及后续评审证据。该项finding只有在独立实施评审核实本决定与保留证据后才可按“用户接受的单文件审计缺失”关闭；不得标成技术上成功恢复，不能自动宣布G005完成。\n5. 不豁免其他回滚问题，包括binding test缺失真实改前字节与迁移/反向补丁不可恢复范围；不豁免F1归因、控制安全、守卫闭包、五固定文件边界、原七条验收或G001精确豁免。本次仅在原第8步历史归档保留要求中增加上述一项审计例外，不扩大生产或测试修改权限。\n6. 守卫准入、生产driver、质量边缘矩阵、有限保留旧目标、Phase5清理义务、同实例回执/独立重建、新鲜性/会话、单一PX4车轮发布者及原生Landing油门处理遵循已有批准边界；不更改Phase3视觉拒绝、中断、保持、到期、恢复等现有行为，不新增Phase5原始quality/edge生产字段，不进入acceptRequest或起飞队列。\n7. 已有近期验收报告accepted=true不等于独立实施评审通过。优先复核现存产物、命令/退出/日志与实际源码绑定；保留证据，不盲目重做完整实现。新变化使证据失效时须重做对应验证，不沿用旧结果声称新版本合格。\n8. 同一父Program、G005 task ID、G001–G004检查点、会话和历史保持；当前返工已用8、固定上限11、剩余3，retry9保持，不清零、不增加额度。当前仅把内容决定入账，由虚拟机Codex形成有界修订计划并独立计划评审，评审通过后产生绑定新候选的唯一material_confirmation交用户WorkBuddy确认；确认前不派Claude、不改VM项目、不构建、不运行SITL/真机、不推送、不改变定时任务或全局配置。实施完成后仍需独立实施评审，计划确认与G005完成判定不能互相替代。\n"
+      }
+    },
+    {
+      "request_id": "baa4bced-5459-4ed5-979f-d50277933a7f",
+      "task_id": "301e2351-50d6-4893-9ae7-d131fb524363",
+      "status": "decided",
+      "request_digest": "efa43c3737777b4918b6cb84158107152c026ed62926985c2d988a9c10342715",
+      "decision_digest": "9cacf8ec8e7c59435abadbf3c4a89198cb840657c51123d960c017c4ad2bae26",
+      "decided_at": "2026-10-11T09:24:49.173Z",
+      "request": {
+        "task_id": "301e2351-50d6-4893-9ae7-d131fb524363",
+        "question": "Finding R1 requires the suppression to clear on 'session mismatch' (PRD step 6, /home/raychill/FixedWing_Vision_Landing/.omx/plans/prd-phase5-landing-heading.md:37, unconditional, and the only approved source that states it). I cannot build that clear on INDEPENDENT LOCAL LIFECYCLE EVIDENCE, as the finding directs, and I am forbidden from cancelling the requirement myself -- so the requirement owner must choose. The blocker is structural, not a missing search: (a) every independent local lifecycle fact Commander owns is already consumed by existing clears -- the branch at PX4-Autopilot/src/modules/commander/Phase5DisarmAcceptance.h:376-419 clears on !armed (CLEAR_DISARM) and on armed_generation change (CLEAR_REARM) with no message involved, and a reboot clears by the record not surviving the process -- so a 'mismatch + lifecycle' clear fires only after the lifecycle branch has already fired; (b) in the mismatch case itself (still armed, same generation) every local fact is unchanged, so nothing local can adjudicate; (c) both halves of the identity are minted solely by the publisher being doubted (armed_session_id at fw_mode_manager/runway_takeoff/LandingSession.cpp:252-253, boot nonce at fw_mode_manager/runway_takeoff/GroundAlignment.cpp:66), and Commander only ever copies identities off topics (Commander.cpp:2381, 2412, 2425, 2515, 2537), never mints one. Decisively, even a perfect independent witness of a FOREIGN flight would not license this clear: it proves another flight exists, not that THIS flight's session ended, and a mislabelling or restarted publisher can be foreign-labelled while the real session is still live. Implementing a bare-mismatch clear would hand the landing auto-disarm to the stock COM_DISARM_LAND timer at Commander.cpp:2818-2820 while the aircraft may still be rolling -- the exact failure Phase 5 exists to prevent. How should the 'session mismatch' clause be satisfied?",
+        "options": [
+          {
+            "id": "amend_criterion_local_lifecycle",
+            "label": "Amend the criterion: 'session mismatch' is satisfied by the existing local-lifecycle clears",
+            "description": "Adopt the reading that a mismatch is 'definite' exactly when Commander's own local lifecycle independently shows the held session ended. No new clear path is added and no production code changes. The already-produced CLEAR_DISARM, CLEAR_REARM and reboot-by-record-non-survival, together with the identity-matched CLEAR_LEFT_PHASE5 and CLEAR_SESSION_ENDED, are recorded as the fulfilment of the clause, and the retirement rationale at Phase5DisarmAcceptance.h:146-166 is recorded as the amendment's justification. Bounded follow-on work: a landing-hysteresis production-path test, and the stale assertion message at phase5_commander_disarm_harness.cpp:1267 ('only a definite mismatch may end it') corrected to match the amended wording. This is the fastest option and releases no new behaviour."
+          },
+          {
+            "id": "introduce_independent_witness",
+            "label": "Approve a new independent witness channel and define what makes a mismatch definite",
+            "description": "Approve new scope: a PX4-internal witness of this flight's session identity minted by a source other than GroundAlignment/LandingSession (for example a Commander-owned token that the publisher must echo), plus your definition of what makes a mismatch '确定的/definite' (persistence window, corroborating source, and what it must state). Only then can the clear be implemented soundly, together with the landing-hysteresis reset and the production-path execution tests the finding demands. This is the largest option and expands the approved plan beyond its current step-4 protocol, so it needs a replan rather than a bounded rework."
+          },
+          {
+            "id": "drop_clause_explicitly",
+            "label": "Amend PRD step 6 to remove the 'session mismatch' clause explicitly",
+            "description": "Formally delete 'session mismatch' from the clear list in .omx/plans/prd-phase5-landing-heading.md:37 and restate the acceptance criterion accordingly, recording the current indefinite hold-plus-alarm as the deliberate fail-closed behaviour (a status naming another flight is something this side cannot account for, so it holds and alarms). This makes the delivered tree conform to an amended requirement rather than to a narrowed one, and leaves the harness checks at phase5_commander_disarm_harness.cpp:2101 and :2122 correct as written. No production code changes."
+          },
+          {
+            "id": "supply_definition",
+            "label": "Supply your own definition of '确定的 session mismatch' in your own words",
+            "description": "If neither the literal reading nor the local-lifecycle reading is what you intended, state in your own words what evidence should make a session mismatch definite and what the clear should do about the landing auto-disarm (in particular whether suppression may be released to the stock COM_DISARM_LAND timer before a stop is measured, or whether the clear may only end the record while the hold persists). I will then assess whether that definition is implementable from evidence that actually exists, and report back before changing any code.",
+            "input_required": true
+          }
+        ],
+        "evidence_refs": [
+          ".omx/plans/prd-phase5-landing-heading.md:37 -- the only approved source carrying the clause, unconditional: 'Explicitly clear the suppression on disarm, abort, rearm, mode transition out of Phase5, session mismatch, and reboot.' No approved source defines what makes a mismatch definite.",
+          "PX4-Autopilot/src/modules/commander/Phase5DisarmAcceptance.h:146-166 -- CLEAR_SESSION_MISMATCH and CLEAR_REBOOT 'retained in the list and on both surfaces and are deliberately no longer produced by anything', with the retirement rationale.",
+          "PX4-Autopilot/src/modules/commander/Phase5DisarmAcceptance.h:376-419 -- the unconditional local-lifecycle clears: CLEAR_REARM on local.armed_generation change, CLEAR_DISARM on !local.armed, and the documented absence of a reboot branch (record does not survive the process).",
+          "PX4-Autopilot/src/modules/commander/Phase5DisarmAcceptance.h:578-613 -- every message-driven end requires identity MATCH (session_names_us / status_identifies_us), so a mismatch has no eligible clear. Also :507-513, where a zero identity is not accountable.",
+          "PX4-Autopilot/test/phase5_commander_disarm_harness.cpp:2101 -- 'a_persistent_mismatch_holds_and_alarms_without_ending_the_session' asserts 200 re-stamped cycles of mismatch never clear, scored as success; :2122 the same for the all-zero identity; :1267 a stale assertion message 'only a definite mismatch may end it' that no branch performs.",
+          "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/LandingSession.cpp:252-253 -- armed_session_id is minted only here (_armed_session_id++, per-process, survives disarm per :160-173).",
+          "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/GroundAlignment.cpp:66 -- the boot nonce is minted only here (generateBootNonce). Both halves of the identity are source-unique to the publisher a mismatch would be judged against.",
+          "PX4-Autopilot/src/modules/commander/Commander.cpp:2448-2475 -- Local assembly; local.identity is the admitted record's identity while in session, otherwise the landing-geometry topic. Commander never mints an identity: :2381, :2412, :2425, :2515, :2537 are all copies off topics.",
+          "PX4-Autopilot/src/modules/commander/Commander.cpp:2791 -- the landing hysteresis _auto_disarm_landed is held at false every cycle while phase5_holds, so a clear cannot inherit an expired dwell; :2818-2820 is the stock COM_DISARM_LAND branch a clear would release to.",
+          "PX4-Autopilot/src/modules/commander/Commander.hpp:424-439 -- Commander's Phase5/alignment subscriptions (rollout status, session record, handshake request, landing target, ground_alignment_status), all published by the fw_mode_manager/navigator chain.",
+          "PX4-Autopilot/test/phase5_commander_disarm_test.py:197 -- the claim text has been narrowed to 'clears on disarm, abort, rearm and exit from Phase 5', dropping 'reboot, session mismatch' from the signed criterion.",
+          "outputs/phase5_commander_stop_verification/mandated_sequence.json -- the delivered exclusive green evidence bundle (all 7 mandated commands exit 0, problems: []). Still applicable: no production or test file was changed in this round."
+        ]
+      },
+      "decision": {
+        "option_id": "amend_criterion_local_lifecycle",
+        "decision_text": "选择选项 1：amend_criterion_local_lifecycle。以下作为有审计的验收条款澄清（不是原条款原样满足）：(1) 无法证明本次会话已结束的身份错配（session mismatch）继续保护并告警，不放行、不释放到 stock COM_DISARM_LAND 定时器；(2) 明确的生命周期结束按对应路径清除——即 CLEAR_DISARM（!armed）、CLEAR_REARM（armed_generation 变化）、reboot 因记录不存活而清除，以及身份匹配的 CLEAR_LEFT_PHASE5 与 CLEAR_SESSION_ENDED；(3) 补充落地计时器（landing hysteresis / 停稳停留重置）的生产路径测试，并把 phase5_commander_disarm_harness.cpp:1267 的过期断言文案改为与修订措辞一致；(4) 保留原批准文件，不得宣称原条款已原样满足。"
+      }
+    },
+    {
+      "request_id": "79837f38-ebcd-4c0b-9c64-b10b71184513",
+      "task_id": "f9688559-af56-49ad-a6d3-b28f75ba4ca6",
+      "status": "decided",
+      "request_digest": "845f3ed0ece6d43415e61b7896e7f7e463c4cdd8e57fbf61b9189d89ea959c68",
+      "decision_digest": "c13710fcc0409f0e99c7becfefbdff3443802952def0f7ff18c4d0ce57181642",
+      "decided_at": "2026-10-11T12:18:36.470Z",
+      "request": {
+        "task_id": "f9688559-af56-49ad-a6d3-b28f75ba4ca6",
+        "question": "The fixed parent verification command exits 1 because the Phase 3 guard test_no_raw_visual_angles_cross_the_px4_boundary matches 'heading_error_deg' as a substring of this delivery's new operator field 'runway_heading_error_deg'. The field is read-only, outbound (PX4 to companion), computed inside PX4 from the accepted handoff yaw and the uploaded runway axis, carries no authority, and does not cross the Phase 3 vision-to-PX4 boundary; the guard passed on the same file 23 minutes before the field was added, so this delivery introduced the collision. Each available fix changes a contract this goal is not approved to change, so the choice is returned rather than taken. Which fix should be applied before the gate can be green?",
+        "options": [
+          {
+            "id": "narrow-phase3-guard",
+            "label": "Narrow the Phase 3 guard (recommended)",
+            "description": "Change the guard's predicate from a raw substring match to a token or word-boundary match, or scope it to the two Phase 3 boundary .msg files it is actually about. Technically cleanest: it restores the guard's stated intent ('raw image-relative angle fields are not part of this PX4 boundary'), touches no Phase 5 artifact, invalidates no recorded evidence, and the collision is provably accidental. Cost: it edits a frozen Phase 3 baseline assertion, and this goal is not approved to change the Phase 3 baseline or the assertion the G001 waiver is pinned against. Requires explicit authorization to amend that assertion."
+          },
+          {
+            "id": "rename-field-everywhere",
+            "label": "Rename the field everywhere",
+            "description": "Rename it consistently in the MAVLink dialect, the Phase5LandingTarget.msg uORB field, the Navigator producer, the stream header, the ROS field lists, scripts/phase5_reconstruct.py's row reader and all tests. Consistent and lossless, no behavior change. Cost: it changes a previously accepted data contract (Phase5LandingTarget is a G003-era artifact), and it invalidates the hashes recorded in earlier accepted evidence bundles, which then cannot be reconstructed."
+          },
+          {
+            "id": "rename-on-wire-with-alias",
+            "label": "Rename on the wire only, aliasing at the transport boundary",
+            "description": "Keep the uORB field name, rename only the MAVLink wire field, and translate the name back on the ROS side. Smallest diff, since the dialect and the stream header are already this delivery's files. Cost: it leaves two names for one quantity, and it exists to evade a text scan, which is a bad precedent for a guard whose whole purpose is to be hard to evade."
+          },
+          {
+            "id": "drop-field-from-operator-message",
+            "label": "Drop the field from the operator message",
+            "description": "Remove it from the MAVLink operator message and keep it on the uORB topic and in the ULog only. Mechanically safe: phase5_reconstruct.py reads geometry fields per row, so a missing wire field yields null rather than a refusal, and the gate goes green. Cost: it makes operator reconstruction report null where the log reports a number, contradicting the field matrix in section 3 of the delivery document and weakening acceptance criterion 1, which requires operator status to expose the approach bearing."
+          },
+          {
+            "id": "amend-approved-constraints",
+            "label": "Amend the approved constraints / waiver scope",
+            "description": "Take none of the code fixes and instead change the approved constraint set so that either the Phase 3 guard may be narrowed or the G001 waiver may cover this fourth signature. This is not something the executor can do: the approved constraints state explicitly that the G001 waiver may not be broadened, and acceptance criterion 5 requires the waiver to remain limited to the three approved signatures and the fingerprint. Listed only so the route is visible; choosing it requires a Bridge-level replan, not an executor change."
+          },
+          {
+            "id": "provide-alternative",
+            "label": "Specify a different resolution",
+            "description": "Describe a resolution not listed above, for example a different field name, a different placement of the observable, or a scoped exemption with its own fingerprint. Provide the exact instruction as free text.",
+            "input_required": true
+          }
+        ],
+        "evidence_refs": [
+          "docs/phase5_reconstructability_delivery_20261011.md section 10 (blocking conflict: what fails, cause, attribution, the four fixes and their costs), section 11.1 (gate command record), section 12 item 0",
+          "outputs/verify_phase5_run_20261011_phase3_guard_blocked/report.json - archived byte-identical gate bundle, sha256 be6f8e28e16ecc819a8bc5c57e9aafa482aa8060f11be317b40d39a19648562b, exit 1, aggregate accepted=false",
+          "outputs/phase5_commander_stop_verification/report.json - the gate run immediately preceding this delivery: same entrypoint px4_phase3_ground_alignment_protocol classified passed, ran 4, failures 0, exit 0, aggregate accepted; written 2026-10-11T03:37:37-07:00",
+          "PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py line 43 - self.assertNotIn(\"heading_error_deg\", boundary); the predicate joins the two Phase 3 boundary .msg files with the whole MAVLink dialect",
+          "PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/development.xml line 678 - <field type=\"float\" name=\"runway_heading_error_deg\" units=\"deg\">, written 2026-10-11T04:00:00-07:00 by this delivery's step-6 dialect work",
+          "git show HEAD:PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/development.xml | grep heading_error_deg - no match; the field is uncommitted, so the 03:37 run could not have seen it",
+          "standalone reproduction: cwd=PX4-Autopilot argv=[\"/usr/bin/python3\",\"test/phase3_ground_alignment_protocol_test.py\"] exit 1, FAIL test_no_raw_visual_angles_cross_the_px4_boundary",
+          "/tmp/verify_phase5_g011_final.log - final re-run of the fixed parent command, still executing (7/29 Phase 5 modules) at 2026-10-11T04:49:25-07:00; it can only reconfirm exit 1, since the colliding field name is untouched",
+          "No process started by this task needs to remain running: the gate run and its children exit on their own. The pre-existing Bridge daemon pid 3305699 must be left running. No SITL, Gazebo or hardware session was started."
+        ]
+      },
+      "decision": {
+        "option_id": "narrow-phase3-guard",
+        "decision_text": "用户于本对话明确批准选项 narrow-phase3-guard，授权范围严格限定为修正 PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py 中这一条原始视觉角度测试守卫及必要的针对性反向测试：保留当前两个 Phase3 边界 .msg 和整个 MAVLink dialect 的检查范围，把裸子串搜索改为完整字段名检查；继续禁止完整字段名 visual_correction_deg 和 heading_error_deg，证明真正禁止字段在每个受检查入口仍被拒绝，允许 PX4 内部计算、仅出方向且无控制权限的 runway_heading_error_deg 操作员遥测。不得仅以宽松正则或删检查使验收转绿，不删除其他断言。除这一精确测试例外外，Phase3 生产代码、视觉算法、视觉可信度判断与中断处理、车轮控制、油门和既有场景行为保持不变；不修改 G003 已接纳内部数据契约，不改 G007 遥测字段名或删可观测项，不扩大 G001 三项豁免及其指纹，不修改历史证据或原始批准文件。保留工作树与已完成产物，重规划中列明精确文件、解析/匹配语义、正反测试和完整验证命令及新证据目录。本决定只批准此有限设计范围，不能代替新计划批准。由虚拟机 Codex 重规划并独立评审，随后停在 WorkBuddy material_confirmation，确认前不得派 Claude、实施源码/测试修改或运行 SITL/真机。后续逐 G 快照继续采用已有用户批准的跳过流程。"
+      }
+    }
+  ],
+  "confirmations": [
+    {
+      "event_id": "745de7a5-38aa-4f5a-8ef1-9b036b2feae9",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-03T05:02:47.501Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-8262da25\",\"plan_digest\":\"65a5f46075a5419b9cdedc9bce6c8fbba3f1b0569ca31d1b17b82b96f0c18a3b\"}"
+    },
+    {
+      "event_id": "878e692f-d69f-47c8-8cb3-192ace4ee1bc",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-03T05:54:37.256Z",
+      "payload_json": "{\"request_id\":\"3ba76e33-f545-46b4-b963-d2624a9353fd\",\"request_digest\":\"7295ab5a3fa48d9a99cd9ca0636f6ab77cf9d5ce324238b9062827c32a41abf5\",\"decision\":{\"option_id\":\"not_authorized_plan_candidate\",\"decision_text\":\"用户本轮原文授权：受控部署并重新资格验证，然后生成纠正后的新计划，独立评审后交我确认 。我后续直接在workbuddy上审批确认。\\n\\n绑定本请求：停止使用约束自相矛盾的旧计划作为执行指令，生成纠正后的新计划，不授权旧计划实施。\\n\\n拒绝本请求关于缺少信封内 render_hash 等于缺少授权的错误前提；Bridge 在 adapter invocation 层校验 render_hash，signed envelope 按协议没有该字段。不得要求用户提供、覆盖或绕过 hash/审批校验。Bridge 审批记录在 Bridge 账本，不要求虚拟机工作树内存在账本副本。\\n\\n原审批50df7393-e09b-4316-afcd-73dfd6c6fbce确已批准和消费，保留原计划字节与审计。修正版移除“本输入未提供 render_hash，本结果仅为计划候选……不自行派发 Claude 实现”的错误实施约束；规划阶段不执行的角色边界不应禁止后续经新确认的Claude实施。\\n\\n下列原文Phase5需求保持完整，不扩大原批准handoff范围。LAND后独立车轮发布点只验证覆盖，不重新提出架构选择。\\n\\n**允许增加 Phase 5 专属证据入口，而且必须与 Phase 3 起飞请求通路隔离。** 这符合此前“复用 Phase 3 视觉对准代码、保持 Phase 3 现有代码不变”的要求。当前 G005 的 Phase 5 bridge 在起飞交接后会停止发送；PX4 侧也仍订阅 `ground_alignment_request`，因此现有通路无法完成落地后的接手。\\n\\n给执行方的两个边界如下：\\n\\n1. \\\\*\\\\*证据通路：\\\\*\\\\*新增 Phase 5 专属的传输消息和 PX4 证据 topic。继续使用现有视觉推理、航向判断、`SemanticAdapter` 和车轮航向控制器；不要调用或修改 `GroundAlignment::acceptRequest()`，也不要复制一套视觉判断算法。新入口只校验 Phase 5 所需的消息版本、启动与飞行会话、序号、时间戳、TTL 和航向值。模型可以提前准备，但 **PX4 必须在本次飞行起飞后再次报告 `landed=true` 时，才允许视觉证据获得转向控制权**；单凭 `px4_handoff_eligible=true` 不够。\\n2. \\\\*\\\\*与 Phase 3 隔离：\\\\*\\\\*Phase 5 证据绝不发布到 `ground_alignment_request`，不进入 Phase 3 的发送队列或固定油门路径。Phase 3 的交接资格只用于确认本次起飞交接，不是落地控制授权。重启、会话切换、模式退出和 disarm 时清除 Phase 5 待处理及已锁存证据；证据过期或视觉失效时，沿用现有 `wheel_steering_neutral` 完成一次缓存清除，再交回原生转向。最终车轮控制仍只由 PX4 发布，油门仍归原生 Landing 管理。\\n\\nLAND 完成后的独立车轮发布点据最新 G005 报告已添加，后续应验证覆盖目标滑跑时段，不要把它重新当成待拍板的架构问题。\\n\\n停止前审计仍为attribution_uncertain；清单字节匹配不代表全部改动归属确定或已验收。保留原基线、已有未提交改动、G001–G004检查点及原G005 ID。审计入口var/g005-prestop-audit-20261001.json，SHA256=98d36513906861c588275e8d203a8ee0fe5cda2b0b9fb559c6ae1dbb1ac6d92f。\\n\\n本轮只允许Codex生成修正版计划并独立评审。新计划必须停在WAITING_FOR_CONFIRMATION，产生新的一笔material_confirmation供用户在WorkBuddy审批。不能消费旧审批批准新计划；确认前不得启动Claude、修改Phase5源码、操作SITL/真机或推送快照。保留既有精确G001失败签名豁免，新/漂移失败仍阻断。\"},\"decision_digest\":\"f9fd774439af75a59ff8cceee8935f5f743d00c28382af621806b5f464808dba\",\"actor\":\"user:codex-authorized-correction\"}"
+    },
+    {
+      "event_id": "e668da13-26eb-456a-a8c8-784febd8bc28",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-03T15:24:15.776Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-eab36e16\",\"plan_digest\":\"2b8f1332ef4e1bf9accbfca1caec580cfb3837774d71dbf7eabf6ba9f8a13db6\"}"
+    },
+    {
+      "event_id": "d4296592-1296-46ee-bda8-64603a0134cb",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-07T15:49:54.242Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-31632312\",\"plan_digest\":\"a1f19c50d79ea82b8daea18cacdabe3c13ad25ab9bad366dd9a23321a13a61b9\"}"
+    },
+    {
+      "event_id": "556d236f-2c80-4ff4-850e-3e3b52ed14f3",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-07T17:48:18.236Z",
+      "payload_json": "{\"request_id\":\"da16f503-c3ee-4309-9da4-bc7c83b88e18\",\"request_digest\":\"6d16e2eaa8033ea46d20efba990a9d5fdf6272b0c3a4024d700923d9357fc2d6\",\"decision\":{\"option_id\":\"other-authority\",\"decision_text\":\"用户原文授权：好的，那你能让虚拟机 Codex 判断可行性、形成新计划并独立评审，再交我在 WorkBuddy 确认吗？\\n\\n选择 other-authority。先评估如下窄授权的可行性并形成完整新计划，不接受以“检测和告警”替代缓存清除来关闭 G005，不授权第二个车轮发布帧。\\n\\n将第五阶段清理权限与视觉转向权限分开：会话失效或视觉资格撤销后，若仍存在可验证的第五阶段缓存清理义务，允许新计划研究在经过验证不会干扰人工或原生操纵的安全窗口内，使用既有原生 Landing 即将发布的同一 fixed_wing_runway_control 帧注入有限 wheel_steering_neutral 清理。不得因为 session_active=false 就重新获得视觉转向权，也不得携带旧视觉航向或接收未满足本次飞行起飞后再次 landed=true 条件的视觉证据。\\n\\n拟实施范围仅限 Phase5Rollout.cpp/.h、FixedWingModeManager.cpp 中既有第五阶段仲裁及发布前注入入口，以及必要的第五阶段测试和文档；须先由虚拟机 Codex 确认实际需要的最小范围，并在新计划中列出具体文件、源代码边界及验证。不允许编辑第三阶段视觉推理、航向判断、SemanticAdapter 映射、GroundAlignment::acceptRequest()、冻结的 FixedwingAttitudeControl 车轮控制器、第三阶段起飞发送队列或固定油门路径；不改原生 Landing 的油门和纵向管理，不改变非第五阶段正常原生车轮控制语义。不得新增第二帧覆盖发布或第二个最终车轮发布者。\\n\\n计划必须明确清理义务的可信来源及与启动/飞行身份的绑定、同帧最终仲裁优先级、人工输入保护、有限次数/时长上限、真正消费到清理的证明、被覆盖和中断后的确认重置、会话切换/禁用/模式退出/disarm/重入/重启、超时故障和操作者恢复路径。必须使用真实生产仲裁和消费者动态隔离测试验证。告警、持久化清理义务或发送到上限本身都不等于缓存已清除。\\n\\n若无法在这些边界内消除已经确认的 R14 残余，或必须改变冻结基线/批准 handoff/已有 G001 豁免才能实现，报告具体冲突、确切文件和指纹影响并停下。不得把执行器关于“必然使豁免失效”的判断当作已验证结论，也不得暗中豁免新失败或关闭 G005。\\n\\n先只读检查 Claude 本次约71分钟执行留下的实际工作树、测试及 R14 记录，保留既有未提交改动和已实现工作，不回滚、不清理、不盲目重做。保留原 Program、G005 task ID、G001–G004 完成检查点、原批准文件及归属不确定审计。\\n\\n预算延续同一 G005 既有授权：已用6次，总上限11次，不再追加5次、不清零、不改变其他目标或全局默认。新计划独立评审和新人工确认前，不启动 Claude 实现、不修改 Phase5 源码、不运行 SITL/真机、不推送。此决定只授权内容选择与 Codex 可行性评估/重规划/独立评审，不是新计划批准。新计划须完整可执行，并交用户在 WorkBuddy 另行确认。\\n\"},\"decision_digest\":\"4bdf33f5df4b31df9ba5eab1e47b937cf7dc5f893dd1c1e959e7fb0c101cbe60\",\"actor\":\"user:codex-chat\"}"
+    },
+    {
+      "event_id": "7dac6b90-3a5c-4ad7-adcd-50dc3d05ef25",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-09T05:38:56.799Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-a933b3f5\",\"plan_digest\":\"6766b8b53a9005d28355a70bde59cc838a930817bf0b99cfb69427b8d1e59989\"}"
+    },
+    {
+      "event_id": "124d3fc1-7777-497a-ba80-030aadb44369",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-09T12:55:04.468Z",
+      "payload_json": "{\"request_id\":\"e39421bf-0fb8-4533-ac98-1575f6415f02\",\"request_digest\":\"b1e1bfe701ad2fe270ea05f95fe1a245f9fb2f032e999c141842e0cb7299e3cf\",\"decision\":{\"option_id\":\"operator-specifies-other\",\"decision_text\":\"用户在 Codex 对话中同意对以下两处已核实测试差异作精确例外授权，并明确要求由 Codex 提交本内容决定、交虚拟机 Codex 修订计划和独立评审，最后在 WorkBuddy 确认新计划。本决定不是新计划批准，也不是 G005 验收通过。\\n\\n仅对以下基线到当前版本的实际 diff 豁免“既有五个固定测试逐字节不变”约束：\\n1. PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp：+24/-0；基线 SHA256 8dad1048a8ae76ee18e8f5a91f0e3a277d6e6c2c655f946dd6ead25c8ced426f；当前 SHA256 8ffab62b4387f81bdb730738bed0b63bc5918c87650f7691cad5f1156ae84791。仅新增一次真实车轮周期及 consumer 已登记的明确断言。\\n2. PX4-Autopilot/test/phase5_landing_full_chain_test.py：+14/-1；基线 SHA256 a442dc537cb29933401cbb7bba1650b5c1b0fabc1bdde9ce619ad8b0e6ce72d3；当前 SHA256 6ac0f092c6653529496a32ba8d85662c2516c4be01d0f9b4ea3397e2ac069e88。仅让既有丢失清理义务的突变探针在当前源码中保持可编译，并把新增登记断言纳入原测试。\\n\\n不得把这一精确例外重新解释为可以任意修改全部固定测试。保留所有既有断言、失败条件及覆盖；上述授权不豁免行为验证，独立评审须核对突变仍实际触发预期失败，新增车轮周期没有掩盖实际允许场景中的生命周期缺陷。上述文件进一步变化或其他固定文件变化，不包含在本次精确例外中。\\n\\n其余三个固定套件仍须与已保存基线哈希一致：phase5_rollout_snapshot_test.py、phase5_neutral_reset_composition_test.py、phase5_evidence_validity_state_test.py。G001 既有豁免仅适用于原来批准的精确失败签名，不新增或放宽豁免。\\n\\n不增加对 Phase3 原有行为的修改权限。继续执行已批准的最小增量、Phase5 专属判断入口与三项有限共享消费者改动边界；原有视觉不可信、航向跳变、超时、控制量中断、短暂保持、缓存/neutral/NAN、恢复及起飞交接场景仍须保留当前处理逻辑，并提供完整实际路径的逐周期差分证据及实机迁移所需最小正反向补丁。不得以“更强”或“初始化更安全”自动替代保持原行为的要求。\\n\\n本例外不代表六项 major 评审意见已经关闭，特别是 G005-PHASE3-DIFFERENTIAL-INCOMPLETE 必须仍按原批准计划和完整评审要求核验。先前 partial 的五项自称修复、后续执行器的全绿报告，都不是独立验收。若现有完整路径证据仍不足，或需新增超出既有授权的测试构建范围/生产行为改动，应报告冲突并再次请求内容决定，不能由规划器、评审器或执行器自行扩大范围。\\n\\n修订计划须保留同一父 Program 和同一 G005、G001–G004 完成检查点、原批准产物及审计历史；不得重置或提高返工预算：已用 6，总上限 11。盘点并复用已有真实实施和测试证据，不盲目重复已经完成的源码改动。原批准文件保持原文，仅在新 material 需求和修订计划中记录本次例外。\\n\\n本轮仅启动修订计划和独立评审，在新的 material_confirmation 等待用户通过 WorkBuddy 审阅确认。确认之前不得派 Claude 实施，不得进行 SITL、真机操作或快照推送。\\n\"},\"decision_digest\":\"1ad3e8d1abb4f0846a0f5c3ec3653869f63eee1bc9ecb2f5c1bbf6c30d1e34f2\",\"actor\":\"user:codex-chat\"}"
+    },
+    {
+      "event_id": "d7470212-81e8-42c3-aaae-23011fa96860",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-09T13:40:02.965Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-85d1fbf0\",\"plan_digest\":\"ce358d84db5c741b72e0eb2b2cdd07fabb9958f2ff9d52791ebbbd205806e598\"}"
+    },
+    {
+      "event_id": "c323cb01-bee9-4966-b84d-89eeaebab68b",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-09T14:18:34.231Z",
+      "payload_json": "{\"request_id\":\"05674225-f26a-4cb4-8231-ee1b336fbb30\",\"request_digest\":\"a81e70bae261d8210c3321330e30b68074b53bbfc9730017b43b3e007c1d1a13\",\"decision\":{\"option_id\":\"authorise-new-test-surface\",\"decision_text\":\"用户在 Codex 对话中明确回复：“批准。继续。”，批准的是此前提出的组合裁决：“恢复旧声明，同时授权有界新测试”。本次使用请求已有选项 authorise-new-test-surface 承载新增测试权限，并以以下完整决定文本明确三个旧声明的处理；不能将它解释为保留全局 {0.f} 初始化器或接受未解决残余。\\n\\n一、生产行为边界：在新的计划确认之后，将 fw_wheel_controller.h 中 _last_output、_integrator、_body_rate_setpoint 三个成员的声明恢复成已保存修改前基线的原文，撤销对所有新建共享控制器生效的 {0.f} 默认初始化。保留已经获得授权的 Phase5 专属清理入口及有限共享消费者新增入口；清理只在可验证的 Phase5 拥有状态/清理义务条件下生效。这里要求原有声明和处理逻辑不变，不是删除已经批准的 Phase5 新增方法来强行让整个头文件逐字节相同。\\n\\n继续保持 Phase3 原有视觉推理、航向判断、SemanticAdapter、拒绝/中断/短暂保持/到期/neutral/NAN/恢复/交接以及正常模块启动重建的原处理逻辑。不新增对旧 Phase3 场景的拒绝条件或全局初始化、全局清理，不改 Phase3 起飞发送队列、固定油门或 GroundAlignment::acceptRequest()，不改原生 Landing 油门和纵向管理。最终车轮发布仍唯一归 PX4，Phase5 视觉权仍要求本次飞行起飞后再次 landed=true。\\n\\n二、纠正安全论证：将“清理后的控制器等于一个从未运行过的旧控制器”改为需要证明的明确目标：“Phase5 清理确实消除了自己留下的航向缓存、积分、输出及相关状态；释放后按原生操纵通路接管，旧 Phase5 目标不能继续作动”。不得把未定义的初始状态或人为预填零内存当作中性基准，也不得简单删除失败断言来获得通过；须在新计划内逐项列出旧等价性断言如何被重新推导的、可执行的状态/输出/缓存/转交断言取代，保留既有有效测试覆盖及失败检测能力。若不能在该生产行为边界内证明安全，继续报告具体冲突和所缺权限，不以告警或残余 open 代替验收。\\n\\n三、授权有界新构建/测试设施，仅用于下述三类证明：\\n1. 使用真实 PX4 对象创建、成员初始化、工作队列首次运行、模块退出删除和重建的生产顺序，验证启动与重建，覆盖存储残留的不同情况，不假定每次分配必然复用同一块内存。不得用只测试 WheelController 独立片段或手工预填零来冒充真实模块顺序。\\n2. 真正执行修改前/后的 FixedwingAttitudeControl.cpp、FixedWingModeManager.cpp 与 WheelController 生产路径，完成完整 Phase3 逐周期差分；仅编译、仅对照源码区域、只返回布尔有效性均不等于执行覆盖。复用已保存基线、实际配置阈值、原视觉/航向/SemanticAdapter 输入处理及生产仲裁入口；核对接收、拒绝、缓存、neutral、到期、最终输出与恢复。\\n3. 真正进入已有验收家族 e（质量缺失或不足）和 g（高风险边缘），分别覆盖内部授权存在与不存在，验证本请求列出的两个清理义务结束路径不会在证据缺失时误关闭 OWED。\\n\\n只允许为这三类隔离证明新增必要测试 driver/target、连接已有生产翻译单元的测试设施及必要测试构建定义；新计划必须列出精确文件、测试编译条件、所执行的真实生产函数/调用顺序、原基线来源、可运行命令、验收断言与资源代价。不得以新增测试权限修改一般生产行为、改正常固件启动方式或扩张实机部署范围。应优先新建测试入口并复用原套件，既有五个固定测试仍仅有上次已批准两处精确 diff 例外，不能扩大成可任意改固定文件。若新增设施确实必须进一步改固定测试或其他生产行为，须先明确报告并再次请求授权。\\n\\n保留 G001 的原精确失败签名和豁免指纹，不增减豁免；任何新失败或指纹漂移均阻断。保留已批准的最小增量策略与实机迁移清单，列出三声明回退及 Phase5 新增项的最小正反向补丁；不能把仿真隔离测试成功当作实机或 SITL 已通过。\\n\\n完整保留同一 Program 344d51f7-c7b9-4837-bc6d-1cd689fb6a13、同一 G005 5ddd7441-99dc-4946-b2f4-f7a14e4ce1af、G001-G004 完成检查点、原批准资料、已经完成的实施产物和所有审计历史。只读盘点后复用已有成果，不盲目重做；返工已用6、固定累计上限11，剩余5，本决定不重置或追加预算。\\n\\n本轮授权只将上述内容决定登记为 material 输入，启动虚拟机 Codex 可行性核对、完整修订计划及独立计划评审。在新计划明确列出证明方案和最小文件范围、独立评审通过后，进入新的 material_confirmation，交用户在 WorkBuddy 审阅确认。当前决定不批准尚未生成的计划；确认之前不得派 Claude 实施。根代理不自行编辑虚拟机飞行源码，不操作 SITL/真机，不推送快照，不改用户全局配置。\\n\"},\"decision_digest\":\"b3fbabaf631625494ff178e4966027924f202a49e0eae47cc1b9dcec537ae8c0\",\"actor\":\"user:codex-chat\"}"
+    },
+    {
+      "event_id": "094c1962-ab3f-4f5d-aaab-6b6c8aabc54f",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-09T16:33:54.192Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-c3bd4348\",\"plan_digest\":\"687a3d1f7445450cf9bd64866ef0c6a766c603d914d66bbc64fb9d0e74952aaa\"}"
+    },
+    {
+      "event_id": "882dafda-afee-484f-9782-3c18bb717621",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-09T17:35:14.734Z",
+      "payload_json": "{\"request_id\":\"8898daec-f41e-4537-8698-0bd9f163dba4\",\"request_digest\":\"ac3536550d1984fca9c002b1ad158717a4bfa82ef0c4ba7977db76018bfbc9ca\",\"decision\":{\"option_id\":\"A\",\"decision_text\":\"用户在 Codex 对话中对“修正后的 A 方案，重规划并独立评审，交 WorkBuddy 确认”明确回复：“批准。继续。”\\n\\n本决定绑定同一 G005 的 request_id=8898daec-f41e-4537-8698-0bd9f163dba4，选择 A 的不新增生产字段方向；以下修正文本优先于 A 原始描述中不符合现有处理行为的假设。本内容决定不批准尚未生成的新计划，不授权立即继续 Claude 实施。\\n\\n1. 不往 Phase5 消息、MAVLink dialect、Phase5Evidence::Inputs、Phase5Rollout::Inputs 增加 quality、lateral_edge_risk 或 edge_recovery_authorized，不调用或修改 GroundAlignment::acceptRequest()，不进入 Phase3 起飞发送队列或固定油门路径。不更改 Phase3 现有视觉拒绝、中断、保持、到期、恢复、映射或参数；保留此前有限 Phase5 专属增量清理权限、原生 Landing 油门和唯一最终 PX4 车轮发布者。\\n2. 将原计划第8步修订为遵循真实边界的可执行验收矩阵：真实生产者→指导→SemanticAdapter→实际传输输出（包含无消息这一可观测结果）→Manager/消费者的状态观测。原始质量和风险不在 PX4 消息中，不伪造带这些字段的输入，也不声称 PX4 独立判断了未传输的原始信息。\\n3. 分别覆盖质量缺失、质量不足、高边缘风险有/无朝内授权，并分别考虑已有/无可保留目标。质量不足如何处理必须由真实生产者、原有配置和既有指导逻辑决定，不能预设任意低质量必然拒绝。针对每例明确区分拒绝新输入、允许新输入、按旧规则有限保留旧目标；不得将 A 原始描述中的“任何未授权风险都不发送证据”当成现有逻辑或擅自新增拒绝条件。\\n4. 基线用于证明旧 Phase3 行为保持，不代表 Phase5 安全要求可以降低。实际传输及下游观测须同时检查所有权、租约、时间戳、新鲜性、过期及 OWED 清理义务。不得把保留的旧目标伪装成新视觉输入或让视觉证据关闭 OWED；同实例精确清理回执、旧实例退出后的独立重建证明及其身份/令牌/顺序要求保持。被 ROS 拒绝的原始输入无需携带到 PX4；应按原有发布周期和协议时限验证下游实际结果，不能伪称瞬时清理已被消费。\\n5. 若现有有限保留策略与已批准的 Phase5 安全要求冲突，记录实际输入、输出、源码位置和失败断言，停止并报告具体生产修改需求；不得削弱验收或偷偷改变生产语义。不是选择 C/D 的未完成验收收口，不批准新增生产范围 B。\\n6. 保留当前已完成的步骤、未提交改动、构建产物和原始日志；首先核验最新生命周期构建、六场景和 wrapper 的真实命令/退出/日志，不沿用较早 partial 的过时状态。保留 R1 数值差分准备与真实生命周期测试隔离、R2 实际二进制逐场景自动执行失败门。无需盲目重做已有成功步骤，但未完成的生产 driver、全量 verifier 和正反向迁移补丁仍必须完成并由独立实施评审验证。\\n7. 新计划逐项列精确文件、真实调用链、矩阵、预期、证据、失败门和资源限额，保留原七条验收及安全约束；五个固定测试仍仅保留已批准的两处精确例外，其他三个指纹、G001 既有精确豁免和原批准资料保持。同一父 Program、G005 task ID、G001–G004 检查点和历史保留；返工已用6、固定上限11、剩余5，不重置或额外增加。\\n8. 本轮只允许该内容决定进入 Bridge 账本，再由虚拟机 Codex 形成修订候选并独立评审，评审通过后生成唯一新 material_confirmation 交用户在 WorkBuddy 确认。新计划确认前不派 Claude、不改 VM 飞行源码、不启动 SITL或真机、不推送快照，不修改全局配置。\\n\"},\"decision_digest\":\"35a62cbc92b88ccb16ddc79b12d36bc7c4464a653107cced5879adf6f6ac7ca2\",\"actor\":\"user:codex-chat\"}"
+    },
+    {
+      "event_id": "1faf471b-8408-43d5-975c-9d95e94dd2b8",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-09T17:41:55.346Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-34d29f9d\",\"plan_digest\":\"8c02c357dc1597a91913e40f7447226f22b9463d779d008e7250f10be5a72f01\"}"
+    },
+    {
+      "event_id": "e41c426c-15ab-4e12-b280-ea1d45457f7c",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-09T18:56:34.911Z",
+      "payload_json": "{\"request_id\":\"d3507a0e-c0f0-497b-913f-896e197306e8\",\"request_digest\":\"9017e2fe029c943e770d9c20dbcd075ba3301636f8650162da56ff328e276183\",\"decision\":{\"option_id\":\"admit-driver-to-guard\",\"decision_text\":\"用户在 Codex 对话中对“按上述边界准入测试 driver，并继续核验回滚基线；重规划、独立评审后交 WorkBuddy 确认”明确回复：“批准。”\\n\\n本决定绑定 G005 request_id=d3507a0e-c0f0-497b-913f-896e197306e8，选择 admit-driver-to-guard。不是批准尚未生成的新计划，也不直接授权恢复实施。\\n\\n1. 仅授权 phase5_session_record_snapshot_test.py 的既有源码闭包守卫准入精确测试文件 PX4-Autopilot/test/phase5_g005_production_driver.cpp；不得豁免整个 test 目录、扩展名、路径前缀或任意新读取者，保留守卫其他检查。它不属于五个固定文件，此决定不扩大既有五固定文件的两处精确例外。\\n2. 独立评审核实 driver 只参与测试构建，读取实际 session record 身份用于测试判定；不得新增生产读取者、生产链接/调度入口，或将记录字段直接写入生产 setpoint/mission 控制路径。测试可按已批准差分用途输入判定，但不能绕开原生产安全门。只有核实用途才可实施精确准入，并留下理由与证据引用。\\n3. 新计划必须列出可执行的负向验证：其他未经批准的新读取者仍被守卫拒绝；不得只加白名单让自己的文件通过而削弱闭包安全不变量。保留会话记录到计划镜像的既有隔离、原生操纵、Phase3视觉行为、Phase5消息边界、清理义务及单一PX4车轮发布者不变量。\\n4. 回滚基线是独立真实问题。继续只读查找现有VM Git对象/快照、既有备份/证据/补丁、明确关联的宿主证据等可信来源，不能用当前128015字节文件或根据反向逻辑推测的内容冒充 step6前字节；不能直接拿Git HEAD的其他版本替代本次修改前脏工作树。找到候选须核对来源、时间、哈希和与改前实际状态的关系；当前树保持不动，恢复演练仅在隔离临时目录。未找到可信改前字节时明确登记该文件反向补丁会删除原有文件的限制，不宣称完整回滚，不将缺失基线静默豁免为验收完成。新计划明确区分可验证范围和未解决风险，交独立评审及用户新计划确认；任何必须另行扩大权限的处理先报告。\\n5. 已有补丁遗漏必须按实际19文件或更新后的精确纳入集核验，测试driver/wrapper、新矩阵及本次守卫改动不能再次遗漏；双向成功只是针对实际选定基线的证据，不证明缺失文件的历史基线已恢复。迁移补丁、文件模式/来源和不能恢复的范围如实列出，保留原日志与补丁审计，不覆盖其他未提交修改。\\n6. 实施后须重跑守卫、相关负向验证和全量 verify_phase5.py，保留真实命令/退出/日志、G001精确豁免、五个固定文件哈希及原七条验收。不因之前全绿或本轮准入自动关闭仍open的F1归因问题；其“reached but not uniquely attributed”须按真实生产路径证据重新验证，未解决就明确保持open并由独立实施评审裁定。\\n7. 保留最新已完成步骤和真实产物，不盲目重做；不新增生产字段、不改Phase3视觉拒绝/保持/到期/恢复处理、不进入acceptRequest或起飞发送队列。保留本次起飞后再次landed=true、原生Landing油门及有限Phase5专属增量权限。\\n8. 同一父Program和G005 task ID、G001–G004完成检查点、会话历史和批准资料保持；返工已用6、上限11、剩余5，retry历史保持，不重置或增加。本轮仅提交内容决定、由虚拟机Codex重规划及独立评审，随后生成新material_confirmation交用户在WorkBuddy确认。确认前不派Claude、不改VM源码、不构建、不运行SITL/真机、不推送，不修改全局配置或生产数据库。\\n\"},\"decision_digest\":\"0fe543db76f0f6a9e335d5955b1476e67943eefb6cf13ee13766d055e7ca9e9f\",\"actor\":\"user:codex-chat\"}"
+    },
+    {
+      "event_id": "03b2f4af-6ca3-4655-80d5-1bb693b05894",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-09T19:13:41.164Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-b2cc5ef3\",\"plan_digest\":\"3e4b72a2b4b9c92e0596a43f57830acb9dfffff9e13a9a96a24a24df83b21007\"}"
+    },
+    {
+      "event_id": "76cc9d16-33e9-40fe-9b8c-e25dc76c7e0b",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-10T04:29:10.364Z",
+      "payload_json": "{\"request_id\":\"255fbbea-2582-4e85-8e4e-c5ce649430fc\",\"request_digest\":\"fd09db933caaff3686763f8af970e63b9148d6d64f011bafd8463e54805ebafd\",\"decision\":{\"option_id\":\"accept-documented-loss\",\"decision_text\":\"用户在Codex对话中批准以下有限处置：“仅接受第五次生成日志无法验证恢复；保留捕获、缺失说明及补丁校验记录，不冒充原日志。该项finding可交独立评审关闭，但不自动宣布G005完成，也不豁免其他回滚或安全问题。” 用户明确回复：“批准。”\\n\\n本决定绑定同一G005 request_id=255fbbea-2582-4e85-8e4e-c5ce649430fc，选择accept-documented-loss，以下精确文本限制该选项的关闭范围；不批准尚未生成的新计划，不直接授权立即恢复Claude实施。\\n\\n1. 仅对outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/logs/patch_regeneration.log接受“原文件未保留、目前无法验证恢复”的审计例外。日志原始字节和原件哈希缺失仍明确登记，不声称原日志已恢复、已完整保留，不能从有限搜索推导绝对不存在任何其他副本。\\n2. 保留带标签的原始stdout捕获recovery/surviving_captures/regen_console_stdout_fifth_run.txt，sha256=261f48e6319a2a79b38cbf0a64cd3a58e3d2cfbe2bef638a2a1599874286ff78，2092字节；不重命名为patch_regeneration.log、不制造仿原件或隐去两个同补丁生成轮次的身份歧义。不需要为本裁决增加一个无法验证为原件的重建日志。\\n3. 第五对forward.patch sha256=522637c11f86157ac9720dd7ba37d711eb1f2dc5aab699c70b167b1ec29590dd；reverse.patch sha256=0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4；两者797285字节、59hunks。保留完整丢失前承诺、恢复脚本/验证日志、归档说明及原始账本。后续独立评审须核验完整哈希、丢失前承诺与恢复结果的绑定，不能只以8位前缀、大小或互为镜像视为证明。其他历史补丁及其审计的保留义务不放宽。\\n4. 将本单文件例外及来源/决定ID如实记入第五对README、migration_and_rollback.md和execution_record以及后续评审证据。该项finding只有在独立实施评审核实本决定与保留证据后才可按“用户接受的单文件审计缺失”关闭；不得标成技术上成功恢复，不能自动宣布G005完成。\\n5. 不豁免其他回滚问题，包括binding test缺失真实改前字节与迁移/反向补丁不可恢复范围；不豁免F1归因、控制安全、守卫闭包、五固定文件边界、原七条验收或G001精确豁免。本次仅在原第8步历史归档保留要求中增加上述一项审计例外，不扩大生产或测试修改权限。\\n6. 守卫准入、生产driver、质量边缘矩阵、有限保留旧目标、Phase5清理义务、同实例回执/独立重建、新鲜性/会话、单一PX4车轮发布者及原生Landing油门处理遵循已有批准边界；不更改Phase3视觉拒绝、中断、保持、到期、恢复等现有行为，不新增Phase5原始quality/edge生产字段，不进入acceptRequest或起飞队列。\\n7. 已有近期验收报告accepted=true不等于独立实施评审通过。优先复核现存产物、命令/退出/日志与实际源码绑定；保留证据，不盲目重做完整实现。新变化使证据失效时须重做对应验证，不沿用旧结果声称新版本合格。\\n8. 同一父Program、G005 task ID、G001–G004检查点、会话和历史保持；当前返工已用8、固定上限11、剩余3，retry9保持，不清零、不增加额度。当前仅把内容决定入账，由虚拟机Codex形成有界修订计划并独立计划评审，评审通过后产生绑定新候选的唯一material_confirmation交用户WorkBuddy确认；确认前不派Claude、不改VM项目、不构建、不运行SITL/真机、不推送、不改变定时任务或全局配置。实施完成后仍需独立实施评审，计划确认与G005完成判定不能互相替代。\\n\"},\"decision_digest\":\"9ce759bf063b28ddbac7fa0d8eb21ba6f57820313a455a45f7060c167db29419\",\"actor\":\"user:codex-chat\"}"
+    },
+    {
+      "event_id": "574c6f3d-971e-4d71-9511-5ea5f8cda8db",
+      "task_id": "5ddd7441-99dc-4946-b2f4-f7a14e4ce1af",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-10T04:38:20.220Z",
+      "payload_json": "{\"plan_version\":\"plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-cec783a8\",\"plan_digest\":\"826501952f4752f5333d0e5a5c6c2fffc560babb8ddfd9e6a026715b7b1c65b6\"}"
+    },
+    {
+      "event_id": "554bb6fc-7682-46f8-bf8c-37d687b749aa",
+      "task_id": "301e2351-50d6-4893-9ae7-d131fb524363",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-11T09:24:49.173Z",
+      "payload_json": "{\"request_id\":\"baa4bced-5459-4ed5-979f-d50277933a7f\",\"request_digest\":\"efa43c3737777b4918b6cb84158107152c026ed62926985c2d988a9c10342715\",\"decision\":{\"option_id\":\"amend_criterion_local_lifecycle\",\"decision_text\":\"选择选项 1：amend_criterion_local_lifecycle。以下作为有审计的验收条款澄清（不是原条款原样满足）：(1) 无法证明本次会话已结束的身份错配（session mismatch）继续保护并告警，不放行、不释放到 stock COM_DISARM_LAND 定时器；(2) 明确的生命周期结束按对应路径清除——即 CLEAR_DISARM（!armed）、CLEAR_REARM（armed_generation 变化）、reboot 因记录不存活而清除，以及身份匹配的 CLEAR_LEFT_PHASE5 与 CLEAR_SESSION_ENDED；(3) 补充落地计时器（landing hysteresis / 停稳停留重置）的生产路径测试，并把 phase5_commander_disarm_harness.cpp:1267 的过期断言文案改为与修订措辞一致；(4) 保留原批准文件，不得宣称原条款已原样满足。\"},\"decision_digest\":\"9cacf8ec8e7c59435abadbf3c4a89198cb840657c51123d960c017c4ad2bae26\",\"actor\":\"user:workbuddy\"}"
+    },
+    {
+      "event_id": "0d207317-79bc-4c7a-8485-3ed0dab4f481",
+      "task_id": "301e2351-50d6-4893-9ae7-d131fb524363",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-11T09:57:50.166Z",
+      "payload_json": "{\"plan_version\":\"plan-301e2351-50d6-4893-9ae7-d131fb524363-96b835a7\",\"plan_digest\":\"f8641f753049f57a1535998b7f044c6ce5c281ec5b4c24dd5a30667c4209b57c\"}"
+    },
+    {
+      "event_id": "00340ba0-1250-4489-bbe0-ca200ef66678",
+      "task_id": "f9688559-af56-49ad-a6d3-b28f75ba4ca6",
+      "event_type": "OPERATOR_DECISION_SUBMITTED",
+      "created_at": "2026-10-11T12:18:36.470Z",
+      "payload_json": "{\"request_id\":\"79837f38-ebcd-4c0b-9c64-b10b71184513\",\"request_digest\":\"845f3ed0ece6d43415e61b7896e7f7e463c4cdd8e57fbf61b9189d89ea959c68\",\"decision\":{\"option_id\":\"narrow-phase3-guard\",\"decision_text\":\"用户于本对话明确批准选项 narrow-phase3-guard，授权范围严格限定为修正 PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py 中这一条原始视觉角度测试守卫及必要的针对性反向测试：保留当前两个 Phase3 边界 .msg 和整个 MAVLink dialect 的检查范围，把裸子串搜索改为完整字段名检查；继续禁止完整字段名 visual_correction_deg 和 heading_error_deg，证明真正禁止字段在每个受检查入口仍被拒绝，允许 PX4 内部计算、仅出方向且无控制权限的 runway_heading_error_deg 操作员遥测。不得仅以宽松正则或删检查使验收转绿，不删除其他断言。除这一精确测试例外外，Phase3 生产代码、视觉算法、视觉可信度判断与中断处理、车轮控制、油门和既有场景行为保持不变；不修改 G003 已接纳内部数据契约，不改 G007 遥测字段名或删可观测项，不扩大 G001 三项豁免及其指纹，不修改历史证据或原始批准文件。保留工作树与已完成产物，重规划中列明精确文件、解析/匹配语义、正反测试和完整验证命令及新证据目录。本决定只批准此有限设计范围，不能代替新计划批准。由虚拟机 Codex 重规划并独立评审，随后停在 WorkBuddy material_confirmation，确认前不得派 Claude、实施源码/测试修改或运行 SITL/真机。后续逐 G 快照继续采用已有用户批准的跳过流程。\"},\"decision_digest\":\"c13710fcc0409f0e99c7becfefbdff3443802952def0f7ff18c4d0ce57181642\",\"actor\":\"user:codex\"}"
+    },
+    {
+      "event_id": "5987229d-1f91-4564-b797-efc076c5d8fa",
+      "task_id": "f9688559-af56-49ad-a6d3-b28f75ba4ca6",
+      "event_type": "PLAN_CONFIRMED",
+      "created_at": "2026-10-11T12:42:45.025Z",
+      "payload_json": "{\"plan_version\":\"plan-f9688559-af56-49ad-a6d3-b28f75ba4ca6-966b1169\",\"plan_digest\":\"950e1440fc6842edc72296dcb90012c00bffe9924489cd53f8abf785eabacbf6\"}"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "path": "PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp",
+    "sha256": "8ca4d104b4c20633e31eeeb8889008c565bcad76d008f16922e3916b196895c9"
+  },
+  {
+    "path": "PX4-Autopilot/test/phase5_commander_disarm_integration_test.py",
+    "sha256": "2f96c736638f18e36103f28313a5c57e885e2ad60c9bece324ac126b3380adb8"
+  }
+]

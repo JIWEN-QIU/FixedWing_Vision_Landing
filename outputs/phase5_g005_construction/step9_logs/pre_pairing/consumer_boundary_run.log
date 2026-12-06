@@ -1,0 +1,479 @@
+DRIVER phase5_g005_consumer_boundary_driver storage_poison=3f
+SETUP boot_nonce=3203386110 session_one=2817 session_two=2818
+CYCLE registration 0 tag=reg0 now_us=90020000 runway=1 status=0 bound=0 status_age_us=0
+VALUE registration 0 vehicle_yaw_rad 3dcccccd
+VALUE registration 0 frame_heading_rad 3e800000
+VALUE registration 0 steering_wheel_yaw_setpoint 3e800000
+CONSUMER reg0 had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME reg0 published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+LEDGER registration registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=none token=0 allocations=0 cleanups=0 receipts=0/0 residue=0 fault=0 last_refusal=ok
+RESERVE one result=0 allocated=1 token=1 process_id=3203386110 instance=1 owner=1
+LEDGER after_reserve_one registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=possibly_owned token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE freshness 1 tag=stale now_us=90040000 runway=1 status=1 bound=1 status_age_us=2000000
+VALUE freshness 1 vehicle_yaw_rad 3f99999a
+VALUE freshness 1 frame_heading_rad 3e800000
+VALUE freshness 1 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER stale had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME stale published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+LEDGER after_stale registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=possibly_owned token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE freshness 2 tag=fresh now_us=90060000 runway=1 status=1 bound=1 status_age_us=0
+VALUE freshness 2 vehicle_yaw_rad 3fa66666
+VALUE freshness 2 frame_heading_rad 3e800000
+VALUE freshness 2 steering_wheel_yaw_setpoint 3e800000
+CONSUMER fresh had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=1/0/1 process=3203386110 instance=1 owner=1
+FRAME fresh published=1 purpose=1 result=0 token=1 process=3203386110 instance=1 owner=1 normalized=1
+LEDGER after_fresh registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+FRAMELESS_BEGIN deadline_us=91060000 now_us=90060000 cycles_to_deadline=50
+CYCLE frameless 3 tag=nolink now_us=90080000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 3 vehicle_yaw_rad 3fb33333
+VALUE frameless 3 frame_heading_rad 7fc00000
+VALUE frameless 3 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=0 now_us=90080000 deadline_us=91060000 under_deadline_us=-980000 was_deadline=91060000 fired=0
+CYCLE frameless 4 tag=nolink now_us=90100000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 4 vehicle_yaw_rad 3fb33333
+VALUE frameless 4 frame_heading_rad 7fc00000
+VALUE frameless 4 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=1 now_us=90100000 deadline_us=91060000 under_deadline_us=-960000 was_deadline=91060000 fired=0
+CYCLE frameless 5 tag=nolink now_us=90120000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 5 vehicle_yaw_rad 3fb33333
+VALUE frameless 5 frame_heading_rad 7fc00000
+VALUE frameless 5 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=2 now_us=90120000 deadline_us=91060000 under_deadline_us=-940000 was_deadline=91060000 fired=0
+CYCLE frameless 6 tag=nolink now_us=90140000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 6 vehicle_yaw_rad 3fb33333
+VALUE frameless 6 frame_heading_rad 7fc00000
+VALUE frameless 6 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=3 now_us=90140000 deadline_us=91060000 under_deadline_us=-920000 was_deadline=91060000 fired=0
+CYCLE frameless 7 tag=nolink now_us=90160000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 7 vehicle_yaw_rad 3fb33333
+VALUE frameless 7 frame_heading_rad 7fc00000
+VALUE frameless 7 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=4 now_us=90160000 deadline_us=91060000 under_deadline_us=-900000 was_deadline=91060000 fired=0
+CYCLE frameless 8 tag=nolink now_us=90180000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 8 vehicle_yaw_rad 3fb33333
+VALUE frameless 8 frame_heading_rad 7fc00000
+VALUE frameless 8 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=5 now_us=90180000 deadline_us=91060000 under_deadline_us=-880000 was_deadline=91060000 fired=0
+CYCLE frameless 9 tag=nolink now_us=90200000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 9 vehicle_yaw_rad 3fb33333
+VALUE frameless 9 frame_heading_rad 7fc00000
+VALUE frameless 9 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=6 now_us=90200000 deadline_us=91060000 under_deadline_us=-860000 was_deadline=91060000 fired=0
+CYCLE frameless 10 tag=nolink now_us=90220000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 10 vehicle_yaw_rad 3fb33333
+VALUE frameless 10 frame_heading_rad 7fc00000
+VALUE frameless 10 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=7 now_us=90220000 deadline_us=91060000 under_deadline_us=-840000 was_deadline=91060000 fired=0
+CYCLE frameless 11 tag=nolink now_us=90240000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 11 vehicle_yaw_rad 3fb33333
+VALUE frameless 11 frame_heading_rad 7fc00000
+VALUE frameless 11 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=8 now_us=90240000 deadline_us=91060000 under_deadline_us=-820000 was_deadline=91060000 fired=0
+CYCLE frameless 12 tag=nolink now_us=90260000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 12 vehicle_yaw_rad 3fb33333
+VALUE frameless 12 frame_heading_rad 7fc00000
+VALUE frameless 12 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=9 now_us=90260000 deadline_us=91060000 under_deadline_us=-800000 was_deadline=91060000 fired=0
+CYCLE frameless 13 tag=nolink now_us=90280000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 13 vehicle_yaw_rad 3fb33333
+VALUE frameless 13 frame_heading_rad 7fc00000
+VALUE frameless 13 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=10 now_us=90280000 deadline_us=91060000 under_deadline_us=-780000 was_deadline=91060000 fired=0
+CYCLE frameless 14 tag=nolink now_us=90300000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 14 vehicle_yaw_rad 3fb33333
+VALUE frameless 14 frame_heading_rad 7fc00000
+VALUE frameless 14 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=11 now_us=90300000 deadline_us=91060000 under_deadline_us=-760000 was_deadline=91060000 fired=0
+CYCLE frameless 15 tag=nolink now_us=90320000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 15 vehicle_yaw_rad 3fb33333
+VALUE frameless 15 frame_heading_rad 7fc00000
+VALUE frameless 15 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=12 now_us=90320000 deadline_us=91060000 under_deadline_us=-740000 was_deadline=91060000 fired=0
+CYCLE frameless 16 tag=nolink now_us=90340000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 16 vehicle_yaw_rad 3fb33333
+VALUE frameless 16 frame_heading_rad 7fc00000
+VALUE frameless 16 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=13 now_us=90340000 deadline_us=91060000 under_deadline_us=-720000 was_deadline=91060000 fired=0
+CYCLE frameless 17 tag=nolink now_us=90360000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 17 vehicle_yaw_rad 3fb33333
+VALUE frameless 17 frame_heading_rad 7fc00000
+VALUE frameless 17 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=14 now_us=90360000 deadline_us=91060000 under_deadline_us=-700000 was_deadline=91060000 fired=0
+CYCLE frameless 18 tag=nolink now_us=90380000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 18 vehicle_yaw_rad 3fb33333
+VALUE frameless 18 frame_heading_rad 7fc00000
+VALUE frameless 18 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=15 now_us=90380000 deadline_us=91060000 under_deadline_us=-680000 was_deadline=91060000 fired=0
+CYCLE frameless 19 tag=nolink now_us=90400000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 19 vehicle_yaw_rad 3fb33333
+VALUE frameless 19 frame_heading_rad 7fc00000
+VALUE frameless 19 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=16 now_us=90400000 deadline_us=91060000 under_deadline_us=-660000 was_deadline=91060000 fired=0
+CYCLE frameless 20 tag=nolink now_us=90420000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 20 vehicle_yaw_rad 3fb33333
+VALUE frameless 20 frame_heading_rad 7fc00000
+VALUE frameless 20 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=17 now_us=90420000 deadline_us=91060000 under_deadline_us=-640000 was_deadline=91060000 fired=0
+CYCLE frameless 21 tag=nolink now_us=90440000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 21 vehicle_yaw_rad 3fb33333
+VALUE frameless 21 frame_heading_rad 7fc00000
+VALUE frameless 21 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=18 now_us=90440000 deadline_us=91060000 under_deadline_us=-620000 was_deadline=91060000 fired=0
+CYCLE frameless 22 tag=nolink now_us=90460000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 22 vehicle_yaw_rad 3fb33333
+VALUE frameless 22 frame_heading_rad 7fc00000
+VALUE frameless 22 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=19 now_us=90460000 deadline_us=91060000 under_deadline_us=-600000 was_deadline=91060000 fired=0
+CYCLE frameless 23 tag=nolink now_us=90480000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 23 vehicle_yaw_rad 3fb33333
+VALUE frameless 23 frame_heading_rad 7fc00000
+VALUE frameless 23 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=20 now_us=90480000 deadline_us=91060000 under_deadline_us=-580000 was_deadline=91060000 fired=0
+CYCLE frameless 24 tag=nolink now_us=90500000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 24 vehicle_yaw_rad 3fb33333
+VALUE frameless 24 frame_heading_rad 7fc00000
+VALUE frameless 24 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=21 now_us=90500000 deadline_us=91060000 under_deadline_us=-560000 was_deadline=91060000 fired=0
+CYCLE frameless 25 tag=nolink now_us=90520000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 25 vehicle_yaw_rad 3fb33333
+VALUE frameless 25 frame_heading_rad 7fc00000
+VALUE frameless 25 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=22 now_us=90520000 deadline_us=91060000 under_deadline_us=-540000 was_deadline=91060000 fired=0
+CYCLE frameless 26 tag=nolink now_us=90540000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 26 vehicle_yaw_rad 3fb33333
+VALUE frameless 26 frame_heading_rad 7fc00000
+VALUE frameless 26 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=23 now_us=90540000 deadline_us=91060000 under_deadline_us=-520000 was_deadline=91060000 fired=0
+CYCLE frameless 27 tag=nolink now_us=90560000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 27 vehicle_yaw_rad 3fb33333
+VALUE frameless 27 frame_heading_rad 7fc00000
+VALUE frameless 27 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=24 now_us=90560000 deadline_us=91060000 under_deadline_us=-500000 was_deadline=91060000 fired=0
+CYCLE frameless 28 tag=nolink now_us=90580000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 28 vehicle_yaw_rad 3fb33333
+VALUE frameless 28 frame_heading_rad 7fc00000
+VALUE frameless 28 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=25 now_us=90580000 deadline_us=91060000 under_deadline_us=-480000 was_deadline=91060000 fired=0
+CYCLE frameless 29 tag=nolink now_us=90600000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 29 vehicle_yaw_rad 3fb33333
+VALUE frameless 29 frame_heading_rad 7fc00000
+VALUE frameless 29 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=26 now_us=90600000 deadline_us=91060000 under_deadline_us=-460000 was_deadline=91060000 fired=0
+CYCLE frameless 30 tag=nolink now_us=90620000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 30 vehicle_yaw_rad 3fb33333
+VALUE frameless 30 frame_heading_rad 7fc00000
+VALUE frameless 30 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=27 now_us=90620000 deadline_us=91060000 under_deadline_us=-440000 was_deadline=91060000 fired=0
+CYCLE frameless 31 tag=nolink now_us=90640000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 31 vehicle_yaw_rad 3fb33333
+VALUE frameless 31 frame_heading_rad 7fc00000
+VALUE frameless 31 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=28 now_us=90640000 deadline_us=91060000 under_deadline_us=-420000 was_deadline=91060000 fired=0
+CYCLE frameless 32 tag=nolink now_us=90660000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 32 vehicle_yaw_rad 3fb33333
+VALUE frameless 32 frame_heading_rad 7fc00000
+VALUE frameless 32 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=29 now_us=90660000 deadline_us=91060000 under_deadline_us=-400000 was_deadline=91060000 fired=0
+CYCLE frameless 33 tag=nolink now_us=90680000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 33 vehicle_yaw_rad 3fb33333
+VALUE frameless 33 frame_heading_rad 7fc00000
+VALUE frameless 33 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=30 now_us=90680000 deadline_us=91060000 under_deadline_us=-380000 was_deadline=91060000 fired=0
+CYCLE frameless 34 tag=nolink now_us=90700000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 34 vehicle_yaw_rad 3fb33333
+VALUE frameless 34 frame_heading_rad 7fc00000
+VALUE frameless 34 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=31 now_us=90700000 deadline_us=91060000 under_deadline_us=-360000 was_deadline=91060000 fired=0
+CYCLE frameless 35 tag=nolink now_us=90720000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 35 vehicle_yaw_rad 3fb33333
+VALUE frameless 35 frame_heading_rad 7fc00000
+VALUE frameless 35 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=32 now_us=90720000 deadline_us=91060000 under_deadline_us=-340000 was_deadline=91060000 fired=0
+CYCLE frameless 36 tag=nolink now_us=90740000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 36 vehicle_yaw_rad 3fb33333
+VALUE frameless 36 frame_heading_rad 7fc00000
+VALUE frameless 36 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=33 now_us=90740000 deadline_us=91060000 under_deadline_us=-320000 was_deadline=91060000 fired=0
+CYCLE frameless 37 tag=nolink now_us=90760000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 37 vehicle_yaw_rad 3fb33333
+VALUE frameless 37 frame_heading_rad 7fc00000
+VALUE frameless 37 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=34 now_us=90760000 deadline_us=91060000 under_deadline_us=-300000 was_deadline=91060000 fired=0
+CYCLE frameless 38 tag=nolink now_us=90780000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 38 vehicle_yaw_rad 3fb33333
+VALUE frameless 38 frame_heading_rad 7fc00000
+VALUE frameless 38 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=35 now_us=90780000 deadline_us=91060000 under_deadline_us=-280000 was_deadline=91060000 fired=0
+CYCLE frameless 39 tag=nolink now_us=90800000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 39 vehicle_yaw_rad 3fb33333
+VALUE frameless 39 frame_heading_rad 7fc00000
+VALUE frameless 39 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=36 now_us=90800000 deadline_us=91060000 under_deadline_us=-260000 was_deadline=91060000 fired=0
+CYCLE frameless 40 tag=nolink now_us=90820000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 40 vehicle_yaw_rad 3fb33333
+VALUE frameless 40 frame_heading_rad 7fc00000
+VALUE frameless 40 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=37 now_us=90820000 deadline_us=91060000 under_deadline_us=-240000 was_deadline=91060000 fired=0
+CYCLE frameless 41 tag=nolink now_us=90840000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 41 vehicle_yaw_rad 3fb33333
+VALUE frameless 41 frame_heading_rad 7fc00000
+VALUE frameless 41 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=38 now_us=90840000 deadline_us=91060000 under_deadline_us=-220000 was_deadline=91060000 fired=0
+CYCLE frameless 42 tag=nolink now_us=90860000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 42 vehicle_yaw_rad 3fb33333
+VALUE frameless 42 frame_heading_rad 7fc00000
+VALUE frameless 42 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=39 now_us=90860000 deadline_us=91060000 under_deadline_us=-200000 was_deadline=91060000 fired=0
+CYCLE frameless 43 tag=nolink now_us=90880000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 43 vehicle_yaw_rad 3fb33333
+VALUE frameless 43 frame_heading_rad 7fc00000
+VALUE frameless 43 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=40 now_us=90880000 deadline_us=91060000 under_deadline_us=-180000 was_deadline=91060000 fired=0
+CYCLE frameless 44 tag=nolink now_us=90900000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 44 vehicle_yaw_rad 3fb33333
+VALUE frameless 44 frame_heading_rad 7fc00000
+VALUE frameless 44 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=41 now_us=90900000 deadline_us=91060000 under_deadline_us=-160000 was_deadline=91060000 fired=0
+CYCLE frameless 45 tag=nolink now_us=90920000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 45 vehicle_yaw_rad 3fb33333
+VALUE frameless 45 frame_heading_rad 7fc00000
+VALUE frameless 45 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=42 now_us=90920000 deadline_us=91060000 under_deadline_us=-140000 was_deadline=91060000 fired=0
+CYCLE frameless 46 tag=nolink now_us=90940000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 46 vehicle_yaw_rad 3fb33333
+VALUE frameless 46 frame_heading_rad 7fc00000
+VALUE frameless 46 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=43 now_us=90940000 deadline_us=91060000 under_deadline_us=-120000 was_deadline=91060000 fired=0
+CYCLE frameless 47 tag=nolink now_us=90960000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 47 vehicle_yaw_rad 3fb33333
+VALUE frameless 47 frame_heading_rad 7fc00000
+VALUE frameless 47 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=44 now_us=90960000 deadline_us=91060000 under_deadline_us=-100000 was_deadline=91060000 fired=0
+CYCLE frameless 48 tag=nolink now_us=90980000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 48 vehicle_yaw_rad 3fb33333
+VALUE frameless 48 frame_heading_rad 7fc00000
+VALUE frameless 48 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=45 now_us=90980000 deadline_us=91060000 under_deadline_us=-80000 was_deadline=91060000 fired=0
+CYCLE frameless 49 tag=nolink now_us=91000000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 49 vehicle_yaw_rad 3fb33333
+VALUE frameless 49 frame_heading_rad 7fc00000
+VALUE frameless 49 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=46 now_us=91000000 deadline_us=91060000 under_deadline_us=-60000 was_deadline=91060000 fired=0
+CYCLE frameless 50 tag=nolink now_us=91020000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 50 vehicle_yaw_rad 3fb33333
+VALUE frameless 50 frame_heading_rad 7fc00000
+VALUE frameless 50 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=47 now_us=91020000 deadline_us=91060000 under_deadline_us=-40000 was_deadline=91060000 fired=0
+CYCLE frameless 51 tag=nolink now_us=91040000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 51 vehicle_yaw_rad 3fb33333
+VALUE frameless 51 frame_heading_rad 7fc00000
+VALUE frameless 51 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=1 owned_token=1 lease_deadline_us=91060000 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=48 now_us=91040000 deadline_us=91060000 under_deadline_us=-20000 was_deadline=91060000 fired=0
+CYCLE frameless 52 tag=nolink now_us=91060000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 52 vehicle_yaw_rad 3fb33333
+VALUE frameless 52 frame_heading_rad 7fc00000
+VALUE frameless 52 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=2/2/1 process=3203386110 instance=1 owner=1
+FRAME nolink published=1 purpose=2 result=2 token=1 process=3203386110 instance=1 owner=1 normalized=1
+FRAMELESS_LINE cycle=49 now_us=91060000 deadline_us=91060000 under_deadline_us=0 was_deadline=91060000 fired=1
+LEDGER at_crossing registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 53 tag=nolink now_us=91080000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 53 vehicle_yaw_rad 3fb33333
+VALUE frameless 53 frame_heading_rad 7fc00000
+VALUE frameless 53 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=50 now_us=91080000 deadline_us=91060000 under_deadline_us=20000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 54 tag=nolink now_us=91100000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 54 vehicle_yaw_rad 3fb33333
+VALUE frameless 54 frame_heading_rad 7fc00000
+VALUE frameless 54 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=51 now_us=91100000 deadline_us=91060000 under_deadline_us=40000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 55 tag=nolink now_us=91120000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 55 vehicle_yaw_rad 3fb33333
+VALUE frameless 55 frame_heading_rad 7fc00000
+VALUE frameless 55 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=52 now_us=91120000 deadline_us=91060000 under_deadline_us=60000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 56 tag=nolink now_us=91140000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 56 vehicle_yaw_rad 3fb33333
+VALUE frameless 56 frame_heading_rad 7fc00000
+VALUE frameless 56 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=53 now_us=91140000 deadline_us=91060000 under_deadline_us=80000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 57 tag=nolink now_us=91160000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 57 vehicle_yaw_rad 3fb33333
+VALUE frameless 57 frame_heading_rad 7fc00000
+VALUE frameless 57 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=54 now_us=91160000 deadline_us=91060000 under_deadline_us=100000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 58 tag=nolink now_us=91180000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 58 vehicle_yaw_rad 3fb33333
+VALUE frameless 58 frame_heading_rad 7fc00000
+VALUE frameless 58 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=55 now_us=91180000 deadline_us=91060000 under_deadline_us=120000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 59 tag=nolink now_us=91200000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 59 vehicle_yaw_rad 3fb33333
+VALUE frameless 59 frame_heading_rad 7fc00000
+VALUE frameless 59 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=56 now_us=91200000 deadline_us=91060000 under_deadline_us=140000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 60 tag=nolink now_us=91220000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 60 vehicle_yaw_rad 3fb33333
+VALUE frameless 60 frame_heading_rad 7fc00000
+VALUE frameless 60 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=57 now_us=91220000 deadline_us=91060000 under_deadline_us=160000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 61 tag=nolink now_us=91240000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 61 vehicle_yaw_rad 3fb33333
+VALUE frameless 61 frame_heading_rad 7fc00000
+VALUE frameless 61 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=58 now_us=91240000 deadline_us=91060000 under_deadline_us=180000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+CYCLE frameless 62 tag=nolink now_us=91260000 runway=0 status=0 bound=0 status_age_us=0
+VALUE frameless 62 vehicle_yaw_rad 3fb33333
+VALUE frameless 62 frame_heading_rad 7fc00000
+VALUE frameless 62 steering_wheel_yaw_setpoint 7fc00000
+CONSUMER nolink had_ownership=0 owned_token=0 lease_deadline_us=0 frame_refused=0 report=0/0/0 process=0 instance=0 owner=0
+FRAME nolink published=1 purpose=0 result=0 token=0 process=0 instance=0 owner=0 normalized=1
+FRAMELESS_LINE cycle=59 now_us=91260000 deadline_us=91060000 under_deadline_us=200000 was_deadline=0 fired=0
+LEDGER after_release registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=1 allocations=1 cleanups=0 receipts=0/0 residue=1 fault=0 last_refusal=ok
+FRAMELESS_END cycles=60 seen_crossing=1
+RECEIPT one token=1 process_id=3203386110 instance=1 owner=1 result=2
+RECORD one closed=1 refusal=ok
+LEDGER after_closure_one registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=closed_ack token=1 allocations=1 cleanups=1 receipts=1/1 residue=0 fault=0 last_refusal=ok
+RESERVE two result=0 allocated=1 token=2
+LEDGER after_reserve_two registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=possibly_owned token=2 allocations=2 cleanups=1 receipts=1/1 residue=1 fault=0 last_refusal=ok
+CYCLE closure 63 tag=claim_two now_us=91280000 runway=1 status=1 bound=1 status_age_us=0
+VALUE closure 63 vehicle_yaw_rad 3fc00000
+VALUE closure 63 frame_heading_rad 3e99999a
+VALUE closure 63 steering_wheel_yaw_setpoint 3e99999a
+CONSUMER claim_two had_ownership=1 owned_token=2 lease_deadline_us=92280000 frame_refused=0 report=1/0/2 process=3203386110 instance=1 owner=1
+FRAME claim_two published=1 purpose=1 result=0 token=2 process=3203386110 instance=1 owner=1 normalized=1
+LEDGER after_claim_two registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=2 allocations=2 cleanups=1 receipts=1/1 residue=1 fault=0 last_refusal=ok
+CYCLE closure 64 tag=repeat_two now_us=91300000 runway=1 status=1 bound=1 status_age_us=0
+VALUE closure 64 vehicle_yaw_rad 3fcccccd
+VALUE closure 64 frame_heading_rad 3e99999a
+VALUE closure 64 steering_wheel_yaw_setpoint 3e99999a
+CONSUMER repeat_two had_ownership=1 owned_token=2 lease_deadline_us=92300000 frame_refused=0 report=1/0/2 process=3203386110 instance=1 owner=1
+FRAME repeat_two published=1 purpose=1 result=0 token=2 process=3203386110 instance=1 owner=1 normalized=1
+LEDGER after_repeat_two registration=grantable instance=1 prior_unretired=0 process_id=3203386110 obligation=active token=2 allocations=2 cleanups=1 receipts=1/1 residue=1 fault=0 last_refusal=ok
+SUMMARY run_entries=65 token_one=1 token_two=2

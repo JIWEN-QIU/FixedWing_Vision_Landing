@@ -1,0 +1,93 @@
+test_a_fault_past_the_flare_keeps_the_native_landing_and_records_the_limit (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+Past the flare nothing further is commanded, so the honest answer is the alarm. ... ok
+test_a_gate_prefixed_mission_flies_the_effective_targets_behind_the_gate (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+A `CONDITION_GATE -> LOITER_TO_ALT -> LAND` upload may not bypass the boundary. ... ok
+test_a_local_origin_refresh_reprojects_the_published_targets (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The frame the estimator works in moves; the accepted targets do not, and the pair moves. ... ok
+test_a_mission_that_already_carries_the_validated_pattern_is_left_alone (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_a_pre_flare_fault_on_the_land_leg_requests_the_native_go_around (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+Past LAND activation the answer changes shape: the native abort, not a reposition. ... ok
+test_a_refusal_cannot_fall_through_to_the_uploaded_landing_target (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+Driven at the mission boundary: an opted-in refusal ends the mission, it does not fly on. ... ok
+test_a_refused_gate_prefixed_mission_holds_instead_of_flying_the_uploaded_landing (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The refusal has to be taken at the gate, before either item behind it is converted. ... ok
+test_a_refused_plan_and_a_disabled_opt_in_are_out_of_scope_for_the_fault_policy (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The refusal path and the fault path may not fight over the same aircraft. ... ok
+test_a_refused_plan_holds_the_ground_release (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_a_refused_plan_presents_no_effective_target_and_no_derived_scalars (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+A refusal that left an effective target visible would be indistinguishable from success. ... ok
+test_a_refused_plan_still_reports_the_upload_that_was_refused (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_an_airborne_fault_before_land_requests_a_hold_and_reads_the_answer_back (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The same loss in the air, before LAND is the active setpoint: ask PX4 to hold, then check. ... ok
+test_an_identity_that_moves_under_a_locked_plan_is_answered_in_the_air (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+An accepted geometry has one identity, and the flight is released on that one. ... ok
+test_an_invalid_geometry_before_release_inhibits_the_release_with_an_alarm (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The ground case: the release is held, and *nothing* is commanded. ... ok
+test_at_land_activation_current_is_the_effective_land_target (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_at_land_activation_previous_is_the_effective_tangent_point (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_every_binding_check_passed (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_every_check_name_is_unique (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+A repeated name makes a FAIL line ambiguous, so the harness scopes names by scenario. ... ok
+test_every_declared_refusal_is_refused_with_its_declared_reason (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The reason is read off the observation's own detail line, not restated from the table. ... ok
+test_harness_exited_cleanly (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_adapter_reports_the_session_identity_and_the_refusal_text (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_approach_course_matches_the_handoff_heading_at_every_heading (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_build_links_the_production_navigator_rather_than_a_stand_in (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_declared_and_emitted_observations_are_identical (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_derivation_runs_on_the_production_path (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The review's blocker: a validated geometry with no production caller changes nothing. ... ok
+test_the_derived_targets_round_trip_through_the_firmware_geodesy (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_effective_land_target_is_the_one_the_land_item_carries (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_flown_loiter_centre_is_the_effective_one_not_the_uploaded_one (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The plan has to move the item, at the mission boundary, before setpoint conversion. ... ok
+test_the_generated_headers_came_from_the_generators_and_not_from_a_cache (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The generated headers are PX4's output, not this module's; only two files are hand-written. ... ok
+test_the_ground_release_branch_holds_the_aircraft_and_alarms (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+What the mode manager *does* with the gate's answer, executed rather than read. ... ok
+test_the_ground_release_gate_holds_only_a_refused_opted_in_plan (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_ground_release_gate_is_bound_to_the_flight_it_was_derived_for (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+A verdict names a flight; one from another flight may not release this one. ... ok
+test_the_harness_announced_itself (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_harness_asserts_the_production_caller_it_depends_on (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+Pins the two call sites the binding is: derive before conversion, apply before conversion. ... ok
+test_the_harness_drives_the_real_navigator_mode_entry_point (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_harness_links_the_native_tangent_rewrite_rather_than_reimplementing_it (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The tangent exit is production code in the link, not a formula copied into the harness. ... ok
+test_the_harness_translation_unit_compiles_warning_free (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The build throws the compile stream away on success, so this has to be asserted to be true. ... ok
+test_the_hold_is_a_native_reposition_at_a_floor_not_below_the_aircraft (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+What the request actually is, read off the published command rather than off the verdict. ... ok
+test_the_hold_is_commanded_from_this_cycles_position_and_certified_at_the_requested_place (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The three findings about the command's datum rather than about the branch taken. ... ok
+test_the_land_leg_after_the_landing_still_carries_the_unrelated_item (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_loiter_item_carries_the_preserved_radius_and_direction (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_mode_manager_answers_the_go_around_command (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The hop the two halves of the go-around chain meet at, executed rather than assumed. ... ok
+test_the_native_reach_test_and_tangent_rewrite_advance_the_mission (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+Nothing in the harness decides the loiter is over; PX4's own reach test does. ... ok
+test_the_operator_visible_reason_text_is_still_produced_by_the_refusal (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The alarm's event id is recorded by name, but the reason it carries is a token. ... ok
+test_the_projection_identity_holds_at_cardinal_oblique_and_wrapping_headings (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+`t = (P - A) . d` and `F = P - t d`, in one valid North-East frame, at every heading. ... ok
+test_the_stored_mission_and_its_indices_are_unchanged (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_tangent_to_land_course_is_the_handoff_heading (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_transition_watchdog_is_bounded_and_expires_into_a_takeover (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+With a bound, an unanswered request stops being a request and becomes an alarm. ... ok
+test_the_two_orbit_directions_produce_mirrored_loiter_centres_and_the_same_exit_point (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The direction branch has to actually separate, and the separation is the whole radius. ... ok
+test_the_uploaded_radius_direction_altitudes_and_exit_flags_survive (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+test_the_watchdog_bound_ships_unresolved_and_this_suite_says_so (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The parameter that bounds the wait has no measured value on this airframe, and none is invented. ... ok
+test_this_suite_only_compiles_and_runs_host_code (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The build recipe is the whole entry surface, so it is what gets pinned. ... ok
+test_with_the_feature_off_the_plan_is_inspectable_and_the_release_is_free (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+Off means the uploaded mission is flown as it always was, and still nowhere near a target. ... ok
+test_with_the_feature_off_the_uploaded_mission_is_the_one_that_is_flown (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest)
+The other half of the promise, read where it can be read: at the setpoints. ... ok
+test_with_the_feature_on_and_the_declarations_missing_the_release_is_held (phase5_navigator_landing_binding_test.Phase5NavigatorLandingBindingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 33.999s
+
+OK

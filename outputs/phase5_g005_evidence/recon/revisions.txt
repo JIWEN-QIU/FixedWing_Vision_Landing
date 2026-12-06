@@ -1,0 +1,4 @@
+captured_at_utc: 2026-09-30T15:20:10Z
+project_HEAD: 3fa2d9e82100cd49e5d5db4fdf486d654f532761
+px4_HEAD: d2da5c6aff70c98deca17329032f42747dd1a791
+gazebo_HEAD: 8b972f4360f4db8327932ee134383baa6b15dd2c

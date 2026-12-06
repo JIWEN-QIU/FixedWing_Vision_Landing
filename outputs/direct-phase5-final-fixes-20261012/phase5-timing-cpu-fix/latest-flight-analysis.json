@@ -1,0 +1,15 @@
+{
+  "ulog": "PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-12/12_04_51.ulg",
+  "recorder_run": "20261012T120437Z-pid3775527",
+  "landed_s": 156.872,
+  "first_vision_s": 157.032,
+  "accepted_sequence_max": 97,
+  "vision_active_samples": 529,
+  "vision_active_segments": 17,
+  "side_exit_s": 177.952,
+  "end_exit_s": 178.136,
+  "landing_window_gate_invalid": 0,
+  "landing_window_negative_status_age": 0,
+  "inflight_pipeline_latency_median_ms": 361.2928466796875,
+  "remaining": "large yaw oscillation; unstable guidance -> evidence expiry; rollout still moving at runway end"
+}

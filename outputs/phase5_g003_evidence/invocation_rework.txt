@@ -1,0 +1,14 @@
+cwd:      /home/raychill/FixedWing_Vision_Landing
+argv:     python3 scripts/verify_phase5.py --evidence-dir outputs/phase5_g003_evidence/gate_rework
+date_utc: 2026-09-30T01:45:35Z
+python:   Python 3.8.10
+g++:      g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+HEAD:     3fa2d9e82100cd49e5d5db4fdf486d654f532761
+script sha256: c3b3597942463dd7e7cceb8bc16d1182c4bde272ef8eb2356330107cab4e82d1
+note: re-run for the G003-1 rework: the production caller, the runtime input adapter, the
+      operator-visible status and the Navigator landing-binding integration suite.
+      Run on the delivered tree (mission.cpp sha256 8a46b1934567d60279c5efb67431e328572f7897393bbccec5247fca21b9cd3c),
+      after the mutation-E control was reverted and verified byte-identical.
+      Re-run after the binding harness's WGS84 round-trip detail lines were corrected: the
+      measured values were outputs of an argument, so gcc's evaluation order printed the
+      previous point's numbers (or NaN) beside a PASS. Verdicts were unaffected.

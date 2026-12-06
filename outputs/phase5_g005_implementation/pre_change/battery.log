@@ -1,0 +1,60 @@
+### phase5_rollout_snapshot_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_rollout_snapshot_test.py]
+Ran 19 tests in 1.155s
+
+OK
+### phase5_neutral_reset_composition_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_neutral_reset_composition_test.py]
+Ran 20 tests in 11.469s
+
+OK
+### phase5_landing_full_chain_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_landing_full_chain_test.py]
+Ran 27 tests in 280.991s
+
+OK
+### phase5_navigator_landing_binding_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_navigator_landing_binding_test.py]
+Ran 55 tests in 28.378s
+
+OK
+### phase3_ground_alignment_state_test
+exit=1 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase3_ground_alignment_state_test.py]
+Ran 27 tests in 0.004s
+
+FAILED (failures=3)
+### phase3_ground_alignment_protocol_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase3_ground_alignment_protocol_test.py]
+Ran 4 tests in 0.004s
+
+OK
+### phase5_evidence_admission_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_evidence_admission_test.py]
+Ran 34 tests in 32.605s
+
+OK
+### phase5_evidence_validity_state_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_evidence_validity_state_test.py]
+Ran 27 tests in 0.296s
+
+OK
+### phase5_landing_geometry_snapshot_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_landing_geometry_snapshot_test.py]
+Ran 12 tests in 1.549s
+
+OK
+### phase5_landing_fault_snapshot_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_landing_fault_snapshot_test.py]
+Ran 16 tests in 0.938s
+
+OK
+### phase5_session_record_snapshot_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_session_record_snapshot_test.py]
+Ran 16 tests in 3.276s
+
+OK
+### phase5_mission_overlay_snapshot_test
+exit=0 cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot argv=[/usr/bin/python3,test/phase5_mission_overlay_snapshot_test.py]
+Ran 10 tests in 2.079s
+
+OK

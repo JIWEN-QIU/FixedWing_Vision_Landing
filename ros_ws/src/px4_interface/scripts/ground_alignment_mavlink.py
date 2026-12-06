@@ -146,21 +146,38 @@ class GroundAlignmentMavlinkTransport:
                     # frame and retain only the already validated status.
                     self._mavlink = self._new_parser()
                     continue
-                if message is not None and message.get_type() == STATUS_MESSAGE_NAME:
-                    self._received_status = Px4HeadingStatus(
-                        px4_boot_nonce=int(message.px4_boot_nonce),
-                        vehicle_heading_rad_ned=float(message.vehicle_heading_rad_ned),
-                        vehicle_heading_timestamp=int(message.vehicle_heading_timestamp),
-                        protocol_version=int(message.protocol_version),
-                        received_monotonic_sec=now_monotonic_sec,
-                        handoff_eligible=bool(message.handoff_eligible),
-                        acknowledgment=int(message.acknowledgment),
-                        state=int(message.state),
-                        reason=int(message.reason),
-                        accepted_sender_session_id=int(message.accepted_sender_session_id),
-                        accepted_sequence=int(message.accepted_sequence),
-                    )
+                if message is not None:
+                    message_type = message.get_type()
+                    if message_type == STATUS_MESSAGE_NAME:
+                        if not _message_matches_target(
+                                message, self._target_system, self._target_component):
+                            continue
+                        self._received_status = Px4HeadingStatus(
+                            px4_boot_nonce=int(message.px4_boot_nonce),
+                            vehicle_heading_rad_ned=float(message.vehicle_heading_rad_ned),
+                            vehicle_heading_timestamp=int(message.vehicle_heading_timestamp),
+                            protocol_version=int(message.protocol_version),
+                            received_monotonic_sec=now_monotonic_sec,
+                            handoff_eligible=bool(message.handoff_eligible),
+                            acknowledgment=int(message.acknowledgment),
+                            state=int(message.state),
+                            reason=int(message.reason),
+                            accepted_sender_session_id=int(message.accepted_sender_session_id),
+                            accepted_sequence=int(message.accepted_sequence),
+                        )
         return self._received_status
+
+
+def _message_matches_target(message: Any, target_system: int, target_component: int) -> bool:
+    """Fail closed unless a status came from the configured PX4 identity."""
+
+    try:
+        return (
+            int(message.get_srcSystem()) == target_system
+            and int(message.get_srcComponent()) == target_component
+        )
+    except (AttributeError, TypeError, ValueError):
+        return False
 
 
 def _parse_udp_endpoint(endpoint: str) -> tuple[str, int]:

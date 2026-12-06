@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python3",
+    "PX4-Autopilot/test/phase5_locked_line_prelanding_test.py"
+  ],
+  "exit_code": 0,
+  "duration_sec": 0.9025769159197807
+}

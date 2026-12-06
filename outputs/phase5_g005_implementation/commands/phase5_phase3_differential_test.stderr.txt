@@ -1,0 +1,19 @@
+test_every_scene_produced_a_trace (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_arbiters_own_state_is_byte_identical_across_the_change (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_battery_is_deterministic_within_each_build (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_battery_is_not_vacuous (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_battery_ran_under_the_configured_thresholds (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_change_makes_no_difference_without_the_facility_attached (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_clamped_bounds_agree_with_the_configured_limits (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_declared_checks_all_ran_and_passed (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_harness_compiles_and_includes_nothing_from_the_firmware (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_harness_reports_no_internal_failures (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_inputs_only_gained_the_facility_pointer (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_sources_under_test_are_the_ones_that_were_compiled (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_two_compiled_trees_are_not_the_same_tree (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_verdict_only_gained_the_declared_fields (__main__.Phase5Phase3DifferentialTest) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.206s
+
+OK

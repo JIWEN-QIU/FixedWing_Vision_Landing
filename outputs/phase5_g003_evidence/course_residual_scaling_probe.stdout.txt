@@ -1,0 +1,2 @@
+typical                  loiter_altitude= 100.0 m  L=  1270.6 m  valid=24/24  worst|course_error|=1.7245e-08 rad (heading 315 deg)
+near the 10 km bound     loiter_altitude= 780.0 m  L=  9910.8 m  valid=24/24  worst|course_error|=6.5594e-07 rad (heading 315 deg)

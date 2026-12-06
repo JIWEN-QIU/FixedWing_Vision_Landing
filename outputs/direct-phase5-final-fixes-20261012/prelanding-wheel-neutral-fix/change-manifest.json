@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h",
+      "sha256": "e2a142557181ea8e2977f9fee7455ec9eb47f4ff5e4b134eac60f4fb65dd50db"
+    },
+    {
+      "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp",
+      "sha256": "530644f7af5927503a14d4a915f2ef8f635b18a31a3a5fabf3c459d775089440"
+    },
+    {
+      "path": "PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp",
+      "sha256": "0ae6e884b9e0de9a4bed77b10d18542a88206d4209625ef6da15c753b1e3bf89"
+    },
+    {
+      "path": "PX4-Autopilot/test/phase5_prelanding_neutral_test.py",
+      "sha256": "a7324c271f1d0d975d3cf8f6d0e3be27c31b003f9589185205eb4a01de83faa4"
+    },
+    {
+      "path": "PX4-Autopilot/msg/Phase5RolloutStatus.msg",
+      "sha256": "d5587a6f67d461cca32d5471a4b376d30a2052f95888a6090bd11b701fc5d1de"
+    }
+  ],
+  "targeted_tests": {
+    "prelanding_neutral": {
+      "tests": 1,
+      "exit_code": 0
+    },
+    "existing_rollout_snapshot": {
+      "tests": 19,
+      "exit_code": 0
+    }
+  },
+  "model_start": "unchanged: verified takeoff handoff",
+  "simulation_started": false
+}

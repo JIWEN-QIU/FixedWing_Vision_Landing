@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-07",
+  "source": "authoritative VM worktree",
+  "included": "Existing tracked content with current modifications/deletions; new ROS/source/scripts/docs/tests/model weights; outputs directory names containing phase5 or g005; pinned PX4 and MAVLink source commits.",
+  "excluded": "Ignored generated build/ROS outputs and ULogs; untracked historical training videos/images; old independent PX4-Autopilot-hw-phase34 checkout; runtime locks and local audit scratch. Source/model/evidence publication, not a full VM backup.",
+  "restore": "Clone main project recursively, install ROS Noetic/catkin and documented dependencies, build PX4 px4_sitl_mavlink-dev and ROS workspace. No hardware flashing or flight implied.",
+  "symlink_note": "Existing ros_ws/src/CMakeLists.txt points to /opt/ros/noetic catkin; install that dependency. External link targets are not copied.",
+  "dependencies": {
+    "PX4-Autopilot": "9752af0da5435cd31cd7ef452a690eed0f31e792",
+    "MAVLink": "b2822ace3035335572ea3f18efc190ba279dae44"
+  },
+  "new_evidence_files": 3309,
+  "new_files_bytes": 35921199
+}

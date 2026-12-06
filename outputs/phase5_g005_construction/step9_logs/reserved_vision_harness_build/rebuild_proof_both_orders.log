@@ -1,0 +1,22 @@
+=== cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/reserved_vision_harness_build argv=./reserved_vision_harness rebuild_proof_both_orders ===
+SCENARIO_BEGIN rebuild_proof_both_orders
+CHECK consumer_registers_grantable PASS
+CHECK a_proof_before_initialisation_closes_nothing PASS
+CHECK the_obligation_survives_until_initialisation PASS expected=active actual=active
+CHECK the_rebuilt_consumer_initialises_grantable PASS
+CHECK the_proof_closes_after_initialisation PASS
+CHECK closure_is_by_rebuild PASS expected=closed_by_rebuild actual=closed_by_rebuild
+CHECK the_rebuilt_instance_is_the_live_one PASS expected=2 actual=2
+CHECK the_proof_is_released_by_its_own_closure PASS
+CHECK the_second_ownership_takes_the_next_token PASS expected=2 actual=2
+CHECK the_second_rebuild_initialises_grantable PASS
+CHECK the_second_proof_is_held_for_the_manager PASS
+CHECK the_second_proof_closes_after_initialisation PASS
+CHECK the_second_closure_is_by_rebuild PASS expected=closed_by_rebuild actual=closed_by_rebuild
+CHECK the_second_proof_names_the_second_token PASS expected=2 actual=2
+CHECK the_second_proof_names_the_old_instance PASS expected=2 actual=2
+CHECK the_second_proof_names_the_new_instance_after_it PASS expected=3 actual=3
+CHECK the_closed_binding_still_names_the_reserved_token PASS expected=2 actual=2
+CHECK a_closed_token_cannot_be_consumed_again PASS expected=token_closed actual=token_closed
+SUMMARY scenario=rebuild_proof_both_orders checks=18 failures=0
+EXIT=0

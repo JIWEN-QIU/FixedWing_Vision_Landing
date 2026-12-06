@@ -1,0 +1,13 @@
+....................F...................
+======================================================================
+FAIL: test_expected_nodes_are_inside_the_group (_phase5_target_under_test.LaunchFileShapeTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/tests/test_phase5_landing_heading_wiring.py", line 114, in test_expected_nodes_are_inside_the_group
+    self.assertIn(("runway_vision", "runway_vision", "runway_vision_node.py"), nodes)
+AssertionError: ('runway_vision', 'runway_vision', 'runway_vision_node.py') not found in {('runway_vision', 'phase5_landing_heading', 'phase5_runway_vision_launcher.py'), ('phase5_landing_heading_gate', 'phase5_landing_heading', 'phase5_landing_heading_gate.py'), ('runway_state_estimation', 'runway_state_estimator', 'runway_state_estimation.py'), ('takeoff_heading_guidance', 'fixedwing_visual_guidance', 'takeoff_heading_guidance_node.py'), ('phase5_landing_heading_bridge', 'phase5_landing_heading', 'phase5_landing_heading_bridge.py')}
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.279s
+
+FAILED (failures=1)

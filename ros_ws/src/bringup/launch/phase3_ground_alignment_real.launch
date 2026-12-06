@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Phase 3-only real-hardware companion entrypoint. It starts no camera
+       driver, simulator, PX4 process, MAVROS, or RC path. -->
+  <param name="/use_sim_time" value="false"/>
+
+  <arg name="image_topic" default="/front_camera/image_raw"/>
+  <arg name="checkpoint" default="$(find runway_vision)/models/fixed_wing_vm_bundle/models/phase3_4x3_candidate.pt"/>
+  <arg name="vision_device" default="cpu"/>
+  <arg name="vision_launch_prefix" default=""/>
+  <arg name="phase3_torch_num_threads" default="3"/>
+  <arg name="phase3_observation_max_age_sec" default="0.75"/>
+  <arg name="inference_width" default="320"/>
+  <arg name="inference_height" default="240"/>
+
+  <!-- Deployment-specific values are deliberately required. -->
+  <arg name="mavlink_tx_endpoint"/>
+  <arg name="mavlink_rx_endpoint"/>
+  <arg name="calibrated_yaw_sign"/>
+  <arg name="dialect_xml"/>
+  <arg name="target_system"/>
+  <arg name="target_component"/>
+
+  <!-- Receive-only is the real-hardware default. -->
+  <arg name="request_tx_enabled" default="false"/>
+  <arg name="record_phase3_vision_evidence" default="true"/>
+  <arg name="phase3_vision_evidence_root" default="$(env HOME)/.ros/phase3_real_vision_evidence"/>
+
+  <node pkg="bringup" type="phase3_runway_vision_launcher.py" name="runway_vision"
+        output="screen" launch-prefix="$(arg vision_launch_prefix)">
+    <env name="PHASE3_TORCH_NUM_THREADS" value="$(arg phase3_torch_num_threads)"/>
+    <env name="PHASE3_TORCH_INTEROP_THREADS" value="1"/>
+    <param name="image_topic" value="$(arg image_topic)"/>
+    <param name="checkpoint" value="$(arg checkpoint)"/>
+    <param name="config" value=""/>
+    <param name="device" value="$(arg vision_device)"/>
+    <param name="publish_overlay" value="false"/>
+    <param name="publish_mask" value="false"/>
+    <param name="max_fps" value="15"/>
+    <param name="inference_width" value="$(arg inference_width)"/>
+    <param name="inference_height" value="$(arg inference_height)"/>
+    <param name="mask_cleaning" value="bottom_anchor"/>
+    <param name="mask_anchor_row_ratio" value="0.65"/>
+    <param name="mask_bottom_row_ratio" value="0.98"/>
+    <param name="temporal_smoothing" value="true"/>
+    <param name="control_row_ratio" value="0.82"/>
+    <param name="search_radius" value="16"/>
+    <param name="prefer_observed_span_for_lateral" value="true"/>
+    <param name="heading_error_source" value="auto"/>
+    <param name="disable_after_handoff" value="false"/>
+  </node>
+
+  <param name="/phase2/takeoff_heading_guidance/max_visual_correction_deg" value="12.0"/>
+  <include file="$(find bringup)/launch/phase2_takeoff_heading_guidance.launch">
+    <arg name="start_vision" value="false"/>
+    <arg name="observation_age_topic" value="/runway_vision/pipeline_latency_ms"/>
+    <arg name="observation_max_age_sec" value="$(arg phase3_observation_max_age_sec)"/>
+  </include>
+
+  <include file="$(find px4_interface)/launch/phase3_ground_alignment_bridge.launch">
+    <arg name="mavlink_tx_endpoint" value="$(arg mavlink_tx_endpoint)"/>
+    <arg name="mavlink_rx_endpoint" value="$(arg mavlink_rx_endpoint)"/>
+    <arg name="dialect_xml" value="$(arg dialect_xml)"/>
+    <arg name="calibrated_yaw_sign" value="$(arg calibrated_yaw_sign)"/>
+    <arg name="target_system" value="$(arg target_system)"/>
+    <arg name="target_component" value="$(arg target_component)"/>
+    <arg name="request_tx_enabled" value="$(arg request_tx_enabled)"/>
+  </include>
+
+  <node if="$(arg record_phase3_vision_evidence)" pkg="bringup"
+        type="phase3_vision_evidence_recorder.py" name="phase3_vision_evidence_recorder"
+        output="screen" args="--output-root $(arg phase3_vision_evidence_root)"/>
+</launch>

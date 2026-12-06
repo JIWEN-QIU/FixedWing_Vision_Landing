@@ -1,0 +1,15 @@
+=== cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/reserved_vision_harness_build argv=./reserved_vision_harness consumer_self_clean_first ===
+SCENARIO_BEGIN consumer_self_clean_first
+CHECK consumer_registers_grantable PASS
+CHECK the_obligation_is_owed PASS expected=owed actual=owed
+CHECK a_self_cleaned_receipt_names_the_reserved_token PASS expected=1 actual=1
+CHECK the_late_manager_matches_the_self_clean PASS
+CHECK the_late_match_is_accepted PASS expected=ok actual=ok
+CHECK a_self_clean_closes_the_same_way PASS expected=closed_ack actual=closed_ack
+CHECK a_second_ownership_reserved PASS expected=ok actual=ok
+CHECK nothing_owed_is_still_a_receipt PASS expected=1 actual=1
+CHECK nothing_owed_closes_the_obligation PASS
+CHECK nothing_owed_is_not_counted_as_a_completed_cleanup PASS expected=1 actual=1
+CHECK ledger_invariants_hold PASS
+SUMMARY scenario=consumer_self_clean_first checks=11 failures=0
+EXIT=0

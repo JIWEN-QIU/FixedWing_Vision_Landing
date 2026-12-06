@@ -1,0 +1,71 @@
+The binding harness's own SUMMARY line, on the delivered revision.
+=================================================================
+
+Why this file exists, and how it was produced, because the number it carries is not in any other
+artifact here.
+
+`test/phase5_navigator_landing_binding_test.py` parses the harness's `SUMMARY checks=N failures=M`
+line out of the harness's stdout and asserts on it, but on success it does not echo that stdout -- a
+green run of the wrapper reports `Ran 57 tests ... OK` and nothing more, and the harness output is
+printed only when a check fails. So the harness's own check count is not visible in a green run of the
+wrapper, in `report.json`, or in any per-suite count the verifier records. A reader who wants it has to
+ask the harness directly.
+
+This file is that: the wrapper module imported, its own `build_and_run_harness()` called, and the two
+lines of interest printed. Nothing about the build is special-cased -- `build_and_run_harness()` is the
+same function every run in this package goes through, so the harness is compiled from the same source
+list, with the same include paths and the same driver, and this is the same binary the wrapper ran.
+
+    cd /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+    PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages /usr/bin/python3 - <<'PY'
+    import sys
+    sys.path.insert(0, "test")
+    import phase5_navigator_landing_binding_test as m
+    r = m.build_and_run_harness()
+    out = r.stdout.decode("utf-8", "replace")
+    print("harness exit: %d" % r.returncode)
+    for line in out.splitlines():
+        s = line.strip()
+        if s.startswith("SUMMARY") or "older_than_the_cycle_sample" in s:
+            print(s)
+    PY
+
+Its output, verbatim:
+
+harness exit: 0
+CHECK manager_mission_a_completion_older_than_the_cycle_sample_is_still_this_missions PASS read=1 exited=0 state=1 reason=0 session=1
+SUMMARY checks=1721 failures=0
+
+What the two lines are for. The `CHECK` line is the fifth review's R1 regression passing on the
+corrected revision: the completion is ordered *before* the loiter entry the transition carried, even
+though the cycle's position sample is stamped earlier than that completion, so the session stays armed
+(`state=1`), carries no exit reason (`reason=0`) and keeps its identity (`session=1`). The red
+counterpart of the same case is in `mutation_24_the_loiter_stamp_taken_from_the_cycle_sample.stdout.txt`,
+where the same harness reports it as `FAIL read=1 exited=1 state=3 reason=5 session=1` -- `state=3` is
+the terminal `Invalid` and `reason=5` is `REASON_CHAIN_EXIT`, which is the shape the finding reported.
+
+The `SUMMARY` line is the harness's own count: 1721 checks, none failing. It was 1720 before this
+round, and the one that differs is the case this round added --
+`manager_mission_a_completion_older_than_the_cycle_sample_is_still_this_missions`.
+
+That "1720" is checkable inside this package rather than asserted, which is why it is written down:
+`mutation_23_the_completion_outlives_the_loiter_it_answered.stdout.txt` is the previous round's log,
+produced by the wrapper before this round's case existed, and it contains the harness's full output —
+counting its `CHECK` lines gives 1720. The fifth review's report counts **1720** checks with one of
+them failing, against the unmodified production module. Two facts follow that a reader should not have
+to take on trust: the review ran *this* harness (its count is this harness's count, not a
+reconstruction's), and the check that failed for it was one of the 1720 that existed then — which is
+consistent with the review reproducing the schedule inside an existing case rather than by adding one,
+and is why this round added the case the delivered scenario was missing instead of assuming the
+schedule was covered.
+
+**Re-run in the eighth round, and the number is deliberately unchanged.** That round corrected this
+harness's staging of the played vehicle — the scenario stated an armed vehicle and left
+`vehicle_status.armed_time` at zero, which no armed vehicle does, so the release boundary's own read of
+the arm cycle could not match the confirmation's and the roll never started; the harness now states
+`kManagerArmedTime` and echoes it in both the played status and the played confirmation. The snippet
+above was re-run against the corrected revision and reports `checks=1721 failures=0`, the same count as
+before, because the correction stages a fact rather than adding a case. The count is recorded here for
+the same reason as before — a green run of the wrapper does not echo it — and the re-run is recorded
+because a file whose first line says "on the delivered revision" stops being true the moment the
+harness source moves.

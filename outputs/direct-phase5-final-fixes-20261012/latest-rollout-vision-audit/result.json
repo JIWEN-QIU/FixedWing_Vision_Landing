@@ -1,0 +1,10 @@
+{
+  "ulog": "PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-12/11_16_41.ulg",
+  "landed_us": 186748000,
+  "post_landed_samples": 1633,
+  "vision_authority_samples": 0,
+  "evidence_received_samples": 0,
+  "accepted_sequence_max": 0,
+  "runway_width_m": 4.300000190734863,
+  "runway_length_m": 300.0
+}

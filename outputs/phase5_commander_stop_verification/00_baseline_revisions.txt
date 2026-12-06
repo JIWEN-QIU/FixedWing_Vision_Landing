@@ -1,0 +1,11 @@
+=== PROJECT ===
+HEAD: 3fa2d9e82100cd49e5d5db4fdf486d654f532761
+branch: master
+=== PX4 submodule ===
+d2da5c6aff70c98deca17329032f42747dd1a791
+gz submodule: 8b972f4360f4db8327932ee134383baa6b15dd2c
+=== dirty counts ===
+project modified: 18
+project untracked: 47
+px4 modified: 26
+px4 untracked: 58

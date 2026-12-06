@@ -1,0 +1,39 @@
+{
+  "subscriptions": [
+    "/phase5/runway_state_estimation/state",
+    "/phase5/takeoff_heading_guidance/guidance_command",
+    "/phase5/landing_heading_gate/gated_guidance_command",
+    "/phase5/phase5_landing_heading_gate/status",
+    "/phase5/phase5_landing_heading_bridge/status",
+    "/phase5/phase5_landing_heading_bridge/operator_status",
+    "/phase5/runway_vision/heading_error_deg",
+    "/phase5/runway_vision/lateral_error_runway_half_width",
+    "/phase5/runway_vision/confidence",
+    "/phase5/runway_vision/pipeline_latency_ms",
+    "/phase5/runway_vision/inference_ms",
+    "/phase5/runway_vision/image_age_ms",
+    "/phase5/runway_vision/interface_valid",
+    "/phase5/runway_vision/heading_error_source"
+  ],
+  "readonly_mock_test": "passed",
+  "launch_xml": "passed",
+  "shared_inference_params": {
+    "checkpoint": "$(find runway_vision)/models/fixed_wing_vm_bundle/models/best.pt",
+    "config": "",
+    "control_row_ratio": "0.82",
+    "device": "cpu",
+    "heading_error_source": "auto",
+    "inference_height": "168",
+    "inference_width": "384",
+    "mask_anchor_row_ratio": "0.65",
+    "mask_bottom_row_ratio": "0.98",
+    "mask_cleaning": "bottom_anchor",
+    "max_fps": "15",
+    "prefer_observed_span_for_lateral": "true",
+    "publish_mask": "false",
+    "publish_overlay": "false",
+    "search_radius": "16",
+    "temporal_smoothing": "true"
+  },
+  "model_sha256": "c4ec9a5e82a9e4cafde9af00a564f407943a0ecf7017e492b6707a8ab3138fc4"
+}

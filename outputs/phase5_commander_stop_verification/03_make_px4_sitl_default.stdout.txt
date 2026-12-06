@@ -1,0 +1,13 @@
+[1/13] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/FixedWingModeManager.cpp.o
+[2/13] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[3/13] Linking CXX static library src/modules/fw_mode_manager/libmodules__fw_mode_manager.a
+[4/13] Linking CXX static library src/modules/commander/libmodules__commander.a
+[5/13] Generating px4 event json file from source
+[6/13] Generating combined event json file
+[7/13] Generating component_general.json and checksums.h
+[8/13] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_messages.cpp.o
+[9/13] ROMFS: copying extras
+[10/13] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logger.cpp.o
+[11/13] Linking CXX static library src/modules/logger/libmodules__logger.a
+[12/13] Linking CXX static library src/modules/mavlink/libmodules__mavlink.a
+[13/13] Linking CXX executable bin/px4

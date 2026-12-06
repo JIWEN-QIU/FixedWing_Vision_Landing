@@ -24,3 +24,9 @@ The launch defaults the sign to `0`, deliberately disabling execution. A SITL
 configuration must set the verified sign and point `dialect_xml` at the same
 PX4 checkout that built the flight stack. The dialect is generated locally in
 the temporary directory from that XML so its custom message CRC matches PX4.
+
+The real-hardware entrypoint is
+`bringup/phase3_ground_alignment_real.launch`. It requires explicit UDP
+router endpoints and a calibrated sign, and defaults `request_tx_enabled` to
+`false` so initial hardware bring-up is receive-only.
+See `docs/phase3_hardware_migration.md` before enabling request transmission.

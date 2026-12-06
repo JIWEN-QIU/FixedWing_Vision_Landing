@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import hashlib
 import subprocess
 import sys
 import unittest
@@ -27,18 +28,18 @@ SEMANTIC_TEST_SUITES = (
 
 
 class Phase2ContractAndSeparationTest(unittest.TestCase):
-    def test_accepted_phase1_manifest_validator_remains_runnable(self):
+    def test_accepted_phase1_manifest_record_and_validator_remain_available(self):
+        # The Phase 1 manifest is frozen evidence. The active PX4 checkout may
+        # advance to later phases, so do not run its live-checkout validator here.
+        manifest = PHASE1_MANIFEST.read_bytes()
+        self.assertEqual(
+            hashlib.sha256(manifest).hexdigest(),
+            "5e8760c3896ae3f9f2c2dc71a560deb75637970d5ec820c62a39f8eab4b0da82",
+        )
+        self.assertIn(b"commit: 905f6bef788537fabbd870878cf512b2a68add57", manifest)
+        self.assertIn(b"remote: https://github.com/PX4/PX4-Autopilot.git", manifest)
         result = subprocess.run(
-            [
-                sys.executable,
-                str(MANIFEST_VALIDATOR),
-                "--manifest",
-                str(PHASE1_MANIFEST),
-                "--expected-px4-remote",
-                "https://github.com/PX4/PX4-Autopilot.git",
-                "--expected-px4-sha",
-                "905f6bef788537fabbd870878cf512b2a68add57",
-            ],
+            [sys.executable, str(MANIFEST_VALIDATOR), "--help"],
             cwd=REPOSITORY_ROOT,
             capture_output=True,
             text=True,

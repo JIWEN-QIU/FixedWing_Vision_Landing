@@ -9,6 +9,7 @@
   <arg name="calibrated_yaw_sign" default="0"/>
   <arg name="target_system" default="1"/>
   <arg name="target_component" default="1"/>
+  <arg name="request_tx_enabled" default="false"/>
   <!-- QGC owns normal GCS-link liveness. Keep the bridge heartbeat disabled unless a
        future explicitly scoped deployment has no QGC data-link. -->
   <arg name="enable_gcs_heartbeat" default="false"/>
@@ -21,10 +22,15 @@
     <param name="calibrated_yaw_sign" value="$(arg calibrated_yaw_sign)"/>
     <param name="target_system" value="$(arg target_system)"/>
     <param name="target_component" value="$(arg target_component)"/>
+    <param name="request_tx_enabled" value="$(arg request_tx_enabled)"/>
     <param name="enable_gcs_heartbeat" value="$(arg enable_gcs_heartbeat)"/>
     <param name="max_visual_correction_deg" value="12.0"/>
     <param name="heading_status_max_age_sec" value="0.25"/>
-    <param name="cached_advice_timeout_sec" value="0.20"/>
+    <!-- The measured Phase 3 vision cadence is slower than the 150 ms PX4
+         lease.  A short cap lets the bridge heartbeat an already-authorized
+         target across one dropped/stale result; it never creates a target. -->
+    <param name="cached_advice_timeout_sec" value="0.60"/>
+    <param name="stale_guidance_hold_sec" value="0.60"/>
     <param name="relative_ttl_us" value="150000"/>
     <param name="aligned_correction_tolerance_deg" value="1.0"/>
   </node>

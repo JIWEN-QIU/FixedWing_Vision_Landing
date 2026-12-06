@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "duration_sec": 29.63384608994238,
+  "real_modules": [
+    "FixedWingModeManager.cpp",
+    "Phase5Rollout.cpp",
+    "FixedwingAttitudeControl.cpp"
+  ],
+  "simulation_started": false
+}

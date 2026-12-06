@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
+import math
 from pathlib import Path
 import secrets
 import sys
@@ -23,7 +25,8 @@ class GroundAlignmentBridge:
     """Small controller with custom MAVLink requests only by default."""
 
     def __init__(self, adapter: SemanticAdapter, transport: Any, session_id: Optional[int] = None,
-                 enable_gcs_heartbeat: bool = False) -> None:
+                 enable_gcs_heartbeat: bool = False, stale_guidance_hold_sec: float = 0.60,
+                 request_tx_enabled: bool = True) -> None:
         self._adapter = adapter
         self._transport = transport
         self._session_id = session_id or secrets.randbits(63) or 1
@@ -31,6 +34,10 @@ class GroundAlignmentBridge:
         self._px4_boot_nonce: Optional[int] = None
         self._handoff_complete = False
         self._enable_gcs_heartbeat = enable_gcs_heartbeat
+        self._request_tx_enabled = request_tx_enabled
+        self._stale_guidance_hold_sec = stale_guidance_hold_sec
+        self._last_authorized_request = None
+        self._last_authorized_at: Optional[float] = None
         self.last_reason = "awaiting_px4_heading_status"
 
     def _maintain_transport_liveness(self, now_monotonic_sec: float) -> None:
@@ -56,12 +63,16 @@ class GroundAlignmentBridge:
                 self._session_id = secrets.randbits(63) or 1
                 self._sequence = 0
                 self._handoff_complete = False
+                self._last_authorized_request = None
+                self._last_authorized_at = None
 
             self._px4_boot_nonce = status.px4_boot_nonce
 
             if status.handoff_eligible:
                 self._adapter.withdraw_cached_advice()
                 self._handoff_complete = True
+                self._last_authorized_request = None
+                self._last_authorized_at = None
                 self.last_reason = "px4_handoff_eligible"
                 return
 
@@ -71,18 +82,58 @@ class GroundAlignmentBridge:
 
         result = self._adapter.adapt(command, status, self._session_id, self._sequence + 1, now_monotonic_sec)
         self.last_reason = result.reason
-        # A high-risk result can only retain the exact previously emitted
-        # request.  Do not serialize it again or consume a new sequence: a
-        # retransmission would be a replay, not a new Phase 3 authorization.
         if result.request is not None and not result.used_cached_advice:
+            if not self._request_tx_enabled:
+                self.last_reason = "request_tx_disabled"
+                return
             self._transport.send_request(result.request)
             self._sequence += 1
+            self._last_authorized_request = result.request
+            self._last_authorized_at = now_monotonic_sec
+            return
+
+        # A vision frame marked stale and a high-edge-risk frame are never
+        # allowed to create or alter a target.  They may only renew the most
+        # recent target that was authorized from fresh, stable evidence.  The
+        # absolute wall-clock cap prevents an input outage from becoming an
+        # indefinite PX4 ownership lease.
+        stale_frame = (
+            isinstance(command, dict)
+            and command.get("availability_reason") == "vision_observation_stale"
+        )
+        may_hold = result.used_cached_advice or (
+            stale_frame and result.reason == "guidance_unavailable"
+        )
+        if self._request_tx_enabled and may_hold and self._hold_is_usable(status, now_monotonic_sec):
+            renewed = replace(
+                self._last_authorized_request,
+                vehicle_heading_timestamp=status.vehicle_heading_timestamp,
+                sequence=self._sequence + 1,
+            )
+            self._transport.send_request(renewed)
+            self._sequence += 1
+            self.last_reason = "retained_target_heartbeat"
+
+    def _hold_is_usable(self, status: Optional[Px4HeadingStatus], now: float) -> bool:
+        if (
+            self._last_authorized_request is None
+            or self._last_authorized_at is None
+            or status is None
+            or not isinstance(self._stale_guidance_hold_sec, (int, float))
+            or not math.isfinite(self._stale_guidance_hold_sec)
+            or self._stale_guidance_hold_sec <= 0.0
+            or now < self._last_authorized_at
+            or now - self._last_authorized_at > self._stale_guidance_hold_sec
+        ):
+            return False
+        return status.px4_boot_nonce == self._last_authorized_request.px4_boot_nonce
 
     def status_observation(self, now_monotonic_sec: float) -> dict[str, object]:
         self._maintain_transport_liveness(now_monotonic_sec)
         status = self._transport.poll_status(now_monotonic_sec)
         return {
             "heartbeat_enabled": self._enable_gcs_heartbeat,
+            "request_tx_enabled": self._request_tx_enabled,
             "bridge_reason": self.last_reason,
             "sender_session_id": self._session_id,
             "last_sequence": self._sequence,
@@ -127,6 +178,8 @@ class GroundAlignmentBridgeNode:
         self._bridge = GroundAlignmentBridge(
             SemanticAdapter(config), transport,
             enable_gcs_heartbeat=bool(rospy.get_param("~enable_gcs_heartbeat", False)),
+            stale_guidance_hold_sec=_numeric_param("~stale_guidance_hold_sec", 0.60),
+            request_tx_enabled=bool(rospy.get_param("~request_tx_enabled", False)),
         )
         self._status_pub = rospy.Publisher("~status", String, queue_size=1)
         guidance_topic = rospy.get_param(
@@ -139,7 +192,8 @@ class GroundAlignmentBridgeNode:
         self._bridge.consume_guidance(msg.data, time.monotonic())
 
     def _publish_status(self, _event: rospy.timer.TimerEvent) -> None:
-        self._status_pub.publish(String(json.dumps(self._bridge.status_observation(time.monotonic()), sort_keys=True)))
+        payload = self._bridge.status_observation(time.monotonic())
+        self._status_pub.publish(String(json.dumps(payload, sort_keys=True)))
 
 
 def main() -> None:

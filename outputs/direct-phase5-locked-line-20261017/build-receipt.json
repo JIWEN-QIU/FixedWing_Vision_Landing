@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "duration_sec": 11.873190704965964,
+  "argv": [
+    "make",
+    "px4_sitl_mavlink-dev",
+    "-j2"
+  ],
+  "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot"
+}

@@ -1,0 +1,13 @@
+
+quality / edge-risk boundary matrix (real chain, real adapter)
+--------------------------------------------------------------------------------------------------------------------------
+case                         pre_state                producer_reason            adapter_reason                         outcome                frames
+quality_missing              no_old_target            quality_unavailable        guidance_unavailable                   no_frame               0
+quality_missing              retainable_old_target    quality_unavailable        guidance_unavailable                   no_frame               0
+quality_below_minimum        no_old_target            quality_below_minimum      guidance_unavailable                   no_frame               0
+quality_below_minimum        retainable_old_target    quality_below_minimum      guidance_unavailable                   no_frame               0
+high_edge_risk_unauthorised  no_old_target            ok                         lateral_edge_risk_high_no_cached_advice no_frame               0
+high_edge_risk_unauthorised  retainable_old_target    ok                         lateral_edge_risk_high_retained_request retained_old_target    1
+high_edge_risk_authorised    no_old_target            ok                         ok                                     new_target             1
+high_edge_risk_authorised    retainable_old_target    ok                         ok                                     new_target             1
+--------------------------------------------------------------------------------------------------------------------------

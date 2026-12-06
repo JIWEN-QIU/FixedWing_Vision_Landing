@@ -1,0 +1,28 @@
+recovery dir /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/superseded/20261009_pre_guard_preimage_fix/recovery
+pair dir     /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/superseded/20261009_pre_guard_preimage_fix
+repo root    /home/raychill/FixedWing_Vision_Landing
+
+A. identity of the installed forward.patch
+   bytes    829108   recorded 829108   MATCH
+   hunks    56   recorded 56   MATCH
+   sha256   f5e09e0318f91a24af3904f9823acbacc1f6912167ce3bf8ddfbb5642fb660c7
+   recorded f5e09e0318f91a24af3904f9823acbacc1f6912167ce3bf8ddfbb5642fb660c7
+   -> MATCH
+   reverse half sha256 fe0edc25a8706d799891c21695cfeedf7cdb4e931a47200eec30bfd67fc61bd5 (recorded fe0edc25...)
+
+B. re-encoding the surviving reverse half back into a forward half
+   mirror_patch.py exit 0: 16246 lines in, 16246 lines out, byte length preserved
+   re-encoded half byte-identical to the installed forward.patch: True
+
+C. re-derivation of each row with the real diff against the real baselines
+   DIFFERS  PX4-Autopilot/test/phase5_g005_consumer_boundary_driver.cpp
+      recovered +509 lines, surviving reverse -509 lines, flip agrees: True (fourth-pair log records +509 -0 for this row)
+   rows re-derived identical: 27/28; rows differing: 1 (expected 1: the driver)
+
+D. the installed forward applied as a real patch, then the surviving reverse
+   forward apply: exit 0 
+   after forward: 27/28 rows equal the live tree (27 expected; the driver changed)
+   reverse apply: exit 0 
+   after reverse: 28/28 rows restored to their pre-image (snapshot, or empty for a creation)
+
+VERDICT: PASS

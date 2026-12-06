@@ -1,0 +1,32 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-Phase5CommanderDisarm --gtest_filter=CommanderFixture.the_stock_landing_dwell_disarms_with_no_phase5_session
+exit_code=0
+ERROR [px4_work_queue] not running
+ERROR [px4_work_queue] wq:lp_default not available
+ERROR [px4_work_queue] init failed
+Note: Google Test filter = CommanderFixture.the_stock_landing_dwell_disarms_with_no_phase5_session
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CommanderFixture
+[ RUN      ] CommanderFixture.the_stock_landing_dwell_disarms_with_no_phase5_session
+INFO  [commander] LED: open /dev/led0 failed (22)
+WARN  [health_and_arming_checks] Too many arming check events (1, 14 > 14). Not reporting all
+WARN  [health_and_arming_checks] Preflight Fail: Accel Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: barometer 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: No CPU and RAM load information
+WARN  [health_and_arming_checks] Preflight Fail: ekf2 missing data
+WARN  [health_and_arming_checks] Preflight Fail: Gyro Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: Found 0 compass (required: 1)
+WARN  [health_and_arming_checks] Preflight Fail: system power unavailable
+INFO  [commander] Armed by internal command	
+INFO  [commander] Takeoff detected	
+WARN  [health_and_arming_checks] Too many arming check events (1, 14 > 14). Not reporting all
+WARN  [failsafe] Failsafe activated	
+INFO  [commander] Landing detected	
+INFO  [commander] Disarmed by landing	
+[       OK ] CommanderFixture.the_stock_landing_dwell_disarms_with_no_phase5_session (736 ms)
+[----------] 1 test from CommanderFixture (737 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (737 ms total)
+[  PASSED  ] 1 test.

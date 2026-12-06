@@ -1,0 +1,168 @@
+test_adapter_config_supplies_every_field_explicitly (test_phase5_bridge_adapter_contract.BridgeAdapterContractTest)
+Every `AdapterConfig` field must be named at the call site. ... ok
+test_adapter_status_never_claims_a_handoff (test_phase5_bridge_adapter_contract.BridgeAdapterContractTest)
+The Phase 3 handoff flag must be explicitly false, not left to its default. ... ok
+test_adapter_status_supplies_real_fields_and_leaves_no_required_one_out (test_phase5_bridge_adapter_contract.BridgeAdapterContractTest) ... ok
+test_every_transport_field_is_keyword_only (test_phase5_bridge_adapter_contract.BridgeAdapterContractTest)
+Positional MAVLink packing is how a field ends up in the wrong slot. ... ok
+test_the_adapt_call_matches_the_adapter_signature (test_phase5_bridge_adapter_contract.BridgeAdapterContractTest) ... ok
+test_the_adapter_result_is_read_through_real_fields (test_phase5_bridge_adapter_contract.BridgeAdapterContractTest)
+Every attribute the bridge reads off the result must exist on `AdapterResult`. ... ok
+test_the_transport_send_matches_the_transport_signature (test_phase5_bridge_adapter_contract.BridgeAdapterContractTest) ... ok
+test_landing_status_fields_are_the_ones_the_bridge_reads (test_phase5_bridge_adapter_contract.Phase5StatusShapeTest) ... ok
+test_protocol_version_matches_the_messages_that_carry_it (test_phase5_bridge_adapter_contract.Phase5StatusShapeTest)
+One wire version, declared in three places that must agree. ... ok
+test_usability_is_structural_and_not_an_authorization (test_phase5_bridge_adapter_contract.Phase5StatusShapeTest)
+`usable` must not fold eligibility into itself. ... ok
+test_boot_nonce_change_closes_and_requires_new_observation (test_phase5_heading_gate.GateBootNonceTest) ... ok
+test_boot_nonce_change_to_ineligible_does_not_open (test_phase5_heading_gate.GateBootNonceTest) ... ok
+test_stale_observation_still_reports_nonce_change (test_phase5_heading_gate.GateBootNonceTest) ... ok
+test_closed_before_any_observation (test_phase5_heading_gate.GateClosedBeforeHandoffTest) ... ok
+test_never_opens_on_adversarial_input (test_phase5_heading_gate.GateClosedBeforeHandoffTest) ... ok
+test_non_string_payload_is_unparseable_not_missing (test_phase5_heading_gate.GateClosedBeforeHandoffTest) ... ok
+test_closed_when_eligible_key_missing (test_phase5_heading_gate.GateClosedOnEligibilityTest) ... ok
+test_closed_when_not_eligible (test_phase5_heading_gate.GateClosedOnEligibilityTest) ... ok
+test_open_gate_closes_when_eligibility_clears (test_phase5_heading_gate.GateClosedOnEligibilityTest) ... ok
+test_garbage_replaces_previous_good_observation (test_phase5_heading_gate.GateClosedOnParseFailureTest) ... ok
+test_invalid_boot_nonce_value (test_phase5_heading_gate.GateClosedOnParseFailureTest) ... ok
+test_malformed_json (test_phase5_heading_gate.GateClosedOnParseFailureTest) ... ok
+test_missing_boot_nonce_key (test_phase5_heading_gate.GateClosedOnParseFailureTest) ... ok
+test_non_dict_json (test_phase5_heading_gate.GateClosedOnParseFailureTest) ... ok
+test_closed_beyond_the_bound (test_phase5_heading_gate.GateClosedOnStalenessTest) ... ok
+test_fresh_observation_reopens_after_staleness (test_phase5_heading_gate.GateClosedOnStalenessTest) ... ok
+test_non_finite_evaluation_time_is_not_fresh (test_phase5_heading_gate.GateClosedOnStalenessTest) ... ok
+test_observation_with_non_finite_receipt_time_is_not_fresh (test_phase5_heading_gate.GateClosedOnStalenessTest) ... ok
+test_open_gate_closes_when_status_goes_stale (test_phase5_heading_gate.GateClosedOnStalenessTest) ... ok
+test_default_config_is_the_documented_bound (test_phase5_heading_gate.GateConfigurationTest) ... ok
+test_invalid_configuration_fails_closed (test_phase5_heading_gate.GateConfigurationTest) ... ok
+test_invalid_px4_bound_fails_closed (test_phase5_heading_gate.GateConfigurationTest) ... ok
+test_baseline_is_open (test_phase5_heading_gate.GateMutationTest) ... ok
+test_boot_nonce_is_load_bearing (test_phase5_heading_gate.GateMutationTest) ... ok
+test_corroboration_is_load_bearing (test_phase5_heading_gate.GateMutationTest)
+Only the Phase 5 channel goes quiet; the Phase 3 channel stays ideal. ... ok
+test_eligibility_is_load_bearing (test_phase5_heading_gate.GateMutationTest) ... ok
+test_freshness_is_load_bearing (test_phase5_heading_gate.GateMutationTest) ... ok
+test_no_configuration_can_open_without_handoff (test_phase5_heading_gate.GateMutationTest) ... ok
+test_boundary_age_is_still_fresh (test_phase5_heading_gate.GateOpensOnFreshHandoffTest) ... ok
+test_handoff_observation_time_is_first_confirmation (test_phase5_heading_gate.GateOpensOnFreshHandoffTest) ... ok
+test_opens_on_fresh_eligible_status (test_phase5_heading_gate.GateOpensOnFreshHandoffTest) ... ok
+test_opens_with_extra_status_fields_present (test_phase5_heading_gate.GateOpensOnFreshHandoffTest) ... ok
+test_a_bridge_that_has_never_seen_px4_is_missing_not_stale (test_phase5_heading_gate.GatePhase5CorroborationTest) ... ok
+test_a_dead_px4_link_closes_an_open_gate (test_phase5_heading_gate.GatePhase5CorroborationTest) ... ok
+test_a_non_finite_px4_receipt_time_is_not_fresh (test_phase5_heading_gate.GatePhase5CorroborationTest) ... ok
+test_a_phase3_handoff_alone_never_opens (test_phase5_heading_gate.GatePhase5CorroborationTest) ... ok
+test_a_px4_boot_change_closes_the_gate (test_phase5_heading_gate.GatePhase5CorroborationTest) ... ok
+test_a_replayed_handoff_after_reset_does_not_reopen (test_phase5_heading_gate.GatePhase5CorroborationTest)
+The operator escape hatch must not be defeated by a re-delivery. ... ok
+test_no_px4_status_knob_can_open_a_phase3_only_gate (test_phase5_heading_gate.GatePhase5CorroborationTest) ... ok
+test_replaying_a_frozen_handoff_cannot_reopen_the_gate (test_phase5_heading_gate.GatePhase5CorroborationTest)
+The reviewed attack, verbatim: after PX4 goes quiet, re-deliver the ... ok
+test_the_px4_bound_is_the_only_thing_that_changes (test_phase5_heading_gate.GatePhase5CorroborationTest)
+A wider Phase 5 bound admits an older PX4 status and nothing else. ... ok
+test_the_px4_observation_replaces_the_previous_one (test_phase5_heading_gate.GatePhase5CorroborationTest) ... ok
+test_unusable_px4_observations_never_open (test_phase5_heading_gate.GatePhase5CorroborationTest) ... ok
+test_module_has_no_ros_dependency (test_phase5_heading_gate.GatePurityTest) ... ok
+test_every_reason_has_a_non_empty_distinct_token_and_text (test_phase5_heading_gate.GateReasonVocabularyTest) ... ok
+test_open_reason_is_reportable (test_phase5_heading_gate.GateReasonVocabularyTest) ... ok
+test_reason_helpers_reject_non_reasons (test_phase5_heading_gate.GateReasonVocabularyTest) ... ok
+test_reset_closes_immediately (test_phase5_heading_gate.GateResetTest) ... ok
+test_reset_discards_the_observation_entirely (test_phase5_heading_gate.GateResetTest) ... ok
+test_reset_drops_the_phase5_corroboration_too (test_phase5_heading_gate.GateResetTest) ... ok
+test_reset_then_fresh_eligible_observation_reopens (test_phase5_heading_gate.GateResetTest) ... ok
+test_stale_eligible_after_reset_does_not_reopen (test_phase5_heading_gate.GateResetTest) ... ok
+test_every_mutation_breaks_the_scenario_that_names_it (test_phase5_landing_heading_lifecycle.BridgeMutationTest) ... ok
+test_every_mutation_is_present_exactly_once (test_phase5_landing_heading_lifecycle.BridgeMutationTest) ... ok
+test_the_whole_node_satisfies_every_scenario (test_phase5_landing_heading_lifecycle.BridgeMutationTest) ... ok
+test_a_retained_target_is_sent_with_a_new_sequence_each_time (test_phase5_landing_heading_lifecycle.RetainedTargetNumberingTest)
+The review's reproduction: the retained request re-used its own number. ... ok
+test_the_adapters_own_retention_timeout_is_unchanged (test_phase5_landing_heading_lifecycle.RetainedTargetNumberingTest)
+The bridge does not extend what the adapter is willing to retain. ... ok
+test_the_retained_target_is_stamped_with_the_current_heading_sample (test_phase5_landing_heading_lifecycle.RetainedTargetNumberingTest)
+PX4 ages the heading sample the decision claims to rest on. ... ok
+test_the_retained_target_is_still_the_one_the_adapter_authorized (test_phase5_landing_heading_lifecycle.RetainedTargetNumberingTest)
+Re-numbering a send must not re-derive the target. ... ok
+test_nothing_is_sent_before_the_flight_is_eligible (test_phase5_landing_heading_lifecycle.SendGateUnchangedTest) ... ok
+test_nothing_is_sent_while_the_guidance_gate_is_closed (test_phase5_landing_heading_lifecycle.SendGateUnchangedTest) ... ok
+test_the_static_transmit_switch_still_holds (test_phase5_landing_heading_lifecycle.SendGateUnchangedTest) ... ok
+test_a_boot_change_still_restarts_the_sender_session (test_phase5_landing_heading_lifecycle.StatusBoundaryTest)
+The boundary that was already handled must not have been lost in the merge. ... ok
+test_a_disarm_between_frames_does_not_carry_the_target_into_the_next_flight (test_phase5_landing_heading_lifecycle.StatusBoundaryTest)
+The review's reproduction, through the timer the node actually runs. ... ok
+test_a_new_armed_session_is_a_boundary_even_without_a_disarm_sample (test_phase5_landing_heading_lifecycle.StatusBoundaryTest)
+A missed status must not be the only thing that closes a window. ... ok
+test_the_retained_target_does_not_survive_into_the_next_flight (test_phase5_landing_heading_lifecycle.StatusBoundaryTest)
+The end-to-end statement the two boundary tests above are halves of. ... ok
+test_the_status_timer_alone_closes_the_window (test_phase5_landing_heading_lifecycle.StatusBoundaryTest)
+No guidance frame is delivered after the flight leaves eligibility. ... ok
+test_defaults_are_phase5_scoped (test_phase5_landing_heading_wiring.BridgeNodeSourceTest) ... ok
+test_eligibility_is_checked_before_the_send_and_not_merely_computed (test_phase5_landing_heading_wiring.BridgeNodeSourceTest)
+Pins the *order*, because the ordering is the whole safety property. ... ok
+test_every_withhold_drops_the_adapter_cache (test_phase5_landing_heading_wiring.BridgeNodeSourceTest)
+Leaving an eligible window must drop the retained target, not just stop new sends. ... ok
+test_mirrors_the_phase3_calibration_defaults (test_phase5_landing_heading_wiring.BridgeNodeSourceTest) ... ok
+test_module_imports_and_exposes_the_node_class (test_phase5_landing_heading_wiring.BridgeNodeSourceTest) ... ok
+test_never_publishes_the_phase3_request_topic (test_phase5_landing_heading_wiring.BridgeNodeSourceTest)
+`ground_alignment_request` is the Phase 3 takeoff request queue's uORB topic. ... ok
+test_reuses_the_phase3_semantics_by_import_instead_of_copying_them (test_phase5_landing_heading_wiring.BridgeNodeSourceTest) ... ok
+test_searches_the_sibling_px4_interface_package (test_phase5_landing_heading_wiring.BridgeNodeSourceTest) ... ok
+test_takes_its_own_transport_rather_than_the_phase3_one (test_phase5_landing_heading_wiring.BridgeNodeSourceTest)
+The Phase 3 bridge and its transport are the *takeoff* contract. ... ok
+test_the_docstring_states_the_authority_and_the_clock_domain (test_phase5_landing_heading_wiring.BridgeNodeSourceTest) ... ok
+test_the_imported_adapter_is_the_shared_phase3_one (test_phase5_landing_heading_wiring.BridgeNodeSourceTest) ... ok
+test_the_phase3_bridge_classes_are_not_even_imported (test_phase5_landing_heading_wiring.BridgeNodeSourceTest)
+Not merely unused: absent from the module's namespace. ... ok
+test_gate_decision_comes_only_from_the_pure_module (test_phase5_landing_heading_wiring.GateNodeSourceTest) ... ok
+test_gate_forwards_the_received_payload_unchanged (test_phase5_landing_heading_wiring.GateNodeSourceTest) ... ok
+test_gate_publishes_status_fields (test_phase5_landing_heading_wiring.GateNodeSourceTest) ... ok
+test_gate_wrapper_hands_the_px4_status_over_undecoded (test_phase5_landing_heading_wiring.GateNodeSourceTest)
+The wrapper decides nothing: it forwards the raw payload and the receipt time. ... ok
+test_node_name_and_topics (test_phase5_landing_heading_wiring.GateNodeSourceTest) ... ok
+test_the_forwarding_callback_consults_the_gate_before_publishing (test_phase5_landing_heading_wiring.GateNodeSourceTest)
+The one-publish-site count alone does not show the publish is *gated*. ... ok
+test_the_gated_topic_has_no_second_route (test_phase5_landing_heading_wiring.GateNodeSourceTest)
+`_gated_pub` must be used in exactly two places: its construction and the gated publish. ... ok
+test_everything_lives_under_the_phase5_namespace (test_phase5_landing_heading_wiring.LaunchFileShapeTest) ... ok
+test_expected_nodes_are_inside_the_group (test_phase5_landing_heading_wiring.LaunchFileShapeTest) ... ok
+test_launch_starts_no_simulator_px4_or_roscore (test_phase5_landing_heading_wiring.LaunchFileShapeTest) ... ok
+test_no_global_parameter_is_written (test_phase5_landing_heading_wiring.LaunchFileShapeTest) ... ok
+test_bridge_bounds_the_age_of_the_px4_landing_status (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest)
+The Phase 5 status is what authorizes steering, so its age must be bounded here. ... ok
+test_bridge_endpoints_are_phase5_scoped (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_bridge_gate_status_topic_matches_the_gate_node_resolution (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_bridge_has_no_retired_phase3_bridge_parameters (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest)
+`stale_guidance_hold_sec` / `enable_gcs_heartbeat` were the Phase 3 bridge's knobs. ... ok
+test_bridge_keeps_the_phase3_calibration_block (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_bridge_never_subscribes_the_ungated_topic (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_bridge_transmits (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_estimator_state_topic_matches_guidance_subscription (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_gate_corroborates_the_handoff_with_the_phase5_bridge_status (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest)
+The Phase 3 status alone is replayable; the second input is what is not. ... ok
+test_gate_output_is_the_bridge_input (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_gate_reads_the_phase3_status_read_only (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_guidance_command_topic_is_the_phase5_guidance_topic (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_launch_exposes_the_expected_arguments (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_phase5_chain_is_wired_to_phase5_topics (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_vision_instance_keeps_phase3_inference_calibration (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_vision_instance_survives_the_handoff (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_vision_instance_uses_its_own_image_topic (test_phase5_landing_heading_wiring.LaunchNodeConfigurationTest) ... ok
+test_launch_declares_the_phase5_namespace (test_phase5_phase3_isolation.LaunchNamespaceIsolationTest) ... ok
+test_no_absolute_topic_parameter_points_at_a_phase3_topic (test_phase5_phase3_isolation.LaunchNamespaceIsolationTest) ... ok
+test_phase5_endpoints_are_distinct_from_phase3 (test_phase5_phase3_isolation.MavlinkEndpointSeparationTest) ... ok
+test_handoff_callback_and_model_release_are_present (test_phase5_phase3_isolation.Phase3OneWayPauseIsIntactTest) ... ok
+test_handoff_status_subscription_is_behind_the_disable_flag (test_phase5_phase3_isolation.Phase3OneWayPauseIsIntactTest) ... ok
+test_pause_is_one_way_and_defaults_on (test_phase5_phase3_isolation.Phase3OneWayPauseIsIntactTest) ... ok
+test_recorded_hashes_match_the_repository (test_phase5_phase3_isolation.Phase3SourcesAreFrozenTest) ... ok
+test_the_four_reused_sources_are_the_hashed_ones (test_phase5_phase3_isolation.Phase3SourcesAreFrozenTest) ... ok
+test_every_publisher_topic_is_a_phase5_or_private_topic (test_phase5_phase3_isolation.Phase5PublishesNoPhase3TopicTest) ... ok
+test_gate_publishes_the_gated_topic_and_the_bridge_reads_it (test_phase5_phase3_isolation.Phase5PublishesNoPhase3TopicTest) ... ok
+test_no_publisher_uses_a_phase3_topic_name (test_phase5_phase3_isolation.Phase5PublishesNoPhase3TopicTest) ... ok
+test_pure_decision_module_has_no_ros_pub_sub_at_all (test_phase5_phase3_isolation.Phase5PublishesNoPhase3TopicTest) ... ok
+test_the_only_phase3_topic_reference_is_a_read_only_subscription (test_phase5_phase3_isolation.Phase5PublishesNoPhase3TopicTest) ... ok
+test_it_carries_its_own_message_pair (test_phase5_phase3_isolation.Phase5TransportIsIndependentTest) ... ok
+test_it_does_not_import_subclass_or_name_the_phase3_transport (test_phase5_phase3_isolation.Phase5TransportIsIndependentTest) ... ok
+test_it_generates_its_dialect_into_a_private_directory (test_phase5_phase3_isolation.Phase5TransportIsIndependentTest) ... ok
+
+----------------------------------------------------------------------
+Ran 133 tests in 0.120s
+
+OK

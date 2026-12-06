@@ -1,0 +1,66 @@
+{
+  "kind": "phase5_g005_corrected_baseline",
+  "generated_at_utc": "2026-10-03T19:12:56Z",
+  "captured_before_any_edit": true,
+  "plan_version": "plan-5ddd7441-99dc-4946-b2f4-f7a14e4ce1af-eab36e16",
+  "plan_digest": "2b8f1332ef4e1bf9accbfca1caec580cfb3837774d71dbf7eabf6ba9f8a13db6",
+  "approval_id": "24e5468a-86c2-4f12-bc19-e94d9bf28d3a",
+  "original_g005_id_preserved": true,
+  "revisions": {
+    "project_head": "3fa2d9e82100cd49e5d5db4fdf486d654f532761",
+    "px4_head": "d2da5c6aff70c98deca17329032f42747dd1a791",
+    "mavlink_submodule": "b72b9e85c1d81a1aef0adea55cd4593fbedaae97 src/modules/mavlink/mavlink (remotes/origin/phase3-fixedwing-landing)",
+    "gazebo_submodule": "8b972f4360f4db8327932ee134383baa6b15dd2c Tools/simulation/gazebo-classic/sitl_gazebo-classic (heads/phase4-native-handoff-recovery)"
+  },
+  "continuing_waiver_fingerprint_observed": {
+    "phase3_state_test_sha256": "9dc5f72e23002bcb4a9dd313b0ad2098ff46a2d0199add9bc35c2d3df53e9aab",
+    "phase3_sdf_sha256": "833e52ef4b7f76b7dfe272445f27af248862640b0a6ae501465a183ed6449df3",
+    "phase3_sdf_last_generated_sha256": "833e52ef4b7f76b7dfe272445f27af248862640b0a6ae501465a183ed6449df3",
+    "gazebo_submodule_revision": "8b972f4360f4db8327932ee134383baa6b15dd2c"
+  },
+  "preserved_artifacts": {
+    "prestop_audit": {
+      "path": "g005-prestop-audit-20261001.json",
+      "sha256": "98d36513906861c588275e8d203a8ee0fe5cda2b0b9fb559c6ae1dbb1ac6d92f"
+    },
+    "old_plan_brief": {
+      "path": ".omx/ultragoal/brief.md",
+      "sha256": null
+    }
+  },
+  "dirty_diff": {
+    "project_stat": "D .omx/ultragoal/brief.md\n D .omx/ultragoal/goals.json\n M CLAUDE.md\n m PX4-Autopilot\n M ros_ws/src/bringup/launch/phase3_ground_alignment_sitl.launch\n M ros_ws/src/fixedwing_sim/worlds/grass_runway_3m.world\n M ros_ws/src/fixedwing_sim/worlds/phase3_grass_runway_3m.world\n M ros_ws/src/px4_interface/README.md\n M ros_ws/src/px4_interface/launch/phase3_ground_alignment_bridge.launch\n M ros_ws/src/px4_interface/scripts/ground_alignment_bridge.py\n M ros_ws/src/px4_interface/scripts/ground_alignment_mavlink.py\n M ros_ws/src/px4_interface/tests/test_ground_alignment_bridge.py\n M ros_ws/src/px4_interface/tests/test_ground_alignment_mavlink.py\n M ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/control_interface.py\n M ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/utils.py\n M ros_ws/src/runway_vision/scripts/runway_inference.py\n M ros_ws/src/runway_vision/scripts/runway_vision_node.py\n M run.sh\n M tests/test_phase2_contract_and_separation.py\n M tests/test_phase3_sitl_wiring.py\n?? .omx-state-locks.identity.json\n?? .omx-state-locks/\n?? PX4-Autopilot-hw-phase34/\n?? bridge-snapshot-assignment-review-20261002.json\n?? bridge-snapshot-baseline-staging-20261002.json\n?? docs/phase3_hardware_migration.md\n?? docs/phase5_g001_verification_gate.md\n?? docs/phase5_g002_session_record.md\n?? docs/phase5_g003_landing_geometry.md\n?? docs/phase5_g004_landing_faults.md\n?? docs/phase5_g005_review_addendum.md\n?? docs/phase5_g005_rollout_arbitration.md\n?? docs/phase5_g006_stop_evidence_alarm.md\n?? docs/phase5_g007_post_land_rollout_publisher.md\n?? docs/phase5_g008_evidence_validity_state.md\n?? g005-prestop-audit-20261001.json\n?? out.json\n?? outputs/\n?? ros_ws/src/bringup/launch/phase3_ground_alignment_real.launch\n?? ros_ws/src/phase5_landing_heading/\n?? ros_ws/src/runway_vision/models/fixed_wing_vm_bundle/models/phase3_4x3_candidate.pt\n?? ros_ws/src/runway_vision/tests/\n?? scripts/build_phase3_annotation_dataset.py\n?? scripts/build_phase3_annotation_dataset_20260911.py\n?? scripts/compare_phase3_far_field_recall.py\n?? scripts/evaluate_phase3_4x3_candidate.py\n?? scripts/extract_preview_frame.py\n?? scripts/native_sdf_recovery/runtime_evidence.py.bak\n?? scripts/native_sdf_recovery/runtime_observer.py.bak\n?? scripts/package_phase3_checkpoint.py\n?? scripts/prepare_phase3_4x3_dataset.py\n?? scripts/prepare_phase3_4x3_dataset_20260911.py\n?? scripts/render_phase3_candidate_videos.py\n?? scripts/run_video_centerline.py\n?? scripts/train_phase3_4x3.py\n?? scripts/train_phase3_4x3_20260911.py\n?? scripts/verify_phase3_dataset_artifact.py\n?? scripts/verify_phase5.py\n?? tests/test_g001_phase5_verifier_gate.py\n?? tests/test_phase3_real_wiring.py\n?? tests/test_phase3_temporal_split.py",
+    "project_diffstat": ".omx/ultragoal/brief.md                            | 36 ---------\n .omx/ultragoal/goals.json                          | 93 ----------------------\n CLAUDE.md                                          |  6 +-\n PX4-Autopilot                                      |  0\n .../launch/phase3_ground_alignment_sitl.launch     |  3 +-\n .../src/fixedwing_sim/worlds/grass_runway_3m.world |  6 +-\n .../worlds/phase3_grass_runway_3m.world            |  6 +-\n ros_ws/src/px4_interface/README.md                 |  6 ++\n .../launch/phase3_ground_alignment_bridge.launch   |  8 +-\n .../scripts/ground_alignment_bridge.py             | 64 +++++++++++++--\n .../scripts/ground_alignment_mavlink.py            | 45 +++++++----\n .../tests/test_ground_alignment_bridge.py          | 69 ++++++++++++++--\n .../tests/test_ground_alignment_mavlink.py         | 71 +++++++++++++++++\n .../fixed_wing_vm_bundle/control_interface.py      |  7 +-\n .../models/fixed_wing_vm_bundle/utils.py           | 48 ++++-------\n .../src/runway_vision/scripts/runway_inference.py  |  9 ++-\n .../runway_vision/scripts/runway_vision_node.py    | 65 +++++++++++++--\n run.sh                                             |  4 +-\n tests/test_phase2_contract_and_separation.py       | 23 +++---\n tests/test_phase3_sitl_wiring.py                   | 15 +++-\n 20 files changed, 360 insertions(+), 224 deletions(-)",
+    "px4_diffstat": "M ROMFS/px4fmu_common/init.d-posix/airframes/22000_gazebo-classic_phase3_steerable_plane\n ? Tools/simulation/gazebo-classic/sitl_gazebo-classic\n M msg/CMakeLists.txt\n M msg/GroundAlignmentRequest.msg\n M msg/GroundAlignmentStatus.msg\n M src/modules/commander/Commander.cpp\n M src/modules/commander/Commander.hpp\n M src/modules/fw_mode_manager/FixedWingModeManager.cpp\n M src/modules/fw_mode_manager/FixedWingModeManager.hpp\n M src/modules/fw_mode_manager/fw_mode_manager_params.c\n M src/modules/fw_mode_manager/runway_takeoff/CMakeLists.txt\n M src/modules/logger/logged_topics.cpp\n M src/modules/navigator/CMakeLists.txt\n M src/modules/navigator/mission.cpp\n M src/modules/navigator/mission.h\n M test/phase3_ground_alignment_state_test.py\n?? msg/Phase5LandingFault.msg\n?? msg/Phase5LandingTarget.msg\n?? msg/Phase5RolloutStatus.msg\n?? msg/Phase5SessionRecord.msg\n?? src/modules/fw_mode_manager/runway_takeoff/LandingAbort.cpp\n?? src/modules/fw_mode_manager/runway_takeoff/LandingAbort.h\n?? src/modules/fw_mode_manager/runway_takeoff/LandingGeometry.cpp\n?? src/modules/fw_mode_manager/runway_takeoff/LandingGeometry.h\n?? src/modules/fw_mode_manager/runway_takeoff/LandingSession.cpp\n?? src/modules/fw_mode_manager/runway_takeoff/LandingSession.h\n?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingFault.cpp\n?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingFault.h\n?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingPlan.cpp\n?? src/modules/fw_mode_manager/runway_takeoff/Phase5LandingPlan.h\n?? src/modules/fw_mode_manager/runway_takeoff/Phase5MissionOverlay.cpp\n?? src/modules/fw_mode_manager/runway_takeoff/Phase5MissionOverlay.h\n?? src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp\n?? src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h\n?? test/phase5_evidence_validity_state_test.py\n?? test/phase5_landing_fault_snapshot_harness.cpp\n?? test/phase5_landing_fault_snapshot_test.py\n?? test/phase5_landing_geometry_native_conformance_harness.cpp\n?? test/phase5_landing_geometry_native_conformance_test.py\n?? test/phase5_landing_geometry_snapshot_harness.cpp\n?? test/phase5_landing_geometry_snapshot_test.py\n?? test/phase5_mission_overlay_snapshot_harness.cpp\n?? test/phase5_mission_overlay_snapshot_test.py\n?? test/phase5_navigator_landing_binding_harness.cpp\n?? test/phase5_navigator_landing_binding_test.py\n?? test/phase5_rollout_snapshot_harness.cpp\n?? test/phase5_rollout_snapshot_test.py\n?? test/phase5_session_record_mutation_probe.py\n?? test/phase5_session_record_snapshot_harness.cpp\n?? test/phase5_session_record_snapshot_test.py"
+  },
+  "file_fingerprints": {
+    "px4": {
+      "src/modules/fw_mode_manager/FixedWingModeManager.cpp": "eb54f294c927b5790f6ac20bed7429bdabea0e999ed9aa9dc5327cf9d0e88781",
+      "src/modules/fw_mode_manager/FixedWingModeManager.hpp": "7e3cb942c8bcb7458eda2480d6d2dad38fca2ea3c654de44486059539d8df063",
+      "src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp": "90bd56f0509158f2abf58b61a8be168cdc84cf35be3109bfae435c73c2691424",
+      "src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h": "7970ab11a07a9675cb6dadf8f23838ede1de06212f8d47b675ba67dd47265204",
+      "src/modules/fw_mode_manager/runway_takeoff/GroundAlignment.cpp": "de0dbe0bd6aaa633b14a8878000d31ee27324d2fba62e2ee8923c8df62b85718",
+      "src/modules/fw_mode_manager/runway_takeoff/GroundAlignment.h": "3192f64f3a28938cc3b3fea4fdee569ace4a309adba6ce798a02bfac83924b06",
+      "src/modules/mavlink/mavlink/message_definitions/v1.0/development.xml": "18f71589224bfb3395c480f40f63898991d632d23808fd51d040d7dba9faf06d",
+      "msg/CMakeLists.txt": "0564b6052423d5f75a45b1bad066a85e1bd419353edcc26082992584fcbae89e",
+      "test/phase5_evidence_validity_state_test.py": "e140e8ebc27c1cfa18d1eb54bcd600b59fd95dc4922755178abe51534623d48a",
+      "test/phase5_rollout_snapshot_harness.cpp": "ab54731586cc465ddf66effd83381a56221f4ff20d629d2859722cdeadff9120",
+      "test/phase5_rollout_snapshot_test.py": "5de8ada805d5cfcac2d1cb0b75def65f7b7888931aec63a5ffab25aaa07f1d7c",
+      "test/phase3_ground_alignment_state_test.py": "9dc5f72e23002bcb4a9dd313b0ad2098ff46a2d0199add9bc35c2d3df53e9aab"
+    },
+    "ros_phase5": {
+      "scripts/phase5_landing_heading_bridge.py": "95b8d8ca9d3867ca72f88cb304a7dcb1dcf46a6fa7e97f8967d92ef6c308b210",
+      "scripts/phase5_heading_gate.py": "0fee4f3cae669a4bef89d115703f03667c894e44141ed62de24cb898d7aa2a92",
+      "scripts/phase5_landing_heading_gate.py": "d79a7ca4d36069f3d9db71be22ae0f7bba4073ae02781bb4a7e0d13b4d52b4fe",
+      "launch/phase5_landing_heading.launch": "e47078776b291f82987e3bdce6917979cdbc980b43b9a12142be3ea13e889c26",
+      "tests/test_phase5_landing_heading_wiring.py": "b9665453775057f17e1776bd0299f73a9499b3ad6fa6738cf13740ef2620cb06",
+      "tests/test_phase5_phase3_isolation.py": "f7c78f5481dde10cf8146f054609f623b7dd67589639437ec643ca755be204e3",
+      "tests/test_phase5_heading_gate.py": "adc6b653c99cf42b10be96e50408d15dcea01d1ced00a8faf54ad3d03ada7f89"
+    },
+    "ros_px4_interface": {
+      "scripts/ground_alignment_bridge.py": "f2ccc1247171a31f6d50334886408e946d9d627aac1c5609f6b5b59d0118679a",
+      "scripts/ground_alignment_mavlink.py": "b347bb06570b39d8821fa89d538b634fb6a45b62ee45512aab77ef5ffbffde37",
+      "scripts/semantic_adapter.py": "67d3e759342418cff76a9b789b71cbcc0e00d139486fcd7da4ec00de70d6a9a9"
+    }
+  }
+}

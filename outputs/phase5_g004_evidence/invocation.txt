@@ -1,0 +1,13 @@
+cwd:      /home/raychill/FixedWing_Vision_Landing
+argv:     python3 scripts/verify_phase5.py --evidence-dir outputs/phase5_g004_evidence/gate
+date_utc: 2026-09-30T15:05:54Z
+python:   3.8.10 (default, Mar 18 2025, 20:04:55)  [GCC 9.4.0]
+g++:      g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+HEAD:     3fa2d9e82100cd49e5d5db4fdf486d654f532761
+PX4 HEAD: d2da5c6aff70c98deca17329032f42747dd1a791
+script sha256: c3b3597942463dd7e7cceb8bc16d1182c4bde272ef8eb2356330107cab4e82d1
+report sha256: 3e3c9e6600b93a654d06dadc6a93d7b092f77e07dcdb39d435889bd6ccbf27f9
+harness stdout sha256: e7d10d4ef17d174285e3ad5aee7f409a80803183f30ad3237188307c25f83a27
+navigator binding stdout sha256: 76381bb630afade5d8e311261470326066c888d2e31b686f9d04cedb2a2b53a7
+fault snapshot stdout sha256: e3b13ef064f80f12af87c8992aaa701fcb1db3367a9306ab535d6758db5d1da2
+default-path report sha256: 7b6582f22067e854845082ce96bae0209a80b147b72102bdffe5e9e37a9215dd

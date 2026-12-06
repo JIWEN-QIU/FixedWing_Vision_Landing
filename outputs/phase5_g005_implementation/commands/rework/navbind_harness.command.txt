@@ -1,0 +1,5 @@
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 -c "import sys; sys.path.insert(0,'PX4-Autopilot/test'); import phase5_navigator_landing_binding_test as t; r=t.build_and_run_harness(); print(r.stdout)"
+env=PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages
+exit=0
+result=SUMMARY checks=1698 failures=0

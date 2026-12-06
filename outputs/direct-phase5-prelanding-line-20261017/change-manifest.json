@@ -1,0 +1,30 @@
+[
+  {
+    "path": "PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp",
+    "sha256": "426bf5071bd9cc5d92f1995c46baccfe1b972955385d9ed5c62d5b663328bb5d"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp",
+    "sha256": "641e31b67a575e2874824427d22bebe2295dc19cbcf3a7662d3e88177e437092"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp",
+    "sha256": "db52f9caa768877ff1acae82efcf968ad1e6c3c20f91b2a611366534ae924c9f"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h",
+    "sha256": "2d697e18a9f679e2ccac312a54d630d510f444266dd4b8b100d0048a1db90e98"
+  },
+  {
+    "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5RolloutLine.hpp",
+    "sha256": "7b9d12a909ae3cd4eb11a711078e5e50b3f47de4da06caf930921b98a264edd4"
+  },
+  {
+    "path": "PX4-Autopilot/test/phase5_locked_line_consumer_driver.cpp",
+    "sha256": "706435283ebbf7c3906524209f5a671b78b8a47d91065e5aac471337c34073ec"
+  },
+  {
+    "path": "PX4-Autopilot/test/phase5_locked_line_prelanding_test.py",
+    "sha256": "ddc27dfbd92c2467d06e6a86c89f5ab71b941ce0f3450347d5f4e17de35c6626"
+  }
+]

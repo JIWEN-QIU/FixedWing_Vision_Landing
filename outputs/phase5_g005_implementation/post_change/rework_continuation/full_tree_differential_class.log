@@ -1,0 +1,18 @@
+/usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_yftau_9u'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_vm86xkrd'>
+  _warnings.warn(warn_message, ResourceWarning)
+/usr/lib/python3.8/tempfile.py:966: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/phase5_navigator_landing_binding_j3_i5kxk'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_the_arbiter_is_staged_too_and_the_facility_is_absent_from_it (phase5_phase3_differential_test.Phase5Phase3FullTreeDifferentialTest) ... ok
+test_the_battery_reached_the_paths_this_change_touches (phase5_phase3_differential_test.Phase5Phase3FullTreeDifferentialTest) ... ok
+test_the_comparison_is_sensitive_to_the_source_it_compiles (phase5_phase3_differential_test.Phase5Phase3FullTreeDifferentialTest) ... ok
+test_the_probe_file_is_not_one_the_change_touched (phase5_phase3_differential_test.Phase5Phase3FullTreeDifferentialTest) ... ok
+test_the_staged_tree_is_the_preserved_pre_change_tree (phase5_phase3_differential_test.Phase5Phase3FullTreeDifferentialTest) ... ok
+test_the_two_builds_ran_the_same_driver_over_the_same_battery (phase5_phase3_differential_test.Phase5Phase3FullTreeDifferentialTest) ... ok
+test_the_whole_production_tree_traces_byte_identically_across_the_change (phase5_phase3_differential_test.Phase5Phase3FullTreeDifferentialTest) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 86.882s
+
+OK

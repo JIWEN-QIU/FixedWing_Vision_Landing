@@ -1,0 +1,4 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=make px4_sitl_default
+exit=0
+duration_s=not captured (build was started detached; only cwd, argv and exit were recorded)

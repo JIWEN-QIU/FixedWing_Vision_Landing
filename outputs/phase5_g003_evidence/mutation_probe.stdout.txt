@@ -1,0 +1,36 @@
+cwd:  /home/raychill/FixedWing_Vision_Landing
+cmd:  python3 -m unittest PX4-Autopilot.test.phase5_landing_geometry_snapshot_test
+note: each mutation is applied to the production source, the suite re-run, and the source
+      restored and diff-verified byte-identical before the next case.
+
+===== MUTATION A: orbit mirrored to the wrong side =====
+ERROR: test_loiter_direction_selects_which_side_of_the_approach_the_orbit_sits_on
+FAIL: test_approach_course_is_independently_recomputed_from_the_emitted_endpoints
+FAIL: test_projection_chain_is_reproduced_from_A_P_and_yaw_in_a_second_implementation
+FAIL: test_snapshot_harness_ran_and_every_observation_passed
+FAIL: test_the_harness_observations_are_exactly_the_declared_phase5_coverage
+FAIL: test_the_harness_published_the_values_the_independent_recomputation_needs
+Ran 12 tests in 1.844s
+FAILED (failures=5, errors=1)
+===== MUTATION B: exit-course factor drifts from mission_block.cpp =====
+FAIL: test_shared_native_constants_still_match_the_px4_sources_they_mirror
+Ran 12 tests in 1.648s
+FAILED (failures=1)
+===== MUTATION C: land target projected ahead of the handoff =====
+ERROR: test_loiter_direction_selects_which_side_of_the_approach_the_orbit_sits_on
+FAIL: test_approach_course_is_independently_recomputed_from_the_emitted_endpoints
+FAIL: test_projection_chain_is_reproduced_from_A_P_and_yaw_in_a_second_implementation
+FAIL: test_snapshot_harness_ran_and_every_observation_passed
+FAIL: test_the_harness_observations_are_exactly_the_declared_phase5_coverage
+FAIL: test_the_harness_published_the_values_the_independent_recomputation_needs
+Ran 12 tests in 1.492s
+FAILED (failures=5, errors=1)
+===== MUTATION D: header gains an include, no longer host-executable =====
+FAIL: test_geometry_header_is_executable_on_the_host_without_px4
+Ran 12 tests in 1.754s
+FAILED (failures=1)
+===== UNMUTATED =====
+Ran 12 tests in 1.879s
+OK
+===== RESTORE CHECK =====
+RESTORED CLEAN

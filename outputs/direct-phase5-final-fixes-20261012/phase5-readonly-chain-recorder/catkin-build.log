@@ -1,0 +1,93 @@
+-- Using CATKIN_DEVEL_PREFIX: /home/raychill/FixedWing_Vision_Landing/ros_ws/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Using empy: /home/raychill/.local/lib/python3.8/site-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /home/raychill/FixedWing_Vision_Landing/ros_ws/build/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+-- BUILD_SHARED_LIBS is on
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- ~~  traversing 8 packages in topological order:
+-- ~~  - fixedwing_visual_guidance
+-- ~~  - mission_manager
+-- ~~  - phase5_landing_heading
+-- ~~  - px4_interface
+-- ~~  - runway_state_estimator
+-- ~~  - bringup
+-- ~~  - fixedwing_sim
+-- ~~  - runway_vision
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- +++ processing catkin package: 'fixedwing_visual_guidance'
+-- ==> add_subdirectory(fixedwing_visual_guidance)
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/fixedwing_visual_guidance/scripts/runway_clean_controller.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/fixedwing_visual_guidance
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/fixedwing_visual_guidance/scripts/takeoff_heading_guidance.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/fixedwing_visual_guidance
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/fixedwing_visual_guidance/scripts/takeoff_heading_guidance_node.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/fixedwing_visual_guidance
+-- +++ processing catkin package: 'mission_manager'
+-- ==> add_subdirectory(mission_manager)
+-- +++ processing catkin package: 'phase5_landing_heading'
+-- ==> add_subdirectory(phase5_landing_heading)
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/scripts/phase5_chain_evidence_recorder.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/phase5_landing_heading
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/scripts/phase5_heading_gate.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/phase5_landing_heading
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/scripts/phase5_runway_vision_launcher.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/phase5_landing_heading
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/scripts/phase5_vision_lifecycle.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/phase5_landing_heading
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/scripts/phase5_landing_heading_gate.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/phase5_landing_heading
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/phase5_landing_heading/scripts/phase5_landing_heading_bridge.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/phase5_landing_heading
+-- +++ processing catkin package: 'px4_interface'
+-- ==> add_subdirectory(px4_interface)
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/px4_interface/scripts/semantic_adapter.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/px4_interface
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/px4_interface/scripts/ground_alignment_mavlink.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/px4_interface
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/px4_interface/scripts/ground_alignment_bridge.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/px4_interface
+-- +++ processing catkin package: 'runway_state_estimator'
+-- ==> add_subdirectory(runway_state_estimator)
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_state_estimator/scripts/runway_state.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/runway_state_estimator
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_state_estimator/scripts/runway_state_estimation.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/runway_state_estimator
+-- +++ processing catkin package: 'bringup'
+-- ==> add_subdirectory(bringup)
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/set_phase1_baseline_pose.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/phase3_alignment_oracle.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/phase4_p0_evidence_contract.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/phase4_p0_recorder.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/phase3_vision_evidence_recorder.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/phase3_physics_evidence_sidecar.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/phase3_runway_vision_launcher.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/start_phase3_ground_alignment_sitl.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/start_phase5_full_sitl.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup/scripts/generate_phase5_sitl_geometry.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/bringup
+-- +++ processing catkin package: 'fixedwing_sim'
+-- ==> add_subdirectory(fixedwing_sim)
+WARNING: package 'gazebo_msgs' is deprecated (This package has been deprecated as of January 2025 with Gazebo classic 11 reaching
+      end-of-life. Users are highly encouraged to migrate to the new Gazebo
+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration))
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/fixedwing_sim/compat/runway_ground_motion_assist.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/fixedwing_sim
+-- +++ processing catkin package: 'runway_vision'
+-- ==> add_subdirectory(runway_vision)
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_vision/scripts/runway_vision_launcher.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/runway_vision
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_vision/scripts/runway_vision_node.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/runway_vision
+-- Installing devel-space wrapper /home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_vision/scripts/runway_inference.py to /home/raychill/FixedWing_Vision_Landing/ros_ws/devel/lib/runway_vision
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/raychill/FixedWing_Vision_Landing/ros_ws/build
+Base path: /home/raychill/FixedWing_Vision_Landing/ros_ws
+Source space: /home/raychill/FixedWing_Vision_Landing/ros_ws/src
+Build space: /home/raychill/FixedWing_Vision_Landing/ros_ws/build
+Devel space: /home/raychill/FixedWing_Vision_Landing/ros_ws/devel
+Install space: /home/raychill/FixedWing_Vision_Landing/ros_ws/install
+####
+#### Running command: "make cmake_check_build_system" in "/home/raychill/FixedWing_Vision_Landing/ros_ws/build"
+####
+####
+#### Running command: "make -j2" in "/home/raychill/FixedWing_Vision_Landing/ros_ws/build/phase5_landing_heading"
+####

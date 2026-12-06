@@ -1,0 +1,247 @@
+{
+  "commander_scenarios": {
+    "a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell": {
+      "exit_code": "0",
+      "log": "outputs/phase5_commander_stop_verification/scenario_logs/a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell.log",
+      "passed": true,
+      "ran": true,
+      "written_by_this_run": true
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "ninja",
+        "-C",
+        "build/px4_sitl_test",
+        "functional-Phase5ReleaseOrdering"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "elapsed_seconds": 2.49,
+      "exit_code": 0,
+      "label": "00_build_release_ordering"
+    },
+    {
+      "argv": [
+        "ninja",
+        "-C",
+        "build/px4_sitl_test",
+        "functional-Phase5CommanderDisarm"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "elapsed_seconds": 0.498,
+      "exit_code": 0,
+      "label": "00b_build_commander_disarm"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "test/phase5_commander_disarm_test.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "elapsed_seconds": 1.553,
+      "exit_code": 0,
+      "label": "01_commander_disarm_test",
+      "tests_run": 23,
+      "verdict": "OK"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "test/phase5_rollout_snapshot_test.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "elapsed_seconds": 1.028,
+      "exit_code": 0,
+      "label": "02_rollout_snapshot_test",
+      "tests_run": 19,
+      "verdict": "OK"
+    },
+    {
+      "argv": [
+        "make",
+        "px4_sitl_default"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "elapsed_seconds": 6.396,
+      "exit_code": 0,
+      "label": "03_make_px4_sitl_default"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "tests/test_g001_phase5_verifier_gate.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "elapsed_seconds": 9.469,
+      "exit_code": 0,
+      "label": "04_g001_verifier_gate",
+      "tests_run": 118,
+      "verdict": "OK"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/verify_phase5.py",
+        "--evidence-dir",
+        "outputs/phase5_commander_stop_verification"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "elapsed_seconds": 471.756,
+      "exit_code": 0,
+      "label": "05_verify_phase5"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "test/phase5_release_ordering_test.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "elapsed_seconds": 5.286,
+      "exit_code": 0,
+      "label": "06_release_ordering_scenarios",
+      "tests_run": 4,
+      "verdict": "OK"
+    }
+  ],
+  "fixtures_newer_than_their_sources": {
+    "functional-Phase5CommanderDisarm": {
+      "binary_mtime": 1791714521.3539069,
+      "exists": true,
+      "newer_than_every_source_it_links": true,
+      "newest_source_mtime": 1791714519.5219014
+    },
+    "functional-Phase5ReleaseOrdering": {
+      "binary_mtime": 1791714567.1060417,
+      "exists": true,
+      "newer_than_every_source_it_links": true,
+      "newest_source_mtime": 1791714519.5219014
+    }
+  },
+  "problems": [],
+  "release_ordering_scenarios": {
+    "a_confirmation_from_a_cycle_the_boundary_never_saw_never_starts_the_roll": {
+      "exit_code": "0",
+      "log": "outputs/phase5_commander_stop_verification/release_ordering_scenarios/a_confirmation_from_a_cycle_the_boundary_never_saw_never_starts_the_roll.log",
+      "passed": true,
+      "ran": true,
+      "written_by_this_run": true
+    },
+    "a_confirmation_that_outlives_its_arm_cycle_never_starts_the_roll": {
+      "exit_code": "0",
+      "log": "outputs/phase5_commander_stop_verification/release_ordering_scenarios/a_confirmation_that_outlives_its_arm_cycle_never_starts_the_roll.log",
+      "passed": true,
+      "ran": true,
+      "written_by_this_run": true
+    },
+    "a_confirmation_that_outlives_its_flight_never_starts_the_roll": {
+      "exit_code": "0",
+      "log": "outputs/phase5_commander_stop_verification/release_ordering_scenarios/a_confirmation_that_outlives_its_flight_never_starts_the_roll.log",
+      "passed": true,
+      "ran": true,
+      "written_by_this_run": true
+    },
+    "a_matching_geometry_alone_never_starts_the_roll": {
+      "exit_code": "0",
+      "log": "outputs/phase5_commander_stop_verification/release_ordering_scenarios/a_matching_geometry_alone_never_starts_the_roll.log",
+      "passed": true,
+      "ran": true,
+      "written_by_this_run": true
+    },
+    "a_refused_installation_never_starts_the_roll": {
+      "exit_code": "0",
+      "log": "outputs/phase5_commander_stop_verification/release_ordering_scenarios/a_refused_installation_never_starts_the_roll.log",
+      "passed": true,
+      "ran": true,
+      "written_by_this_run": true
+    },
+    "the_confirmation_the_real_commander_gives_is_what_starts_the_roll": {
+      "exit_code": "0",
+      "log": "outputs/phase5_commander_stop_verification/release_ordering_scenarios/the_confirmation_the_real_commander_gives_is_what_starts_the_roll.log",
+      "passed": true,
+      "ran": true,
+      "written_by_this_run": true
+    }
+  },
+  "scenario_logs_written_by_this_run": {
+    "a_commanded_disarm_is_not_gated_on_the_rollout.log": {
+      "mtime": 1791714636.266244,
+      "written_by_this_run": true
+    },
+    "a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop.log": {
+      "mtime": 1791714614.730181,
+      "written_by_this_run": true
+    },
+    "a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell.log": {
+      "mtime": 1791714606.6621575,
+      "written_by_this_run": true
+    },
+    "a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell.log": {
+      "mtime": 1791714626.5102155,
+      "written_by_this_run": true
+    },
+    "a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed.log": {
+      "mtime": 1791714660.5103145,
+      "written_by_this_run": true
+    },
+    "a_new_alignment_is_proven_again_after_a_new_arm_cycle.log": {
+      "mtime": 1791714655.7623005,
+      "written_by_this_run": true
+    },
+    "a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down.log": {
+      "mtime": 1791714612.3541741,
+      "written_by_this_run": true
+    },
+    "a_republished_alignment_frame_does_not_hold_the_preflight_window.log": {
+      "mtime": 1791714647.4982765,
+      "written_by_this_run": true
+    },
+    "a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell.log": {
+      "mtime": 1791714619.098194,
+      "written_by_this_run": true
+    },
+    "a_transaction_that_does_not_derive_from_its_attempt_is_refused.log": {
+      "mtime": 1791714660.5663147,
+      "written_by_this_run": true
+    },
+    "an_approval_bound_to_another_release_does_not_disarm.log": {
+      "mtime": 1791714641.0182576,
+      "written_by_this_run": true
+    },
+    "an_approval_resting_on_a_stale_sample_does_not_disarm.log": {
+      "mtime": 1791714643.3902645,
+      "written_by_this_run": true
+    },
+    "an_earlier_attempt_does_not_replace_the_installed_release.log": {
+      "mtime": 1791714658.1383076,
+      "written_by_this_run": true
+    },
+    "an_unmeasurable_stop_holds_the_dwell_with_no_way_through.log": {
+      "mtime": 1791714638.6422508,
+      "written_by_this_run": true
+    },
+    "the_kill_switch_disarms_through_an_active_phase5_hold.log": {
+      "mtime": 1791714633.886237,
+      "written_by_this_run": true
+    },
+    "the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground.log": {
+      "mtime": 1791714607.7101605,
+      "written_by_this_run": true
+    },
+    "the_release_is_answered_with_both_auto_disarms_disabled.log": {
+      "mtime": 1791714643.9582663,
+      "written_by_this_run": true
+    },
+    "the_stock_landing_dwell_disarms_with_no_phase5_session.log": {
+      "mtime": 1791714604.8221521,
+      "written_by_this_run": true
+    }
+  },
+  "verifier_discovered": {
+    "phase5_commander_disarm_integration_test.py": true,
+    "phase5_commander_disarm_test.py": true,
+    "phase5_navigator_landing_binding_test.py": true,
+    "phase5_release_ordering_test.py": true,
+    "phase5_rollout_snapshot_test.py": true
+  }
+}

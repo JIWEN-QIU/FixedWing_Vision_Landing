@@ -225,8 +225,10 @@ def _far_two_side_support_stats(geometry: dict[str, Any], frame_height: int) -> 
         row
         for row in samples
         if float(row.get("y", frame_height)) <= far_y_max
-        and bool(row.get("has_left"))
-        and bool(row.get("has_right"))
+        and not bool(row.get("touches_left"))
+        and not bool(row.get("touches_right"))
+        and float(row.get("span_ratio", 1.0)) <= 0.92
+        and float(row.get("fill_ratio", 0.0)) >= 0.90
     ]
     reliable_far_rows = [row for row in far_rows if bool(row.get("is_reliable"))]
     return {
@@ -397,7 +399,6 @@ def compute_visual_control_interface(
     gate_width = bool(sufficient_width)
     gate_ratio = bool(sufficient_ratio)
     gate_bottom_extent = bool(sufficient_bottom_extent)
-
     interface_valid = bool(
         gate_trusted_trend
         and gate_near_span

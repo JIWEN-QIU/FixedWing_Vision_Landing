@@ -1,0 +1,134 @@
+--- before/scripts/phase5_reconstruct.py
++++ after/scripts/phase5_reconstruct.py
+@@ -65,13 +65,14 @@
+ # per-cycle arbitration and is the one topic this tool cannot do without; `phase5_disarm_decision`
+ # is required as well because the disarm is the end the whole rollout is judged by, and a log that
+ # stops before it cannot say whether the aircraft stopped or was still rolling.
+-REQUIRED_TOPICS = ("phase5_rollout_status", "phase5_disarm_decision")
+-
++REQUIRED_TOPICS = ("phase5_rollout_status", "phase5_disarm_decision", "phase5_landing_target")
++
++# Geometry is required: without its targets no complete flight can be reconstructed.
+ # Optional topics. Their absence is recorded in `integrity.absent_optional` rather than refused,
+ # because each of them broadens the reconstruction rather than grounding it -- but the field is
+ # reported so a reader can see which parts of the answer are missing instead of assuming they were
+ # silent.
+-OPTIONAL_TOPICS = ("phase5_landing_target", "phase5_landing_fault", "phase5_landing_evidence_status")
++OPTIONAL_TOPICS = ("phase5_landing_fault", "phase5_landing_evidence_status")
+ 
+ REFUSAL_NO_LOG = "no_log"
+ REFUSAL_MISSING_TOPIC = "missing_topic"
+@@ -269,24 +270,60 @@
+         previous_timestamp = stamp
+ 
+ 
+-def _check_session(result: Reconstruction, rows: Sequence[Mapping[str, Any]]) -> Optional[int]:
+-    """One armed session per reconstruction, established inside the rollout topic.
+-
+-    The two windows that matter -- the rollout and the disarm -- are both scoped to an armed
+-    session, so a log that spans two of them has two answers to every question below and no way,
+-    from this topic alone, to say which is which. The session record is what delineates them, and a
+-    caller that wants both reconstructs each log separately.
+-    """
+-    sessions = sorted({_as_int(_field(row, "armed_session_id")) for row in rows})
+-    sessions = [s for s in sessions if s]
+-    if len(sessions) > 1:
++def _check_session(result: Reconstruction,
++                   datasets: Mapping[str, Sequence[Mapping[str, Any]]]) -> Optional[int]:
++    """Bind all telemetry streams to one flight and boot, never just the rollout.
++
++    Empty identities before admission or after release are not another flight. Active claims must
++    name a complete identity, however; a foreign nonzero identity is refused even on an inactive
++    sample, rather than combined with the selected flight's geometry or disarm.
++    """
++    selected = None
++    for topic in EXPECTED_PROTOCOL:
++        for index, row in enumerate(_records(datasets, topic)):
++            session = _as_int(_field(row, "armed_session_id"))
++            boot = _as_int(_field(row, "px4_boot_nonce"))
++            if topic == "phase5_landing_evidence_status":
++                # This topic describes refused foreign evidence as well as accepted evidence;
++                # it is diagnostic, not one of the reconstruction's authoritative witnesses.
++                continue
++            active = {
++                "phase5_rollout_status": ("session_active", "authoritative", "disarm_ready"),
++                "phase5_disarm_decision": ("accepted", "suppress_landing_disarm",
++                                         "disarm_authorized"),
++                "phase5_landing_target": ("locked",),
++            }.get(topic, ())
++            claims_flight = any(bool(row.get(name)) for name in active)
++            if topic == "phase5_disarm_decision":
++                claims_flight |= (bool(_field(row, "disarm_executed"))
++                                  and _as_int(_field(row, "disarm_transition")) == 1)
++            if session is None or boot is None or session < 0 or boot < 0:
++                result.refusals.append(Refusal(
++                    REFUSAL_SESSION_CHANGE,
++                    f"{topic} sample {index} has no readable flight/boot identity"))
++                continue
++            if session == 0:
++                if claims_flight:
++                    result.refusals.append(Refusal(
++                        REFUSAL_SESSION_CHANGE,
++                        f"{topic} sample {index} claims an active flight with an empty session"))
++                continue
++            if boot == 0:
++                result.refusals.append(Refusal(
++                    REFUSAL_SESSION_CHANGE,
++                    f"{topic} sample {index} names session {session} without a boot identity"))
++                continue
++            identity = (session, boot)
++            if selected is None:
++                selected = identity
++            elif identity != selected:
++                result.refusals.append(Refusal(
++                    REFUSAL_SESSION_CHANGE,
++                    f"{topic} sample {index} names flight/boot {identity}, expected {selected}"))
++    if selected is None:
+         result.refusals.append(Refusal(
+-            REFUSAL_SESSION_CHANGE,
+-            f"phase5_rollout_status spans more than one armed session: {sessions}; the rollout and "
+-            f"the disarm are both scoped to one, so a reconstruction across them would merge two "
+-            f"flights"))
+-        return None
+-    return sessions[0] if sessions else None
++            REFUSAL_SESSION_CHANGE, "no complete flight/boot identity is recorded"))
++    return selected[0] if selected else None
+ 
+ 
+ def _transitions(rows: Sequence[Mapping[str, Any]],
+@@ -531,13 +568,24 @@
+     """
+     if not operator:
+         return
++    origin = operator.get("PHASE5_OPERATOR_ORIGIN")
++    if origin is not None:
++        for name in ("armed_session_id", "px4_boot_nonce"):
++            expected = result.identity.get(name)
++            shown = _as_int(origin.get(name)) if isinstance(origin, Mapping) else None
++            if shown is None or shown != expected:
++                result.refusals.append(Refusal(
++                    REFUSAL_OPERATOR_DISAGREEMENT,
++                    f"PHASE5_OPERATOR_ORIGIN.{name} shows {shown!r}, expected {expected!r}"))
+     for message, topic, fields in (
+         ("PHASE5_OPERATOR_ROLLOUT", "phase5_rollout_status",
+-         ("owner", "reason", "authoritative", "landed", "speed_valid", "disarm_ready",
++         ("armed_session_id", "px4_boot_nonce", "owner", "reason", "authoritative", "landed", "speed_valid", "disarm_ready",
+           "defer_disarm", "reset_pending", "neutral_reset_issued")),
+         ("PHASE5_OPERATOR_DISARM", "phase5_disarm_decision",
+-         ("state", "clear_reason", "accepted", "disarm_executed", "disarm_reason",
++         ("armed_session_id", "px4_boot_nonce", "state", "clear_reason", "accepted", "disarm_executed", "disarm_reason",
+           "disarm_transition")),
++        ("PHASE5_OPERATOR_GEOMETRY", "phase5_landing_target",
++         ("armed_session_id", "px4_boot_nonce", "mission_id")),
+     ):
+         capture = operator.get(message)
+         rows = _records(datasets, topic)
+@@ -586,7 +634,7 @@
+     if targets:
+         _check_monotone(result, targets, "phase5_landing_target")
+ 
+-    session = _check_session(result, rollout) if rollout else None
++    session = _check_session(result, datasets)
+ 
+     result.counts = {
+         "phase5_rollout_status": len(rollout),

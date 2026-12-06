@@ -1,0 +1,9 @@
+# Phase5视觉分阶段启动
+
+实际飞控已解锁、Mission运行，但GroundAlignment state=WaitRequest，Phase3 last_sequence=0、桥接guidance_unavailable、RunwayState明确vision_observation_stale。原视觉识别interface_valid=true，最后pipeline_latency1217.932ms；本次未进入有效handoff，因此降落跟踪参数尚未在Landing使用。
+
+修复Phase5自己的wrapper：先等待Phase5既有交接门证明gate_open=true、handoff_observed=true、非零合法boot及两项状态age<=.5s，之后才runpy加载原RunwayVisionNode。Phase3此前启动实例不改，模型/推理算法不复制，时效门不放宽。Phase3原有handoff后的释放机制保留；Phase5在之后准备模型，落地控制权仍受PX4本飞行重新landed授权。
+
+4项真实wrapper测试（含无效输入矩阵、shutdown前无模型、有效交接解除等待、只加载原实现一次）与16项既有生命周期测试通过；实际catkin relay仅导入通过；git diff --check通过。Python source通过relay直接生效，无需固件重编。未启动仿真或解锁。
+
+去除两个模型在起飞前同时推理的可避免负担，是针对生命周期/资源调度的修复，不是加大TTL或改变Phase3置信度规则。实际单模型延迟是否已降到有效范围尚需下一次用户飞行测量，不能把并行负担推断为唯一根因或宣称实时性能已证明。

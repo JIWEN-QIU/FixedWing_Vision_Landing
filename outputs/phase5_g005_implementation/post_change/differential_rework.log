@@ -1,0 +1,32 @@
+test_every_scene_produced_a_trace (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_arbiters_own_state_is_byte_identical_across_the_change (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_battery_is_deterministic_within_each_build (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_battery_is_not_vacuous (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_battery_ran_under_the_configured_thresholds (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_change_makes_no_difference_without_the_facility_attached (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_clamped_bounds_agree_with_the_configured_limits (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_declared_checks_all_ran_and_passed (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_harness_compiles_and_includes_nothing_from_the_firmware (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_harness_reports_no_internal_failures (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_inputs_only_gained_the_facility_pointer (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_sources_under_test_are_the_ones_that_were_compiled (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_two_compiled_trees_are_not_the_same_tree (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_verdict_only_gained_the_declared_fields (__main__.Phase5Phase3DifferentialTest) ... ok
+test_the_consumer_changed_the_wheel_block_by_insertion_only (__main__.Phase5Phase3RegionTest) ... ok
+test_the_files_under_test_are_the_ones_the_change_wrote (__main__.Phase5Phase3RegionTest) ... ok
+test_the_manager_keeps_every_phase3_statement_in_the_same_order (__main__.Phase5Phase3RegionTest) ... ok
+test_the_pre_change_copies_of_both_files_are_present (__main__.Phase5Phase3RegionTest) ... ok
+test_the_statement_lists_actually_match_these_files (__main__.Phase5Phase3RegionTest) ... ok
+test_a_never_run_controller_answers_neutral_in_the_tree_under_test (__main__.Phase5Phase3WheelDifferentialTest) ... ok
+test_both_builds_ran_the_same_battery_to_completion (__main__.Phase5Phase3WheelDifferentialTest) ... ok
+test_the_battery_is_not_vacuous (__main__.Phase5Phase3WheelDifferentialTest) ... ok
+test_the_comparison_is_sensitive_to_the_difference_it_claims (__main__.Phase5Phase3WheelDifferentialTest) ... ok
+test_the_harness_includes_nothing_but_the_controller_and_the_standard_headers (__main__.Phase5Phase3WheelDifferentialTest) ... ok
+test_the_implementation_of_the_controller_is_unchanged (__main__.Phase5Phase3WheelDifferentialTest) ... ok
+test_the_phase3_battery_traces_byte_identically_across_the_change (__main__.Phase5Phase3WheelDifferentialTest) ... ok
+test_the_two_compiled_controllers_are_not_the_same_controller (__main__.Phase5Phase3WheelDifferentialTest) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 4.757s
+
+OK

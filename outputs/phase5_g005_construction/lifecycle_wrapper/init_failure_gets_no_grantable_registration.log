@@ -1,0 +1,19 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-Phase5G005Lifecycle --gtest_filter=Phase5G005Lifecycle.init_failure_gets_no_grantable_registration
+exit_code=0
+ERROR [px4_work_queue] not running
+ERROR [px4_work_queue] wq:lp_default not available
+ERROR [px4_work_queue] init failed
+Note: Google Test filter = Phase5G005Lifecycle.init_failure_gets_no_grantable_registration
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Phase5G005Lifecycle
+[ RUN      ] Phase5G005Lifecycle.init_failure_gets_no_grantable_registration
+ERROR [px4] Task already running
+ERROR [px4] timeout, forcing stop
+[       OK ] Phase5G005Lifecycle.init_failure_gets_no_grantable_registration (5395 ms)
+[----------] 1 test from Phase5G005Lifecycle (5395 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5395 ms total)
+[  PASSED  ] 1 test.

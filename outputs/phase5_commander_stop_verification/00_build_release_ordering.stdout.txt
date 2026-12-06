@@ -1,0 +1,5 @@
+ninja: Entering directory `build/px4_sitl_test'
+[1/4] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/FixedWingModeManager.cpp.o
+[2/4] Building CXX object src/modules/fw_mode_manager/CMakeFiles/functional-Phase5ReleaseOrdering.dir/Phase5ReleaseOrderingTest.cpp.o
+[3/4] Linking CXX static library src/modules/fw_mode_manager/libmodules__fw_mode_manager.a
+[4/4] Linking CXX executable functional-Phase5ReleaseOrdering

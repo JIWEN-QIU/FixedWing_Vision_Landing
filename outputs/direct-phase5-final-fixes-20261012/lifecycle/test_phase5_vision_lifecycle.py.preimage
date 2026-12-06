@@ -1,0 +1,23 @@
+import sys, unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from phase5_vision_lifecycle import Phase5VisionLifecycle
+
+def observation(boot=3,session=7,age=0.1,executed=1,transition=1):
+    return {'received_monotonic_sec':10.,'operator_messages':{
+      'PHASE5_OPERATOR_ROLLOUT':{'present':True,'age_sec':age,'sample':{'px4_boot_nonce':3,'armed_session_id':7}},
+      'PHASE5_OPERATOR_DISARM':{'present':True,'age_sec':age,'sample':{'px4_boot_nonce':boot,'armed_session_id':session,'disarm_executed':executed,'disarm_transition':transition,'disarm_timestamp':123}}}}
+class LifecycleTest(unittest.TestCase):
+    def test_confirmed_disarm_releases_once(self):
+        gate=Phase5VisionLifecycle(); self.assertTrue(gate.observe(observation(),10.1)); self.assertFalse(gate.observe(observation(),10.1))
+    def test_approval_alone_cannot_release(self):
+        self.assertFalse(Phase5VisionLifecycle().observe(observation(executed=0),10.1))
+    def test_cross_flight_cannot_release(self):
+        for boot,session in [(9,7),(3,9)]:self.assertFalse(Phase5VisionLifecycle().observe(observation(boot,session),10.1))
+    def test_stale_or_replayed_envelope_cannot_release(self):
+        self.assertFalse(Phase5VisionLifecycle().observe(observation(age=1),10.1)); self.assertFalse(Phase5VisionLifecycle().observe(observation(),11))
+    def test_transition_and_actual_timestamp_required(self):
+        self.assertFalse(Phase5VisionLifecycle().observe(observation(transition=0),10.1))
+        p=observation();p['operator_messages']['PHASE5_OPERATOR_DISARM']['sample']['disarm_timestamp']=0
+        self.assertFalse(Phase5VisionLifecycle().observe(p,10.1))
+if __name__=='__main__':unittest.main()

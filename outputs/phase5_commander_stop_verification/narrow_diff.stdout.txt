@@ -1,0 +1,36 @@
+changed:   22 files, 11757 lines
+  M msg/CMakeLists.txt
+  M msg/Phase5RolloutStatus.msg
+  M src/modules/commander/Commander.cpp
+  M src/modules/commander/Commander.hpp
+  M src/modules/fw_mode_manager/FixedWingModeManager.cpp
+  M src/modules/fw_mode_manager/FixedWingModeManager.hpp
+  M src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp
+  M src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h
+  M test/phase5_rollout_snapshot_harness.cpp
+  M test/phase5_rollout_snapshot_test.py
+  M src/modules/commander/CMakeLists.txt
+  M src/modules/fw_mode_manager/CMakeLists.txt
+  A msg/Phase5DisarmHandshakeAck.msg
+  A msg/Phase5DisarmHandshakeRequest.msg
+  A src/modules/commander/Phase5CommanderDisarmTest.cpp
+  A src/modules/commander/Phase5DisarmAcceptance.h
+  A src/modules/fw_mode_manager/runway_takeoff/Phase5DisarmHandshake.h
+  A test/phase5_commander_disarm_harness.cpp
+  A test/phase5_commander_disarm_integration_test.py
+  A test/phase5_commander_disarm_test.py
+  A src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp
+  A test/phase5_release_ordering_test.py
+unchanged: 4 files carried in the baseline and deliberately left alone
+  = src/modules/fw_mode_manager/fw_mode_manager_params.c
+  = src/modules/fw_mode_manager/runway_takeoff/CMakeLists.txt
+  = src/modules/fw_mode_manager/runway_takeoff/LandingSession.cpp
+  = src/modules/fw_mode_manager/runway_takeoff/LandingSession.h
+carried:   6 untracked earlier-goal test files this goal edited, no pre-change copy retained
+  ? test/phase5_navigator_landing_binding_harness.cpp sha256=4ab729fc71cfced848c859a9b882311ba9ae67743c5c5af421e51afb07bd11b5
+  ? test/phase5_phase3_differential_harness.cpp sha256=14f6585d3bfd556fd79d75cd5d99c7c53656c9e65a9c6e5b1bf75b11021b8d7d
+  ? test/phase5_phase3_differential_test.py sha256=57872e5a88c7f6fea28d37a24323c9a695f2dd7f6ebdb102d26de1797ed849fd
+  ? test/phase5_navigator_landing_binding_test.py sha256=ee6cf9e16d6f9b4f3b762933dcfa51afa8037d7b5e2aa6a050aa874b47b1b051
+  ? test/phase5_session_record_snapshot_test.py sha256=ae7d7cb20c67e3dd6c0ada3f6c8e5365250d6a3568ed6844bfa7b69c69b5cdfd
+  ? test/phase5_session_record_mutation_probe.py sha256=40628cdb9d57526b851536a8df0f23d808b219e2f1cfe4dc9218c666d4000a31
+narrow_diff.patch sha256: 11122a34a539824ae80fcd75cd05db80085b9afa4cb7a0468057d8d0e49444c6

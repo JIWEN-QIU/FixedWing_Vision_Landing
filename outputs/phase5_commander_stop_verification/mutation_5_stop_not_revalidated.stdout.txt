@@ -1,0 +1,37 @@
+==============================================================================
+MUTATION stop_sample_stamp_discarded
+  file:     src/modules/commander/Commander.cpp
+  replaced: 	status.speed_sample_us = status_message.speed_sample_us;
+  with:     	status.speed_sample_us = now;
+  scenario: an_approval_resting_on_a_stale_sample_does_not_disarm
+==============================================================================
+
+$ make px4_sitl_test && ninja -C build/px4_sitl_test functional-Phase5CommanderDisarm
+[1/11] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/11] Linking CXX static library src/modules/commander/libmodules__commander.a
+[3/11] Generating px4 event json file from source
+[4/11] Generating combined event json file
+[5/11] Generating component_general.json and checksums.h
+[6/11] ROMFS: copying extras
+[7/11] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_messages.cpp.o
+[8/11] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logger.cpp.o
+[9/11] Linking CXX static library src/modules/logger/libmodules__logger.a
+[10/11] Linking CXX static library src/modules/mavlink/libmodules__mavlink.a
+[11/11] Linking CXX executable bin/px4
+ninja: Entering directory `build/px4_sitl_test'
+[1/1] Linking CXX executable functional-Phase5CommanderDisarm
+
+(exit 0)
+
+$ /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-Phase5CommanderDisarm --gtest_filter=CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm
+[ RUN      ] CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1167: Failure
+the dwell acted on an approval whose own sample was older than the bound the rollout holds it to
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1169: Failure
+[  FAILED  ] CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm (573 ms)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm
+ 1 FAILED TEST
+(exit 1)
+

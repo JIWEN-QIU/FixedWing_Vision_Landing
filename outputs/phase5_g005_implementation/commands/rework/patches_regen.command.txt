@@ -1,0 +1,9 @@
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=bash outputs/phase5_g005_implementation/commands/rework/regen_patches.sh
+     (per changed file: diff -u -L a/<rel> -L b/<rel> <baseline>/<rel> <rel>, sorted by path,
+      forward into patches/forward.patch and reverse into patches/reverse.patch)
+result=forward.patch 11 files / 2515 lines / 130405 bytes; reverse.patch 2515 lines / 130405 bytes
+verify cwd=/tmp/pv_fwd  argv=patch -p1 < patches/forward.patch ; cmp x11
+result=every one of the eleven files byte-identical to the working tree
+verify cwd=/tmp/pv_rev  argv=patch -p1 < patches/reverse.patch ; cmp x11
+result=every one of the eleven files byte-identical to outputs/phase5_g005_implementation/baseline/

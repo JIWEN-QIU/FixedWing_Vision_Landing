@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import gc
+import json
 import threading
 import time
 
@@ -44,8 +46,12 @@ class RunwayVisionNode:
         self.engine = RunwayInferenceEngine(cfg)
         self.last_process_time = 0.0
         self.pending_lock = threading.Lock()
+        self.engine_lock = threading.Lock()
         self.pending_msg: Image | None = None
         self.pending_frame_bgr = None
+        # Phase 3 is relevant only until PX4 completes its THROTTLE_RAMP handoff.
+        self.disable_after_handoff = bool(rospy.get_param("~disable_after_handoff", True))
+        self.phase3_paused_after_handoff = False
         self.worker = threading.Thread(target=self._worker_loop, daemon=True)
         self.running = True
 
@@ -67,6 +73,10 @@ class RunwayVisionNode:
             queue_size=1,
         )
         self.far_two_side_support_pub = rospy.Publisher("~far_two_side_support", Bool, queue_size=1)
+        self.paused_after_handoff_pub = rospy.Publisher(
+            "~phase3_inference_paused_after_handoff", Bool, queue_size=1, latch=True
+        )
+        self.paused_after_handoff_pub.publish(Bool(False))
 
         # New diagnostic-only publishers (plan: implementation_plan_diagnostic_only)
         self.near_span_left_x_pub = rospy.Publisher("~near_span_left_x", Float32, queue_size=1)
@@ -132,12 +142,20 @@ class RunwayVisionNode:
             buff_size=2**24,
             tcp_nodelay=True,
         )
+        self.handoff_status_sub = None
+        if self.disable_after_handoff:
+            handoff_status_topic = rospy.get_param(
+                "~handoff_status_topic", "/phase3_ground_alignment_bridge/status"
+            )
+            self.handoff_status_sub = rospy.Subscriber(
+                handoff_status_topic, String, self._handoff_status_callback, queue_size=1
+            )
         self.worker.start()
         rospy.on_shutdown(self._shutdown)
         rospy.loginfo("runway_vision listening on %s", self.image_topic)
 
     def image_callback(self, msg: Image) -> None:
-        if not self._should_process():
+        if self.phase3_paused_after_handoff or not self._should_process():
             return
 
         try:
@@ -149,6 +167,34 @@ class RunwayVisionNode:
         with self.pending_lock:
             self.pending_msg = msg
             self.pending_frame_bgr = frame_bgr
+
+    def _handoff_status_callback(self, msg: String) -> None:
+        """Release Phase 3 inference once PX4 owns the takeoff handoff."""
+        if self.phase3_paused_after_handoff:
+            return
+        try:
+            status = json.loads(msg.data)
+            if isinstance(status, dict) and status.get("px4_handoff_eligible") is True:
+                self._pause_phase3_inference("PX4 takeoff handoff complete")
+        except (TypeError, ValueError):
+            return
+
+    def _pause_phase3_inference(self, reason: str) -> None:
+        """Latch work off, drain the one-slot queue, and release the model."""
+        if self.phase3_paused_after_handoff:
+            return
+        # Set the gate before acquiring the inference lock.  A worker that is
+        # already in infer may finish safely, but it cannot publish a result;
+        # this callback then waits for it and drops the only engine reference.
+        self.phase3_paused_after_handoff = True
+        with self.pending_lock:
+            self.pending_msg = None
+            self.pending_frame_bgr = None
+        with self.engine_lock:
+            self.engine = None
+            gc.collect()
+        self.paused_after_handoff_pub.publish(Bool(True))
+        rospy.loginfo("runway_vision paused (%s); Phase 3 model released", reason)
 
     def _worker_loop(self) -> None:
         while self.running and not rospy.is_shutdown():
@@ -168,11 +214,18 @@ class RunwayVisionNode:
             callback_start = time.perf_counter()
             image_age_ms = self._message_age_ms(msg)
 
-            try:
-                result = self.engine.infer(frame_bgr)
-            except Exception as exc:  # pragma: no cover - runtime guard for ROS loops
-                rospy.logerr_throttle(2.0, "runway inference failed: %s", exc)
-                self.engine.reset_temporal_state()
+            with self.engine_lock:
+                if self.phase3_paused_after_handoff or self.engine is None:
+                    continue
+                try:
+                    result = self.engine.infer(frame_bgr)
+                except Exception as exc:  # pragma: no cover - runtime guard for ROS loops
+                    rospy.logerr_throttle(2.0, "runway inference failed: %s", exc)
+                    if self.engine is not None:
+                        self.engine.reset_temporal_state()
+                    continue
+
+            if self.phase3_paused_after_handoff:
                 continue
 
             self._publish_control(result["control"])

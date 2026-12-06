@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-12T07:05:44.301971+00:00",
+  "files": [
+    {
+      "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5LandingFault.h",
+      "sha256": "1a854573bf0f40f38808b6194e3ff73add93835d0dba0a855a76fd306c5b7beb",
+      "size": 11384
+    },
+    {
+      "path": "PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5LandingFault.cpp",
+      "sha256": "94af98a830413df536bcfb44c556cb3b7ffa548a5574d664f1c14f399361964c",
+      "size": 14596
+    },
+    {
+      "path": "PX4-Autopilot/test/phase5_landing_fault_snapshot_harness.cpp",
+      "sha256": "0ec590d0200ed6b1748a3817e7abfdb62f1b3cab41b2d719064a315268491893",
+      "size": 40836
+    },
+    {
+      "path": "PX4-Autopilot/test/phase5_landing_fault_snapshot_test.py",
+      "sha256": "1c231e655ffe53346a4f0c7aec8c90ac4c9309b6f43cebacff82f94924b7f166",
+      "size": 24627
+    }
+  ]
+}

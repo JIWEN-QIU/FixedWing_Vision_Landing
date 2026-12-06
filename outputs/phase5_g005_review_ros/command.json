@@ -1,0 +1,16 @@
+{
+  "cwd": "/home/raychill/FixedWing_Vision_Landing",
+  "argv": ["python3", "-m", "unittest", "discover", "-s", "ros_ws/src/phase5_landing_heading/tests", "-p", "test_*.py"],
+  "env": {"PYTHONPATH": "/opt/ros/noetic/lib/python3/dist-packages"},
+  "exit_code": 0,
+  "result": {"ran": 133, "failures": 0, "errors": 0, "skips": 0, "outcome": "OK"},
+  "per_module": {
+    "test_phase5_heading_gate": 52,
+    "test_phase5_landing_heading_wiring": 40,
+    "test_phase5_phase3_isolation": 16,
+    "test_phase5_landing_heading_lifecycle": 15,
+    "test_phase5_bridge_adapter_contract": 10
+  },
+  "stdout": "ros_phase5_landing_heading.stdout.txt",
+  "stderr": "ros_phase5_landing_heading.stderr.txt"
+}

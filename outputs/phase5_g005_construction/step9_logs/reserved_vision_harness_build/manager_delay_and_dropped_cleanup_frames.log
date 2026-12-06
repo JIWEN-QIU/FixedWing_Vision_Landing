@@ -1,0 +1,31 @@
+=== cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/reserved_vision_harness_build argv=./reserved_vision_harness manager_delay_and_dropped_cleanup_frames ===
+SCENARIO_BEGIN manager_delay_and_dropped_cleanup_frames
+CHECK consumer_registers_grantable PASS
+CHECK the_heading_was_taken PASS expected=active actual=active
+CHECK the_release_names_the_cleanup_purpose PASS expected=2 actual=2
+CHECK the_release_names_the_reserved_token PASS expected=1 actual=1
+CHECK the_release_issues_one_logical_reset PASS
+CHECK unread_frames_leave_the_obligation_owed PASS expected=owed actual=owed
+CHECK unread_frames_do_not_move_the_token PASS expected=1 actual=1
+CHECK unread_frames_allocate_nothing PASS expected=1 actual=1
+CHECK a_missed_read_does_not_touch_the_ledger PASS expected=1020000 actual=1020000
+CHECK the_hold_is_still_running PASS
+CHECK the_cache_is_still_unconfirmed PASS
+CHECK the_frames_are_counted_against_the_allowance PASS
+CHECK an_overwritten_cleanup_is_reported_as_suspended PASS
+CHECK an_overwritten_cleanup_sends_nothing PASS expected=31 actual=31
+CHECK an_overwritten_cleanup_reports_its_uncounted_frames PASS expected=31 actual=31
+CHECK an_overwritten_cleanup_moves_no_token PASS expected=1 actual=1
+CHECK an_overwritten_cleanup_leaves_the_obligation_owed PASS expected=owed actual=owed
+CHECK the_hold_ends_on_the_consumers_reads PASS
+CHECK a_delayed_consumer_still_receipts_the_reserved_token PASS expected=1 actual=1
+CHECK the_delayed_receipt_closes_the_obligation PASS
+CHECK the_delayed_closure_is_terminal PASS expected=closed_ack actual=closed_ack
+CHECK the_delay_allocated_nothing_extra PASS expected=1 actual=1
+CHECK reacquisition_allocates_a_new_owner PASS
+CHECK the_next_ownership_takes_the_next_token PASS expected=2 actual=2
+CHECK the_reacquired_ownership_is_not_reallocated PASS
+CHECK the_reacquired_token_does_not_move PASS expected=2 actual=2
+CHECK ledger_invariants_hold PASS
+SUMMARY scenario=manager_delay_and_dropped_cleanup_frames checks=27 failures=0
+EXIT=0

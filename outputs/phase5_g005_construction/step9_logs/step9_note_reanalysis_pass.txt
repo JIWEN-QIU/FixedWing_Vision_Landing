@@ -1,0 +1,36 @@
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/step9_prod_diff.txt (1594 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/step9_probe_diff.txt (5616 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/step9_summary.json (45777 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/step9_commands.json (2 bytes)
+wrote /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/step9_commands.txt (478 bytes)
+
+=== production driver re-run
+  current exit=0 prechange exit=0, diff lines=36
+  Phase-3-shaped manager battery (226 lines) identical: True
+  wheel cycles identical: [('REPORT', '0'), ('REPORT', '1'), ('REPORT', '2'), ('REPORT', '3'), ('REPORT', '4'), ('REPORT', '5'), ('REPORT', '6'), ('REPORT', '7'), ('REPORT', '8'), ('REPORT', '9'), ('VALUE', '0'), ('VALUE', '1'), ('VALUE', '2'), ('VALUE', '3'), ('VALUE', '4'), ('VALUE', '5'), ('VALUE', '6'), ('VALUE', '7'), ('WCYCLE', '0'), ('WCYCLE', '1'), ('WCYCLE', '2'), ('WCYCLE', '3'), ('WCYCLE', '4'), ('WCYCLE', '5'), ('WCYCLE', '6'), ('WCYCLE', '7'), ('WCYCLE', '8'), ('WCYCLE', '9')]
+  wheel cycles differing: [('VALUE', '8'), ('VALUE', '9')]
+
+=== probe
+  current exit=0 prechange exit=0, diff lines=134
+  section p3     identical_across_trees=True
+    p3      0 yaw=3dcccccd heading=7fc00000 setpoint=7fc00000 arm_taken=None
+    p3      1 yaw=3e4ccccd heading=3e800000 setpoint=3e800000 arm_taken=False
+    p3      2 yaw=3e99999a heading=3e800000 setpoint=3e800000 arm_taken=False
+    p3      3 yaw=3ecccccd heading=7fc00000 setpoint=3e800000 arm_taken=None
+    p3      4 yaw=3f000000 heading=3e800000 setpoint=3e800000 arm_taken=False
+    p3      5 yaw=3f19999a heading=3e800000 setpoint=3e800000 arm_taken=False
+    p3      6 yaw=3f333333 heading=3e800000 setpoint=3e800000 arm_taken=False
+    p3      7 yaw=3f4ccccd heading=3e800000 setpoint=3e800000 arm_taken=False
+  section p5ctl  identical_across_trees=False
+    p5ctl   8 yaw=3f666666 heading=3e800000 setpoint=3f666666 arm_taken=True
+    p5ctl   9 yaw=3f800000 heading=3e800000 setpoint=3f800000 arm_taken=True
+    p5ctl  10 yaw=3f8ccccd heading=3e800000 setpoint=3e800000 arm_taken=False
+  section stale  identical_across_trees=False
+    stale  11 yaw=3f99999a heading=3e800000 setpoint=3f99999a arm_taken=True
+    stale  12 yaw=3fa66666 heading=3e800000 setpoint=3e800000 arm_taken=False
+    stale  13 yaw=3fb33333 heading=3e800000 setpoint=3e800000 arm_taken=False
+    stale  14 yaw=3fc00000 heading=3e800000 setpoint=3fc00000 arm_taken=True
+    stale  15 yaw=3fcccccd heading=3e800000 setpoint=3e800000 arm_taken=False
+    stale  16 yaw=3fd9999a heading=3e800000 setpoint=3e800000 arm_taken=False
+    stale  17 yaw=3fe66666 heading=3e800000 setpoint=3fe66667 arm_taken=True
+    stale  18 yaw=3ff33333 heading=7fc00000 setpoint=7fc00000 arm_taken=None

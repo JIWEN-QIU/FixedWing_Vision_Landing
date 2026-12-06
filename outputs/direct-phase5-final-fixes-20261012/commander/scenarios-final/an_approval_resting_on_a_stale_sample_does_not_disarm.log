@@ -1,0 +1,46 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-Phase5CommanderDisarm --gtest_filter=CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm
+exit_code=0
+ERROR [px4_work_queue] not running
+ERROR [px4_work_queue] wq:lp_default not available
+ERROR [px4_work_queue] init failed
+Note: Google Test filter = CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CommanderFixture
+[ RUN      ] CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm
+INFO  [commander] LED: open /dev/led0 failed (22)
+WARN  [health_and_arming_checks] Too many arming check events (1, 14 > 14). Not reporting all
+WARN  [health_and_arming_checks] Preflight Fail: Accel Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: barometer 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: No CPU and RAM load information
+WARN  [health_and_arming_checks] Preflight Fail: ekf2 missing data
+WARN  [health_and_arming_checks] Preflight Fail: Gyro Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: Found 0 compass (required: 1)
+WARN  [health_and_arming_checks] Preflight Fail: system power unavailable
+INFO  [commander] Armed by internal command	
+INFO  [commander] Phase 5 session awaiting_takeoff	
+WARN  [health_and_arming_checks] Too many arming check events (1, 14 > 14). Not reporting all
+WARN  [failsafe] Failsafe activated	
+INFO  [commander] Takeoff detected	
+INFO  [commander] Phase 5 session evidence_fault	
+WARN  [commander] Phase 5 rollout unaccountable, landing auto-disarm held	
+INFO  [commander] Landing detected	
+WARN  [health_and_arming_checks] Too many arming check events (1, 15 > 14). Not reporting all
+WARN  [health_and_arming_checks] Preflight Fail: Accel Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: barometer 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: No CPU and RAM load information
+WARN  [health_and_arming_checks] Preflight Fail: ekf2 missing data
+WARN  [health_and_arming_checks] Preflight Fail: Gyro Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: system power unavailable
+WARN  [health_and_arming_checks] Preflight Fail: Flight termination active
+INFO  [commander] Phase 5 session stop_ready	
+INFO  [commander] Phase 5 rollout verified stop, disarming	
+INFO  [commander] Disarmed by landing	
+INFO  [commander] Phase 5 session ended (disarm)	
+[       OK ] CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm (2365 ms)
+[----------] 1 test from CommanderFixture (2365 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2366 ms total)
+[  PASSED  ] 1 test.

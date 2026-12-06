@@ -1,0 +1,93 @@
+{
+  "source_ulg": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-17/10_15_33.ulg",
+  "source_sha256": "e6789f239210f6fc80c912b48e35f4b7aa6e5f196a5b7c09e714753417070e92",
+  "landed_s": 174.476,
+  "first_line_owner_s": 137.46,
+  "prepared_before_landed_s": 37.01599999999999,
+  "locked_heading_deg": 90.58487843329553,
+  "metrics": {
+    "near_touchdown": {
+      "max_abs_cross_track_m": 0.8523976802825928,
+      "min_heading_deg": 73.3866958618164,
+      "max_heading_deg": 94.33561706542969,
+      "max_abs_heading_error_deg": 17.19817543029785
+    },
+    "post_landed": {
+      "max_abs_cross_track_m": 0.8487353920936584,
+      "min_heading_deg": 88.78955841064453,
+      "max_heading_deg": 95.2020492553711,
+      "max_abs_heading_error_deg": 4.617173671722412
+    },
+    "first_8s": {
+      "max_abs_cross_track_m": 0.8487353920936584,
+      "min_heading_deg": 90.04576873779297,
+      "max_heading_deg": 95.2020492553711,
+      "max_abs_heading_error_deg": 4.617173671722412
+    }
+  },
+  "ownership_transitions_near_landing": [
+    {
+      "time_s": 166.476,
+      "owner": 4,
+      "reason": 17
+    },
+    {
+      "time_s": 267.156,
+      "owner": 2,
+      "reason": 19
+    },
+    {
+      "time_s": 267.196,
+      "owner": 0,
+      "reason": 19
+    },
+    {
+      "time_s": 267.74,
+      "owner": 4,
+      "reason": 17
+    },
+    {
+      "time_s": 267.86,
+      "owner": 2,
+      "reason": 19
+    },
+    {
+      "time_s": 267.9,
+      "owner": 0,
+      "reason": 19
+    },
+    {
+      "time_s": 267.956,
+      "owner": 4,
+      "reason": 17
+    },
+    {
+      "time_s": 267.996,
+      "owner": 2,
+      "reason": 19
+    },
+    {
+      "time_s": 268.036,
+      "owner": 0,
+      "reason": 19
+    },
+    {
+      "time_s": 271.02,
+      "owner": 0,
+      "reason": 2
+    }
+  ],
+  "cleanup_fault_max": 0,
+  "alarm_max": 0,
+  "final_groundspeed_m_s": 0.2641795831875411,
+  "final_cross_track_m": 0.019701719284057617,
+  "final_stop_dwell_us": 0,
+  "final_disarm_ready": 0,
+  "disarm_messages": [
+    {
+      "time_s": 271.004,
+      "message": "[commander] Disarmed by landing\t"
+    }
+  ],
+  "scope": "One manual simulation; metrics relative to locked offset line, not runway center. No control or code mutations."
+}

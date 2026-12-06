@@ -1,0 +1,57 @@
+--- a/PX4-Autopilot/test/phase5_session_record_snapshot_test.py
++++ b/PX4-Autopilot/test/phase5_session_record_snapshot_test.py
+@@ -60,6 +60,20 @@
+     BINDING_HARNESS,
+ }
+ 
++# The consumer G005 added, and the only reason this list is not still closed. Before G005 nothing
++# else in the tree read the record. G005's production differential driver links the production
++# translation units and compares the real control path against the Phase3 reference; to make each
++# comparison a statement about *this* flight it reads the manager's own published session identity
++# -- `armed_session_id` and `px4_boot_nonce` -- rather than a value the driver chose itself. That
++# read is test attribution: it names the session a verdict belongs to. The driver is a test-only
++# translation unit, it is admitted here by exact path rather than by directory, prefix or
++# extension, and any other new reader still fails this test.
++PRODUCTION_DRIVER = TEST_DIR / "phase5_g005_production_driver.cpp"
++
++G005_RECORD_CONSUMERS = {
++    PRODUCTION_DRIVER,
++}
++
+ # Observations the harness must make, grouped by the acceptance criterion each one answers. The
+ # union is asserted to equal what the harness actually emitted, so deleting or renaming a check
+ # fails here rather than silently shrinking the coverage.
+@@ -459,10 +473,11 @@
+ 
+         G003 moved this boundary deliberately. The review's blocker was that `LandingGeometry::derive()`
+         had no production caller, so the navigator's runtime input adapter is now a legitimate
+-        consumer and its files are listed above. What still has to hold -- and is what this test now
++        consumer and its files are listed above. G005 added one more, the production differential
++        driver, listed above with its reason. What still has to hold -- and is what this test now
+         checks -- is that the consumer set is *closed*: a new file that starts reading the record
+-        fails here, and the one file that does read it must route every field into the plan's inputs
+-        rather than into a setpoint.
++        fails here, and the one production file that does read it must route every field into the
++        plan's inputs rather than into a setpoint.
+         """
+         allowed = {
+             PX4_DIR / "msg" / "Phase5SessionRecord.msg",
+@@ -472,7 +487,7 @@
+             MANAGER_HPP,
+             RECORD_HEADER,
+             RECORD_SOURCE,
+-        } | G003_RECORD_CONSUMERS
++        } | G003_RECORD_CONSUMERS | G005_RECORD_CONSUMERS
+         search_roots = [PX4_DIR / "src", PX4_DIR / "msg", PX4_DIR / "ROMFS", PX4_DIR / "boards", PX4_DIR / "test"]
+         offenders = []
+         for root in search_roots:
+@@ -490,7 +505,8 @@
+ 
+         self.assertEqual([], offenders,
+                          "the session record is referenced outside its publisher, message, logger, "
+-                         "the navigator's geometry adapter and the tests for both")
++                         "the navigator's geometry adapter, the G005 production differential driver "
++                         "and the tests for them")
+ 
+         # The adapter is a translation layer, not a shortcut into the flight path. Every field it
+         # reads from the message is assigned to the plan's record mirror; it names neither a setpoint

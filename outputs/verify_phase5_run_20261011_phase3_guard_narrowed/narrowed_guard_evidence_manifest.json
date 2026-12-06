@@ -1,0 +1,350 @@
+{
+  "task_id": "f9688559-af56-49ad-a6d3-b28f75ba4ca6",
+  "plan_ref": "plan-f9688559-af56-49ad-a6d3-b28f75ba4ca6-966b1169",
+  "goal": "narrow-phase3-guard (operator_decision:79837f38-ebcd-4c0b-9c64-b10b71184513)",
+  "note": "Gate was re-run after the final artifact edit; this bundle corresponds to the frozen file hash below.",
+  "started_local": "2026-10-11T05:58:20-07:00",
+  "ended_local": "2026-10-11T06:06:07-07:00",
+  "outer_gate_command": {
+    "cwd": "/home/raychill/FixedWing_Vision_Landing",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/verify_phase5.py",
+      "--evidence-dir",
+      "outputs/verify_phase5_run_20261011_phase3_guard_narrowed"
+    ],
+    "exit_code": 0,
+    "stdout_file": "gate_parent.stdout.bin",
+    "stdout_sha256": "1c95b1d3627e42f4be872acc2c4ce83b4b3cf01e3063e77cb7da36f694dddca3",
+    "stdout_bytes": 159087,
+    "stderr_file": "gate_parent.stderr.bin",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "465ddddb0110d0bebf341ff9fb58e7c0b09c9b061c93d0e2649fc01c5c0ad4e2",
+    "aggregate_acceptance": {
+      "accepted": true,
+      "reasons": []
+    },
+    "waiver_fingerprint_matches": true,
+    "generated_at_utc": "2026-10-11T12:58:20Z"
+  },
+  "changed_file": {
+    "path": "PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py",
+    "sha256_before": "72b1a2b617d656366d3f14dd1fd92fe19f9237c755773d844b8add39af362a76",
+    "sha256_after": "ce780083a4cbe6c8cb3e34550664b88c42f39067a7ef4d21e7686e04f6393f3a",
+    "git_diff_check": "clean (exit 0)",
+    "diffstat": "1 file changed, 163 insertions(+), 7 deletions(-)",
+    "only_file_this_task_modified": "PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py",
+    "note_on_other_submodule_dirty_entries": "PX4-Autopilot/test/phase3_ground_alignment_state_test.py is also dirty in the submodule, but it predates this task (mtime 2026-08-17) and is the reviewed G001 waiver subject: its on-disk sha256 equals the gate's reviewed phase3_state_test_sha256, so it is not drift introduced here. All other dirty/untracked submodule entries are pre-existing Phase 5 work.",
+    "submodule_diff_name_only_test_dir": [
+      "test/phase3_ground_alignment_protocol_test.py (this task)",
+      "test/phase3_ground_alignment_state_test.py (pre-existing, matches reviewed fingerprint)"
+    ]
+  },
+  "untouched_production_files": {
+    "development.xml": "7ce1584853150918942814b0b8ebffcfd6062051a8ba4e5a766f14f482510fa7",
+    "GroundAlignmentRequest.msg": "87768cba6a8dabb7f6b3774ba2b4c54fc6e19d15db6c15485c07e897829bd0fd",
+    "GroundAlignmentStatus.msg": "4f1f22fdf2f4ebd2f5a1f62d92caa6d93fd3bede25c01954c9e62569bf1e25bf"
+  },
+  "entrypoints": [
+    {
+      "name": "px4_phase3_ground_alignment_state",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "argv": [
+        "/usr/bin/python3",
+        "test/phase3_ground_alignment_state_test.py"
+      ],
+      "exit_code": 1,
+      "classification": "waived_baseline",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [
+          "test_front_contact_plane_matches_the_measured_rear_contact_depth",
+          "test_front_steer_mapping_preserves_the_verified_phase3_sign",
+          "test_phase4_passive_trace_is_built_and_sdf_is_synchronized"
+        ],
+        "failures": 3,
+        "outcome": "FAILED",
+        "ran": 27,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [
+        "front_collision carries <max_contacts>1</max_contacts> and <min_depth>0.005</min_depth>, so the reviewed assertion for <max_contacts>8</max_contacts> at line 120 fails (operator_addendum item 1).",
+        "the front_steer channel's actual <input_scaling> is -0.75, so the reviewed assertion for <input_scaling>0.60</input_scaling> at line 115 fails (operator_addendum item 2).",
+        "the reviewed self.assertIn(token, sdf) iteration fails for the exact token 'frontWheelLink' at line 109; this is not a general waiver for other missing SDF symbols or different assertions (operator_addendum item 3)."
+      ],
+      "baseline_waiver_eligible": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "16bc015bf4b7bcdd90440ad494a5ac7398d28409531f53441f079c145dcdc121",
+      "stdout_file": "px4_phase3_ground_alignment_state.stdout.bin",
+      "stderr_file": "px4_phase3_ground_alignment_state.stderr.bin"
+    },
+    {
+      "name": "px4_phase3_ground_alignment_protocol",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "argv": [
+        "/usr/bin/python3",
+        "test/phase3_ground_alignment_protocol_test.py"
+      ],
+      "exit_code": 0,
+      "classification": "passed",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [],
+        "failures": 0,
+        "outcome": "OK",
+        "ran": 4,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [],
+      "baseline_waiver_eligible": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4a160235c0add54f7a5997815d0e01a072210439de4899c702c94dd3cd814662",
+      "stdout_file": "px4_phase3_ground_alignment_protocol.stdout.bin",
+      "stderr_file": "px4_phase3_ground_alignment_protocol.stderr.bin"
+    },
+    {
+      "name": "ros_runway_state_estimator",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_state_estimator",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "classification": "passed",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [],
+        "failures": 0,
+        "outcome": "OK",
+        "ran": 18,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [],
+      "baseline_waiver_eligible": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f6a7ca1bb8354dd4a96ce5b18e6ef9a20fa2a4585a46b6c12a17980ea1dc4087",
+      "stdout_file": "ros_runway_state_estimator.stdout.bin",
+      "stderr_file": "ros_runway_state_estimator.stderr.bin"
+    },
+    {
+      "name": "ros_fixedwing_visual_guidance",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/fixedwing_visual_guidance",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "classification": "passed",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [],
+        "failures": 0,
+        "outcome": "OK",
+        "ran": 20,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [],
+      "baseline_waiver_eligible": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "93a2f135ece9fb410e80da036e9155fd095a090dcde213e64868a6550efa79cc",
+      "stdout_file": "ros_fixedwing_visual_guidance.stdout.bin",
+      "stderr_file": "ros_fixedwing_visual_guidance.stderr.bin"
+    },
+    {
+      "name": "ros_px4_interface",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/px4_interface",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "classification": "passed",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [],
+        "failures": 0,
+        "outcome": "OK",
+        "ran": 27,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [],
+      "baseline_waiver_eligible": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c1c46200f1a9e7e14bf22c43def551ddb5cb7781cbc9879a8133a5b3b87ff58c",
+      "stdout_file": "ros_px4_interface.stdout.bin",
+      "stderr_file": "ros_px4_interface.stderr.bin"
+    },
+    {
+      "name": "ros_runway_vision",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/runway_vision",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "classification": "passed",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [],
+        "failures": 0,
+        "outcome": "OK",
+        "ran": 7,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [],
+      "baseline_waiver_eligible": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0203feade1c2afcf81acf17c90a2ac869b0e9dc9c9f81f880ccd3e41f6b32c77",
+      "stdout_file": "ros_runway_vision.stdout.bin",
+      "stderr_file": "ros_runway_vision.stderr.bin"
+    },
+    {
+      "name": "ros_bringup",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/ros_ws/src/bringup",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "test"
+      ],
+      "exit_code": 0,
+      "classification": "passed",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [],
+        "failures": 0,
+        "outcome": "OK",
+        "ran": 14,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [],
+      "baseline_waiver_eligible": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2688e3aac5879831defab5e5f231a6f331e395be82e99f6caef62e863a873ffe",
+      "stdout_file": "ros_bringup.stdout.bin",
+      "stderr_file": "ros_bringup.stderr.bin"
+    },
+    {
+      "name": "repo_tests",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "classification": "passed",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [],
+        "failures": 0,
+        "outcome": "OK",
+        "ran": 192,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [],
+      "baseline_waiver_eligible": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7f01b5d69f2d04bf785f3e99dbd264fde5fc9e635aa37cb72c8fe814a31802af",
+      "stdout_file": "repo_tests.stdout.bin",
+      "stderr_file": "repo_tests.stderr.bin"
+    },
+    {
+      "name": "repo_scripts_tests",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-s",
+        "scripts/tests"
+      ],
+      "exit_code": 0,
+      "classification": "passed",
+      "parsed": {
+        "error_ids": [],
+        "errors": 0,
+        "failing_ids": [],
+        "failures": 0,
+        "outcome": "OK",
+        "ran": 187,
+        "skips": 0,
+        "unexpected_summary_keys": []
+      },
+      "waived_reasons": [],
+      "baseline_waiver_eligible": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "74aa2ec7469c1b6f5038ec8a2813f214235e1c8b3581ceec0c470ca0fb6a2e2e",
+      "stdout_file": "repo_scripts_tests.stdout.bin",
+      "stderr_file": "repo_scripts_tests.stderr.bin"
+    }
+  ],
+  "phase5_modules": {
+    "discovered": 29,
+    "runs": 29,
+    "non_passed": 0,
+    "tests_run": 641,
+    "failures": 0,
+    "errors": 0
+  },
+  "archived_bundles_unmodified": {
+    "outputs/verify_phase5_run_20261011_phase3_guard_blocked/report.json": "be6f8e28e16ecc819a8bc5c57e9aafa482aa8060f11be317b40d39a19648562b",
+    "outputs/phase5_commander_stop_verification/report.json": "2e744c83197a7fd5b0538eba33d9ee5f13d51d47129e72d22b10fe2df569cb1b"
+  }
+}

@@ -1,0 +1,36 @@
+--- current
++++ prechange
+@@ -557,11 +557,11 @@
+ VALUE wheel 8 groundspeed 40400000
+ VALUE wheel 8 frame_heading_rad 3e800000
+ VALUE wheel 8 frame_nudging_rate 00000000
+-VALUE wheel 8 steering_wheel_yaw_setpoint 3f333332
+-VALUE wheel 8 wheel_ctrl_last_output bd4d9e84
+-VALUE wheel 8 wheel_ctrl_integrator b951b718
+-VALUE wheel 8 wheel_ctrl_body_rate_setpoint 00000000
+-VALUE wheel 8 normalized_wheel_setpoint bd4d9e84
++VALUE wheel 8 steering_wheel_yaw_setpoint 3e800000
++VALUE wheel 8 wheel_ctrl_last_output bed5e579
++VALUE wheel 8 wheel_ctrl_integrator baa37902
++VALUE wheel 8 wheel_ctrl_body_rate_setpoint bf060a92
++VALUE wheel 8 normalized_wheel_setpoint bed5e579
+ REPORT wheel 8 published=1 purpose=0 result=0 instance=0 owner=0
+ EVENTS wheel 8
+ WCYCLE wheel 9 enabled=1 neutral=0 wheel_published=1
+@@ -569,11 +569,11 @@
+ VALUE wheel 9 groundspeed 40400000
+ VALUE wheel 9 frame_heading_rad 3e800000
+ VALUE wheel 9 frame_nudging_rate 00000000
+-VALUE wheel 9 steering_wheel_yaw_setpoint 3f4ccccd
+-VALUE wheel 9 wheel_ctrl_last_output bd4e703b
+-VALUE wheel 9 wheel_ctrl_integrator b9d1b718
+-VALUE wheel 9 wheel_ctrl_body_rate_setpoint 00000000
+-VALUE wheel 9 normalized_wheel_setpoint bd4e703b
++VALUE wheel 9 steering_wheel_yaw_setpoint 3e800000
++VALUE wheel 9 wheel_ctrl_last_output bed688f2
++VALUE wheel 9 wheel_ctrl_integrator bb237902
++VALUE wheel 9 wheel_ctrl_body_rate_setpoint bf060a92
++VALUE wheel 9 normalized_wheel_setpoint bed688f2
+ REPORT wheel 9 published=1 purpose=0 result=0 instance=0 owner=0
+ EVENTS wheel 9
+ ENTRY FixedwingAttitudeControl::Run calls=10 wheel_branch_frames=7

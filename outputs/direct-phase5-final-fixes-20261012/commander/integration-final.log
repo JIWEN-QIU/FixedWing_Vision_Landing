@@ -1,0 +1,14 @@
+test_a_scenario_name_that_does_not_exist_runs_nothing (__main__.Phase5CommanderDisarmIntegrationTest)
+The negative control for the filter, without which every launch below proves nothing. ... ok
+test_every_scenario_runs_alone_and_passes (__main__.Phase5CommanderDisarmIntegrationTest)
+Each scenario in its own process, with its own bound, its own exit status and its own log. ... ok
+test_the_binary_lists_exactly_the_planned_scenarios (__main__.Phase5CommanderDisarmIntegrationTest)
+Both directions. A missing scenario is uncovered work; an extra one is a changed claim. ... ok
+test_the_source_is_the_one_the_target_builds (__main__.Phase5CommanderDisarmIntegrationTest)
+The binary and the source have to be the same build, or the run proves another revision. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 72.901s
+
+OK
+ran 22 Commander disarm scenarios, one process each, from /home/raychill/FixedWing_Vision_Landing/outputs/direct-phase5-final-fixes-20261012/commander/scenarios-final

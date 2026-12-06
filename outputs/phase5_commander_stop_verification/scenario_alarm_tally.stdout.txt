@@ -1,0 +1,40 @@
+scenario                                                       alarm lines
+-------------------------------------------------------------- -----------
+a_commanded_disarm_is_not_gated_on_the_rollout                 1
+a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop 1
+a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell 0
+a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed 1
+a_new_alignment_is_proven_again_after_a_new_arm_cycle          0
+a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down 0
+a_republished_alignment_frame_does_not_hold_the_preflight_window 0
+a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell     2
+a_transaction_that_does_not_derive_from_its_attempt_is_refused 0
+an_approval_bound_to_another_release_does_not_disarm           1
+an_approval_resting_on_a_stale_sample_does_not_disarm          1
+an_earlier_attempt_does_not_replace_the_installed_release      1
+an_unmeasurable_stop_holds_the_dwell_with_no_way_through       1
+the_kill_switch_disarms_through_an_active_phase5_hold          1
+the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground 0
+the_release_is_answered_with_both_auto_disarms_disabled        1
+the_stock_landing_dwell_disarms_with_no_phase5_session         0
+-------------------------------------------------------------- -----------
+total                                                          11
+
+other levelled lines, which this tally deliberately does not count:
+  a_commanded_disarm_is_not_gated_on_the_rollout               21
+  a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop 21
+  a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell 13
+  a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed 21
+  a_new_alignment_is_proven_again_after_a_new_arm_cycle        30
+  a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down 30
+  a_republished_alignment_frame_does_not_hold_the_preflight_window 21
+  a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell   30
+  a_transaction_that_does_not_derive_from_its_attempt_is_refused 13
+  an_approval_bound_to_another_release_does_not_disarm         21
+  an_approval_resting_on_a_stale_sample_does_not_disarm        21
+  an_earlier_attempt_does_not_replace_the_installed_release    21
+  an_unmeasurable_stop_holds_the_dwell_with_no_way_through     21
+  the_kill_switch_disarms_through_an_active_phase5_hold        30
+  the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground 13
+  the_release_is_answered_with_both_auto_disarms_disabled      13
+  the_stock_landing_dwell_disarms_with_no_phase5_session       13

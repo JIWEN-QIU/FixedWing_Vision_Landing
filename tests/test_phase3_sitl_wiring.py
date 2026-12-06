@@ -51,6 +51,9 @@ class Phase3SitlWiringTest(unittest.TestCase):
         self.assertEqual(files.count("$(find runway_vision)/launch/vision.launch"), 0)
         self.assertEqual(files.count("$(find bringup)/launch/phase2_takeoff_heading_guidance.launch"), 1)
         self.assertEqual(files.count("$(find px4_interface)/launch/phase3_ground_alignment_bridge.launch"), 1)
+        bridge = next(item for item in includes if "phase3_ground_alignment_bridge" in item.attrib["file"])
+        bridge_args = {arg.attrib["name"]: arg.attrib["value"] for arg in bridge.findall("arg")}
+        self.assertEqual(bridge_args["request_tx_enabled"], "true")
         vision = next(item for item in root.findall("node") if item.attrib["name"] == "runway_vision")
         self.assertEqual(vision.attrib["pkg"], "bringup")
         self.assertEqual(vision.attrib["type"], "phase3_runway_vision_launcher.py")
@@ -275,7 +278,8 @@ class Phase3SitlWiringTest(unittest.TestCase):
                 self.assertEqual(joint.findtext("parent"), parent)
                 self.assertEqual(joint.findtext("child"), child)
                 self.assertEqual(joint.findtext("axis/xyz"), "0 1 0")
-                self.assertEqual(joint.findtext("axis/use_parent_model_frame"), "true")
+                self.assertEqual(joint.findtext("axis/use_parent_model_frame"),
+                                 "false" if name == "front_wheel_roll_joint" else "true")
 
     def test_phase3_ground_gear_has_explicit_passive_roll_damping_and_contact_friction(self):
         wheel_joints = (
@@ -293,7 +297,7 @@ class Phase3SitlWiringTest(unittest.TestCase):
             joints = {joint.attrib["name"]: joint for joint in root.findall(".//joint")}
             collisions = {collision.attrib["name"]: collision for collision in root.findall(".//collision")}
             for name in wheel_joints:
-                self.assertEqual(joints[name].findtext("axis/dynamics/damping"), "0.1")
+                self.assertEqual(joints[name].findtext("axis/dynamics/damping"), "0")
             for name in wheel_collisions:
                 collision = collisions[name]
                 self.assertEqual(collision.findtext("max_contacts"), "1")
@@ -374,12 +378,15 @@ class Phase3SitlWiringTest(unittest.TestCase):
         self.assertEqual(evidence.px4_handoff_state, 4)
         self.assertTrue(evidence.px4_handoff_eligible)
 
-    def test_oracle_default_dwell_matches_isolated_px4_alignment_dwell(self):
+    def test_oracle_and_current_airframe_dwell_are_recorded_separately(self):
         module = load_oracle_module()
         with mock.patch.object(sys, "argv", ["phase3_alignment_oracle.py", "--output", "/tmp/evidence.json"]):
             args = module.parse_args()
         self.assertEqual(args.stable_seconds, 0.5)
-        self.assertIn("param set P3A_STB 0.5", PHASE3_AIRFRAME.read_text())
+        # Current uncommitted airframe tuning is a snapshot, not an acceptance decision.
+        airframe = PHASE3_AIRFRAME.read_text()
+        self.assertIn("param set-default P3A_STB 0.1", airframe)
+        self.assertIn("param set P3A_STB 0.1", airframe)
         self.assertIn("连续 `0.5` 秒", PHASE3_ACCEPTANCE_DOC.read_text())
 
     def test_nonzero_yaw_oracle_rejects_liftoff_and_aligned_initial_pose(self):

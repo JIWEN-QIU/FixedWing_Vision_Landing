@@ -1,0 +1,115 @@
+mutation: mutation_34_the_hold_stops_holding_the_timer (claim C2)
+means:    the hold becomes a delay: the landing window runs while the session is held, expires there, and the cycle the verification ends is a cycle whose dwell has already been served -- the rollout's own stop evidence buys nothing, and the disarm happens because the aircraft was on the ground long enough, which is the timer-only disarm in the costume of a supervised one
+
+file:     src/modules/commander/Commander.cpp
+before:   sha256=e145c3805ac21594db9b218878d9e23b4e9540c836ea411b9af2746483a47b26
+replaced: '\t\t\tif (phase5_holds) {\n\t\t\t\t// Held off rather than allowed to run down: a dwell that had already expired would\n\t\t\t\t// fire on the first cycle the hold ended, which would make the hold a delay rather\n\t\t\t\t// than a condition.\n\t\t\t\t_auto_disarm_landed.set_state_and_update(false, now);\n'
+with:     '\t\t\tif (phase5_holds) {\n\t\t\t\t/* MUTATION (claim C2): the window is not driven off while the session is held,\n\t\t\t\t * so it follows the landed estimate and expires under the hold. The cycle the\n\t\t\t\t * hold ends is then a cycle whose dwell has already been served. */\n\t\t\t\t_auto_disarm_landed.set_state_and_update(_vehicle_land_detected.landed, now);\n'
+
+build:    exit=0
+ninja: Entering directory `build/px4_sitl_test'
+[1/4] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/4] Building CXX object src/modules/commander/CMakeFiles/functional-Phase5CommanderDisarm.dir/Phase5CommanderDisarmTest.cpp.o
+[3/4] Linking CXX static library src/modules/commander/libmodules__commander.a
+[4/4] Linking CXX executable functional-Phase5CommanderDisarm
+
+scenario: the_stock_landing_dwell_disarms_with_no_phase5_session exit=0
+
+scenario: a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell exit=0
+
+scenario: the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground exit=0
+
+scenario: a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down exit=0
+
+scenario: a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1018: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1020: Failure
+    Expected: true
+    [  FAILED  ] CommanderFixture.a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop (562 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop
+
+scenario: a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1060: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1062: Failure
+    Expected: true
+    [  FAILED  ] CommanderFixture.a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell (744 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell
+
+scenario: a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1109: Failure
+    Expected: false
+    [  FAILED  ] CommanderFixture.a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell (564 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell
+
+scenario: the_kill_switch_disarms_through_an_active_phase5_hold exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1174: Failure
+    Expected: false
+    [  FAILED  ] CommanderFixture.the_kill_switch_disarms_through_an_active_phase5_hold (564 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.the_kill_switch_disarms_through_an_active_phase5_hold
+
+scenario: a_commanded_disarm_is_not_gated_on_the_rollout exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1209: Failure
+    Expected: false
+    [  FAILED  ] CommanderFixture.a_commanded_disarm_is_not_gated_on_the_rollout (559 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.a_commanded_disarm_is_not_gated_on_the_rollout
+
+scenario: an_unmeasurable_stop_holds_the_dwell_with_no_way_through exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1243: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1244: Failure
+    Expected: true
+    [  FAILED  ] CommanderFixture.an_unmeasurable_stop_holds_the_dwell_with_no_way_through (561 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.an_unmeasurable_stop_holds_the_dwell_with_no_way_through
+
+scenario: an_approval_bound_to_another_release_does_not_disarm exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1285: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1286: Failure
+    Expected: true
+    [  FAILED  ] CommanderFixture.an_approval_bound_to_another_release_does_not_disarm (560 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.an_approval_bound_to_another_release_does_not_disarm
+
+scenario: an_approval_resting_on_a_stale_sample_does_not_disarm exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1328: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1330: Failure
+    Expected: true
+    [  FAILED  ] CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm (565 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.an_approval_resting_on_a_stale_sample_does_not_disarm
+
+scenario: the_release_is_answered_with_both_auto_disarms_disabled exit=0
+
+scenario: a_republished_alignment_frame_does_not_hold_the_preflight_window exit=0
+
+scenario: a_new_alignment_is_proven_again_after_a_new_arm_cycle exit=0
+
+scenario: an_earlier_attempt_does_not_replace_the_installed_release exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1543: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1544: Failure
+    Expected: true
+    [  FAILED  ] CommanderFixture.an_earlier_attempt_does_not_replace_the_installed_release (557 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.an_earlier_attempt_does_not_replace_the_installed_release
+
+scenario: a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1590: Failure
+    Expected: false
+    [  FAILED  ] CommanderFixture.a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed (563 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed
+
+scenario: a_transaction_that_does_not_derive_from_its_attempt_is_refused exit=0
+
+restore:  src/modules/commander/Commander.cpp sha256=e145c3805ac21594db9b218878d9e23b4e9540c836ea411b9af2746483a47b26 (verified)
+

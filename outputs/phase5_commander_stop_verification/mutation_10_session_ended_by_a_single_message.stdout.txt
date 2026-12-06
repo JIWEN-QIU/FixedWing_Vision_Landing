@@ -1,0 +1,38 @@
+==============================================================================
+POLICY MUTATION session_ended_by_a_single_message
+  file:     src/modules/commander/Phase5DisarmAcceptance.h
+  replaced: 			if (now_us >= record.end_confirm_since_us
+			    && now_us - record.end_confirm_since_us >= kSessionEndConfirmUs) {
+				clearSession(record, end_reason, now_us);
+			}
+
+  with:     			clearSession(record, end_reason, now_us);
+
+  test:     Phase5CommanderDisarmTest.test_every_claim_holds
+==============================================================================
+
+$ /usr/bin/python3 test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds
+
+======================================================================
+FAIL: test_every_claim_holds (__main__.Phase5CommanderDisarmTest) (claim='the_session_clears_on_local_lifecycle_and_on_a_verified_exit_only', check='leaving_phase5_clears_the_session')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/phase5_commander_disarm_test.py", line 489, in test_every_claim_holds
+    self.assertTrue(self.observed(name), "%s: %s" % (name, self.detail(name)))
+AssertionError: False is not true : leaving_phase5_clears_the_session: a rollout that has ended must not go on holding a disarm for a flight it left -- nor end one on a single frame
+
+======================================================================
+FAIL: test_every_claim_holds (__main__.Phase5CommanderDisarmTest) (claim='the_session_clears_on_local_lifecycle_and_on_a_verified_exit_only', check='a_session_that_ends_before_takeoff_is_not_still_accepted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/phase5_commander_disarm_test.py", line 489, in test_every_claim_holds
+    self.assertTrue(self.observed(name), "%s: %s" % (name, self.detail(name)))
+AssertionError: False is not true : a_session_that_ends_before_takeoff_is_not_still_accepted: a current, identity-matched record saying no session is open, and the session has to be over -- not held until a takeoff that may make it load-bearing
+
+----------------------------------------------------------------------
+Ran 1 test in 1.334s
+
+FAILED (failures=2)
+
+(exit 1)
+

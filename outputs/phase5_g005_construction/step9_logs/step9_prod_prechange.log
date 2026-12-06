@@ -1,0 +1,625 @@
+DRIVER phase5_g005_production_driver storage_poison=3f
+SECTION manager mgr_p5r_off p5r_en=0
+CYCLE mgr_p5r_off 0 setpoint_type=0 armed=0
+OBS mgr_p5r_off 0 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 0 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 0 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 0 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 0 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 0 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 0 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 0
+CYCLE mgr_p5r_off 1 setpoint_type=3 armed=1
+OBS mgr_p5r_off 1 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_off 1 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 1 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 1 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 1 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_off 1 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 1 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 1 0122791e
+SESSION read=1 armed_session_id=1 boot_nonce=5eed1234
+CYCLE mgr_p5r_off 2 setpoint_type=3 armed=1
+OBS mgr_p5r_off 2 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 2 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 2 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 2 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 2 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_off 2 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 2 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 2 0114e655
+CYCLE mgr_p5r_off 3 setpoint_type=0 armed=1
+OBS mgr_p5r_off 3 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 3 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 3 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 3 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 3 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 3 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 3 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 3
+CYCLE mgr_p5r_off 4 setpoint_type=3 armed=1
+OBS mgr_p5r_off 4 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_off 4 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 4 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 4 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 4 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_off 4 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 4 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 4 0122791e
+CYCLE mgr_p5r_off 5 setpoint_type=0 armed=1
+OBS mgr_p5r_off 5 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 5 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 5 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 5 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 5 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 5 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 5 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 5
+CYCLE mgr_p5r_off 6 setpoint_type=3 armed=1
+OBS mgr_p5r_off 6 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 6 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 6 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 6 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 6 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_off 6 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 6 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 6 0114e655
+CYCLE mgr_p5r_off 7 setpoint_type=0 armed=1
+OBS mgr_p5r_off 7 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 7 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 7 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 7 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 7 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 7 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 7 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 7
+CYCLE mgr_p5r_off 8 setpoint_type=3 armed=1
+OBS mgr_p5r_off 8 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=1
+VALUE mgr_p5r_off 8 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 8 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 8 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 8 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_off 8 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 8 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 8 0161f6b5
+CYCLE mgr_p5r_off 9 setpoint_type=0 armed=1
+OBS mgr_p5r_off 9 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 9 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 9 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 9 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 9 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 9 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 9 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 9
+CYCLE mgr_p5r_off 10 setpoint_type=3 armed=1
+OBS mgr_p5r_off 10 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 10 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 10 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 10 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 10 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_off 10 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 10 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 10 0114e655
+CYCLE mgr_p5r_off 11 setpoint_type=0 armed=1
+OBS mgr_p5r_off 11 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 11 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 11 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 11 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 11 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 11 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 11 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 11
+CYCLE mgr_p5r_off 12 setpoint_type=3 armed=1
+OBS mgr_p5r_off 12 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_off 12 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 12 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 12 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 12 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_off 12 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 12 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 12 0122791e
+CYCLE mgr_p5r_off 13 setpoint_type=0 armed=1
+OBS mgr_p5r_off 13 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 13 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 13 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 13 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 13 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 13 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 13 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 13
+CYCLE mgr_p5r_off 14 setpoint_type=3 armed=1
+OBS mgr_p5r_off 14 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 14 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 14 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 14 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 14 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_off 14 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 14 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 14 0114e655
+CYCLE mgr_p5r_off 15 setpoint_type=0 armed=1
+OBS mgr_p5r_off 15 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 15 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 15 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 15 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 15 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 15 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 15 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 15
+CYCLE mgr_p5r_off 16 setpoint_type=3 armed=1
+OBS mgr_p5r_off 16 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_off 16 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 16 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 16 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 16 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_off 16 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 16 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 16 0122791e
+CYCLE mgr_p5r_off 17 setpoint_type=0 armed=1
+OBS mgr_p5r_off 17 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 17 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 17 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 17 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 17 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 17 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 17 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 17
+CYCLE mgr_p5r_off 18 setpoint_type=3 armed=1
+OBS mgr_p5r_off 18 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 18 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 18 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 18 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 18 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_off 18 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 18 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 18 0114e655
+CYCLE mgr_p5r_off 19 setpoint_type=0 armed=1
+OBS mgr_p5r_off 19 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 19 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 19 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 19 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 19 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 19 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 19 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 19
+CYCLE mgr_p5r_off 20 setpoint_type=3 armed=1
+OBS mgr_p5r_off 20 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_off 20 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 20 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 20 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 20 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_off 20 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 20 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 20 0122791e
+CYCLE mgr_p5r_off 21 setpoint_type=0 armed=1
+OBS mgr_p5r_off 21 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 21 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 21 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 21 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 21 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 21 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 21 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 21
+CYCLE mgr_p5r_off 22 setpoint_type=3 armed=1
+OBS mgr_p5r_off 22 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 22 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 22 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 22 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 22 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_off 22 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 22 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 22 0114e655
+CYCLE mgr_p5r_off 23 setpoint_type=0 armed=1
+OBS mgr_p5r_off 23 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 23 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_off 23 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_off 23 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 23 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_off 23 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_off 23 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 23
+CYCLE mgr_p5r_off 24 setpoint_type=3 armed=1
+OBS mgr_p5r_off 24 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_off 24 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_off 24 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_off 24 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_off 24 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_off 24 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_off 24 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_off 24 0114e655
+ENTRY FixedWingModeManager::Run battery=mgr_p5r_off calls=25
+SECTION manager mgr_p5r_on p5r_en=1
+CYCLE mgr_p5r_on 0 setpoint_type=0 armed=0
+OBS mgr_p5r_on 0 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 0 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 0 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 0 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 0 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 0 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 0 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 0
+CYCLE mgr_p5r_on 1 setpoint_type=3 armed=1
+OBS mgr_p5r_on 1 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_on 1 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 1 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 1 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 1 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_on 1 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 1 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 1 0122791e
+SESSION read=1 armed_session_id=1 boot_nonce=5eed1234
+CYCLE mgr_p5r_on 2 setpoint_type=3 armed=1
+OBS mgr_p5r_on 2 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 2 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 2 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 2 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 2 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_on 2 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 2 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 2 0114e655
+CYCLE mgr_p5r_on 3 setpoint_type=0 armed=1
+OBS mgr_p5r_on 3 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 3 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 3 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 3 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 3 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 3 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 3 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 3
+CYCLE mgr_p5r_on 4 setpoint_type=3 armed=1
+OBS mgr_p5r_on 4 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_on 4 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 4 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 4 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 4 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_on 4 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 4 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 4 0122791e
+CYCLE mgr_p5r_on 5 setpoint_type=0 armed=1
+OBS mgr_p5r_on 5 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 5 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 5 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 5 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 5 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 5 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 5 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 5
+CYCLE mgr_p5r_on 6 setpoint_type=3 armed=1
+OBS mgr_p5r_on 6 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 6 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 6 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 6 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 6 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_on 6 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 6 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 6 0114e655
+CYCLE mgr_p5r_on 7 setpoint_type=0 armed=1
+OBS mgr_p5r_on 7 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 7 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 7 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 7 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 7 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 7 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 7 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 7
+CYCLE mgr_p5r_on 8 setpoint_type=3 armed=1
+OBS mgr_p5r_on 8 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=1
+VALUE mgr_p5r_on 8 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 8 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 8 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 8 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_on 8 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 8 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 8 0161f6b5
+CYCLE mgr_p5r_on 9 setpoint_type=0 armed=1
+OBS mgr_p5r_on 9 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 9 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 9 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 9 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 9 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 9 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 9 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 9
+CYCLE mgr_p5r_on 10 setpoint_type=3 armed=1
+OBS mgr_p5r_on 10 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 10 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 10 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 10 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 10 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_on 10 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 10 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 10 0114e655
+CYCLE mgr_p5r_on 11 setpoint_type=0 armed=1
+OBS mgr_p5r_on 11 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 11 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 11 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 11 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 11 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 11 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 11 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 11
+CYCLE mgr_p5r_on 12 setpoint_type=3 armed=1
+OBS mgr_p5r_on 12 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_on 12 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 12 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 12 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 12 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_on 12 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 12 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 12 0122791e
+CYCLE mgr_p5r_on 13 setpoint_type=0 armed=1
+OBS mgr_p5r_on 13 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 13 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 13 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 13 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 13 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 13 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 13 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 13
+CYCLE mgr_p5r_on 14 setpoint_type=3 armed=1
+OBS mgr_p5r_on 14 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 14 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 14 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 14 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 14 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_on 14 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 14 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 14 0114e655
+CYCLE mgr_p5r_on 15 setpoint_type=0 armed=1
+OBS mgr_p5r_on 15 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 15 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 15 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 15 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 15 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 15 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 15 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 15
+CYCLE mgr_p5r_on 16 setpoint_type=3 armed=1
+OBS mgr_p5r_on 16 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_on 16 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 16 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 16 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 16 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_on 16 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 16 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 16 0122791e
+CYCLE mgr_p5r_on 17 setpoint_type=0 armed=1
+OBS mgr_p5r_on 17 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 17 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 17 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 17 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 17 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 17 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 17 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 17
+CYCLE mgr_p5r_on 18 setpoint_type=3 armed=1
+OBS mgr_p5r_on 18 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 18 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 18 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 18 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 18 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_on 18 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 18 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 18 0114e655
+CYCLE mgr_p5r_on 19 setpoint_type=0 armed=1
+OBS mgr_p5r_on 19 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 19 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 19 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 19 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 19 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 19 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 19 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 19
+CYCLE mgr_p5r_on 20 setpoint_type=3 armed=1
+OBS mgr_p5r_on 20 long_pub=1 rwy_pub=1 takeoff_event=0 takeoff_initialized=0 pending_alarm=1 refused_alarm=0
+VALUE mgr_p5r_on 20 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 20 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 20 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 20 steering_enabled=0 steering_neutral=1
+VALUE mgr_p5r_on 20 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 20 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 20 0122791e
+CYCLE mgr_p5r_on 21 setpoint_type=0 armed=1
+OBS mgr_p5r_on 21 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 21 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 21 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 21 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 21 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 21 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 21 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 21
+CYCLE mgr_p5r_on 22 setpoint_type=3 armed=1
+OBS mgr_p5r_on 22 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 22 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 22 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 22 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 22 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_on 22 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 22 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 22 0114e655
+CYCLE mgr_p5r_on 23 setpoint_type=0 armed=1
+OBS mgr_p5r_on 23 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 23 longitudinal_throttle_direct 7fc00000
+VALUE mgr_p5r_on 23 longitudinal_pitch_direct 7fc00000
+VALUE mgr_p5r_on 23 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 23 steering_enabled=0 steering_neutral=0
+VALUE mgr_p5r_on 23 runway_wheel_heading_rad 00000000
+VALUE mgr_p5r_on 23 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 23
+CYCLE mgr_p5r_on 24 setpoint_type=3 armed=1
+OBS mgr_p5r_on 24 long_pub=1 rwy_pub=1 takeoff_event=1 takeoff_initialized=1 pending_alarm=0 refused_alarm=0
+VALUE mgr_p5r_on 24 longitudinal_throttle_direct 00000000
+VALUE mgr_p5r_on 24 longitudinal_pitch_direct 00000000
+VALUE mgr_p5r_on 24 longitudinal_height_rate 7fc00000
+RWY mgr_p5r_on 24 steering_enabled=1 steering_neutral=0
+VALUE mgr_p5r_on 24 runway_wheel_heading_rad 7fc00000
+VALUE mgr_p5r_on 24 runway_wheel_nudging_rate 00000000
+EVENTS mgr_p5r_on 24 0114e655
+ENTRY FixedWingModeManager::Run battery=mgr_p5r_on calls=25
+SECTION wheel_module
+WCYCLE wheel 0 enabled=1 neutral=1 wheel_published=1
+VALUE wheel 0 vehicle_yaw_rad 3f000000
+VALUE wheel 0 groundspeed 40400000
+VALUE wheel 0 frame_heading_rad 7fc00000
+VALUE wheel 0 frame_nudging_rate 00000000
+VALUE wheel 0 steering_wheel_yaw_setpoint 7fc00000
+VALUE wheel 0 wheel_ctrl_last_output 3f3f3f3f
+VALUE wheel 0 wheel_ctrl_integrator 00000000
+VALUE wheel 0 wheel_ctrl_body_rate_setpoint 3f3f3f3f
+VALUE wheel 0 normalized_wheel_setpoint 00000000
+REPORT wheel 0 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 0
+WCYCLE wheel 1 enabled=1 neutral=0 wheel_published=1
+VALUE wheel 1 vehicle_yaw_rad 3f000000
+VALUE wheel 1 groundspeed 40400000
+VALUE wheel 1 frame_heading_rad 3e800000
+VALUE wheel 1 frame_nudging_rate 3dcccccd
+VALUE wheel 1 steering_wheel_yaw_setpoint 3e800000
+VALUE wheel 1 wheel_ctrl_last_output bed5e579
+VALUE wheel 1 wheel_ctrl_integrator baa37902
+VALUE wheel 1 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 1 normalized_wheel_setpoint bea2b246
+REPORT wheel 1 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 1
+WCYCLE wheel 2 enabled=1 neutral=0 wheel_published=1
+VALUE wheel 2 vehicle_yaw_rad 3f051eb8
+VALUE wheel 2 groundspeed 40400000
+VALUE wheel 2 frame_heading_rad 3e800000
+VALUE wheel 2 frame_nudging_rate 3dcccccd
+VALUE wheel 2 steering_wheel_yaw_setpoint 3e800000
+VALUE wheel 2 wheel_ctrl_last_output bed688f2
+VALUE wheel 2 wheel_ctrl_integrator bb237902
+VALUE wheel 2 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 2 normalized_wheel_setpoint bea355bf
+REPORT wheel 2 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 2
+WCYCLE wheel 3 enabled=1 neutral=0 wheel_published=1
+VALUE wheel 3 vehicle_yaw_rad 3f0a3d71
+VALUE wheel 3 groundspeed 40400000
+VALUE wheel 3 frame_heading_rad 3e800000
+VALUE wheel 3 frame_nudging_rate 3dcccccd
+VALUE wheel 3 steering_wheel_yaw_setpoint 3e800000
+VALUE wheel 3 wheel_ctrl_last_output bed72c6b
+VALUE wheel 3 wheel_ctrl_integrator bb753583
+VALUE wheel 3 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 3 normalized_wheel_setpoint bea3f938
+REPORT wheel 3 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 3
+WCYCLE wheel 4 enabled=1 neutral=0 wheel_published=1
+VALUE wheel 4 vehicle_yaw_rad 3f0f5c29
+VALUE wheel 4 groundspeed 40400000
+VALUE wheel 4 frame_heading_rad 3e800000
+VALUE wheel 4 frame_nudging_rate 3dcccccd
+VALUE wheel 4 steering_wheel_yaw_setpoint 3e800000
+VALUE wheel 4 wheel_ctrl_last_output bed7cfe4
+VALUE wheel 4 wheel_ctrl_integrator bba37902
+VALUE wheel 4 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 4 normalized_wheel_setpoint bea49cb1
+REPORT wheel 4 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 4
+WCYCLE wheel 5 enabled=1 neutral=0 wheel_published=1
+VALUE wheel 5 vehicle_yaw_rad 3f19999a
+VALUE wheel 5 groundspeed 40400000
+VALUE wheel 5 frame_heading_rad 7fc00000
+VALUE wheel 5 frame_nudging_rate 00000000
+VALUE wheel 5 steering_wheel_yaw_setpoint 3e800000
+VALUE wheel 5 wheel_ctrl_last_output bed8735d
+VALUE wheel 5 wheel_ctrl_integrator bbcc5742
+VALUE wheel 5 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 5 normalized_wheel_setpoint bed8735d
+REPORT wheel 5 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 5
+WCYCLE wheel 6 enabled=1 neutral=1 wheel_published=1
+VALUE wheel 6 vehicle_yaw_rad 3f19999a
+VALUE wheel 6 groundspeed 40400000
+VALUE wheel 6 frame_heading_rad 7fc00000
+VALUE wheel 6 frame_nudging_rate 00000000
+VALUE wheel 6 steering_wheel_yaw_setpoint 7fc00000
+VALUE wheel 6 wheel_ctrl_last_output bed8735d
+VALUE wheel 6 wheel_ctrl_integrator 00000000
+VALUE wheel 6 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 6 normalized_wheel_setpoint 00000000
+REPORT wheel 6 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 6
+WCYCLE wheel 7 enabled=0 neutral=0 wheel_published=1
+VALUE wheel 7 vehicle_yaw_rad 3f19999a
+VALUE wheel 7 groundspeed 40400000
+VALUE wheel 7 frame_heading_rad 7fc00000
+VALUE wheel 7 frame_nudging_rate 00000000
+VALUE wheel 7 steering_wheel_yaw_setpoint 7fc00000
+VALUE wheel 7 wheel_ctrl_last_output bed8735d
+VALUE wheel 7 wheel_ctrl_integrator 00000000
+VALUE wheel 7 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 7 normalized_wheel_setpoint 00000000
+REPORT wheel 7 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 7
+WCYCLE wheel 8 enabled=1 neutral=0 wheel_published=1
+VALUE wheel 8 vehicle_yaw_rad 3f333333
+VALUE wheel 8 groundspeed 40400000
+VALUE wheel 8 frame_heading_rad 3e800000
+VALUE wheel 8 frame_nudging_rate 00000000
+VALUE wheel 8 steering_wheel_yaw_setpoint 3e800000
+VALUE wheel 8 wheel_ctrl_last_output bed5e579
+VALUE wheel 8 wheel_ctrl_integrator baa37902
+VALUE wheel 8 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 8 normalized_wheel_setpoint bed5e579
+REPORT wheel 8 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 8
+WCYCLE wheel 9 enabled=1 neutral=0 wheel_published=1
+VALUE wheel 9 vehicle_yaw_rad 3f4ccccd
+VALUE wheel 9 groundspeed 40400000
+VALUE wheel 9 frame_heading_rad 3e800000
+VALUE wheel 9 frame_nudging_rate 00000000
+VALUE wheel 9 steering_wheel_yaw_setpoint 3e800000
+VALUE wheel 9 wheel_ctrl_last_output bed688f2
+VALUE wheel 9 wheel_ctrl_integrator bb237902
+VALUE wheel 9 wheel_ctrl_body_rate_setpoint bf060a92
+VALUE wheel 9 normalized_wheel_setpoint bed688f2
+REPORT wheel 9 published=1 purpose=0 result=0 instance=0 owner=0
+EVENTS wheel 9
+ENTRY FixedwingAttitudeControl::Run calls=10 wheel_branch_frames=7
+SECTION wheel_controller
+KYCLE ctrl 0
+VALUE ctrl 0 attitude_return bf860a92
+VALUE ctrl 0 bodyrate_return bf2162be
+VALUE ctrl 0 integrator bb09421f
+VALUE ctrl 0 last_output bf2162be
+VALUE ctrl 0 body_rate_setpoint bf860a92
+KYCLE ctrl 1
+VALUE ctrl 1 attitude_return bf860a92
+VALUE ctrl 1 bodyrate_return bf2717d4
+VALUE ctrl 1 integrator bb8fcfd8
+VALUE ctrl 1 last_output bf2717d4
+VALUE ctrl 1 body_rate_setpoint bf860a92
+KYCLE ctrl 2
+VALUE ctrl 2 attitude_return 3e4cccd4
+VALUE ctrl 2 bodyrate_return 3e202a46
+VALUE ctrl 2 integrator bb6b31ea
+VALUE ctrl 2 last_output 3e202a46
+VALUE ctrl 2 body_rate_setpoint 3e4cccd4
+KYCLE ctrl 3
+VALUE ctrl 3 attitude_return be4cccca
+VALUE ctrl 3 bodyrate_return be3d04d6
+VALUE ctrl 3 integrator bb965d90
+VALUE ctrl 3 last_output be3d04d6
+VALUE ctrl 3 body_rate_setpoint be4cccca
+KYCLE ctrl 4
+VALUE ctrl 4 attitude_return be4cccca
+VALUE ctrl 4 bodyrate_return be09d1a4
+VALUE ctrl 4 integrator bb965d90
+VALUE ctrl 4 last_output be09d1a4
+VALUE ctrl 4 body_rate_setpoint be4cccca
+KYCLE ctrl 5
+VALUE ctrl 5 attitude_return bf000002
+VALUE ctrl 5 bodyrate_return be09d1a4
+VALUE ctrl 5 integrator bb965d90
+VALUE ctrl 5 last_output be09d1a4
+VALUE ctrl 5 body_rate_setpoint bf000002
+KYCLE ctrl 6
+VALUE ctrl 6 attitude_return bf19999a
+VALUE ctrl 6 bodyrate_return beab4f39
+VALUE ctrl 6 integrator bb965d90
+VALUE ctrl 6 last_output beab4f39
+VALUE ctrl 6 body_rate_setpoint bf19999a
+ENTRY WheelController::control_attitude calls=7
+ENTRY WheelController::control_bodyrate calls=7
+SUMMARY manager_run_calls=50 attitude_run_calls=10 attitude_wheel_frames=7 control_attitude_calls=7 control_bodyrate_calls=7

@@ -1,0 +1,68 @@
+{
+  "source_ulg": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-17/09_48_22.ulg",
+  "source_sha256": "d137886aaa92745f9a7a150ba4aa09b520ba797028576285678907429fe221ca",
+  "first_line_owner_s": 168.268,
+  "entry": {
+    "time_s": 168.26000000000423,
+    "x": -10.296934127807617,
+    "y": 88.08779907226562,
+    "z": -0.019561767578125,
+    "speed": 3.8603787363428004,
+    "yaw_deg": 166.46083006767574,
+    "locked_yaw_deg": 90.69832104522027,
+    "cross_track_m": 9.243451980904345,
+    "landed": 1,
+    "owner": 3,
+    "line_valid": 0,
+    "line_heading_deg": NaN,
+    "wheel": 0.0,
+    "rudder": -0.49800002574920654,
+    "steering_actuator": 0.0,
+    "motor": 0.05000000074505806
+  },
+  "peak_cross_track": {
+    "time_s": 171.18000000000572,
+    "x": -16.184982299804688,
+    "y": 94.83969116210938,
+    "z": -0.009246826171875,
+    "speed": 2.74910398963808,
+    "yaw_deg": 88.76849106235449,
+    "locked_yaw_deg": 90.69832104522027,
+    "cross_track_m": 15.04877279786351,
+    "landed": 1,
+    "owner": 4,
+    "line_valid": 1,
+    "line_heading_deg": 80.69832304367465,
+    "wheel": -0.028100868687033653,
+    "rudder": 0.5980000495910645,
+    "steering_actuator": -0.2800000011920929,
+    "motor": 0.0
+  },
+  "last_sample": {
+    "time_s": 188.98000000001483,
+    "x": -11.221075057983398,
+    "y": 124.88812255859375,
+    "z": -0.06591796875,
+    "speed": 1.1069014136556834,
+    "yaw_deg": 80.8610206910648,
+    "locked_yaw_deg": 90.69832104522027,
+    "cross_track_m": 9.719012980027415,
+    "landed": 1,
+    "owner": 4,
+    "line_valid": 1,
+    "line_heading_deg": 80.69832304367465,
+    "wheel": 0.037588927894830704,
+    "rudder": -0.16600000858306885,
+    "steering_actuator": -0.06800000369548798,
+    "motor": 0.0
+  },
+  "line_owner_after_entry_unique": [
+    4
+  ],
+  "cleanup_fault_after_entry_max": 0,
+  "interpretation": {
+    "confirmed": "Large heading and lateral deviation precede landed authorization. New line owner is continuous after activation and turns back toward its bounded heading target.",
+    "unproven": "Exact first physical wheel contact and initial ground yaw disturbance torque are not identified by this ULog. Opposing saturated rudder alone does not prove rudder initiated departure.",
+    "no_source_modified": true
+  }
+}

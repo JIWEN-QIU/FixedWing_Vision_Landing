@@ -1,0 +1,123 @@
+mutation: mutation_31_the_hold_is_judged_against_the_callers_cached_answer (finding R1)
+means:    the predicate is left correct and is handed the wrong flight: the `Flight` is this side's own cached answer -- `armed = true`, the arm edge the answer carried -- so the comparison inside the hold is a value against itself, it agrees unconditionally, and the installation survives both the end of the arm cycle it was granted in and a disarm that ends the armed life itself; this is the shape of the finding rather than of the predicate
+
+file:     src/modules/fw_mode_manager/FixedWingModeManager.cpp
+before:   sha256=594a0b6deff041e1317386cd2ba9fc2d5f54f1aacbccd4e0a3a74477de3ac438
+replaced: '\t\tif (Phase5DisarmHandshake::installationHolds(identity, _phase5_release_arm_edge, flight, now,\n\t\t\t\t_phase5_release_installed_us)) {\n'
+with:     '\t\tPhase5DisarmHandshake::Flight cached{};\n\t\tcached.armed = true;\n\t\tcached.identity = identity;\n\t\tcached.armed_since_us = _phase5_release_arm_edge;\n\n\t\tif (Phase5DisarmHandshake::installationHolds(identity, _phase5_release_arm_edge, cached, now,\n\t\t\t\t_phase5_release_installed_us)) {\n'
+
+build:    exit=0
+ninja: Entering directory `build/px4_sitl_test'
+[1/6] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/6] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/FixedWingModeManager.cpp.o
+[3/6] Building CXX object src/modules/fw_mode_manager/CMakeFiles/functional-Phase5ReleaseOrdering.dir/Phase5ReleaseOrderingTest.cpp.o
+[4/6] Linking CXX static library src/modules/fw_mode_manager/libmodules__fw_mode_manager.a
+[5/6] Linking CXX static library src/modules/commander/libmodules__commander.a
+[6/6] Linking CXX executable functional-Phase5ReleaseOrdering
+
+scenario: a_matching_geometry_alone_never_starts_the_roll exit=0
+
+scenario: the_confirmation_the_real_commander_gives_is_what_starts_the_roll exit=0
+
+scenario: a_refused_installation_never_starts_the_roll exit=0
+
+scenario: a_confirmation_that_outlives_its_flight_never_starts_the_roll exit=0
+
+scenario: a_confirmation_that_outlives_its_arm_cycle_never_starts_the_roll exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1557: Failure
+    Expected: true
+    [  FAILED  ] ReleaseOrderingFixture.a_confirmation_that_outlives_its_arm_cycle_never_starts_the_roll (231 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] ReleaseOrderingFixture.a_confirmation_that_outlives_its_arm_cycle_never_starts_the_roll
+
+scenario: a_confirmation_from_a_cycle_the_boundary_never_saw_never_starts_the_roll exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1763: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1796: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/fw_mode_manager/Phase5ReleaseOrderingTest.cpp:1800: Failure
+    Expected: true
+    [  FAILED  ] ReleaseOrderingFixture.a_confirmation_from_a_cycle_the_boundary_never_saw_never_starts_the_roll (1100 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] ReleaseOrderingFixture.a_confirmation_from_a_cycle_the_boundary_never_saw_never_starts_the_roll
+
+restore:  src/modules/fw_mode_manager/FixedWingModeManager.cpp sha256=594a0b6deff041e1317386cd2ba9fc2d5f54f1aacbccd4e0a3a74477de3ac438 (verified)
+

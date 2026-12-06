@@ -3,10 +3,10 @@ from __future__ import annotations
 import json
 import math
 import random
-from collections import deque
 from pathlib import Path
 from typing import Any
 
+import cv2
 import numpy as np
 import torch
 import torch.nn as nn
@@ -387,37 +387,15 @@ def save_image_grid(images: list[Image.Image], path: str | Path, columns: int = 
 
 
 def extract_largest_connected_component(mask: np.ndarray) -> np.ndarray:
-    mask = mask.astype(bool)
-    if not mask.any():
-        return np.zeros_like(mask, dtype=np.uint8)
+    binary = np.ascontiguousarray(mask.astype(np.uint8) > 0, dtype=np.uint8)
+    if not binary.any():
+        return np.zeros_like(binary, dtype=np.uint8)
 
-    visited = np.zeros_like(mask, dtype=bool)
-    best_component: list[tuple[int, int]] = []
-    height, width = mask.shape
-
-    for y, x in np.argwhere(mask):
-        if visited[y, x]:
-            continue
-
-        queue: deque[tuple[int, int]] = deque([(y, x)])
-        visited[y, x] = True
-        component: list[tuple[int, int]] = []
-
-        while queue:
-            cy, cx = queue.popleft()
-            component.append((cy, cx))
-            for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
-                if 0 <= ny < height and 0 <= nx < width and mask[ny, nx] and not visited[ny, nx]:
-                    visited[ny, nx] = True
-                    queue.append((ny, nx))
-
-        if len(component) > len(best_component):
-            best_component = component
-
-    largest = np.zeros_like(mask, dtype=np.uint8)
-    for y, x in best_component:
-        largest[y, x] = 1
-    return largest
+    label_count, labels, stats, _ = cv2.connectedComponentsWithStats(binary, connectivity=4)
+    if label_count <= 1:
+        return np.zeros_like(binary, dtype=np.uint8)
+    largest_label = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    return (labels == largest_label).astype(np.uint8)
 
 
 def estimate_centerline(mask: np.ndarray, samples: int = 24) -> dict[str, Any]:
@@ -452,7 +430,7 @@ def estimate_centerline(mask: np.ndarray, samples: int = 24) -> dict[str, Any]:
 
 def analyze_centerline_observability(
     mask: np.ndarray,
-    samples: int = 24,
+    samples: int = 96,
     edge_margin_ratio: float = 0.03,
     fill_ratio_threshold: float = 0.92,
     span_ratio_threshold: float = 0.96,
@@ -1116,7 +1094,11 @@ def extract_mask_geometry(mask: np.ndarray) -> dict[str, Any]:
     preserve_two_side_trend = bool(trusted_trend.get("available", False)) and has_far_two_side_support
     if single_side_trend.get("available", False) and not preserve_two_side_trend:
         trusted_trend = single_side_trend
-    elif wide_single_side_trend.get("available", False) and not has_two_side_support:
+    elif (
+        wide_single_side_trend.get("available", False)
+        and not preserve_two_side_trend
+        and not has_two_side_support
+    ):
         trusted_trend = wide_single_side_trend
 
     if xs.size == 0:

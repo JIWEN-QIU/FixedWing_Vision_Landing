@@ -1,0 +1,42 @@
+{
+  "src/modules/fw_att_control/FixedwingAttitudeControl.cpp": {
+    "live": "43858950463aab5b8262af532a642192deab0490b7be2bfadf715d6d1f5e2fdc",
+    "preserved": "b7e25e8497619ca1c591ce00ed9bd6b7ffd60a9bebe4796ec44a8e0143807039",
+    "staged": "b7e25e8497619ca1c591ce00ed9bd6b7ffd60a9bebe4796ec44a8e0143807039"
+  },
+  "src/modules/fw_att_control/FixedwingAttitudeControl.hpp": {
+    "live": "a1fea251ba9d6bf7ab7f2844505f97808723bb8248427678150d92bf9957c216",
+    "preserved": "27b0cbe385373c183facbf1c98ab57b886a1979d17b487e3079c95c65bcd3c88",
+    "staged": "27b0cbe385373c183facbf1c98ab57b886a1979d17b487e3079c95c65bcd3c88"
+  },
+  "src/modules/fw_att_control/fw_wheel_controller.cpp": {
+    "live": "c70e9d8dbd33f2103393ad3ff55ce411133b59bb74ffafea224be6098599e0cd",
+    "preserved": "c70e9d8dbd33f2103393ad3ff55ce411133b59bb74ffafea224be6098599e0cd",
+    "staged": "c70e9d8dbd33f2103393ad3ff55ce411133b59bb74ffafea224be6098599e0cd"
+  },
+  "src/modules/fw_att_control/fw_wheel_controller.h": {
+    "live": "e6ef9af302e3200a3355994024e74d4aba050b03102508a746db569543db6a53",
+    "preserved": "9c382c965a479be7d1b201990d156a1b274f2dcf5bcbef7e24f0758607c72bbe",
+    "staged": "9c382c965a479be7d1b201990d156a1b274f2dcf5bcbef7e24f0758607c72bbe"
+  },
+  "src/modules/fw_mode_manager/FixedWingModeManager.cpp": {
+    "live": "3f8aad388e40e8b858ae97788f67d9f8f32a5ad8f54cf60166375b57c7260259",
+    "preserved": "a3a23032eb5a867b1271c35c27126865b563c6bd43fed43f088eb2ec453b98ab",
+    "staged": "a3a23032eb5a867b1271c35c27126865b563c6bd43fed43f088eb2ec453b98ab"
+  },
+  "src/modules/fw_mode_manager/FixedWingModeManager.hpp": {
+    "live": "7f1e18b83eb82e7a1b45afe4ef5910105f33513cb8da90f13c4de93530109d3d",
+    "preserved": "4d3ec4a25ab0bc810cf5eb33cc11b1cf1d582e32f7fefed8ba3c0ff22d479e3d",
+    "staged": "4d3ec4a25ab0bc810cf5eb33cc11b1cf1d582e32f7fefed8ba3c0ff22d479e3d"
+  },
+  "src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp": {
+    "live": "0aa54cb1a7274b3badccca04504f178ecfc1ff95e955a1f3a1584ac6cd67a5e9",
+    "preserved": "c48a894d55a4f2dd37a0b5dc2f779e2ee6c197a3e3d6b665447e1e218d27aeba",
+    "staged": "c48a894d55a4f2dd37a0b5dc2f779e2ee6c197a3e3d6b665447e1e218d27aeba"
+  },
+  "src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h": {
+    "live": "eba2d188463800a517b7561c54cbc6f42a2f5dcd413468a4131157017010ae24",
+    "preserved": "e4a5444b4ce55a9e94f207cb4059baa474e79455668214d0a2c0ccf69cbcd895",
+    "staged": "e4a5444b4ce55a9e94f207cb4059baa474e79455668214d0a2c0ccf69cbcd895"
+  }
+}

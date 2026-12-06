@@ -1,0 +1,42 @@
+--- before/tests/test_phase5_reconstruct_contracts.py
++++ after/tests/test_phase5_reconstruct_contracts.py
+@@ -119,6 +119,9 @@
+     row = {
+         "timestamp": 1000,
+         "protocol_version": 2,
++        # Synthetic geometry belongs to the same fixture flight as rollout and Commander.
++        "armed_session_id": 7,
++        "px4_boot_nonce": 9,
+         "valid": True,
+         "reason": 0,
+         "reason_token": "",
+@@ -149,6 +152,9 @@
+     datasets = {
+         "phase5_rollout_status": rollout if rollout is not None else rollout_rows(4),
+         "phase5_disarm_decision": decisions if decisions is not None else decision_rows(4),
++        # A complete reconstruction now requires a geometry witness as well as the rollout
++        # and disarm witnesses. Explicit empty/missing geometry is tested by identity regression.
++        "phase5_landing_target": [target_row()],
+     }
+     datasets.update(extra)
+     return datasets
+@@ -167,7 +173,7 @@
+         self.assertEqual(7, result.identity["armed_session_id"])
+         for section in ("geometry", "stop", "disarm"):
+             with self.subTest(section=section):
+-                self.assertTrue(result[section] if isinstance(result, dict) else True)
++                self.assertTrue(getattr(result, section))
+ 
+     def test_ownership_is_reported_as_changes_and_not_as_a_level(self):
+         """A level cannot say who owned the wheel; only the change can."""
+@@ -328,8 +334,8 @@
+     def test_an_absent_optional_topic_is_reported_and_not_refused(self):
+         result = reconstruct(nominal())
+         self.assertTrue(result.reconstructed, codes(result))
+-        self.assertEqual(["phase5_landing_target", "phase5_landing_fault",
+-                          "phase5_landing_evidence_status"], result.absent_optional)
++        self.assertEqual(["phase5_landing_fault", "phase5_landing_evidence_status"],
++                         result.absent_optional)
+ 
+ 
+ class Phase5ReconstructLoadingTest(unittest.TestCase):

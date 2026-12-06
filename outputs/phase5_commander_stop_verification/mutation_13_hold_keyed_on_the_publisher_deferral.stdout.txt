@@ -1,0 +1,26 @@
+mutation: mutation_13_hold_keyed_on_the_publisher_deferral
+finding:  hold keyed on the publisher deferral
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\tconst bool blocked = post_takeoff && !approved;\n'
+with:     '\t\tconst bool blocked = post_takeoff && !approved && status.defer_disarm;\n'
+means:    the hold is a request the publisher can withdraw: a fresh, in-protocol, identity-matched status with defer_disarm = false and disarm_ready = false ends it, and the stock landing dwell then runs underneath the rollout
+
+suite:    test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds exit=1
+    AssertionError: False is not true : a_status_that_withdraws_the_deferral_without_a_stop_is_held_and_alarmed: the deferral is a request the publisher can withdraw; the evidence for lifting the hold is not
+    AssertionError: False is not true : a_withdrawn_deferral_on_an_unmeasurable_stop_is_held_and_alarmed: an unmeasurable stop is not a stop, whatever the status says the deferral is
+    AssertionError: False is not true : a_missing_status_holds_the_disarm_and_alarms: a supervision that needed its subject running to report its absence would report nothing
+    AssertionError: False is not true : the_alarm_clears_when_the_status_returns: a latched alarm is one the operator learns to ignore
+    AssertionError: False is not true : a_lost_status_never_becomes_a_timer_disarm: 1000 seconds of silence: the block has no way to end on its own, which is why it alarms
+    AssertionError: False is not true : an_approval_from_another_flight_does_not_authorize: a stopped session's last approval is exactly what a latest-value topic would hand back
+    AssertionError: False is not true : an_approval_alongside_the_stop_evidence_alarm_does_not_authorize: the two fields disagree, and the disagreeing direction has to be the closed one
+    AssertionError: False is not true : an_approval_for_another_release_or_arm_cycle_does_not_authorize: the transaction alone repeats across an arm cycle and the generation alone repeats within one
+    AssertionError: False is not true : the_stop_is_revalidated_from_the_sample_the_approval_rests_on: a fresh `disarm_ready` over a stale sample is the timer-only disarm wearing the approval's name
+    AssertionError: False is not true : the_approval_is_withdrawn_when_the_status_lapses: the disarm decision is re-made every cycle; an approval is a statement about this one
+    AssertionError: False is not true : leaving_phase5_clears_the_session: a rollout that has ended must not go on holding a disarm for a flight it left -- nor end one on a single frame
+    FAILED (failures=11)
+
+checks that went false: a_lost_status_never_becomes_a_timer_disarm, a_missing_status_holds_the_disarm_and_alarms, a_status_that_withdraws_the_deferral_without_a_stop_is_held_and_alarmed, a_withdrawn_deferral_on_an_unmeasurable_stop_is_held_and_alarmed, an_approval_alongside_the_stop_evidence_alarm_does_not_authorize, an_approval_for_another_release_or_arm_cycle_does_not_authorize, an_approval_from_another_flight_does_not_authorize, leaving_phase5_clears_the_session, the_alarm_clears_when_the_status_returns, the_approval_is_withdrawn_when_the_status_lapses, the_stop_is_revalidated_from_the_sample_the_approval_rests_on
+
+restore:  sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8 (verified against the pre-mutation hash)
+

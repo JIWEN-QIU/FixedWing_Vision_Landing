@@ -1,0 +1,68 @@
+mutation: mutation_21_repeat_path_overwrites_the_installed_binding (finding R4)
+means:    any different transaction arriving while a session is held is written over the record's binding, so an earlier attempt replayed off a latest-value topic becomes the release the landing auto-disarm is matched against
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\t\tif (admission.transaction_id == record.transaction_id) {\n\t\t\t\t// Re-affirmed. Not an assignment, deliberately: the two are already equal, and writing\n\t\t\t\t// one over the other would hide that the case that matters here is "nothing changed".\n\n\t\t\t} else if (admission.transaction_attempt > record.transaction_attempt\n\t\t\t\t   && Handshake::attemptIsCoherent(record.identity, admission.transaction_id,\n\t\t\t\t\t\t\t\t   admission.transaction_attempt)) {\n\t\t\t\t// A later attempt at the release. Coherence is re-checked here rather than inherited\n\t\t\t\t// from the admission: `admitRequest` checked the id against the *request\'s* identity,\n\t\t\t\t// and what is being moved is this record\'s binding, so the id has to be the one the\n\t\t\t\t// binding\'s own identity derives for that attempt. The two identities agree during a\n\t\t\t\t// session -- which is why this is a check and not a second binding -- but the check is\n\t\t\t\t// what makes that a fact rather than an assumption.\n\t\t\t\trecord.transaction_id = admission.transaction_id;\n\t\t\t\trecord.transaction_attempt = admission.transaction_attempt;\n\n\t\t\t} else {\n\t\t\t\tverdict.transaction_refused = true;\n\t\t\t}\n'
+with:     '\t\t\trecord.transaction_id = admission.transaction_id;\n\t\t\trecord.transaction_attempt = admission.transaction_attempt;\n'
+
+build:    exit=0
+ninja: Entering directory `build/px4_sitl_test'
+[1/4] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/4] Linking CXX static library src/modules/commander/libmodules__commander.a
+[3/4] Building CXX object src/modules/commander/CMakeFiles/functional-Phase5CommanderDisarm.dir/Phase5CommanderDisarmTest.cpp.o
+[4/4] Linking CXX executable functional-Phase5CommanderDisarm
+
+scenario: the_stock_landing_dwell_disarms_with_no_phase5_session exit=0
+
+scenario: a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell exit=0
+
+scenario: the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground exit=0
+
+scenario: a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down exit=0
+
+scenario: a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop exit=0
+
+scenario: a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell exit=0
+
+scenario: the_kill_switch_disarms_through_an_active_phase5_hold exit=0
+
+scenario: a_commanded_disarm_is_not_gated_on_the_rollout exit=0
+
+scenario: an_unmeasurable_stop_holds_the_dwell_with_no_way_through exit=0
+
+scenario: an_approval_bound_to_another_release_does_not_disarm exit=0
+
+scenario: an_approval_resting_on_a_stale_sample_does_not_disarm exit=0
+
+scenario: the_release_is_answered_with_both_auto_disarms_disabled exit=0
+
+scenario: a_republished_alignment_frame_does_not_hold_the_preflight_window exit=0
+
+scenario: a_new_alignment_is_proven_again_after_a_new_arm_cycle exit=0
+
+scenario: an_earlier_attempt_does_not_replace_the_installed_release exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1527: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1528: Failure
+    Expected equality of these values:
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1543: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1544: Failure
+    Expected: true
+    [  FAILED  ] CommanderFixture.an_earlier_attempt_does_not_replace_the_installed_release (559 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.an_earlier_attempt_does_not_replace_the_installed_release
+
+scenario: a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed exit=0
+
+scenario: a_transaction_that_does_not_derive_from_its_attempt_is_refused exit=0
+
+suite:    test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds exit=1
+    AssertionError: False is not true : an_earlier_attempt_never_replaces_the_installed_release: the id alone has no order, so an earlier attempt must not be adopted just for arriving later
+    FAILED (failures=1)
+
+checks that went false: an_earlier_attempt_never_replaces_the_installed_release
+
+restore:  src/modules/commander/Phase5DisarmAcceptance.h sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8 (verified)
+

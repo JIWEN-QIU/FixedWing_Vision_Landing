@@ -1,0 +1,55 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial
+date=2026-10-09T20:44:08Z
+tool=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/superseded/20261009_pre_guard_preimage_fix/recovery/mirror_patch.py
+workdir=/tmp/fifth_pair_recovery.tJNqGY
+
+== the loss, as coded in the generator ==
+151:: > "$FWD"
+152:: > "$REV"
+159:} > "$LOG"
+
+== the truncating run, from the log now on disk ==
+start=2026-10-09T19:43:07Z
+
+== pre-loss commitment, read back from the machine record ==
+transcript=/home/raychill/.claude/projects/-home-raychill-FixedWing-Vision-Landing/abad3df1-7db8-4784-a488-4f947cc114e3.jsonl
+  PRE-LOSS L13383  ts=2026-10-09T19:35:55.738Z
+      reverse 0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4
+      forward 522637c11f86157ac9720dd7ba37d711eb1f2dc5aab699c70b167b1ec29590dd
+  PRE-LOSS L13472  ts=2026-10-09T19:37:56.688Z
+      reverse 0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4
+      forward 522637c11f86157ac9720dd7ba37d711eb1f2dc5aab699c70b167b1ec29590dd
+
+== inputs on disk now ==
+f6910d70b6f9208c5a0fe4ddc03bed71112adc1160e9af7378db2c6ad24f09af  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/forward.patch
+ef284ce41b8d83c1be6b7f7223d6bc85b8d4a7e9096aaccf1e3dfe664e485301  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/reverse.patch
+f5e09e0318f91a24af3904f9823acbacc1f6912167ce3bf8ddfbb5642fb660c7  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/superseded/20261009_pre_guard_preimage_fix/forward.patch
+fe0edc25a8706d799891c21695cfeedf7cdb4e931a47200eec30bfd67fc61bd5  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/superseded/20261009_pre_guard_preimage_fix/reverse.patch
+522637c11f86157ac9720dd7ba37d711eb1f2dc5aab699c70b167b1ec29590dd  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/forward.patch
+
+== control 1: mirror(sixth reverse) must reproduce the sixth forward (both halves on disk) ==
+15794 lines in, 15794 lines out, byte length preserved
+CTL1 IDENTICAL
+
+== control 2: mirror(fourth reverse) must reproduce the fourth forward ==
+16246 lines in, 16246 lines out, byte length preserved
+CTL2 IDENTICAL
+
+== target: mirror(fifth forward) -> the fifth reverse ==
+15687 lines in, 15687 lines out, byte length preserved
+bytes=797285 lines=15687 hunks=59 file_headers=28
+0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4  (derived)
+committed_reverse=0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4
+committed_forward=522637c11f86157ac9720dd7ba37d711eb1f2dc5aab699c70b167b1ec29590dd
+
+== the commitment check (this is what makes the filed file the original) ==
+DERIVED == PRE-LOSS COMMITMENT  -> the restored bytes are the fifth reverse
+
+== involution: mirror(mirror(fifth forward)) must equal the fifth forward ==
+INVOLUTION OK
+
+== filed ==
+0e9736018bf18598eda142fcd8c6f03863bdab777e6aa124c617c46321e0d0f4  /home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step12/superseded/20261009_fifth_pair_partial/reverse.patch
+filed_bytes=797285
+
+recovery_workdir_removed=yes

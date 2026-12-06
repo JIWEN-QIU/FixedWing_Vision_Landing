@@ -1,0 +1,12 @@
+[1/12] Generating combined event json file
+[2/12] Generating component_general.json and checksums.h
+[3/12] ROMFS: copying extras
+[4/12] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/mission.cpp.o
+[5/12] Linking CXX static library src/modules/navigator/libmodules__navigator.a
+[6/12] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logger.cpp.o
+[7/12] Linking CXX static library src/modules/logger/libmodules__logger.a
+[8/12] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/FixedWingModeManager.cpp.o
+[9/12] Linking CXX static library src/modules/fw_mode_manager/libmodules__fw_mode_manager.a
+[10/12] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_messages.cpp.o
+[11/12] Linking CXX static library src/modules/mavlink/libmodules__mavlink.a
+[12/12] Linking CXX executable bin/px4

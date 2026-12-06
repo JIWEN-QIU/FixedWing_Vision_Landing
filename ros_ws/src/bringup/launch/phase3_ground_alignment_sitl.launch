@@ -24,7 +24,7 @@
   <arg name="phase3_vision_evidence_root" default="$(env HOME)/.ros/phase3_vision_evidence"/>
   <arg name="record_phase3_physics_evidence" default="true"/>
   <arg name="phase3_physics_evidence_root" default="$(env HOME)/.ros/phase3_physics_evidence"/>
-  <arg name="phase3_physics_evidence_duration_sec" default="150.0"/>
+  <arg name="phase3_physics_evidence_duration_sec" default="300.0"/>
 
   <!-- Exactly one Phase 3-only vision process owns /front_camera/image_raw.
        The wrapper applies its CPU policy before importing the preserved Phase 1
@@ -64,6 +64,7 @@
     <arg name="mavlink_tx_endpoint" value="udp://127.0.0.1:14580"/>
     <arg name="mavlink_rx_endpoint" value="udp://127.0.0.1:14540"/>
     <arg name="calibrated_yaw_sign" value="$(arg calibrated_yaw_sign)"/>
+    <arg name="request_tx_enabled" value="true"/>
   </include>
 
   <!-- Passive observer: records the exact reason chain for later analysis. -->

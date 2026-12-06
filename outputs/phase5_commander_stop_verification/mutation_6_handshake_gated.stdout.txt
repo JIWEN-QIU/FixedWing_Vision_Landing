@@ -1,0 +1,45 @@
+==============================================================================
+MUTATION handshake_gated_on_the_auto_disarm_parameters
+  file:     src/modules/commander/Commander.cpp
+  replaced: 	const px4::Phase5DisarmAcceptance::Verdict phase5 = phase5_update_acceptance(now);
+  with:     	px4::Phase5DisarmAcceptance::Verdict phase5{};
+
+	if (_param_com_disarm_land.get() > 0 || _param_com_disarm_prflt.get() > 0) {
+		phase5 = phase5_update_acceptance(now);
+	}
+  scenario: the_release_is_answered_with_both_auto_disarms_disabled
+==============================================================================
+
+$ make px4_sitl_test && ninja -C build/px4_sitl_test functional-Phase5CommanderDisarm
+[1/11] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/11] Linking CXX static library src/modules/commander/libmodules__commander.a
+[3/11] Generating px4 event json file from source
+[4/11] Generating combined event json file
+[5/11] Generating component_general.json and checksums.h
+[6/11] ROMFS: copying extras
+[7/11] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_messages.cpp.o
+[8/11] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logger.cpp.o
+[9/11] Linking CXX static library src/modules/logger/libmodules__logger.a
+[10/11] Linking CXX static library src/modules/mavlink/libmodules__mavlink.a
+[11/11] Linking CXX executable bin/px4
+ninja: Entering directory `build/px4_sitl_test'
+[1/1] Linking CXX executable functional-Phase5CommanderDisarm
+
+(exit 0)
+
+$ /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-Phase5CommanderDisarm --gtest_filter=CommanderFixture.the_release_is_answered_with_both_auto_disarms_disabled
+[ RUN      ] CommanderFixture.the_release_is_answered_with_both_auto_disarms_disabled
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:775: Failure
+the ground release was never accepted: Commander published no acceptance for this transaction, so no session exists for the rest of the scenario to be about
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1203: Failure
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1217: Failure
+the session installed while both auto-disarms were off was not a session the later approval could be acted on
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1219: Failure
+the approved stop did not disarm through the ordinary landing path
+[  FAILED  ] CommanderFixture.the_release_is_answered_with_both_auto_disarms_disabled (12092 ms)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CommanderFixture.the_release_is_answered_with_both_auto_disarms_disabled
+ 1 FAILED TEST
+(exit 1)
+

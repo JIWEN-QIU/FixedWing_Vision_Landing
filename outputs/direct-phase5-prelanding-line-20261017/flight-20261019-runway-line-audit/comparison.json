@@ -1,0 +1,57 @@
+[
+  {
+    "source_ulg": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-19/05_59_06.ulg",
+    "sha256": "0468dfc88d87b1e19bbbecad800ea3de67e3b0b378b27715755a684c824de650",
+    "landed_s": 205.348,
+    "locked_heading_deg": 88.06977055446505,
+    "runway_heading_deg": 90.0,
+    "runway_width_m": 4.300000190734863,
+    "target_north_offset_from_runway_center_m": 0.006607013902597387,
+    "target_east_from_runway_center_m": -100.08811440635981,
+    "line_side_exit_distance_from_target_m": 63.635238071944336,
+    "line_side_exit_world_east_m": -36.48898398328435,
+    "logged_available_rollout_m": 63.6601676940918,
+    "at_landed": {
+      "world_north_offset_m": 3.1934007199567556,
+      "distance_from_locked_line_m": -0.019948847345347964,
+      "along_east_from_target_m": 94.25721178203821,
+      "owner": 4,
+      "heading_deg": 88.4184312210267
+    },
+    "near_landing_max_abs_north_offset_m": 3.801828927571301,
+    "post_landed_max_abs_line_north_residual_m": 0.17360398530289034,
+    "first_detected_side_exit_in_last8s": {
+      "time_s": 199.972,
+      "relative_to_landed_s": -5.376000000000005,
+      "north_offset_m": 2.1515905511187228,
+      "east_from_target_m": 63.96099515738783
+    },
+    "record_end_s": 214.28,
+    "coordinates_note": "Global-position estimator and ULog runway center; 6353000m local spherical inverse per verified Gazebo GPS plugin common.h. Not wheel-contact ground truth."
+  },
+  {
+    "source_ulg": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-19/06_04_00.ulg",
+    "sha256": "d35e1fbb9d9a604f3e0ac63bef8395eabc516eff3ccdbf419c555f805f673cdf",
+    "landed_s": 181.384,
+    "locked_heading_deg": 90.27696667532219,
+    "runway_heading_deg": 90.0,
+    "runway_width_m": 4.300000190734863,
+    "target_north_offset_from_runway_center_m": -0.051742679532852304,
+    "target_east_from_runway_center_m": -100.06274214970205,
+    "line_side_exit_distance_from_target_m": 434.06580351210624,
+    "line_side_exit_world_east_m": 333.99798988491466,
+    "logged_available_rollout_m": 250.34918212890625,
+    "at_landed": {
+      "world_north_offset_m": -0.23619452374933184,
+      "distance_from_locked_line_m": -0.270399112520095,
+      "along_east_from_target_m": 94.046552143991,
+      "owner": 4,
+      "heading_deg": 90.03982250733934
+    },
+    "near_landing_max_abs_north_offset_m": 0.9117597744988446,
+    "post_landed_max_abs_line_north_residual_m": 0.26888641242006245,
+    "first_detected_side_exit_in_last8s": null,
+    "record_end_s": 273.608,
+    "coordinates_note": "Global-position estimator and ULog runway center; 6353000m local spherical inverse per verified Gazebo GPS plugin common.h. Not wheel-contact ground truth."
+  }
+]

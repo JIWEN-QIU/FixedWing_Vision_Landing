@@ -1,0 +1,28 @@
+test_a_closure_in_this_suite_is_always_the_proof_route (__main__.Phase5ConsumerRebuildProofTest)
+Every closure asserted here is a proof's, never a receipt's. ... ok
+test_a_new_owner_is_possible_at_the_ledger_and_requires_fresh_evidence_at_the_arbiter (__main__.Phase5ConsumerRebuildProofTest)
+The two halves of "after closure, fresh evidence is still required". ... ok
+test_a_proof_is_saved_once_and_rests_on_a_proven_teardown (__main__.Phase5ConsumerRebuildProofTest)
+The proof's own preconditions, read out of the facility that writes it. ... ok
+test_a_scenario_name_that_does_not_exist_is_refused (__main__.Phase5ConsumerRebuildProofTest) ... ok
+test_each_scenario_asserts_the_thing_it_is_here_for (__main__.Phase5ConsumerRebuildProofTest)
+A scenario that still passes after losing its own subject would look exactly like this. ... ok
+test_every_scenario_passes_in_a_fresh_process (__main__.Phase5ConsumerRebuildProofTest) ... ok
+test_no_scenario_is_vacuous (__main__.Phase5ConsumerRebuildProofTest) ... ok
+test_the_binary_links_the_production_facility (__main__.Phase5ConsumerRebuildProofTest)
+This suite's subject is the facility, so the facility is what has to be linked. ... ok
+test_the_closure_keeps_the_binding_and_releases_the_proof (__main__.Phase5ConsumerRebuildProofTest) ... ok
+test_the_consumer_revokes_its_identity_on_the_way_out (__main__.Phase5ConsumerRebuildProofTest)
+The teardown the whole proof rests on has to actually be performed. ... ok
+test_the_harness_declares_exactly_the_required_scenarios (__main__.Phase5ConsumerRebuildProofTest) ... ok
+test_the_harness_includes_only_headers_it_can_resolve_on_the_host (__main__.Phase5ConsumerRebuildProofTest) ... ok
+test_the_manager_offers_the_proof_from_a_stable_registration (__main__.Phase5ConsumerRebuildProofTest)
+The proof lives in the facility, so the pair can only bracket a ledger that was still. ... ok
+test_the_scenarios_are_deterministic (__main__.Phase5ConsumerRebuildProofTest) ... ok
+test_the_second_rebuild_gap_is_latched_rather_than_left_open (__main__.Phase5ConsumerRebuildProofTest)
+The branch this suite's scenario 6 forced, and why it is a branch rather than a widening. ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.375s
+
+OK

@@ -1,0 +1,73 @@
+mutation: mutation_33_the_message_ending_stops_requiring_identity (claim C1)
+means:    a status that names another flight, or names none at all, ends the session once the confirmation window has run out -- so after landing the suppression goes, the landing timer is restarted by a branch that exists for the flights Phase 5 never supervised, and the vehicle disarms on a stop nobody measured, with no alarm and nothing on the log that says a session ended
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\tif (inSession(record.state) && status_identifies_us\n\t\t    && !status.session_active && !status.stop_evidence_alarm) {\n'
+with:     '\t\tif (inSession(record.state) && status_usable\n\t\t    && (!status_identifies_us || !status.session_active) && !status.stop_evidence_alarm) {\n'
+
+build:    exit=0
+ninja: Entering directory `build/px4_sitl_test'
+[1/4] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/4] Linking CXX static library src/modules/commander/libmodules__commander.a
+[3/4] Building CXX object src/modules/commander/CMakeFiles/functional-Phase5CommanderDisarm.dir/Phase5CommanderDisarmTest.cpp.o
+[4/4] Linking CXX executable functional-Phase5CommanderDisarm
+
+scenario: the_stock_landing_dwell_disarms_with_no_phase5_session exit=0
+
+scenario: a_flight_that_never_takes_off_is_not_ended_by_the_landing_dwell exit=0
+
+scenario: the_preflight_window_ends_a_flight_that_sits_armed_on_the_ground exit=0
+
+scenario: a_proven_alignment_holds_the_preflight_window_and_lets_it_run_down exit=0
+
+scenario: a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop exit=0
+
+scenario: a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell exit=0
+
+scenario: a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell exit=1
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1118: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1121: Failure
+    Expected: true
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1135: Failure
+    Expected: false
+    /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1146: Failure
+    Expected: (disarmed_us) >= (earliest_earned_us - kDisarmTimingSlackUs), actual: 897133318875 vs 897134618810
+    [  FAILED  ] CommanderFixture.a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell (3779 ms)
+    [  FAILED  ] 1 test, listed below:
+    [  FAILED  ] CommanderFixture.a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell
+
+scenario: the_kill_switch_disarms_through_an_active_phase5_hold exit=0
+
+scenario: a_commanded_disarm_is_not_gated_on_the_rollout exit=0
+
+scenario: an_unmeasurable_stop_holds_the_dwell_with_no_way_through exit=0
+
+scenario: an_approval_bound_to_another_release_does_not_disarm exit=0
+
+scenario: an_approval_resting_on_a_stale_sample_does_not_disarm exit=0
+
+scenario: the_release_is_answered_with_both_auto_disarms_disabled exit=0
+
+scenario: a_republished_alignment_frame_does_not_hold_the_preflight_window exit=0
+
+scenario: a_new_alignment_is_proven_again_after_a_new_arm_cycle exit=0
+
+scenario: an_earlier_attempt_does_not_replace_the_installed_release exit=0
+
+scenario: a_later_attempt_is_adopted_and_the_earlier_one_stops_being_installed exit=0
+
+scenario: a_transaction_that_does_not_derive_from_its_attempt_is_refused exit=0
+
+suite:    test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds exit=1
+    FAIL: test_every_claim_holds (__main__.Phase5CommanderDisarmTest) (claim='the_session_clears_on_local_lifecycle_and_on_a_verified_exit_only', check='a_persistent_mismatch_holds_and_alarms_without_ending_the_session')
+    AssertionError: False is not true : a_persistent_mismatch_holds_and_alarms_without_ending_the_session: a status naming another flight cannot become evidence about this one by standing longer; it is held and alarmed indefinitely
+    FAIL: test_every_claim_holds (__main__.Phase5CommanderDisarmTest) (claim='the_session_clears_on_local_lifecycle_and_on_a_verified_exit_only', check='a_zero_identity_status_never_ends_a_live_session')
+    AssertionError: False is not true : a_zero_identity_status_never_ends_a_live_session: an all-zero identity names no flight at all, so it cannot be a statement that another one is flying
+    FAILED (failures=2)
+
+checks that went false in test/phase5_commander_disarm_test.py: a_persistent_mismatch_holds_and_alarms_without_ending_the_session, a_zero_identity_status_never_ends_a_live_session, test_every_claim_holds
+
+restore:  src/modules/commander/Phase5DisarmAcceptance.h sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8 (verified)
+

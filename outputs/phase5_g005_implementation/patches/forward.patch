@@ -1,0 +1,2515 @@
+--- a/PX4-Autopilot/msg/LandingGearWheel.msg
++++ b/PX4-Autopilot/msg/LandingGearWheel.msg
+@@ -1,3 +1,38 @@
+ uint64 timestamp # time since system start (microseconds)
+ 
+ float32 normalized_wheel_setpoint	# negative is turning left, positive turning right [-1, 1]
++
++# ---------------------------------------------------------------------------------------------
++# The wheel consumer's report back to whoever reserved the wheel.
++#
++# Appended, and neutral on every frame the wheel consumer does not produce a report for: a purpose
++# of zero, a zero token and zero identity. The mixer, the logger and every existing reader take the
++# two fields above and are unaffected -- these carry no setpoint and actuate nothing.
++#
++# Why here rather than on a topic of its own: this is the one frame the wheel consumer is known to
++# publish, and it is already the frame the reservation side watches to learn that a controller has
++# read what it was handed. A separate topic would be a second, independently scheduled statement
++# about the same read, and the two could disagree about which cycle they describe.
++# ---------------------------------------------------------------------------------------------
++
++uint8 WHEEL_CONSUMER_PURPOSE_LEGACY = 0
++uint8 WHEEL_CONSUMER_PURPOSE_PHASE5_VISION = 1
++uint8 WHEEL_CONSUMER_PURPOSE_PHASE5_CLEANUP = 2
++
++uint8 WHEEL_CONSUMER_RESULT_NONE = 0
++uint8 WHEEL_CONSUMER_RESULT_NOT_OWED = 1
++uint8 WHEEL_CONSUMER_RESULT_COMPLETED = 2
++
++# What the cycle this frame reports on was for.
++uint8 wheel_consumer_purpose
++
++# The binding the report is made under. All of it is filled in by the consumer from the facility's
++# own records, never from a value it was handed, so a report attributable to a live registered object
++# is distinguishable from one attributable to whatever a producer believed.
++uint64 wheel_consumer_owner_token
++uint64 wheel_consumer_process_id
++uint32 wheel_consumer_instance
++uint8 wheel_consumer_owner
++
++# What the consumer did with the wheel it used to own, or zero when there was nothing to report.
++uint8 wheel_consumer_result
+--- a/PX4-Autopilot/msg/Phase5RolloutStatus.msg
++++ b/PX4-Autopilot/msg/Phase5RolloutStatus.msg
+@@ -62,6 +62,37 @@
+ uint8 REASON_CLEANUP_SUSPENDED = 13
+ uint8 REASON_CACHE_UNCONFIRMED = 14
+ 
++# The wheel-consumer registration facility refused this cycle's visual authority. Added last so that
++# every value before it keeps its number: a reader that knows only the first fifteen reasons reads
++# this one as unrecognised rather than as one of them.
++uint8 REASON_OWNERSHIP_REFUSED = 15
++
++uint8 FRAME_PURPOSE_LEGACY = 0
++uint8 FRAME_PURPOSE_PHASE5_VISION = 1
++uint8 FRAME_PURPOSE_PHASE5_CLEANUP = 2
++
++uint8 REGISTRY_OK = 0
++uint8 REGISTRY_REFUSED_NO_PROCESS = 1
++uint8 REGISTRY_REFUSED_NO_CONSUMER = 2
++uint8 REGISTRY_REFUSED_CONSUMER_NOT_GRANTABLE = 3
++uint8 REGISTRY_REFUSED_STALE_INSTANCE = 4
++uint8 REGISTRY_REFUSED_PROCESS_MISMATCH = 5
++uint8 REGISTRY_REFUSED_OBLIGATION_OPEN = 6
++uint8 REGISTRY_REFUSED_TOKEN_MISMATCH = 7
++uint8 REGISTRY_REFUSED_TOKEN_CLOSED = 8
++uint8 REGISTRY_REFUSED_FAULT_LATCHED = 9
++uint8 REGISTRY_REFUSED_CAPACITY = 10
++uint8 REGISTRY_REFUSED_NO_OBLIGATION = 11
++uint8 REGISTRY_REFUSED_PURPOSE = 12
++
++uint8 OBLIGATION_NONE = 0
++uint8 OBLIGATION_POSSIBLY_OWNED = 1
++uint8 OBLIGATION_ACTIVE = 2
++uint8 OBLIGATION_OWED = 3
++uint8 OBLIGATION_CLOSED_ACK = 4
++uint8 OBLIGATION_CLOSED_BY_REBUILD = 5
++uint8 OBLIGATION_FAULT = 6
++
+ # The operator opted in (`P5R_EN`). With this false the landing controller publishes exactly what it
+ # published before Phase 5 existed, and every field below is at its neutral value.
+ bool enabled
+@@ -186,3 +217,56 @@
+ # instead spends none of the bound and does not increment this. Compare against the arbiter's own
+ # bound (`P5R` cleanup cap, currently 100 frames) to see how close the obligation came to failing.
+ uint32 neutral_frames_sent
++
++# ---------------------------------------------------------------------------------------------
++# The wheel-consumer registration facility's side of the same cycle.
++#
++# Everything below is appended, and every one of it is neutral when the facility is not attached:
++# `frame_purpose` is `LEGACY`, the token is zero, both flags are false and the identity fields are
++# zero. That is the whole of the compatibility story -- a flight that never attaches a facility, and
++# a flight whose wheel consumer never registers, both produce exactly the bytes this topic produced
++# before these fields existed, and a consumer that does not know a purpose reads `LEGACY` and matches
++# nothing against anything.
++#
++# The purpose and the token are here rather than on `fixed_wing_runway_control` because that topic's
++# wheel fields are written by the controller for the cycle and the arbiter may only write the three
++# wheel fields into it. The consumer pairs the frame it read with the status of the same arbitration
++# cycle; the token is immutable for the life of the obligation, so the pairing cannot drift.
++# ---------------------------------------------------------------------------------------------
++
++# What this cycle's arbitration is for. `FRAME_PURPOSE_LEGACY` when no facility is attached, and also
++# on every cycle the facility refused: a refusal is not a Phase 5 claim on the wheel, so nothing is
++# matched against the ledger and the wheel path behaves as it always did.
++uint8 frame_purpose
++
++# The immutable token of the obligation this cycle belongs to, zero when there is none. A cleanup the
++# arbiter had no window to publish still carries its purpose and this token, which is what lets the
++# consumer clear the wheel on its own initiative during a stretch the arbiter cannot publish on.
++uint64 ownership_token
++
++# A new owner and token were reserved on this cycle, as opposed to an existing reservation being
++# re-affirmed. Reported so that "a new ownership" and "the same one again" are distinguishable
++# without reading the facility.
++bool ownership_allocated
++
++# The facility refused this cycle's visual authority, and why. The evidence itself may be perfectly
++# good; the wheel is still not handed to it, because the facility cannot say which live consumer
++# would take it. The wheel is native's for the cycle and nothing visual is latched.
++bool ownership_refused
++uint8 registry_refusal
++
++# The facility's ledger and latch, so the operator-facing status shows what the arbitration was
++# actually attributed to rather than only what it decided. `registry_fault` is latched and only an
++# operator ends it; while it is set no new ownership may be granted.
++uint8 registry_obligation
++bool registry_fault
++bool registry_residue_marked
++
++# Which consumer the facility currently attributes the wheel to, and which process it believes it is
++# in. Reported so a consumer can compare what the facility thinks of it with what it knows of itself,
++# and so a reader can tell "no consumer is registered" from "this consumer was replaced". Zero means
++# no registration, never "the first one".
++uint64 wheel_consumer_process_id
++uint32 wheel_consumer_instance
++uint32 wheel_consumer_rebuild_sequence
++uint64 wheel_consumer_registration_us # [us] last change to the registration ledger
+--- a/PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp
++++ b/PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.cpp
+@@ -51,10 +51,29 @@
+ 	parameters_update();
+ 	_landing_gear_wheel_pub.advertise();
+ 	_attitude_sp_pub.advertise();
++
++	// The facility is reached for, not registered with, here: the instance is taken and the grant asked
++	// for on the first cycle this object actually runs. See `settle_phase5_registration` for why the
++	// constructor is the wrong place for either -- in short, because it runs before `init()` can fail,
++	// and because a registration written from it would be a second writer inside the ledger on a thread
++	// the ledger's confinement does not cover.
++	_phase5_registry = &runwaytakeoff::phase5WheelConsumerRegistry();
+ }
+ 
+ FixedwingAttitudeControl::~FixedwingAttitudeControl()
+ {
++	// Only an object that actually took an instance gives one back. The ordinary exit retires from the
++	// cycle that stopped running, inside the confinement the ledger relies on, and leaves nothing here to
++	// do; this is the backstop for a deletion that happens on any other thread -- where a retirement
++	// would be a ledger write from a second writer, and a registration that was never taken has nothing
++	// to retire anyway.
++	if (_phase5_registry != nullptr && _phase5_registration_settled && !_phase5_retired) {
++		_phase5_registry->retireConsumer(hrt_absolute_time());
++		_phase5_retired = true;
++	}
++
++	_phase5_registry = nullptr;
++
+ 	perf_free(_loop_perf);
+ }
+ 
+@@ -63,13 +82,125 @@
+ {
+ 	if (!_att_sub.registerCallback()) {
+ 		PX4_ERR("callback registration failed");
++		// Nothing is revoked: the registration is taken on the first cycle this object runs, and an
++		// object whose callbacks never registered never runs one. A consumer that will never be granted
++		// the wheel is not a consumer that has to give it back.
+ 		return false;
+ 	}
+ 
++	// Nothing is registered here either, and for the reason the failure path above no longer revokes:
++	// there is nothing to revoke until this object is running, and this object is running only after
++	// this function returns `true` and the work item is scheduled. The lifecycle is the first `Run()`.
+ 	return true;
+ }
+ 
+ void
++FixedwingAttitudeControl::settle_phase5_registration()
++{
++	// Called once, from the first `Run()`. The guard is what makes that a property of the object rather
++	// than of the call site: nothing that runs later can take a second instance, grant a second time,
++	// clear a second time, or save a second rebuild proof over the first.
++	if (_phase5_registration_settled || _phase5_registry == nullptr) {
++		return;
++	}
++
++	_phase5_registration_settled = true;
++
++	// **Why this is the first `Run()` and not the constructor.** The instance is taken here because the
++	// constructor runs before `init()`, and an object whose callback registration then fails is an object
++	// that never runs a cycle -- a grantable consumer that is not running is exactly the state a heading
++	// would be reserved into and never acted on, and the ledger would be describing a consumer that does
++	// not exist. `init()` is not the place either, for the same reason in the other direction: it returns
++	// before the object is running, and it can be reached again by nothing that guarantees the grant
++	// lands between the two. The first cycle of `Run()` is the earliest moment the object is known to be
++	// running, and it is still strictly before any heading can be reserved *for* it, because the
++	// reservation side reads back this module's own publications.
++	//
++	// It is also on `wq:nav_and_controllers`, which is the queue the manager's cycles run on, so the
++	// registration is written by the same thread that writes every other field of the ledger. That is
++	// the whole of the synchronisation -- see the registry's note on confinement.
++	const uint64_t now = hrt_absolute_time();
++	_phase5_registry->beginConsumer(now);
++
++	// The clear is conditional on the facility's own record, not on this object's belief about itself.
++	// `residueMarked()` is the ledger saying that a heading was reserved in this process and no closure
++	// has been recorded since -- so there is a wheel state that may still be live and this object's
++	// Phase 5 state is what has to be reset out of it. With no such record there is nothing to repair:
++	// a fresh `WheelController` holds the values the class declares and `_steering_wheel_yaw_setpoint`
++	// starts at NAN, and clearing then would be this object reaching into controller state that no Phase
++	// 5 ownership ever touched -- which is the one thing the plan's boundary forbids it from doing.
++	if (_phase5_registry->residueMarked()) {
++		// Made explicitly, and before the registration is granted, because it is the act a rebuild has
++		// to be able to point at: the closure a rebuilt consumer offers in place of an acknowledgement
++		// is "the old object stopped, and this one starts from nothing".
++		clear_phase5_owned_wheel();
++	}
++
++	if (!_phase5_registry->consumerInitialised(now)) {
++		// Registered, but the facility will not grant this object the wheel. Reported, not repaired:
++		// the reason is on the ledger and reaches the status topic, and the remedy is an operator's.
++		// Landing still runs -- only Phase 5 visual steering is refused -- so this is not a reason to
++		// fail the module and leave the aircraft without an attitude controller.
++		PX4_ERR("Phase 5 wheel-consumer registration not granted; visual wheel steering is unavailable");
++	}
++}
++
++void
++FixedwingAttitudeControl::clear_phase5_owned_wheel()
++{
++	// The whole of the complete clear, in one place: the cached heading this owner wrote, the three
++	// controller fields it wrote through, this object's own claim on the token, and the lease that
++	// covers it. Those four are what make the difference between "no heading was handed over" and "no
++	// heading is in force" -- the cache alone leaves a last output and a body-rate setpoint that a
++	// non-finite angular-rate input returns verbatim, which is a wheel still steering on a heading from
++	// an earlier flight, and a surviving lease is a wheel that would be released a second time.
++	_steering_wheel_yaw_setpoint = NAN;
++	_wheel_ctrl.clear_phase5_owned_state();
++	_phase5_had_ownership = false;
++	_phase5_owned_token = 0;
++	_phase5_lease_deadline_us = 0;
++}
++
++void
++FixedwingAttitudeControl::release_phase5_wheel()
++{
++	// This object may only release a wheel it holds, and only under the token it took it under. Both are
++	// this object's own record, and both are checked here rather than assumed: this is the path that
++	// runs when the manager is late, gone, or being refused, so it is exactly the path where the
++	// facility's answer cannot be waited for.
++	if (!_phase5_had_ownership) {
++		return;
++	}
++
++	const uint64_t token = _phase5_owned_token;
++
++	clear_phase5_owned_wheel();
++
++	// The receipt is the facility's to build, and it comes back empty for a token that is not this
++	// instance's to close -- closed by another route, or reserved for an object that has gone. An empty
++	// receipt is not reported, so an obligation nothing here can close is left to the route that can
++	// rather than being closed on this object's word.
++	//
++	// The result is `COMPLETED` and not `NOT_OWED`: the clear above is the act being reported, and this
++	// is the one instance that owned the heading. A release that reported "nothing was owed" after
++	// clearing a heading would tell the reservation side its hold had been discharged by a consumer that
++	// never held anything.
++	const runwaytakeoff::CleanupReceipt receipt =
++		_phase5_registry->completeCleanup(token, runwaytakeoff::CLEANUP_COMPLETED);
++
++	if (receipt.owner_token == 0) {
++		return;
++	}
++
++	_phase5_report_purpose = landing_gear_wheel_s::WHEEL_CONSUMER_PURPOSE_PHASE5_CLEANUP;
++	_phase5_report_result = landing_gear_wheel_s::WHEEL_CONSUMER_RESULT_COMPLETED;
++	_phase5_report_token = receipt.owner_token;
++	_phase5_report_process_id = receipt.process_id;
++	_phase5_report_instance = receipt.consumer_instance;
++	_phase5_report_owner = receipt.owner;
++}
++
++void
+ FixedwingAttitudeControl::parameters_update()
+ {
+ 	_roll_ctrl.set_time_constant(_param_fw_r_tc.get());
+@@ -169,14 +300,173 @@
+ 	return math::constrain(airspeed, _param_fw_airspd_stall.get(), _param_fw_airspd_max.get());
+ }
+ 
++void FixedwingAttitudeControl::run_phase5_wheel_consumer(const fixed_wing_runway_control_s &runway_control)
++{
++	// Every field of the report is cleared first. It describes one cycle, and a frame that carried the
++	// previous cycle's report would let a single cleanup close an obligation twice -- or, worse, let a
++	// frame that names no Phase 5 purpose be read as one that does. The two per-cycle frame flags are
++	// cleared here for the same reason: they describe this cycle's pair of frames and nothing else.
++	_phase5_report_purpose = landing_gear_wheel_s::WHEEL_CONSUMER_PURPOSE_LEGACY;
++	_phase5_report_result = landing_gear_wheel_s::WHEEL_CONSUMER_RESULT_NONE;
++	_phase5_report_token = 0;
++	_phase5_report_process_id = 0;
++	_phase5_report_instance = 0;
++	_phase5_report_owner = 0;
++	_phase5_frame_refused = false;
++
++	if (_phase5_registry == nullptr) {
++		return;
++	}
++
++	// **The lease is checked before anything below can return.** A cycle with no status at all, a
++	// status too old to act on, and one that names no Phase 5 purpose are the three cycles this lease
++	// exists for: they are exactly the cycles on which the arbitration has stopped covering this
++	// wheel, and the heading it left in the controller has to come out on this object's own
++	// initiative. Waiting instead for a cleanup frame is waiting for a frame the manager may never
++	// publish -- it may be late, it may have stopped, and the frame may be dropped -- and the cached
++	// heading is a live wheel either way.
++	if (_phase5_had_ownership && _phase5_lease_deadline_us != 0 && hrt_absolute_time() >= _phase5_lease_deadline_us) {
++		// The release is reported on the frame this very cycle publishes, after the clear it describes,
++		// so the receipt and the act it attests travel on one frame and cannot be read apart.
++		release_phase5_wheel();
++		return;
++	}
++
++	phase5_rollout_status_s status{};
++
++	if (!_phase5_rollout_status_sub.copy(&status)) {
++		return;
++	}
++
++	if (status.frame_purpose == phase5_rollout_status_s::FRAME_PURPOSE_LEGACY || status.ownership_token == 0) {
++		// The Phase 3 baseline, the feature switched off, and every cycle the facility reserved
++		// nothing on. Nothing is matched against anything, nothing is cleared, and the frame carries an
++		// empty report -- which is what a consumer that claims no Phase 5 purpose has to look like from
++		// the outside.
++		return;
++	}
++
++	// A stale status is not an older version of a fresh one. The token it names may since have been
++	// closed, replaced or belonged to a consumer that has gone, and acting on it would clear a wheel on
++	// the strength of an arbitration that has already moved on. Refused here rather than left to the
++	// ledger: the clear below is a write, and the ledger's checks come after it.
++	if (hrt_elapsed_time(&status.timestamp) >= runwaytakeoff::Phase5Rollout::kRunwayControlFreshnessUs) {
++		return;
++	}
++
++	const uint64_t now = hrt_absolute_time();
++
++	// **The frame identity, and why the stamp is it.** The arbitration names the frame it is talking
++	// about by its publication time: the manager writes the wheel frame and publishes this status in one
++	// cycle with one `now`, so a status whose stamp is not the stamp on the control frame describes a
++	// frame this object is not holding. That is not a hypothetical -- it is the case the purpose and the
++	// token were never able to catch on their own, because on its own the status says nothing about
++	// which frame reached the controller. A frame from an earlier cycle, a frame another controller put
++	// on the topic, or a status left over from an instance that has since gone all read as a purpose and
++	// a token here, and none of them is this cycle's arbitration. The purpose and the token are matched
++	// against the ledger only once they are paired with the frame they were written for.
++	const bool frame_bound = (runway_control.timestamp == status.timestamp);
++
++	if (status.frame_purpose == phase5_rollout_status_s::FRAME_PURPOSE_PHASE5_VISION) {
++		// The reservation side is publishing a heading under this token. Saying so is what moves the
++		// reservation from possibly-owned to active: the ledger has, until now, had the arbiter's word
++		// that a consumer exists and no evidence that one ever read anything.
++		if (frame_bound
++		    && _phase5_registry->consumeVision(status.ownership_token, now) == runwaytakeoff::REGISTRY_OK) {
++			_phase5_owned_token = status.ownership_token;
++			_phase5_had_ownership = true;
++			// The heading is covered from here until this moment plus the same bound this module already
++			// uses to call a status stale: one number for "how long a frame is acted on", so a lease and
++			// a freshness check cannot disagree about the same frame.
++			_phase5_lease_deadline_us = now + runwaytakeoff::Phase5Rollout::kRunwayControlFreshnessUs;
++
++			// Reported with no result: the manager is told what this object believes it is doing, and
++			// the ledger -- not this frame -- decides what is true. `WHEEL_CONSUMER_RESULT_NONE` is what
++			// keeps this from being read as a receipt.
++			_phase5_report_purpose = landing_gear_wheel_s::WHEEL_CONSUMER_PURPOSE_PHASE5_VISION;
++			_phase5_report_result = landing_gear_wheel_s::WHEEL_CONSUMER_RESULT_NONE;
++			_phase5_report_token = status.ownership_token;
++			_phase5_report_process_id = _phase5_registry->processId();
++			_phase5_report_instance = _phase5_registry->consumerInstance();
++			_phase5_report_owner = static_cast<uint8_t>(runwaytakeoff::Phase5Rollout::OWNER_VISION);
++			return;
++		}
++
++		// The arbitration claims this cycle's wheel frame and the ledger will not attribute its heading
++		// to this object -- either because the frame is not the one the status describes, or because the
++		// facility refused the consumption outright. Both mean the same thing for the wheel: the heading
++		// on the frame in hand is not this object's to steer with, and a cached heading from an earlier
++		// accepted frame is no longer covered. The wheel is released here rather than left to the lease,
++		// which would take the full bound to arrive while the wheel kept steering.
++		_phase5_frame_refused = true;
++		release_phase5_wheel();
++		return;
++	}
++
++	if (status.frame_purpose != phase5_rollout_status_s::FRAME_PURPOSE_PHASE5_CLEANUP) {
++		return;
++	}
++
++	// A cleanup. The heading comes out of the wheel whatever this object thinks it did with it: the
++	// clear is the safe direction unconditionally, and a consumer that cleared a wheel it did not need
++	// to has cost the flight one neutral cycle and nothing else.
++	//
++	// It is still the paired frame that is asked about, and not the status alone: a cleanup status that
++	// names a frame this object is not holding is a release that reached some other cycle, and clearing
++	// on it would take a heading out of a wheel this object never put one into. The lease above is what
++	// covers the case where the frame is missed entirely.
++	uint8_t result = landing_gear_wheel_s::WHEEL_CONSUMER_RESULT_NOT_OWED;
++
++	if (frame_bound && _phase5_had_ownership && status.ownership_token == _phase5_owned_token) {
++		clear_phase5_owned_wheel();
++		result = landing_gear_wheel_s::WHEEL_CONSUMER_RESULT_COMPLETED;
++	}
++
++	// The receipt is the facility's to build, not this module's: it carries the binding the ledger
++	// holds rather than the one this object believes it has, and it comes back empty for an obligation
++	// that is not this instance's to close -- a rebuilt consumer, another process, a token that has
++	// already been closed. An empty receipt is not reported, so an obligation nothing can close stays
++	// open for the route that can.
++	const runwaytakeoff::CleanupReceipt receipt = _phase5_registry->completeCleanup(status.ownership_token,
++			result == landing_gear_wheel_s::WHEEL_CONSUMER_RESULT_COMPLETED
++			? runwaytakeoff::CLEANUP_COMPLETED : runwaytakeoff::CLEANUP_NOT_OWED);
++
++	if (receipt.owner_token == 0) {
++		return;
++	}
++
++	_phase5_report_purpose = landing_gear_wheel_s::WHEEL_CONSUMER_PURPOSE_PHASE5_CLEANUP;
++	_phase5_report_result = result;
++	_phase5_report_token = receipt.owner_token;
++	_phase5_report_process_id = receipt.process_id;
++	_phase5_report_instance = receipt.consumer_instance;
++	_phase5_report_owner = receipt.owner;
++}
++
+ void FixedwingAttitudeControl::Run()
+ {
+ 	if (should_exit()) {
+ 		_att_sub.unregisterCallback();
++
++		// The registration is given back from the cycle that stopped running, on the thread that has
++		// been writing it all along -- which is the same work queue the manager's cycles run on, and
++		// therefore the same single writer the ledger's confinement is stated in terms of. A retirement
++		// left to the destructor would be a ledger write from whatever thread ends up deleting this
++		// object, which on the module's own exit path is not guaranteed to be this one.
++		if (_phase5_registry != nullptr && _phase5_registration_settled && !_phase5_retired) {
++			_phase5_registry->retireConsumer(hrt_absolute_time());
++			_phase5_retired = true;
++		}
++
+ 		exit_and_cleanup(desc);
+ 		return;
+ 	}
+ 
++	// The registration lifecycle, as this object's first act on its own work queue: the instance is
++	// taken and the grant asked for on the first cycle that runs, and only on that one -- see
++	// `settle_phase5_registration` for why neither the constructor nor `init()` is the right place.
++	settle_phase5_registration();
++
+ 	perf_begin(_loop_perf);
+ 
+ 	// only run controller if attitude changed
+@@ -365,6 +655,17 @@
+ 		float groundspeed_scale = 1.f;
+ 		float wheel_u = 0.f;
+ 
++		// The Phase 5 cycle, and where it sits: after the controller for the cycle has published and
++		// before any of the three original branches runs, so a clear it performs is in force for the
++		// output computed below rather than a cycle late. It touches nothing the three branches read
++		// except state they were about to overwrite anyway, and it is a no-op on every cycle that names
++		// no Phase 5 purpose -- which is every cycle of the Phase 3 baseline.
++		//
++		// The control frame is handed to it rather than copied again inside it: this is the frame the
++		// branches below are about to actuate, and the arbitration's identity and purpose have to be
++		// bound to *that* frame rather than to whatever the status happens to describe.
++		run_phase5_wheel_consumer(runway_control);
++
+ 		if (runway_control_recent && runway_control.wheel_steering_neutral) {
+ 			// The Phase 3 WAIT/ABORT safety path must not inherit a controller
+ 			// integrator or a cached manual-yaw value from an earlier cycle.
+@@ -391,7 +692,19 @@
+ 
+ 			// GroundAlignment provides an internal PX4 NED heading target. The legacy
+ 			// nudge path remains separate and is never used by Phase 3.
+-			if (PX4_ISFINITE(runway_control.wheel_steering_heading_rad)) {
++			//
++			// The first arm is the one Phase 5 adds to this chain, and the only one: a frame the
++			// arbitration claims and the ledger refused. The heading on it is not this object's to
++			// steer with -- the ledger would not name this object as its owner -- so the wheel holds the
++			// heading it is on rather than take one it has no authority over. The release that took the
++			// cached heading and the controller state out has already run; what is left is to keep the
++			// nudge field and the reporting exactly as they were. On every other cycle this arm is not
++			// reached: `_phase5_frame_refused` is set only by a status that names a Phase 5 purpose with
++			// a token, which the facility writes only when it is attached.
++			if (_phase5_frame_refused) {
++				_steering_wheel_yaw_setpoint = euler_angles.psi();
++
++			} else if (PX4_ISFINITE(runway_control.wheel_steering_heading_rad)) {
+ 				_steering_wheel_yaw_setpoint = runway_control.wheel_steering_heading_rad;
+ 
+ 			} else if (!PX4_ISFINITE(_steering_wheel_yaw_setpoint)) {
+@@ -416,6 +729,15 @@
+ 		}
+ 
+ 		_landing_gear_wheel.normalized_wheel_setpoint = PX4_ISFINITE(wheel_u) ? wheel_u : 0.f;
++		// The report the reservation side reads back. Written on every frame rather than only on the
++		// frames that carry one: a stale report left standing would let one cleanup close an obligation
++		// twice, and "nothing to report" is a statement this module has to be able to make.
++		_landing_gear_wheel.wheel_consumer_purpose = _phase5_report_purpose;
++		_landing_gear_wheel.wheel_consumer_result = _phase5_report_result;
++		_landing_gear_wheel.wheel_consumer_owner_token = _phase5_report_token;
++		_landing_gear_wheel.wheel_consumer_process_id = _phase5_report_process_id;
++		_landing_gear_wheel.wheel_consumer_instance = _phase5_report_instance;
++		_landing_gear_wheel.wheel_consumer_owner = _phase5_report_owner;
+ 		_landing_gear_wheel.timestamp = hrt_absolute_time();
+ 		_landing_gear_wheel_pub.publish(_landing_gear_wheel);
+ 	}
+--- a/PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.hpp
++++ b/PX4-Autopilot/src/modules/fw_att_control/FixedwingAttitudeControl.hpp
+@@ -37,6 +37,11 @@
+ #include "fw_pitch_controller.h"
+ #include "fw_roll_controller.h"
+ #include "fw_wheel_controller.h"
++// The Phase 5 wheel-ownership registration facility. A header-only, host-executable type that pulls
++// in nothing from PX4, so including it here costs this module no dependency it did not already have:
++// the facility is what decides whether a reserved heading may be attributed to this object, and the
++// alternative -- restating its rules here -- is a second copy of a safety rule.
++#include "../fw_mode_manager/runway_takeoff/Phase5Rollout.h"
+ #include "fw_yaw_controller.h"
+ #include <lib/mathlib/mathlib.h>
+ #include <lib/parameters/param.h>
+@@ -57,6 +62,7 @@
+ #include <uORB/topics/fixed_wing_runway_control.h>
+ #include <uORB/topics/landing_gear_wheel.h>
+ #include <uORB/topics/manual_control_setpoint.h>
++#include <uORB/topics/phase5_rollout_status.h>
+ #include <uORB/topics/parameter_update.h>
+ #include <uORB/topics/vehicle_angular_velocity.h>
+ #include <uORB/topics/vehicle_attitude.h>
+@@ -135,6 +141,76 @@
+ 	bool _in_fw_or_transition_wo_tailsitter_transition{false}; // only run the FW attitude controller in these states
+ 	float _steering_wheel_yaw_setpoint{NAN};
+ 
++	// --- the Phase 5 wheel-ownership consumer -----------------------------------------------------
++	//
++	// This module is the only publisher of `landing_gear_wheel`, so it is the "consumer" the Phase 5
++	// registration facility means: the object a reserved heading is attributed to, and the object that
++	// reports back what it did with one. The facility is a process-global reached directly, and the
++	// whole of this object's registration lifecycle is the first cycle of `Run()` and the cycle that
++	// stops it: the instance is taken and the grant asked for on the first cycle the object actually
++	// runs, and retired on the exit path of the cycle that last did. Not in the constructor -- see
++	// `settle_phase5_registration` for the two things that makes wrong.
++	//
++	// The permission to steer is never decided here. Whether a reserved heading may be attributed to
++	// this object, whether this object is the one an obligation was reserved for, and whether a cleanup
++	// closes it are all the facility's answers, and every call below is a request for one of them.
++
++	// The obligation this object last took the wheel under, and whether it has written a reserved
++	// heading into `_wheel_ctrl` since. Its own record of what it did, kept so a cleanup naming this
++	// token can be answered without asking the ledger to remember on this object's behalf -- and kept
++	// only as a *claim*: the facility decides against its own binding, never against these two.
++	uint64_t _phase5_owned_token{0};
++	bool _phase5_had_ownership{false};
++
++	// **When the heading this object is holding stops being covered.** Set on every cycle a reserved
++	// heading is actually accepted from a frame paired with the arbitration that wrote it, to that
++	// moment plus the consumer's own freshness bound; cleared with the heading itself. It is this
++	// object's own lease rather than a fact about the manager: the manager is free to be late, to be
++	// stopped, or to have its cleanup frame dropped, and the heading still has to come out of the wheel
++	// on this object's initiative rather than wait for a frame that may never be published.
++	hrt_abstime _phase5_lease_deadline_us{0};
++
++	// Whether the arbitration claimed *this* cycle's wheel frame and the ledger would not attribute its
++	// heading to this object -- because the frame is not the one the status describes, or because the
++	// facility refused the consumption outright. A property of one cycle, cleared at the top of it, and
++	// the one thing the wheel block below has to treat as a refusal: the heading on the frame in hand is
++	// not this object's to steer with, so the wheel holds instead. False on every cycle that names no
++	// Phase 5 purpose, which is every cycle of the Phase 3 baseline.
++	bool _phase5_frame_refused{false};
++
++	// Whether the retirement has already been given back from the cycle that stopped running, so that
++	// the destructor does not make a second, unconfined write into the ledger on whatever thread deletes
++	// the object.
++	bool _phase5_retired{false};
++
++	// What the next `landing_gear_wheel` publication carries back. Filled in by the Phase 5 cycle
++	// below and read by the manager from the frame it already subscribes to for the heartbeat, so a
++	// report always describes the same read as the heartbeat it travels with. Zero in every field on
++	// every cycle this module does not take a Phase 5 wheel, which is what a frame that claims no
++	// Phase 5 purpose has to look like.
++	uint8_t _phase5_report_purpose{0};
++	uint8_t _phase5_report_result{0};
++	uint64_t _phase5_report_token{0};
++	uint64_t _phase5_report_process_id{0};
++	uint32_t _phase5_report_instance{0};
++	uint8_t _phase5_report_owner{0};
++
++	// The reservation side's own account of the cycle. Read, never written: this module has no say in
++	// what the arbitration decided, only in what it does with it.
++	uORB::Subscription _phase5_rollout_status_sub{ORB_ID(phase5_rollout_status)};
++
++	// The facility this object is registered with, or null before the constructor has taken its
++	// instance and after the destructor has given it back. Named in full rather than pulled in with a
++	// `using namespace`, so that a reader of this module can see exactly where the rules it is obeying
++	// are written.
++	runwaytakeoff::Phase5WheelConsumerRegistry *_phase5_registry{nullptr};
++
++	// Whether this object has already cleared its Phase 5 residue and asked to be granted the wheel.
++	// Once, from whichever of `init()` and the first `Run()` happens first: the two would otherwise
++	// clear the same state twice and tell the ledger about a finished initialisation it has already
++	// been told about.
++	bool _phase5_registration_settled{false};
++
+ 	DEFINE_PARAMETERS(
+ 		(ParamFloat<px4::params::FW_AIRSPD_MAX>) _param_fw_airspd_max,
+ 		(ParamFloat<px4::params::FW_AIRSPD_STALL>) _param_fw_airspd_stall,
+@@ -170,6 +246,30 @@
+ 	WheelController _wheel_ctrl;
+ 
+ 	void parameters_update();
++
++	// One Phase 5 cycle, run from the wheel block before the final wheel output is computed. The control
++	// frame is handed in rather than copied again here, because the frame this cycle is going to actuate
++	// is the frame the arbitration's status has to be paired against: the cycle reads the reservation
++	// side's account of this cycle, asks the facility what it may do with the frame it is actually
++	// holding, does it, and leaves the report the publication at the end of the block carries. A no-op
++	// on every cycle that names no Phase 5 purpose, which is every cycle of the Phase 3 baseline.
++	void run_phase5_wheel_consumer(const fixed_wing_runway_control_s &runway_control);
++
++	// Take the reserved heading out of the wheel and close the obligation under the token this object
++	// actually held. The one route by which this object releases the wheel on its own initiative, used
++	// on the two cycles the plan requires it: a lease that ran out with no frame covering it, and a
++	// frame the arbitration claims while the ledger refuses this object the heading on it.
++	void release_phase5_wheel();
++
++	// The whole of the complete Phase 5 clear, named once so that the wheel controller's own clear has
++	// exactly one caller in the tree and every site that releases the wheel releases all of it.
++	void clear_phase5_owned_wheel();
++
++	// Clear this object's Phase 5 residue and ask the facility to grant it the wheel. Called from the
++	// first `Run()` and only ever acts once -- see the definition for why the constructor is not the
++	// place for it.
++	void settle_phase5_registration();
++
+ 	void vehicle_manual_poll(const float yaw_body);
+ 	void vehicle_attitude_setpoint_poll();
+ 	void vehicle_land_detected_poll();
+--- a/PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.h
++++ b/PX4-Autopilot/src/modules/fw_att_control/fw_wheel_controller.h
+@@ -64,6 +64,33 @@
+ 
+ 	void reset_integrator() { _integrator = 0.f; }
+ 
++	/**
++	 * @brief Clear the state a Phase 5 heading ownership left in this controller.
++	 *
++	 * Restores the three fields a reserved heading can leave non-neutral -- the last output, the
++	 * integrator and the body-rate setpoint -- to this class's own declared starting values, and
++	 * nothing else. It is deliberately not a generalisation of `reset_integrator()` and it does not
++	 * replace it: the neutral branch of the attitude controller keeps calling `reset_integrator()`
++	 * exactly as it did, and the invalid-input branch of `control_bodyrate()` keeps returning the last
++	 * output exactly as it did.
++	 *
++	 * It exists because both of those behave as designed and are therefore not sufficient here. A
++	 * reserved heading survives a `NaN` heading publish, because the attitude controller only captures
++	 * the current yaw when its cache is *already* non-finite; and a non-finite angular-rate input
++	 * returns the last output rather than zero, so a wheel handed "no heading" can still be steering
++	 * on a heading from an earlier flight. Clearing all three is what makes "no reserved heading" mean
++	 * the same thing as "this controller has never run", which is the only state in which handing the
++	 * wheel back to native steering is sound.
++	 *
++	 * Unconditional by construction: a clear that can be skipped is a clear that will be.
++	 */
++	void clear_phase5_owned_state()
++	{
++		_last_output = 0.f;
++		_integrator = 0.f;
++		_body_rate_setpoint = 0.f;
++	}
++
+ private:
+ 	float _tc;
+ 	float _k_p;
+@@ -71,9 +98,12 @@
+ 	float _k_ff;
+ 	float _integrator_max;
+ 	float _max_rate;
+-	float _last_output;
+-	float _integrator;
+-	float _body_rate_setpoint;
++	// These three are the state a heading ownership can leave behind, so they are the three this class
++	// now declares a starting value for: `clear_phase5_owned_state()` above restores exactly these,
++	// and a controller that has never run is exactly a controller holding them.
++	float _last_output{0.f};
++	float _integrator{0.f};
++	float _body_rate_setpoint{0.f};
+ };
+ 
+ #endif // FW_WHEEL_CONTROLLER_H
+--- a/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp
++++ b/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.cpp
+@@ -3174,6 +3174,21 @@
+ 
+ 	Phase5Rollout::Inputs inputs{};
+ 	inputs.enabled = _param_p5r_en.get() != 0;
++
++	// The wheel-consumer registration facility, attached only while Phase 5 is enabled. The facility is
++	// a process-global that outlives any one mode manager, so a build with the feature switched off must
++	// not touch it at all: with the pointer left null the arbiter takes the Phase 3 baseline path
++	// byte-for-byte, and no instance, obligation or token is ever created -- a disabled feature cannot
++	// leave a durable record behind for a later session to find.
++	if (inputs.enabled) {
++		// The process identity, settled from the boot nonce the flight session already carries. This is
++		// what separates "a new PX4 process" from "a new object inside the same process": the former
++		// changes the identity, the latter only moves the instance sequence, and a rebuild that claimed
++		// to be a restart would be granted the previous process's ownership.
++		runwaytakeoff::phase5WheelConsumerRegistry().settleProcessIdentity(_px4_boot_nonce);
++		inputs.phase5_registry = &runwaytakeoff::phase5WheelConsumerRegistry();
++	}
++
+ 	inputs.armed = _control_mode.flag_armed;
+ 	inputs.auto_enabled = _control_mode.flag_control_auto_enabled;
+ 
+@@ -3264,6 +3279,14 @@
+ 	_landing_gear_wheel_sub.update();
+ 	inputs.wheel_consumer_heartbeat_us = _landing_gear_wheel_sub.get().timestamp;
+ 
++	// What the consumer reported on that frame, read before the arbiter runs so that a cleanup which
++	// closed an obligation last cycle is already in the ledger when this cycle decides whether to
++	// reserve a new one. Latest-value topic, so this is the newest report and never an old one replayed:
++	// a receipt is acted on in the cycle after it was published and in no later cycle.
++	if (inputs.phase5_registry != nullptr) {
++		settle_phase5_wheel_ledger(now);
++	}
++
+ 	// Whether a neutral issued this cycle would actually become the topic's content, and how old the
+ 	// topic's newest frame is. Both are needed to say what the wheel controller was handed rather than
+ 	// what the arbiter decided.
+@@ -3354,6 +3377,102 @@
+ 			     "Phase 5 rollout: wheel cleanup owed but no window to publish it on");
+ 		PX4_ERR("Phase 5 rollout: wheel cleanup owed, no safe publish window");
+ 	}
++
++	// The ownership ledger's own fault, which is not the same failure as the arbiter's cleanup fault
++	// above: the arbiter could not clear a cached heading, while here the facility could not establish
++	// who owns the wheel at all -- or could not record what it was asked to record about one. It forbids
++	// every later Phase 5 ownership, so the only remedy is an operator deciding the wheel is finished
++	// with.
++	//
++	// Raised here rather than left on the status topic because that topic is ULog-only: a fault that
++	// forbids all further Phase 5 steering and reaches no one is exactly the silent degradation this
++	// goal exists to remove. Reported at Emergency and with the refusal that caused it, so the log names
++	// which check failed rather than only that one did.
++	//
++	// The edge re-arms when the verdict stops carrying the fault, which in a latched facility means the
++	// feature was switched off: the flag is cleared so that switching it back on reports the same
++	// unremedied fault again rather than leaving the operator with one warning from an earlier episode.
++	if (!_phase5_rollout_verdict.registry_fault) {
++		_phase5_registry_fault_sent = false;
++
++	} else if (!_phase5_registry_fault_sent) {
++		_phase5_registry_fault_sent = true;
++
++		events::send(events::ID("fixedwing_position_control_p5r_wheel_ownership_fault"),
++			     events::Log::Emergency,
++			     "Phase 5 rollout: wheel ownership ledger faulted, visual steering refused");
++		PX4_ERR("Phase 5 rollout: wheel ownership ledger faulted (%s), visual steering refused",
++			runwaytakeoff::Phase5WheelConsumerRegistry::refusalToken(
++				runwaytakeoff::phase5WheelConsumerRegistry().faultReason()));
++	}
++}
++
++void
++FixedWingModeManager::settle_phase5_wheel_ledger(const hrt_abstime now)
++{
++	runwaytakeoff::Phase5WheelConsumerRegistry &registry = runwaytakeoff::phase5WheelConsumerRegistry();
++	const landing_gear_wheel_s &frame = _landing_gear_wheel_sub.get();
++
++	// --- the ordinary route: a receipt the consumer published -------------------------------------
++	//
++	// A frame that names no purpose, carries no result or names no token is not a receipt. That covers
++	// the Phase 3 baseline, the disabled build and every cycle the consumer did nothing, and it is
++	// checked here rather than at the point of use because "no receipt" is the common case and must
++	// cost nothing.
++	if (frame.wheel_consumer_purpose == landing_gear_wheel_s::WHEEL_CONSUMER_PURPOSE_PHASE5_CLEANUP
++	    && frame.wheel_consumer_result != landing_gear_wheel_s::WHEEL_CONSUMER_RESULT_NONE
++	    && frame.wheel_consumer_owner_token != 0) {
++
++		// The double snapshot, with the frame's content read between the two halves. A registration
++		// that moved while the receipt was being read is one this receipt cannot be attributed to: the
++		// instance that produced it may be gone, and the one that replaced it may never have owned
++		// anything. The instance in the receipt is checked against the ledger by `recordReceipt` as
++		// well; what the pair adds is that the two reads describe one state, so a receipt cannot be
++		// matched against a registration that changed underneath the match.
++		const RegistrationSnapshot before = registry.snapshot();
++
++		CleanupReceipt receipt{};
++		receipt.owner_token = frame.wheel_consumer_owner_token;
++		receipt.process_id = frame.wheel_consumer_process_id;
++		receipt.consumer_instance = frame.wheel_consumer_instance;
++		receipt.owner = frame.wheel_consumer_owner;
++		receipt.result = frame.wheel_consumer_result;
++
++		const RegistrationSnapshot after = registry.snapshot();
++
++		if (registrationUnchanged(before, after)) {
++			uint8_t refusal = REGISTRY_OK;
++			registry.recordReceipt(receipt, now, refusal);
++			// A refusal is not an error here and is not raised: the cleanup frames are held and
++			// re-sent for as long as the obligation is open, so a receipt that could not be
++			// attributed this cycle is replaced by one that can be. The refusal is left on the
++			// ledger's own diagnostics for the status topic and the tests.
++		}
++	}
++
++	// --- the recovery route: a rebuild proof ------------------------------------------------------
++	//
++	// A consumer that was destroyed and replaced while an obligation was open cannot close it with a
++	// receipt: the receipt would have to come from an instance that no longer exists, and a receipt
++	// from the new one would be a different object answering for a wheel it never held. The only
++	// closure that is true in that case is a proof that the old instance stopped and the new one
++	// cleared the residue -- and the closure is recorded as such rather than as an acknowledgement.
++	//
++	// Closed only from a stable registration. The proof itself lives inside the facility, so there is no
++	// second source to read between the two snapshots -- what the pair establishes here is that the
++	// ledger was not mid-change when the proof was offered, which the sequence being odd on either side
++	// makes visible. Everything the proof has to agree with -- the process, the old and new instances,
++	// the token, the monotonic rebuild sequence -- is checked by the facility against its own records,
++	// not against anything this side believes.
++	if (registry.rebuildProofHeld()) {
++		const RegistrationSnapshot before = registry.snapshot();
++		const RegistrationSnapshot after = registry.snapshot();
++
++		if (registrationUnchanged(before, after)) {
++			uint8_t refusal = REGISTRY_OK;
++			registry.offerRebuildProof(now, refusal);
++		}
++	}
+ }
+ 
+ Phase5Rollout::WheelPublisher
+@@ -3511,6 +3630,39 @@
+ 	status.armed_session_id = _landing_session.record().armed_session_id;
+ 	status.px4_boot_nonce = _px4_boot_nonce;
+ 
++	// The ownership ledger, as the status topic reports it. The purpose and the token are gated on the
++	// same fact the three wheel fields above are: they describe a frame this arbiter put on
++	// `fixed_wing_runway_control` for a consumer to act on, and on a cycle it published nothing there
++	// was no such frame. Reporting the purpose anyway would tell the consumer to clear a wheel on the
++	// strength of a neutral that never reached it -- and, on the vision side, would let the ledger
++	// record an ownership as consumed when no heading was handed over.
++	//
++	// The ledger's own fields are reported unconditionally, because they are facts about the ledger
++	// rather than about the cycle: an obligation is open, a fault is latched and an allocation happened
++	// whether or not this cycle carried anything, and a cycle the arbiter did not publish on is exactly
++	// the cycle an operator most needs to see one in.
++	const bool ledger_attached = _param_p5r_en.get() != 0;
++
++	if (ledger_attached) {
++		const runwaytakeoff::Phase5WheelConsumerRegistry &registry = runwaytakeoff::phase5WheelConsumerRegistry();
++
++		if (arbiter_owns_wheel) {
++			status.frame_purpose = _phase5_rollout_verdict.frame_purpose;
++			status.ownership_token = _phase5_rollout_verdict.ownership_token;
++		}
++
++		status.ownership_allocated = _phase5_rollout_verdict.ownership_allocated;
++		status.ownership_refused = _phase5_rollout_verdict.ownership_refused;
++		status.registry_refusal = _phase5_rollout_verdict.ownership_refusal;
++		status.registry_obligation = _phase5_rollout_verdict.registry_obligation;
++		status.registry_fault = _phase5_rollout_verdict.registry_fault;
++		status.registry_residue_marked = registry.residueMarked();
++		status.wheel_consumer_process_id = registry.processId();
++		status.wheel_consumer_instance = registry.consumerInstance();
++		status.wheel_consumer_rebuild_sequence = registry.rebuildSequence();
++		status.wheel_consumer_registration_us = registry.lastChangeUs();
++	}
++
+ 	_phase5_rollout_status_pub.publish(status);
+ }
+ 
+--- a/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp
++++ b/PX4-Autopilot/src/modules/fw_mode_manager/FixedWingModeManager.hpp
+@@ -433,6 +433,12 @@
+ 	// and must not be de-armed by a suspension that comes and goes underneath it.
+ 	bool _phase5_rollout_cleanup_suspended_sent{false};
+ 	bool _phase5_rollout_cleanup_fault_sent{false};
++	// The ownership ledger's own fault, which is a different failure from the two above: the arbiter
++	// could not establish which consumer owns the wheel, or the facility could not record what it was
++	// asked to record. It is latched in the facility, sticky across sessions, and forbids a new Phase 5
++	// owner -- so it is raised at Emergency on its edge and never de-armed, because nothing that happens
++	// later makes it untrue.
++	bool _phase5_registry_fault_sent{false};
+ 	// Latch that this PX4 boot is configured for the isolated Phase 3 path.
+ 	// It distinguishes the stock G3_ALIGN_EN=0 baseline from a Phase 3 cycle
+ 	// whose local authorization is later revoked.
+@@ -877,6 +883,18 @@
+ 	bool phase5_rollout_manual_override() const;
+ 
+ 	/**
++	 * Read the wheel consumer's report back into the ownership ledger, and close what it closes.
++	 *
++	 * The consumer reports on the frame it already publishes, so this reads the newest one -- a report
++	 * always describes a cycle that has already finished, never the one about to run. Two closures are
++	 * possible: a receipt from the instance that held the wheel, and a rebuild proof when the instance
++	 * that held it no longer exists. Both are the facility's to accept or refuse; this function only
++	 * carries the frame to it, and the receipt is matched against a registration that is read on both
++	 * sides of the match so that a registration which moved underneath it is seen to have moved.
++	 */
++	void settle_phase5_wheel_ledger(const hrt_abstime now);
++
++	/**
+ 	 * Raise the arbiter's alarms to the operator, once per episode, on the channel that reaches them.
+ 	 *
+ 	 * The verdict's `alarm` and `stop_evidence_alarm` fields state the two conditions, but the status
+--- a/PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp
++++ b/PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.cpp
+@@ -22,6 +22,769 @@
+ }
+ } // namespace
+ 
++// =================================================================================================
++// The Phase 5 wheel-consumer registration facility
++// =================================================================================================
++
++Phase5WheelConsumerRegistry &phase5WheelConsumerRegistry()
++{
++	// One per process, which is the whole point of it: an identity it hands out survives the rebuild of
++	// either module object and is lost only when the process is. A fresh process starts from a zeroed
++	// instance, so it comes up with no consumer, no obligation and no ledger, and inherits nothing --
++	// which is why a restart needs no detection to be safe.
++	static Phase5WheelConsumerRegistry registry{};
++	return registry;
++}
++
++uint32_t Phase5WheelConsumerRegistry::liveSequence()
++{
++	return __atomic_load_n(&_state.snapshot_sequence, __ATOMIC_ACQUIRE);
++}
++
++void Phase5WheelConsumerRegistry::openSnapshot()
++{
++	// The increment is spelled with a local of the counter's own type: `uint32_t` is `unsigned long`
++	// on some of the toolchains this firmware is built by and `unsigned int` on others, and the
++	// builtins require the operand type to match the pointer's exactly.
++	const uint32_t one = 1u;
++	const uint32_t previous = __atomic_fetch_add(&_state.snapshot_sequence, one, __ATOMIC_SEQ_CST);
++
++	if ((previous & 1u) != 0u) {
++		// Two writers are inside the ledger at once, so the state the two of them are building is not
++		// one state and no reader can be told a coherent thing about it.
++		//
++		// This is not expected to be reachable, and that is the point of testing for it rather than
++		// documenting it: the facility is written from a single thread *by construction* -- every path
++		// that reaches it runs on `wq:nav_and_controllers`, which is the queue both modules run on, and
++		// the consumer's registration lifecycle was moved onto that queue precisely so that the claim
++		// is structural rather than a comment. A kernel lock cannot be named from a header that has to
++		// stay free of PX4 includes, so confinement is the mechanism; an odd counter here is that
++		// confinement broken, and the answer for a ledger that cannot account for its own contents is
++		// the plan's: stop granting ownership and latch, rather than carry on and hope the interleaving
++		// was benign. `latchFaultLocked` takes no snapshot of its own, so this cannot recurse.
++		latchFaultLocked(REGISTRY_REFUSED_OVERLAP);
++	}
++}
++
++void Phase5WheelConsumerRegistry::closeSnapshot()
++{
++	const uint32_t one = 1u;
++	__atomic_fetch_add(&_state.snapshot_sequence, one, __ATOMIC_SEQ_CST);
++}
++
++RegistrationSnapshot Phase5WheelConsumerRegistry::snapshot()
++{
++	const uint32_t sequence = liveSequence();
++
++	RegistrationSnapshot snap{};
++	snap.sequence = sequence;
++	snap.process_id = _state.process_id;
++	snap.consumer_instance = _state.current_instance;
++	snap.rebuild_sequence = _state.rebuild_sequence;
++	snap.registration = _state.registration;
++	snap.obligation = _state.obligation;
++	snap.owner_token = _state.binding.owner_token;
++
++	// The fields above are copied without a lock, which is only safe because of this second read: the
++	// two modules run on different threads, so a value copied while a write was in flight is not one
++	// state. Marking the result unsettled -- by forcing the sequence odd -- makes that visible to the
++	// caller rather than leaving it to compare two plausible-looking halves. A torn 64-bit field is
++	// covered by the same mechanism, because a write is the only thing that can tear one.
++	if (liveSequence() != sequence) {
++		snap.sequence = sequence | 1u;
++	}
++
++	return snap;
++}
++
++bool Phase5WheelConsumerRegistry::obligationIsOpen() const
++{
++	return _state.obligation == OBLIGATION_POSSIBLY_OWNED
++	       || _state.obligation == OBLIGATION_ACTIVE
++	       || _state.obligation == OBLIGATION_OWED;
++}
++
++uint8_t Phase5WheelConsumerRegistry::refuse(const uint8_t refusal)
++{
++	_state.last_refusal = refusal;
++	return refusal;
++}
++
++void Phase5WheelConsumerRegistry::latchFaultLocked(const uint8_t refusal)
++{
++	if (_state.fault != 0) {
++		return;
++	}
++
++	_state.fault = 1;
++	_state.fault_reason = refusal;
++
++	// A terminal closure is left standing: what it recorded is still true, and overwriting it with the
++	// fault would erase the only evidence that the heading it named was accounted for.
++	if (obligationIsOpen() || _state.obligation == OBLIGATION_NONE) {
++		_state.obligation = OBLIGATION_FAULT;
++	}
++}
++
++void Phase5WheelConsumerRegistry::latchFault(const uint8_t refusal, const uint64_t now_us)
++{
++	openSnapshot();
++	latchFaultLocked(refusal);
++	_state.last_change_us = now_us;
++	closeSnapshot();
++}
++
++void Phase5WheelConsumerRegistry::settleProcessIdentity(const uint64_t boot_nonce)
++{
++	if (boot_nonce == 0) {
++		// Nothing to settle, and nothing to forget: an unsettled facility refuses every new owner, so
++		// a boot identity that never arrived is a closed door rather than an open one.
++		return;
++	}
++
++	openSnapshot();
++
++	if (_state.boot_nonce == 0) {
++		_state.boot_nonce = boot_nonce;
++		_state.process_id = boot_nonce;
++
++	} else if (boot_nonce != _state.boot_nonce) {
++		// The object that reports this identity was rebuilt inside this process. Recorded, and
++		// deliberately not applied to `process_id`: an identity that changed when a module was rebuilt
++		// is exactly the masquerade the plan forbids, because a binding issued before the rebuild
++		// would then name a process that no longer exists and every open obligation would become
++		// unclosable -- the failure this facility exists to prevent, arrived at by trying to detect it.
++		_state.process_rebuilds++;
++		_state.boot_nonce = boot_nonce;
++	}
++
++	closeSnapshot();
++}
++
++uint8_t Phase5WheelConsumerRegistry::reserveVision(const uint8_t owner, const uint64_t flight_session_id,
++		const uint64_t now_us, OwnershipBinding &out, bool &allocated)
++{
++	allocated = false;
++	out = OwnershipBinding{};
++
++	openSnapshot();
++
++	uint8_t result = REGISTRY_OK;
++
++	if (_state.fault != 0 || _state.obligation == OBLIGATION_FAULT) {
++		result = refuse(REGISTRY_REFUSED_FAULT_LATCHED);
++
++	} else if (_state.process_id == 0) {
++		result = refuse(REGISTRY_REFUSED_NO_PROCESS);
++
++	} else if (flight_session_id == 0) {
++		// A caller that cannot name the session it is acting for has no standing to claim that
++		// session's wheel. The arbiter reaches here only on a session its record already attests, so
++		// this is a second lock on the same door rather than a policy of its own.
++		result = refuse(REGISTRY_REFUSED_PURPOSE);
++
++	} else if ((_state.obligation == OBLIGATION_POSSIBLY_OWNED || _state.obligation == OBLIGATION_ACTIVE)
++		   && _state.binding.owner == owner
++		   && _state.binding.flight_session_id == flight_session_id
++		   && _state.binding.process_id == _state.process_id
++		   && _state.binding.consumer_instance == _state.current_instance
++		   && _state.registration == CONSUMER_GRANTABLE) {
++		// The reservation this caller is already acting under, re-affirmed. Not a new allocation and
++		// not a new token: the heading a consumer may be holding is the one this token names, and
++		// giving it a second token would leave the first one unclosable.
++		//
++		// Re-affirming is deliberately limited to the two states a heading can still be *actuating*
++		// in. An `OWED` obligation is one the ledger has already decided must come out of the wheel,
++		// and re-affirming it would let the same token carry a heading again with the cleanup that was
++		// demanded still unperformed -- the recovery the plan allows is an acknowledgement or a rebuild
++		// proof, and neither of those is this call. It falls to the `obligationIsOpen` arm below, which
++		// refuses it, so a manager that keeps publishing while a cleanup is owed is refused rather than
++		// resumed.
++		out = _state.binding;
++
++	} else if (obligationIsOpen()) {
++		// Something is open that this caller may not publish over -- another session's residue, an
++		// obligation whose consumer has since rebuilt, or one whose owner never reported the heading
++		// gone. Refusing is the whole point of the ledger: the obligation is closable by the receipt
++		// or the rebuild proof the facility is waiting for, and allocating a new token over it would
++		// make the heading it names unclosable.
++		result = refuse(REGISTRY_REFUSED_OBLIGATION_OPEN);
++
++	} else if (_state.current_instance == 0 || _state.registration == CONSUMER_ABSENT) {
++		result = refuse(REGISTRY_REFUSED_NO_CONSUMER);
++
++	} else if (_state.registration != CONSUMER_GRANTABLE) {
++		result = refuse(REGISTRY_REFUSED_CONSUMER_NOT_GRANTABLE);
++
++	} else if (_state.next_token == UINT64_MAX) {
++		// A wrapped token counter. Not reachable in a flight and not tolerated anyway: zero means "no
++		// obligation" everywhere else here, so a wrap would hand out an ownership nothing could name.
++		result = refuse(REGISTRY_REFUSED_CAPACITY);
++
++	} else {
++		// A new ownership. The token increments here and nowhere else, so what a consumer sees is
++		// monotonic and a token that has been retired can never come back.
++		_state.next_token++;
++		_state.binding.owner_token = _state.next_token;
++		_state.binding.process_id = _state.process_id;
++		_state.binding.flight_session_id = flight_session_id;
++		_state.binding.consumer_instance = _state.current_instance;
++		_state.binding.owner = owner;
++		_state.binding_rebuild_seq = _state.rebuild_sequence;
++		_state.obligation = OBLIGATION_POSSIBLY_OWNED;
++		_state.obligation_started_us = now_us;
++		_state.residue_marker = 1;
++		_state.allocations++;
++		out = _state.binding;
++		allocated = true;
++	}
++
++	_state.last_change_us = now_us;
++	closeSnapshot();
++
++	return result;
++}
++
++void Phase5WheelConsumerRegistry::markOwed(const uint64_t now_us)
++{
++	openSnapshot();
++
++	// Only the two states a reserved heading can be in graduate to owed, and a second call on a
++	// heading already owed is deliberately not a restamp: the stamp is when the heading first became
++	// something the wheel still had to be told about, and the five call sites that retire the latch
++	// each ask on their own cycle.
++	if (_state.obligation == OBLIGATION_POSSIBLY_OWNED || _state.obligation == OBLIGATION_ACTIVE) {
++		_state.obligation = OBLIGATION_OWED;
++		_state.obligation_started_us = now_us;
++		_state.last_change_us = now_us;
++	}
++
++	closeSnapshot();
++}
++
++bool Phase5WheelConsumerRegistry::recordReceipt(const CleanupReceipt &receipt, const uint64_t now_us,
++		uint8_t &refusal)
++{
++	openSnapshot();
++
++	bool closed = false;
++	_state.receipt_attempts++;
++
++	if (receipt.owner_token == 0 || receipt.result == CLEANUP_NONE) {
++		// Not a receipt at all. `completeCleanup` never produces one of these, so seeing it means the
++		// report was assembled by something other than the path this facility hands receipts to.
++		refusal = refuse(REGISTRY_REFUSED_TOKEN_MISMATCH);
++
++	} else if (obligationIsOpen()) {
++		if (receipt.process_id != _state.process_id) {
++			refusal = refuse(REGISTRY_REFUSED_PROCESS_MISMATCH);
++
++		} else if (receipt.owner_token != _state.binding.owner_token) {
++			refusal = refuse(REGISTRY_REFUSED_TOKEN_MISMATCH);
++
++		} else if (receipt.owner != _state.binding.owner) {
++			refusal = refuse(REGISTRY_REFUSED_TOKEN_MISMATCH);
++
++		} else if (receipt.consumer_instance != _state.binding.consumer_instance) {
++			// An instance that is not the one the reservation was made for. A rebuilt consumer's
++			// receipt is evidence about the rebuilt consumer, and closing the old obligation on it
++			// would be reading the wrong object's word -- which is why the rebuild path is a separate
++			// closure. `completeCleanup` will not produce such a receipt in the first place; this is
++			// the same refusal one layer out, for a receipt that was assembled by hand or left on the
++			// wire by an instance that has since been replaced.
++			refusal = refuse(REGISTRY_REFUSED_STALE_INSTANCE);
++
++		} else if (_state.rebuild_sequence != _state.binding_rebuild_seq) {
++			// A consumer object has been constructed since this reservation was made, so a receipt
++			// naming the instance that held it can no longer be attributed to it. The topic is
++			// latest-value: the report may have been written before that object stopped or after it was
++			// replaced, and nothing on the wire distinguishes the two. Closing on it would be closing
++			// an obligation on the word of an object whose continued existence is exactly what is in
++			// doubt -- the rebuild proof is the closure for this case, and it is a separate route on
++			// purpose.
++			refusal = refuse(REGISTRY_REFUSED_STALE_INSTANCE);
++
++		} else if (receipt.result != CLEANUP_COMPLETED && receipt.result != CLEANUP_NOT_OWED) {
++			refusal = refuse(REGISTRY_REFUSED_PURPOSE);
++
++		} else {
++			// The obligation closes. Both results close it, and which one it was is kept in the
++			// receipt: an instance that held the reserved heading reports the complete clear, and one
++			// that was reserved for but never consumed the heading reports that it had nothing to
++			// clear. Letting only the first close would hang the ledger forever on a heading the
++			// consumer never took -- an obligation no later cycle could discharge.
++			if (receipt.result == CLEANUP_COMPLETED) {
++				_state.cleanups_completed++;
++			}
++
++			_state.last_receipt = receipt;
++			_state.receipts_accepted++;
++			_state.obligation = OBLIGATION_CLOSED_ACK;
++			_state.residue_marker = 0;
++			consumeRetiredRecords(_state.binding.owner_token);
++			closed = true;
++			refusal = REGISTRY_OK;
++		}
++
++	} else if (_state.obligation == OBLIGATION_NONE) {
++		refusal = refuse(REGISTRY_REFUSED_NO_OBLIGATION);
++
++	} else if ((_state.obligation == OBLIGATION_CLOSED_ACK
++		    || _state.obligation == OBLIGATION_CLOSED_BY_REBUILD)
++		   && receipt.owner_token == _state.binding.owner_token
++		   && receipt.process_id == _state.binding.process_id
++		   && receipt.consumer_instance == _state.binding.consumer_instance
++		   && receipt.owner == _state.binding.owner) {
++		// The same receipt again, after the closure it reports. Nothing changes and nothing re-opens:
++		// the ledger recorded this when it happened, and closing it a second time would undo whatever
++		// the newer ownership is -- which is what makes the cleanup idempotent from both sides, since
++		// the consumer keeps reporting for as long as it believes it still holds the wheel.
++		closed = true;
++		refusal = REGISTRY_OK;
++
++	} else if (_state.fault != 0) {
++		refusal = refuse(REGISTRY_REFUSED_FAULT_LATCHED);
++
++	} else {
++		// A token whose obligation is closed and is not the one the ledger still names. Refusing is the
++		// only answer that does not attribute this receipt to whatever happens to be open now.
++		refusal = refuse(REGISTRY_REFUSED_TOKEN_CLOSED);
++	}
++
++	_state.last_change_us = now_us;
++	closeSnapshot();
++
++	return closed;
++}
++
++bool Phase5WheelConsumerRegistry::offerRebuildProof(const uint64_t now_us, uint8_t &refusal)
++{
++	openSnapshot();
++
++	bool closed = false;
++
++	if (_state.rebuild_proof.present == 0) {
++		refusal = refuse(REGISTRY_REFUSED_NO_OBLIGATION);
++
++	} else if (!obligationIsOpen()) {
++		refusal = refuse(REGISTRY_REFUSED_NO_OBLIGATION);
++
++	} else if (_state.rebuild_proof.process_id != _state.process_id) {
++		refusal = refuse(REGISTRY_REFUSED_PROCESS_MISMATCH);
++
++	} else if (_state.rebuild_proof.owner_token != _state.binding.owner_token) {
++		refusal = refuse(REGISTRY_REFUSED_TOKEN_MISMATCH);
++
++	} else if (_state.rebuild_proof.old_instance != _state.binding.consumer_instance) {
++		refusal = refuse(REGISTRY_REFUSED_STALE_INSTANCE);
++
++	} else if (_state.rebuild_proof.new_instance != _state.current_instance
++		   || _state.registration != CONSUMER_GRANTABLE) {
++		// The proof names a rebuilt instance that is not the one live now, or one that has not become
++		// grantable. Either way the clearing it stands for is not a fact about the consumer that would
++		// take the wheel next.
++		refusal = refuse(REGISTRY_REFUSED_CONSUMER_NOT_GRANTABLE);
++
++	} else {
++		// The old obligation closes on the new instance's initialisation, and the binding is *kept*:
++		// the new instance cleared the residue, it did not inherit the ownership. Re-binding the token
++		// to it would let a heading reserved for one object be reported closed by another.
++		_state.obligation = OBLIGATION_CLOSED_BY_REBUILD;
++		_state.residue_marker = 0;
++		_state.rebuild_proof.present = 0;
++		consumeRetiredRecords(_state.binding.owner_token);
++		closed = true;
++		refusal = REGISTRY_OK;
++	}
++
++	_state.last_change_us = now_us;
++	closeSnapshot();
++
++	return closed;
++}
++
++uint32_t Phase5WheelConsumerRegistry::beginConsumer(const uint64_t now_us)
++{
++	openSnapshot();
++
++	_state.next_instance++;
++
++	if (_state.next_instance == 0) {
++		// The instance counter wrapped. Zero is what "no consumer" means to every other path here, so
++		// the increment lands on a number the rest of the facility would read as an absent consumer --
++		// which refuses ownership rather than granting it to an unnameable object.
++		_state.next_instance = 0;
++	}
++
++	// Whether the object this one replaces left anything behind. A consumer that retired says so in
++	// its own registration before it goes; one that did not -- a failed initialisation, a destroyed
++	// object, a module replaced outright -- is a consumer whose wheel state may still be live, and a
++	// new object over it may not be granted the wheel until that is resolved. Recorded rather than
++	// acted on here, because what to do about it is the initialisation's decision, not a constructor's.
++	if (_state.registration == CONSUMER_GRANTABLE || _state.registration == CONSUMER_INITIALISING) {
++		_state.prior_instance_unretired = _state.current_instance;
++
++	} else {
++		_state.prior_instance_unretired = 0;
++	}
++
++	_state.current_instance = _state.next_instance;
++	_state.registration = CONSUMER_INITIALISING;
++
++	// The rebuild sequence counts consumer *objects*, not ownerships: it is the number the manager
++	// compares across the two snapshots that bracket a receipt, so it has to move whenever the object
++	// behind the number could have.
++	_state.rebuild_sequence++;
++
++	_state.last_change_us = now_us;
++
++	const uint32_t instance = _state.current_instance;
++	closeSnapshot();
++
++	return instance;
++}
++
++bool Phase5WheelConsumerRegistry::consumerInitialised(const uint64_t now_us)
++{
++	openSnapshot();
++
++	bool grantable = false;
++
++	if (_state.registration != CONSUMER_INITIALISING) {
++		// Not this call's business: an object already grantable or already retired is not waiting on
++		// an initialisation, and a second call must not re-grant anything or save a second proof.
++		grantable = _state.registration == CONSUMER_GRANTABLE;
++
++	} else if (_state.prior_instance_unretired != 0) {
++		latchFaultLocked(REGISTRY_REFUSED_STALE_INSTANCE);
++
++	} else {
++		grantable = true;
++	}
++
++	if (grantable && _state.residue_marker != 0 && obligationIsOpen()) {
++		// This object was constructed over Phase 5 residue: the marker says a heading was written into
++		// a wheel controller in this process and no closure has been recorded since. The object has
++		// just finished initialising and cleared its own state, which is the thing the open obligation
++		// was waiting on, so the proof is saved here -- once, and only against a teardown that was
++		// proven, because a rebuilt object over a consumer that never stopped proves nothing.
++		const uint32_t old_instance = _state.binding.consumer_instance;
++		bool teardown_proven = false;
++
++		for (uint32_t i = 0; i < _state.retired_count && i < kMaxRetiredRecords; i++) {
++			if (_state.retired[i].consumed == 0
++			    && _state.retired[i].teardown_proven != 0
++			    && _state.retired[i].process_id == _state.process_id
++			    && _state.retired[i].instance == old_instance) {
++				teardown_proven = true;
++				break;
++			}
++		}
++
++		if (!teardown_proven) {
++			// The instance that owns the reserved heading never said it stopped. A consumer that may
++			// still be running can still be writing the wheel, and a new object over it cannot prove
++			// the residue gone however carefully it clears its own state.
++			latchFaultLocked(REGISTRY_REFUSED_STALE_INSTANCE);
++			grantable = false;
++
++		} else if (_state.rebuild_proof.present == 0) {
++			_state.rebuild_proof.process_id = _state.process_id;
++			_state.rebuild_proof.old_instance = old_instance;
++			_state.rebuild_proof.new_instance = _state.current_instance;
++			_state.rebuild_proof.owner_token = _state.binding.owner_token;
++			_state.rebuild_proof.rebuild_sequence = _state.rebuild_sequence;
++			_state.rebuild_proof.present = 1;
++
++		} else if (_state.rebuild_proof.new_instance != _state.current_instance) {
++			// A proof is already held, and it names an object that is no longer the live one: this is
++			// the second rebuild before the manager read the first. The proof is not overwritten --
++			// re-pointing it at whatever object is newest would be re-binding the obligation to a
++			// consumer that did not exist when the heading was reserved, which is the attribution
++			// error this whole state exists to prevent -- and it is not discarded either, because
++			// discarding it would leave the obligation open with nothing left that could close it.
++			//
++			// What is left is a closure nothing can make truthfully, and the ledger must say so rather
++			// than sit silently open: an obligation that no route can discharge while `reserveVision`
++			// keeps refusing the wheel is a flight with no nose-wheel steering and no alarm. The latch
++			// is the plan's answer for a closure that cannot be proven, and it forbids a new owner.
++			latchFaultLocked(REGISTRY_REFUSED_STALE_INSTANCE);
++			grantable = false;
++		}
++	}
++
++	if (grantable) {
++		_state.registration = CONSUMER_GRANTABLE;
++	}
++
++	_state.last_change_us = now_us;
++	closeSnapshot();
++
++	return grantable;
++}
++
++void Phase5WheelConsumerRegistry::retireConsumer(const uint64_t now_us)
++{
++	openSnapshot();
++
++	if (_state.registration == CONSUMER_ABSENT || _state.current_instance == 0
++	    || _state.registration == CONSUMER_RETIRED) {
++		// Nothing registered, so nothing retired -- and a second call is not a second retirement. An
++		// object that failed to register has no identity to revoke, and inventing one would let a
++		// later rebuild close an obligation against a teardown that never happened.
++		_state.last_change_us = now_us;
++		closeSnapshot();
++		return;
++	}
++
++	const uint32_t instance = _state.current_instance;
++
++	// A teardown proof is only worth the capacity when a rebuild could need it: it exists to close an
++	// obligation reserved for *this* instance, and one reserved for anyone else is closed by that
++	// instance's own receipt instead.
++	if (obligationIsOpen() && _state.binding.consumer_instance == instance) {
++		if (_state.retired_count >= kMaxRetiredRecords) {
++			// The bounded proof capacity is full of records nothing has consumed. Latching rather than
++			// evicting is deliberate: the oldest record may be the only evidence a rebuild closure
++			// could rest on, and discarding it to make room for a newer one trades a knowable fault
++			// for an unprovable closure.
++			latchFaultLocked(REGISTRY_REFUSED_CAPACITY);
++
++		} else {
++			RetiredRecord &record = _state.retired[_state.retired_count];
++			record.process_id = _state.process_id;
++			record.instance = instance;
++			record.owner_token = _state.binding.owner_token;
++			record.teardown_proven = 1;
++			record.consumed = 0;
++			_state.retired_count++;
++		}
++	}
++
++	_state.registration = CONSUMER_RETIRED;
++	_state.prior_instance_unretired = 0;
++	_state.last_change_us = now_us;
++
++	closeSnapshot();
++}
++
++uint8_t Phase5WheelConsumerRegistry::consumeVision(const uint64_t owner_token, const uint64_t now_us)
++{
++	openSnapshot();
++
++	uint8_t result = REGISTRY_OK;
++
++	if (_state.fault != 0 || _state.obligation == OBLIGATION_FAULT) {
++		result = refuse(REGISTRY_REFUSED_FAULT_LATCHED);
++
++	} else if (owner_token == 0 || _state.obligation == OBLIGATION_NONE
++		   || _state.binding.owner_token == 0) {
++		result = refuse(REGISTRY_REFUSED_NO_OBLIGATION);
++
++	} else if (!obligationIsOpen()) {
++		// A token that has already been closed. The heading it named is accounted for; re-opening it
++		// would re-arm an ownership the ledger has finished with.
++		result = refuse(REGISTRY_REFUSED_TOKEN_CLOSED);
++
++	} else if (owner_token != _state.binding.owner_token) {
++		result = refuse(REGISTRY_REFUSED_TOKEN_MISMATCH);
++
++	} else if (_state.binding.process_id != _state.process_id) {
++		result = refuse(REGISTRY_REFUSED_PROCESS_MISMATCH);
++
++	} else if (_state.binding.consumer_instance != _state.current_instance
++		   || _state.registration != CONSUMER_GRANTABLE) {
++		result = refuse(REGISTRY_REFUSED_STALE_INSTANCE);
++
++	} else if (_state.obligation == OBLIGATION_OWED) {
++		// The reserved heading is owed back to the wheel: the ledger knows it is still in the
++		// controller and has not been told it came out. Consuming it here is what would let an
++		// obligation nothing ever closed resume steering -- the token is the one that was reserved, so
++		// every identity check above passes and nothing else in this path would stop it. The two
++		// closures the plan allows are a receipt from the owning instance and a verified rebuild proof;
++		// neither is this call, so the heading is refused until one of them arrives. The plan's own
++		// condition is that only `POSSIBLY_OWNED` and `ACTIVE` may be consumed, and this is where that
++		// is enforced rather than assumed.
++		result = refuse(REGISTRY_REFUSED_OBLIGATION_OPEN);
++
++	} else {
++		// The first accepted consumption is what moves the obligation from possibly-owned to active; a
++		// repeat on the same token keeps it active, so a steady stream of updates is one ownership and
++		// not many. The token is not re-allocated and the reservation is not renewed.
++		_state.obligation = OBLIGATION_ACTIVE;
++	}
++
++	_state.last_change_us = now_us;
++	closeSnapshot();
++
++	return result;
++}
++
++CleanupReceipt Phase5WheelConsumerRegistry::completeCleanup(const uint64_t owner_token,
++		const uint8_t result)
++{
++	CleanupReceipt receipt{};
++
++	// A read rather than a write, so no snapshot pair: a caller that reads a half-updated binding
++	// builds a receipt the manager refuses, which is the safe direction and cheaper than a lock on the
++	// consumer's own cycle.
++	if (owner_token == 0 || owner_token != _state.binding.owner_token) {
++		return receipt;
++	}
++
++	if (!obligationIsOpen() || _state.binding.process_id != _state.process_id) {
++		return receipt;
++	}
++
++	if (_state.binding.consumer_instance != _state.current_instance) {
++		// Not this object's obligation. A rebuilt consumer that cleared its own state did not clear
++		// *this* heading, and its word may not stand in for the instance that did own it -- that
++		// closure is the rebuild proof's, and it is a separate route on purpose.
++		return receipt;
++	}
++
++	if (result != CLEANUP_COMPLETED && result != CLEANUP_NOT_OWED) {
++		return receipt;
++	}
++
++	receipt.owner_token = _state.binding.owner_token;
++	receipt.process_id = _state.binding.process_id;
++	receipt.consumer_instance = _state.binding.consumer_instance;
++	receipt.owner = _state.binding.owner;
++	receipt.result = result;
++
++	return receipt;
++}
++
++void Phase5WheelConsumerRegistry::consumeRetiredRecords(const uint64_t owner_token)
++{
++	if (owner_token == 0) {
++		return;
++	}
++
++	uint32_t kept = 0;
++
++	for (uint32_t i = 0; i < _state.retired_count && i < kMaxRetiredRecords; i++) {
++		if (_state.retired[i].owner_token == owner_token) {
++			continue;   // this closure is what the record existed for
++		}
++
++		if (kept != i) {
++			_state.retired[kept] = _state.retired[i];
++		}
++
++		kept++;
++	}
++
++	for (uint32_t i = kept; i < kMaxRetiredRecords; i++) {
++		_state.retired[i] = RetiredRecord{};
++	}
++
++	_state.retired_count = kept;
++
++	// A held proof for this token has been overtaken by the closure that just happened. Leaving it
++	// standing would have the manager offer it later against an obligation it does not describe.
++	if (_state.rebuild_proof.present != 0 && _state.rebuild_proof.owner_token == owner_token) {
++		_state.rebuild_proof = RebuildProofRecord{};
++	}
++}
++
++const char *Phase5WheelConsumerRegistry::registrationToken(const uint8_t registration)
++{
++	switch (registration) {
++	case CONSUMER_ABSENT: return "absent";
++	case CONSUMER_INITIALISING: return "initialising";
++	case CONSUMER_GRANTABLE: return "grantable";
++	case CONSUMER_RETIRED: return "retired";
++	default: return "unknown";
++	}
++}
++
++const char *Phase5WheelConsumerRegistry::obligationToken(const uint8_t obligation)
++{
++	switch (obligation) {
++	case OBLIGATION_NONE: return "none";
++	case OBLIGATION_POSSIBLY_OWNED: return "possibly_owned";
++	case OBLIGATION_ACTIVE: return "active";
++	case OBLIGATION_OWED: return "owed";
++	case OBLIGATION_CLOSED_ACK: return "closed_ack";
++	case OBLIGATION_CLOSED_BY_REBUILD: return "closed_by_rebuild";
++	case OBLIGATION_FAULT: return "fault";
++	default: return "unknown";
++	}
++}
++
++const char *Phase5WheelConsumerRegistry::refusalToken(const uint8_t refusal)
++{
++	switch (refusal) {
++	case REGISTRY_OK: return "ok";
++	case REGISTRY_REFUSED_NO_PROCESS: return "no_process";
++	case REGISTRY_REFUSED_NO_CONSUMER: return "no_consumer";
++	case REGISTRY_REFUSED_CONSUMER_NOT_GRANTABLE: return "consumer_not_grantable";
++	case REGISTRY_REFUSED_STALE_INSTANCE: return "stale_instance";
++	case REGISTRY_REFUSED_PROCESS_MISMATCH: return "process_mismatch";
++	case REGISTRY_REFUSED_OBLIGATION_OPEN: return "obligation_open";
++	case REGISTRY_REFUSED_TOKEN_MISMATCH: return "token_mismatch";
++	case REGISTRY_REFUSED_TOKEN_CLOSED: return "token_closed";
++	case REGISTRY_REFUSED_FAULT_LATCHED: return "fault_latched";
++	case REGISTRY_REFUSED_CAPACITY: return "capacity";
++	case REGISTRY_REFUSED_NO_OBLIGATION: return "no_obligation";
++	case REGISTRY_REFUSED_PURPOSE: return "purpose";
++	case REGISTRY_REFUSED_OVERLAP: return "overlap";
++	default: return "unknown";
++	}
++}
++
++void Phase5Rollout::markRegistryOwed(const Inputs &inputs, const uint64_t now_us)
++{
++	if (inputs.phase5_registry == nullptr) {
++		// No facility attached: no ledger, and nothing a heading could have been reserved under. This is
++		// the Phase 3 baseline and it is reached on every phase-3 ground roll, which is why the guard is
++		// here rather than at the five call sites -- a conditional call is a call that gets forgotten.
++		return;
++	}
++
++	// Idempotent, so a branch reached on ten consecutive cycles says one thing ten times. It graduates
++	// only a reservation that is still possibly-owned or active, and leaves an owed or closed one
++	// alone: the stamp is when the heading first became something the wheel had to be told about.
++	inputs.phase5_registry->markOwed(now_us);
++}
++
++void Phase5Rollout::markRegistryFault(const Inputs &inputs, const uint8_t refusal, const uint64_t now_us)
++{
++	if (inputs.phase5_registry == nullptr) {
++		return;
++	}
++
++	// Latched, sticky and operator-led. The refusal is carried rather than a bare flag because the
++	// remedy differs: an obligation that could not be cleared is a wheel-consumer problem, and an
++	// operator told only "fault" would have nothing to look at.
++	inputs.phase5_registry->latchFault(refusal, now_us);
++}
++
++void Phase5Rollout::stampPurpose(const Inputs &inputs, Verdict &verdict, const uint8_t purpose)
++{
++	if (inputs.phase5_registry == nullptr) {
++		return;
++	}
++
++	// The token is the facility's, read here and never minted here, and it is only named while the
++	// ledger actually holds an obligation. A purpose stamped with a token the ledger does not have
++	// would ask a consumer to match a cleanup against nothing -- and a consumer that did would clear
++	// the wheel on the strength of a reservation that does not exist.
++	const uint8_t obligation = inputs.phase5_registry->obligation();
++
++	if (obligation != OBLIGATION_POSSIBLY_OWNED && obligation != OBLIGATION_ACTIVE
++	    && obligation != OBLIGATION_OWED) {
++		return;
++	}
++
++	verdict.frame_purpose = purpose;
++	verdict.ownership_token = inputs.phase5_registry->ownerToken();
++	verdict.registry_obligation = obligation;
++	verdict.registry_fault = inputs.phase5_registry->faulted();
++}
++
+ void Phase5Rollout::beginReset(State &state, const uint64_t now_us, const uint8_t reason, const bool alarm)
+ {
+ 	state.latched_vision = false;
+@@ -106,17 +869,43 @@
+ 			state.stale_heartbeat_us = heartbeat;
+ 
+ 		} else if (heartbeat > state.stale_heartbeat_us) {
+-			state.latched_vision = false;
+-			state.neutral_owed = false;
+-			state.reset_pending = false;
+-			state.reset_started_us = 0;
+-			state.reset_ack_us = 0;
+-			state.reset_acks = 0;
+-			state.reset_alarm = false;
+-			state.obligation_started_us = 0;
+-			state.reset_frames = 0;
+-			state.stale_heartbeat_us = 0;
+-			return true;
++			// The proof is complete, but it is this state's hold the proof ends and not the ledger's
++			// obligation. Those are two different questions and the second one has one answer: an
++			// obligation is closed by a receipt from the instance that owned the heading or by a verified
++			// rebuild proof, and a stale heartbeat is neither. Discharging the hold while the ledger
++			// still says an obligation is open would leave this arbiter free to publish a new vision
++			// heading under a token `reserveVision` must refuse -- a flight with no nose-wheel steering,
++			// refused by a release that only looked complete -- and it would leave the obligation itself
++			// with nothing to close it, because the hold that was carrying it is gone.
++			//
++			// Waiting cannot deadlock: what the consumer waits on is its own lease, which runs out on the
++			// same bound this proof is measured against and does not depend on anything here. The proof
++			// itself stays armed and complete, so the release happens on the first cycle after the ledger
++			// agrees that there is nothing left to close.
++			uint8_t obligation = OBLIGATION_NONE;
++
++			if (inputs.phase5_registry != nullptr) {
++				obligation = inputs.phase5_registry->obligation();
++			}
++
++			const bool ledger_still_owes = obligation == OBLIGATION_POSSIBLY_OWNED
++						       || obligation == OBLIGATION_ACTIVE
++						       || obligation == OBLIGATION_OWED
++						       || obligation == OBLIGATION_FAULT;
++
++			if (!ledger_still_owes) {
++				state.latched_vision = false;
++				state.neutral_owed = false;
++				state.reset_pending = false;
++				state.reset_started_us = 0;
++				state.reset_ack_us = 0;
++				state.reset_acks = 0;
++				state.reset_alarm = false;
++				state.obligation_started_us = 0;
++				state.reset_frames = 0;
++				state.stale_heartbeat_us = 0;
++				return true;
++			}
+ 		}
+ 
+ 	} else if (state.stale_heartbeat_us != 0) {
+@@ -269,6 +1058,14 @@
+ 
+ 	Verdict verdict{};
+ 
++	// What the facility's ledger holds as this cycle begins, reported for the status topic. Read once,
++	// here, rather than at each of the eight returns below: the ledger is a process-global the arbiter
++	// only reads, so a value taken at the top is the value every branch below is deciding on.
++	if (inputs.phase5_registry != nullptr) {
++		verdict.registry_obligation = inputs.phase5_registry->obligation();
++		verdict.registry_fault = inputs.phase5_registry->faulted();
++	}
++
+ 	const bool session_active = inputs.enabled && inputs.armed && inputs.auto_enabled
+ 				    && inputs.session_valid && inputs.session_matches;
+ 	verdict.session_active = session_active;
+@@ -307,6 +1104,12 @@
+ 		state.reset_pending = false;
+ 		state.reset_alarm = false;
+ 		invalidateResetEpoch(state);
++
++		// The facility is told, and the refusal it is told with is the one that describes the
++		// consequence rather than the cause: an obligation this arbiter could not close is an
++		// obligation that blocks the next owner, and the ledger -- not the verdict -- is what a
++		// consumer reads before it takes the wheel.
++		markRegistryFault(inputs, REGISTRY_REFUSED_OBLIGATION_OPEN, now_us);
+ 	}
+ 
+ 	if (!session_active) {
+@@ -329,6 +1132,19 @@
+ 			state.neutral_owed = true;
+ 		}
+ 
++		// The reservation the latch stood for graduates to an obligation the wheel still owes, and this
++		// is the branch that needs it most: this is where a session ends while a release is still owed,
++		// and the facility has to know, because the arbiter may never get another window to publish a
++		// neutral on. Told here rather than only where a reset is published, so the ledger's obligation
++		// and the arbiter's latch cannot disagree about whether a heading is still outstanding.
++		if (was_latched || state.cleanup_fault) {
++			markRegistryOwed(inputs, now_us);
++		}
++
++		if (state.cleanup_fault) {
++			markRegistryFault(inputs, REGISTRY_REFUSED_OBLIGATION_OPEN, now_us);
++		}
++
+ 		state.evidence_usable_seen = false;
+ 		state.dwell_active = false;
+ 		state.dwell_start_us = 0;
+@@ -415,6 +1231,14 @@
+ 			state.neutral_owed = true;
+ 		}
+ 
++		// The same graduation as on the inactive branch, for the same reason: a heading that went into
++		// the wheel controller and is now owed a cleanup is owed it whatever the vehicle is doing, and
++		// `landed` bounces. The ledger has to hold the obligation the arbiter is carrying, or a
++		// consumer would read a ledger with nothing open and conclude there was nothing to clear.
++		if (was_latched) {
++			markRegistryOwed(inputs, now_us);
++		}
++
+ 		// Leaving the ground ends the interval a hold was accumulating over: a proof that the
+ 		// controller read the neutral has to be about one continuous stretch of the wheel controller
+ 		// seeing it, and this cycle is not part of that stretch. The obligation survives. So does the
+@@ -508,6 +1332,8 @@
+ 			countNeutralFrame(state, now_us);
+ 		}
+ 
++		markRegistryOwed(inputs, now_us);
++		stampPurpose(inputs, verdict, PURPOSE_PHASE5_CLEANUP);
+ 		return verdict;
+ 	}
+ 
+@@ -521,6 +1347,45 @@
+ 		state.evidence_usable_seen = true;
+ 	}
+ 
++	// The facility's say on whether this cycle may take the wheel visually at all, asked before
++	// anything is latched rather than after: a heading latched and then refused would be an ownership
++	// the ledger does not know about, and the reservation is what makes the heading attributable to a
++	// live consumer object instead of to the arbiter's own word for it.
++	//
++	// Two questions, and the plan keeps them apart on purpose. *Allocating* a new owner needs there to
++	// be no unclosed obligation, so a new heading can never be published over one whose heading may
++	// still be in the wheel. *Emitting* an already-reserved heading needs the existing reservation to
++	// match this session, this owner, this process and the live consumer instance -- and specifically
++	// does not need the ledger to be empty, which is what makes a second frame of one ownership
++	// possible at all. `reserveVision` is that whole rule; nothing here restates any part of it.
++	bool vision_granted = true;
++
++	if (evidence_usable && !inputs.manual_override && inputs.phase5_registry != nullptr) {
++		OwnershipBinding binding{};
++		bool allocated = false;
++		const uint8_t refusal = inputs.phase5_registry->reserveVision(
++						static_cast<uint8_t>(OWNER_VISION), inputs.session_key, now_us, binding, allocated);
++		vision_granted = refusal == REGISTRY_OK;
++		verdict.registry_obligation = inputs.phase5_registry->obligation();
++		verdict.registry_fault = inputs.phase5_registry->faulted();
++
++		if (vision_granted) {
++			verdict.frame_purpose = PURPOSE_PHASE5_VISION;
++			verdict.ownership_token = binding.owner_token;
++			verdict.ownership_allocated = allocated;
++
++		} else {
++			// The evidence may be perfectly good and the wheel is still not handed to it. Reported as
++			// its own reason rather than folded into "the evidence was rejected": the remedy is the
++			// wheel-consumer module, not the camera, and an operator sent to look at the camera would
++			// be sent to the wrong place. Nothing is latched, so no heading is claimed and no
++			// obligation is created by a refusal.
++			verdict.ownership_refused = true;
++			verdict.ownership_refusal = refusal;
++			state.last_reason = REASON_OWNERSHIP_REFUSED;
++		}
++	}
++
+ 	// A reset carried out of an earlier cycle outranks this cycle's evidence. The reset clears a
+ 	// cached heading *and* the wheel controller's integrator, both written by a previous visual
+ 	// cycle; a fresh heading would replace the cache but leave the integrator, so admitting the
+@@ -552,10 +1417,16 @@
+ 		verdict.neutral_frames_sent = state.reset_frames;
+ 		verdict.cleanup_suspended = !neutral_sent;
+ 		verdict.alarm = false;
++		// The obligation the ledger is carrying is graduated to "owed" and named on the verdict, so the
++		// consumer can clear the wheel on its own initiative. That last part is what covers the cycles
++		// the arbiter has no window to publish a neutral on: `cleanup_suspended` says the release did
++		// not reach the topic, and the purpose and token say what the consumer should do about it.
++		markRegistryOwed(inputs, now_us);
++		stampPurpose(inputs, verdict, PURPOSE_PHASE5_CLEANUP);
+ 		return verdict;
+ 	}
+ 
+-	if (evidence_usable && !inputs.manual_override) {
++	if (evidence_usable && !inputs.manual_override && vision_granted) {
+ 		state.latched_vision = true;
+ 		// A finite heading is going back into the controller's cache, so whatever the disabled-branch
+ 		// proof had armed is about a cache that is no longer the one in question. Left set, it would
+@@ -600,6 +1471,24 @@
+ 		verdict.neutral_frames_sent = state.reset_frames;
+ 		verdict.cleanup_suspended = !neutral_sent;
+ 		verdict.alarm = true;
++		markRegistryOwed(inputs, now_us);
++		stampPurpose(inputs, verdict, PURPOSE_PHASE5_CLEANUP);
++		return verdict;
++	}
++
++	if (!vision_granted) {
++		// Refused by the facility, with nothing owed and nothing latched: the wheel stays native for
++		// the cycle. Not an alarm -- nothing was lost and the evidence is still arriving -- but the
++		// reason names the door that shut, and the verdict carries which one it was. Native here is not
++		// the fallback: it is the correct owner, because a heading no live consumer can be attributed
++		// the wheel for is a heading nothing would be able to take back out again.
++		state.last_reason = REASON_OWNERSHIP_REFUSED;
++		verdict.owner = OWNER_NATIVE;
++		verdict.reason = REASON_OWNERSHIP_REFUSED;
++		verdict.wheel_enabled = true;
++		verdict.wheel_neutral = false;
++		verdict.wheel_heading_rad = NAN;
++		verdict.alarm = state.evidence_usable_seen;
+ 		return verdict;
+ 	}
+ 
+--- a/PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h
++++ b/PX4-Autopilot/src/modules/fw_mode_manager/runway_takeoff/Phase5Rollout.h
+@@ -63,6 +63,432 @@
+ namespace runwaytakeoff
+ {
+ 
++// =================================================================================================
++// The Phase 5 wheel-consumer registration facility
++// =================================================================================================
++//
++// The arbiter below decides *that* a cached visual heading has to be cleared out of the wheel
++// controller. The clearing happens in another module -- `FixedwingAttitudeControl` owns the wheel and
++// is the only thing that ever writes it -- and until this facility existed the two agreed over a
++// single number: the stamp of the newest `landing_gear_wheel` publication, the arbiter's only
++// evidence that a consumer ran at all.
++//
++// That number cannot say *which* consumer ran. The wheel module is an object with a lifetime of its
++// own: it can be stopped and started while the mode manager keeps running, and every instance of it
++// writes the same topic with the same stamp semantics. A cleanup published against one instance and a
++// receipt produced by another are indistinguishable in a timestamp, and so are a receipt from this
++// process and one left on the topic by the process before the last restart.
++//
++// This facility is the missing identity. It is deliberately not part of the arbiter and not a member
++// of either module object: it is owned by the *process*, so an identity it hands out survives the
++// rebuild of either object and is lost only when the process is. It holds exactly five things:
++//
++//   * the process identity, settled once from the boot identity PX4 generated for this power-on;
++//   * a monotonic consumer-instance sequence, one number per consumer object constructed in it;
++//   * the current registration state of the consumer;
++//   * the one unclosed cleanup obligation, if any, with its immutable token and binding;
++//   * bounded proof records -- the receipts and rebuild proofs that close an obligation.
++//
++// Five rules are load-bearing, and each is a place where the plausible simplification is unsafe:
++//
++//   * **The manager reads the current instance from here, never from a receipt.** The reservation
++//     API takes no instance, process or owner argument: the caller says which session it is acting
++//     for and what it is doing, and the facility fills the binding from its own records. A consumer
++//     that reports its own identity is not evidence of anything, so no path lets one.
++//
++//   * **A new owner is a different question from consuming a reserved one.** Reserving requires that
++//     nothing is open -- otherwise a fresh token would be allocated over a heading that was never
++//     proven cleared, and the token that cleanup is owed on would be lost. Consuming requires the
++//     opposite: that an obligation *is* reserved and that process, instance, owner, token and session
++//     match item by item. Folding the two into one gate would refuse the first frame after every
++//     reservation, which is the one frame the whole reservation exists for.
++//
++//   * **The token is immutable for the life of the obligation and increments only on the next new
++//     ownership.** Every later step of the same obligation -- the cleanup the arbiter publishes, the
++//     cleanup a consumer performs on its own initiative, the receipts, the rebuild proof -- names the
++//     token the reservation allocated. Nothing predicts a future token and nothing re-interprets an
++//     old receipt under a new one.
++//
++//   * **A rebuild of the consumer object is its own terminal state.** The old instance proves it is
++//     gone by retiring its identity after it stopped its run loop, revoked its callbacks and ended
++//     its final publish; a new instance may then close the old obligation by clearing the residue and
++//     saving a non-overwritable proof. This is a separate closure from a receipt and is reported as
++//     one, because a new instance's receipt is evidence about the new instance and closing the old
++//     obligation on it would be reading the wrong object's word. A rebuild that cannot prove the old
++//     instance gone, an initialisation that failed, an exhausted proof capacity and an old instance
++//     that is still runnable all keep the obligation open and latch the fault.
++//
++//   * **Everything fails closed.** An unsettled process identity, a non-grantable consumer, an
++//     exhausted proof capacity and a latched fault all refuse a new owner, and a process restart --
++//     a genuinely fresh facility -- comes up with no consumer, no obligation and no ledger, so it can
++//     inherit nothing. A module object rebuild inside one process must not look like a restart, which
++//     is why the process identity is settled once and a later change of the boot identity is recorded
++//     as a rebuild of that object rather than as a new process.
++//
++// The facility is host-executable for the same reason the arbiter is: the registration rules above
++// are the part of Phase 5 that a reader is least able to check by inspection, so they are executed by
++// a test rather than only read out of the module that drives them.
++
++// What this cycle's wheel arbitration is for. `PURPOSE_LEGACY` is the whole of the Phase 3 baseline
++// and the default everywhere: with it the wheel consumer behaves exactly as it did before any of this
++// existed. A frame that claims no Phase 5 purpose is never matched against the ledger, so a Phase 3
++// ground roll cannot be refused by a facility that has never heard of it.
++enum FramePurpose : uint8_t {
++	PURPOSE_LEGACY = 0,          // a Phase 3 or stock frame: no Phase 5 ownership is claimed
++	PURPOSE_PHASE5_VISION = 1,   // a reserved Phase 5 visual heading is actuating
++	PURPOSE_PHASE5_CLEANUP = 2,  // a reserved Phase 5 cleanup is owed or in progress
++};
++
++// Whether the consumer object that would take ownership may be granted it.
++enum ConsumerRegistration : uint8_t {
++	CONSUMER_ABSENT = 0,        // no consumer object has ever registered in this process
++	CONSUMER_INITIALISING = 1,  // constructed, but the registration is not complete
++	CONSUMER_GRANTABLE = 2,     // constructed with valid identity and its Phase 5 residue cleared
++	CONSUMER_RETIRED = 3,       // left its run loop, revoked callbacks, ended its final publish
++};
++
++// The durable ledger entry for one Phase 5 wheel ownership. `CLOSED_ACK` and `CLOSED_BY_REBUILD` are
++// terminal for the obligation and keep its binding, so that a repeated cleanup or a repeated receipt
++// is recognised as the same obligation rather than mistaken for a new one. The binding is kept only
++// until the next ownership takes the ledger's single slot: a receipt for a closure older than that is
++// refused outright, which is the safe direction, because attributing it to whatever is open now is
++// the one answer that would let an old report close a new obligation.
++enum WheelObligation : uint8_t {
++	OBLIGATION_NONE = 0,              // nothing owns the wheel and nothing is owed
++	OBLIGATION_POSSIBLY_OWNED = 1,    // reserved and published; no consumer seen to take it yet
++	OBLIGATION_ACTIVE = 2,            // a consumer took the reserved heading
++	OBLIGATION_OWED = 3,              // the reserved heading must still come out of the wheel
++	OBLIGATION_CLOSED_ACK = 4,        // closed by a matching receipt from the owning instance
++	OBLIGATION_CLOSED_BY_REBUILD = 5, // closed by a verified proof that a new instance cleared it
++	OBLIGATION_FAULT = 6,             // latched; no new ownership may be granted
++};
++
++// Why the facility refused. Reported to the operator rather than folded into one "no", because the
++// remedies differ: a missing consumer is a module that is not running, an open obligation is a
++// cleanup that has not been proven, and a latched fault is neither.
++enum RegistryRefusal : uint8_t {
++	REGISTRY_OK = 0,
++	REGISTRY_REFUSED_NO_PROCESS = 1,          // no boot identity has been settled yet
++	REGISTRY_REFUSED_NO_CONSUMER = 2,         // no consumer object is registered
++	REGISTRY_REFUSED_CONSUMER_NOT_GRANTABLE = 3, // registered but not grantable
++	REGISTRY_REFUSED_STALE_INSTANCE = 4,      // the receipt names an instance that is not the owner
++	REGISTRY_REFUSED_PROCESS_MISMATCH = 5,    // the receipt names another process
++	REGISTRY_REFUSED_OBLIGATION_OPEN = 6,     // an unclosed obligation blocks a new owner
++	REGISTRY_REFUSED_TOKEN_MISMATCH = 7,      // the token is not the reserved one
++	REGISTRY_REFUSED_TOKEN_CLOSED = 8,        // the token belongs to a closed obligation
++	REGISTRY_REFUSED_FAULT_LATCHED = 9,       // the facility is latched
++	REGISTRY_REFUSED_CAPACITY = 10,           // a proof record could not be saved
++	REGISTRY_REFUSED_NO_OBLIGATION = 11,      // there is nothing for this call to act on
++	REGISTRY_REFUSED_PURPOSE = 12,            // the caller claims a purpose the ledger does not
++	REGISTRY_REFUSED_OVERLAP = 13,            // two writers were inside the ledger at once
++};
++
++// What the consumer did with the wheel it used to own. Sent back to the manager as a receipt, so the
++// ledger records *which* route closed the obligation and not merely that it closed.
++enum CleanupResult : uint8_t {
++	CLEANUP_NONE = 0,       // nothing was asked of this cycle: no receipt
++	CLEANUP_NOT_OWED = 1,   // the token is this instance's, which had no Phase 5 state to clear
++	CLEANUP_COMPLETED = 2,  // the complete Phase 5 clear ran and the final publish order followed
++};
++
++// Who owns the wheel, and under which immutable token. The process identity and the consumer instance
++// are filled in by the facility from its own records; a caller cannot supply either, which is what
++// makes a binding attributable to a live registered object rather than to whatever a caller believes.
++struct OwnershipBinding {
++	uint64_t owner_token{0};
++	uint64_t process_id{0};
++	uint64_t flight_session_id{0};
++	uint32_t consumer_instance{0};
++	uint8_t owner{0};
++};
++
++// The consumer's report that it ran the cleanup for a token. It carries the whole binding, not just a
++// yes, so that a receipt from another instance or another process is refusable on its face rather
++// than only after a lookup that might itself be stale.
++struct CleanupReceipt {
++	uint64_t owner_token{0};
++	uint64_t process_id{0};
++	uint32_t consumer_instance{0};
++	uint8_t owner{0};
++	uint8_t result{CLEANUP_NONE};
++};
++
++// The registration as it stood at one instant. A pair of these -- taken before and after reading a
++// receipt -- is how the manager proves that the instance it matched against did not change underneath
++// it. `sequence` is bumped on both sides of every ledger change, so a reader that sees the same
++// sequence twice knows it read one coherent state; a reader that sees it move knows to read again
++// rather than to trust either half.
++struct RegistrationSnapshot {
++	uint32_t sequence{0};
++	uint64_t process_id{0};
++	uint32_t consumer_instance{0};
++	uint32_t rebuild_sequence{0};
++	uint8_t registration{CONSUMER_ABSENT};
++	uint8_t obligation{OBLIGATION_NONE};
++	uint64_t owner_token{0};
++};
++
++// True when two snapshots describe the same registration state. Only the sequence is compared for
++// exactness; the fields are compared as well so that a reader which took the pair from a writer that
++// did not bump the sequence -- the failure mode of a hand-written update path -- is still caught.
++inline bool registrationUnchanged(const RegistrationSnapshot &before, const RegistrationSnapshot &after)
++{
++	// Only an even sequence is a settled state, so a pair that contains a read the facility could not
++	// complete never compares equal however alike its fields happen to look.
++	return (before.sequence & 1u) == 0u
++	       && before.sequence == after.sequence
++	       && before.process_id == after.process_id
++	       && before.consumer_instance == after.consumer_instance
++	       && before.rebuild_sequence == after.rebuild_sequence
++	       && before.registration == after.registration
++	       && before.obligation == after.obligation
++	       && before.owner_token == after.owner_token;
++}
++
++class Phase5WheelConsumerRegistry
++{
++public:
++	// --- the manager's side ------------------------------------------------------------------
++
++	// Bind this process's identity from the boot identity PX4 generated for this power-on. The first
++	// call decides it, and only the first: a later *different* identity means the module that
++	// generates it was rebuilt inside this process, which is recorded as such and is explicitly not a
++	// new process. A new process is a fresh facility by construction, so it has nothing to inherit
++	// and needs no detection to be safe.
++	void settleProcessIdentity(uint64_t boot_nonce);
++
++	// The registration as it stands. The manager reads the current instance here, and a receipt it
++	// has just read is only ever matched against this. Read as a pair around the receipt, so that a
++	// registration that changed while the receipt was being read is seen to have changed rather than
++	// being silently half-of-each.
++	RegistrationSnapshot snapshot();
++
++	// Reserve a new owner and its token, or re-affirm the reserved one. Returns `REGISTRY_OK` when the
++	// caller may publish the heading this cycle; `allocated` says which of the two happened, and `out`
++	// is the binding to publish with. `owner` is the `Phase5Rollout::Owner` the caller intends to
++	// become -- a value it is responsible for, unlike the process identity and the consumer instance,
++	// which are the facility's own and which no caller may supply. That asymmetry is the point: the
++	// manager can say what it is doing and for which session, and it cannot say who is listening.
++	uint8_t reserveVision(uint8_t owner, uint64_t flight_session_id, uint64_t now_us,
++			      OwnershipBinding &out, bool &allocated);
++
++	// The reserved heading has to come out of the wheel. Moves an open obligation to owed and leaves
++	// the token alone; a second call is a no-op, which is what makes it safe to call from every place
++	// that retires the latch.
++	void markOwed(uint64_t now_us);
++
++	// Record a receipt the consumer published, and close the obligation when the receipt matches the
++	// ledger exactly. Idempotent: a repeat of a receipt that already closed the obligation reports the
++	// same success without changing anything. `refusal` names why a receipt did not close it.
++	bool recordReceipt(const CleanupReceipt &receipt, uint64_t now_us, uint8_t &refusal);
++
++	// Close the open obligation on a verified rebuild proof. Checked against the *current*
++	// registration on every field, and refuses a proof that would re-bind the existing token to a new
++	// instance: the new instance clears the residue, it does not inherit the ownership.
++	bool offerRebuildProof(uint64_t now_us, uint8_t &refusal);
++
++	// Latch the facility. Sticky by design: what it records is that Phase 5 could not establish that
++	// its own residue was gone, and nothing observed later changes what was already true.
++	void latchFault(uint8_t refusal, uint64_t now_us);
++
++	// --- the consumer's side -----------------------------------------------------------------
++
++	// A consumer object has been constructed in this process. Takes the next instance number, records
++	// whether the object it is replacing retired itself, and notes whether Phase 5 residue may exist.
++	// The registration is not grantable until `consumerInitialised` says the object has finished
++	// initialising and its Phase 5 residue is clear.
++	uint32_t beginConsumer(uint64_t now_us);
++
++	// The consumer finished initialising and cleared its Phase 5 residue. Returns false when it may not
++	// be granted ownership, which happens when the object it replaced never retired, and latches the
++	// fault in that case. When Phase 5 residue was found and an obligation is open, this is where the
++	// rebuild proof is saved -- once, and not overwritten while it is unconsumed.
++	bool consumerInitialised(uint64_t now_us);
++
++	// The consumer stopped its run loop, revoked its callbacks and ended its final publish, and is now
++	// revoking its identity. Recorded as the teardown proof a later rebuild needs; the instance number
++	// is released, so nothing can be granted ownership until a new object registers.
++	void retireConsumer(uint64_t now_us);
++
++	// The consumer is about to apply a reserved heading. The first accepted consumption is what moves
++	// the obligation from possibly-owned to active; a repeat on the same token keeps it active, so a
++	// steady stream of updates is one ownership and not many.
++	uint8_t consumeVision(uint64_t owner_token, uint64_t now_us);
++
++	// The consumer ran the cleanup, or found it had nothing to clean. Returns the receipt to publish,
++	// filled from the facility's own binding, with `CLEANUP_NONE` when the token is not an obligation
++	// this consumer may act on -- in which case there is no receipt to publish at all.
++	CleanupReceipt completeCleanup(uint64_t owner_token, uint8_t result);
++
++	// --- read-only diagnostics, for the status topic and the tests ---------------------------
++
++	uint64_t processId() const { return _state.process_id; }
++	uint32_t consumerInstance() const { return _state.current_instance; }
++	uint32_t priorInstanceUnretired() const { return _state.prior_instance_unretired; }
++	uint8_t registration() const { return _state.registration; }
++	uint8_t obligation() const { return _state.obligation; }
++	uint64_t ownerToken() const { return _state.binding.owner_token; }
++	uint64_t flightSessionId() const { return _state.binding.flight_session_id; }
++	uint8_t lastRefusal() const { return _state.last_refusal; }
++	uint8_t faultReason() const { return _state.fault_reason; }
++	bool faulted() const { return _state.fault != 0; }
++	uint32_t allocations() const { return _state.allocations; }
++	uint32_t cleanupsCompleted() const { return _state.cleanups_completed; }
++	uint32_t receiptAttempts() const { return _state.receipt_attempts; }
++	uint32_t receiptsAccepted() const { return _state.receipts_accepted; }
++	uint32_t rebuildSequence() const { return _state.rebuild_sequence; }
++	uint32_t retiredCount() const { return _state.retired_count; }
++	uint32_t processRebuilds() const { return _state.process_rebuilds; }
++	bool rebuildProofHeld() const { return _state.rebuild_proof.present != 0; }
++	bool residueMarked() const { return _state.residue_marker != 0; }
++	uint64_t lastChangeUs() const { return _state.last_change_us; }
++	const OwnershipBinding &binding() const { return _state.binding; }
++	const CleanupReceipt &lastReceipt() const { return _state.last_receipt; }
++	uint32_t rebuildProofOldInstance() const { return _state.rebuild_proof.old_instance; }
++	uint32_t rebuildProofNewInstance() const { return _state.rebuild_proof.new_instance; }
++	uint64_t rebuildProofToken() const { return _state.rebuild_proof.owner_token; }
++	uint32_t rebuildProofSequence() const { return _state.rebuild_proof.rebuild_sequence; }
++	uint32_t nextInstance() const { return _state.next_instance; }
++	uint64_t bootNonce() const { return _state.boot_nonce; }
++	uint64_t obligationStartedUs() const { return _state.obligation_started_us; }
++
++	static const char *registrationToken(uint8_t registration);
++	static const char *obligationToken(uint8_t obligation);
++	static const char *refusalToken(uint8_t refusal);
++
++private:
++	// How many teardown proofs the facility can hold at once. Bounded because the plan requires a
++	// bounded proof capacity that latches rather than grows: a facility that allocated as records
++	// arrived would be an unbounded log on a flight-critical path, and one that silently dropped them
++	// would lose the only evidence a rebuild closure is allowed to rest on. Four is enough for the
++	// rebuilds one flight can contain, and a flight that exhausts them has something wrong with it
++	// that an operator should see.
++	static constexpr uint32_t kMaxRetiredRecords = 4;
++
++	struct RetiredRecord {
++		uint64_t process_id{0};
++		uint32_t instance{0};
++		uint64_t owner_token{0};
++		uint8_t teardown_proven{0};
++		uint8_t consumed{0};
++	};
++
++	struct RebuildProofRecord {
++		uint64_t process_id{0};
++		uint32_t old_instance{0};
++		uint32_t new_instance{0};
++		uint64_t owner_token{0};
++		uint32_t rebuild_sequence{0};
++		uint8_t present{0};
++	};
++
++	struct State {
++		uint64_t process_id{0};
++		uint64_t boot_nonce{0};
++		uint32_t process_rebuilds{0};
++
++		uint32_t next_instance{0};
++		uint32_t current_instance{0};
++		uint32_t prior_instance_unretired{0};
++		uint8_t registration{CONSUMER_ABSENT};
++		uint32_t rebuild_sequence{0};
++
++		// "Phase 5 has written a wheel controller's state in this process and it may not have been
++		// cleared." Set when an ownership is reserved and cleared only when one is closed by a receipt
++		// or by a rebuild proof, so a consumer object constructed while it stands is constructed over
++		// possible residue and has to clear it -- which is what lets a rebuild be closed at all.
++		uint8_t residue_marker{0};
++
++		OwnershipBinding binding{};
++
++		// The consumer-object count as it stood when the open obligation was reserved. A consumer
++		// object constructed since then ends the attribution this facility can do by identity alone:
++		// the wheel topic is latest-value, so a receipt naming the instance that held the reservation
++		// may have been written before that object stopped or after it was replaced, and nothing on
++		// the wire tells the two apart. The rebuild proof is the closure for that case, and it is a
++		// separate terminal state precisely because a receipt cannot be read across a rebuild.
++		uint32_t binding_rebuild_seq{0};
++
++		uint8_t obligation{OBLIGATION_NONE};
++		uint64_t obligation_started_us{0};
++		uint64_t next_token{0};
++		uint32_t allocations{0};
++		uint32_t cleanups_completed{0};
++
++		CleanupReceipt last_receipt{};
++		uint32_t receipt_attempts{0};
++		uint32_t receipts_accepted{0};
++
++		RetiredRecord retired[kMaxRetiredRecords]{};
++		uint32_t retired_count{0};
++
++		RebuildProofRecord rebuild_proof{};
++
++		uint8_t fault{0};
++		uint8_t fault_reason{REGISTRY_OK};
++		uint8_t last_refusal{REGISTRY_OK};
++
++		// The stamp of the most recent call that reached the ledger, refusals included: a refusal is
++		// recorded in `last_refusal`, so it is a change to what the facility says about itself and
++		// hiding it here would make this field disagree with the one next to it. Reported so the status
++		// topic can show how recently the registration was exercised, and used by the tests as a coarse
++		// "was the ledger touched at all" signal. Whether a *refused* call altered the obligation is
++		// asserted on the obligation, the token and the counters, which is where that fact lives.
++		uint64_t last_change_us{0};
++
++		// Bumped on both sides of every ledger change so a reader can tell one coherent state from a
++		// torn pair. The two modules run on different threads, and the proof that a receipt was read
++		// against an unchanged registration is exactly the pair this makes checkable.
++		uint32_t snapshot_sequence{0};
++	};
++
++	// "An obligation this facility must not allocate over". The two closed states are deliberately
++	// excluded: they are terminal for the obligation, and a new owner is what they are waiting for.
++	bool obligationIsOpen() const;
++
++	// The latch body, without the snapshot pair around it. Split out because three of the paths that
++	// latch a fault are themselves inside a snapshot, and nesting one pair inside another would leave
++	// the counter even while a write was in progress -- which is precisely the state a reader is
++	// supposed to be able to recognise as unsettled.
++	void latchFaultLocked(uint8_t refusal);
++
++	uint8_t refuse(uint8_t refusal);
++
++	// The two sides of a write. The counter is odd while a change is in progress, so a reader that
++	// sees an odd value -- or a different even one across its own read -- knows the state it read was
++	// not one state. The increment is done with the compiler's own atomic builtins rather than
++	// `<atomic>`, because the arbiter's include set is pinned to two standard headers and a facility
++	// that could not be compiled by the host suites could not be verified on the host.
++	//
++	// **How concurrent access is excluded, and why it is not a lock.** A counter alone tells a reader
++	// that it read something torn; it does not stop two writers from being inside the ledger at the
++	// same time, and it does not make the ordinary fields they both touch safe to access. What
++	// excludes them is confinement: every path that reaches this facility -- both module's `Run()`
++	// bodies, which is where the wheel consumer's registration lifecycle now runs as well -- executes
++	// on `wq:nav_and_controllers`, so there is one writer thread by construction rather than by
++	// convention. That is a stronger guarantee than a lock and it needs no primitive this header could
++	// not name: the header is deliberately free of PX4 includes so the host suites can execute it, and
++	// a kernel lock is not one of the two standard headers it is allowed.
++	//
++	// `openSnapshot` asserts the confinement rather than trusting it: a writer that finds the counter
++	// already odd is a second writer, and that latches `REGISTRY_REFUSED_OVERLAP` -- the ledger stops
++	// granting ownership instead of carrying on over a state nobody wrote as one.
++	void openSnapshot();
++	void closeSnapshot();
++	uint32_t liveSequence();
++
++	// Reclaim the teardown records an accepted closure has made irrelevant, so that the bounded proof
++	// capacity measures rebuilds that are still open rather than rebuilds that ever happened.
++	void consumeRetiredRecords(uint64_t owner_token);
++
++	State _state{};
++};
++
++// The facility itself: one per process, not one per object, which is the whole point of it. A new
++// process starts with a zeroed one and therefore with no consumer, no obligation and no ledger, so a
++// restart cannot inherit the previous process's ownership.
++Phase5WheelConsumerRegistry &phase5WheelConsumerRegistry();
++
+ class Phase5Rollout
+ {
+ public:
+@@ -92,6 +518,11 @@
+ 		REASON_CLEANUP_OWED = 12,        // a carried reset was spent before evidence could take the wheel
+ 		REASON_CLEANUP_SUSPENDED = 13,   // a reset is owed and this cycle had no window to publish it on
+ 		REASON_CACHE_UNCONFIRMED = 14,   // the cached heading could not be proven gone; vision is refused
++		// The registration facility refused this cycle's visual authority: no consumer it can
++		// attribute the wheel to, an obligation it will not allocate over, or a latched fault. Its own
++		// reason, because the remedy is not the camera and not the session -- it is the wheel-consumer
++		// module, and an operator told only "cache unconfirmed" would go and look at the wrong thing.
++		REASON_OWNERSHIP_REFUSED = 15,
+ 	};
+ 
+ 	// Which existing controller published `fixed_wing_runway_control` on a cycle. The topic has
+@@ -226,6 +657,19 @@
+ 		// enough that the consumer must have taken its disabled branch. See
+ 		// `kRunwayControlFreshnessUs`.
+ 		uint64_t last_wheel_publish_us{0};
++
++		// The process's registration facility, or null.
++		//
++		// Null is the Phase 3 baseline and the whole of it: with no facility attached the arbiter
++		// makes exactly the decisions it made before this existed, publishes `PURPOSE_LEGACY`, and
++		// matches nothing against any ledger. That is not a fallback path but the ordinary one for a
++		// caller that has not opted in, and it is why the Phase 3 takeoff ground roll cannot be
++		// affected by a facility it never consults.
++		//
++		// Non-null adds two things and only two: the vision branch below refuses visual authority when
++		// the facility will not allocate or re-affirm an obligation for it, and the verdict carries the
++		// purpose and the token the consumer needs to recognise this cycle's arbitration.
++		Phase5WheelConsumerRegistry *phase5_registry{nullptr};
+ 	};
+ 
+ 	// The caller-owned latch. Everything in it is set by `evaluate()` and survives between cycles;
+@@ -364,6 +808,41 @@
+ 		bool defer_disarm{false};
+ 		bool disarm_ready{false};
+ 		uint64_t stop_dwell_elapsed_us{0};
++
++		// --- the registration facility's side of the same cycle -----------------------------------
++		//
++		// These four are additive and change nothing about the fields above. With no facility attached
++		// they are `PURPOSE_LEGACY`, zero and false, which is precisely what a Phase 3 consumer must
++		// see: a purpose it does not recognise is not a Phase 5 claim, so nothing is matched against
++		// any ledger and the wheel path behaves as it always did.
++
++		// What this cycle's arbitration is for, and the immutable token of the obligation it belongs
++		// to. Reported for the *status* topic rather than for the wheel frame: the frame's own content
++		// is the three wheel fields and nothing else, and the consumer pairs the frame it read with the
++		// status of the same arbitration cycle to learn which reservation it is looking at. A cleanup
++		// that the arbiter had no window to publish still carries `PURPOSE_PHASE5_CLEANUP` and the
++		// token here, which is what lets a consumer clear the wheel on its own initiative during a
++		// stretch the arbiter cannot publish on at all.
++		uint8_t frame_purpose{PURPOSE_LEGACY};
++		uint64_t ownership_token{0};
++
++		// True on the cycle a new owner and its token were reserved rather than an existing reservation
++		// re-affirmed. Reported so that "this is a new ownership" and "this is the same one again" are
++		// distinguishable without reading the facility, which is what the differential and production
++		// tests assert on.
++		bool ownership_allocated{false};
++
++		// The facility refused this cycle's visual authority, and why. Separate from `alarm`, which is
++		// about losing evidence: here the evidence may be perfectly good and the wheel is still not
++		// handed to it, because the facility cannot say which live consumer would take it. The wheel is
++		// native's for the cycle and no visual heading is latched.
++		bool ownership_refused{false};
++		uint8_t ownership_refusal{REGISTRY_OK};
++
++		// The facility's ledger and latch, reported so the operator-facing status can show what the
++		// arbitration was actually attributed to rather than only what it decided.
++		uint8_t registry_obligation{OBLIGATION_NONE};
++		bool registry_fault{false};
+ 	};
+ 
+ 	// Evaluate one cycle. `state` carries the latch across cycles and is updated in place.
+@@ -537,6 +1016,27 @@
+ 	// that is not the rollout window leaves the caller's publisher refused, so on both of those the
+ 	// neutral is issued and never sent.
+ 	static bool neutralWouldBeSent(WheelPublisher publisher);
++
++	// --- the registration facility, from the arbiter's side ------------------------------------
++	//
++	// Three no-ops, each of which is a no-op *only* when no facility is attached. Written as functions
++	// rather than inlined at their call sites because the call sites are the branches that retire the
++	// latch, and the latch is retired in five places for five different reasons -- a session change, an
++	// exit, leaving the ground, a cleanup that was owed, a release. A rule about what the facility has
++	// to be told belongs in one place, or it will be told in four of the five.
++
++	// The reserved heading has to come out of the wheel. Idempotent in the facility, so calling it
++	// from every branch that retires the latch costs nothing and cannot double-up an obligation.
++	static void markRegistryOwed(const Inputs &inputs, uint64_t now_us);
++
++	// Phase 5 could not establish that its own residue is gone. Latched in the facility, which then
++	// refuses every new owner until an operator resolves it.
++	static void markRegistryFault(const Inputs &inputs, uint8_t refusal, uint64_t now_us);
++
++	// Stamp the purpose and the immutable token the wheel consumer has to see. The token comes from
++	// the facility, never from the caller, and is only named when the ledger actually holds an
++	// obligation: a purpose with no token would ask a consumer to match a cleanup against nothing.
++	static void stampPurpose(const Inputs &inputs, Verdict &verdict, uint8_t purpose);
+ };
+ 
+ } // namespace runwaytakeoff
+--- a/PX4-Autopilot/test/phase5_landing_full_chain_test.py
++++ b/PX4-Autopilot/test/phase5_landing_full_chain_test.py
+@@ -183,10 +183,17 @@
+      "\t\tif (was_latched && !state.reset_pending) {\n"
+      "\t\t\tstate.neutral_owed = true;\n"
+      "\t\t}",
++     # The replacement has to leave the branch compilable against the source it mutates, and that
++     # source now tells the ledger what the latch turned into a few lines further down. So the probe
++     # drops the obligation on both sides -- nothing latched, nothing owed, nothing pending, and
++     # therefore nothing for the ledger to be told -- which is the pre-fix behaviour exactly, since
++     # the pre-fix code had no ledger to tell. The declaration stays because the lines below it still
++     # ask whether a latch became an obligation, and the whole point of this mutant is that none did.
+      "\t\t// probe: the obligation is dropped with the session that owed it.\n"
+      "\t\tstate.latched_vision = false;\n"
+      "\t\tstate.neutral_owed = false;\n"
+-     "\t\tstate.reset_pending = false;"),
++     "\t\tstate.reset_pending = false;\n"
++     "\t\tconst bool was_latched = false;"),
+ )
+ 
+ # The bridge-side mutant: the evidence addressed to the Phase 3 companion link instead of the Phase 5
+@@ -516,6 +523,12 @@
+ 
+     def test_the_original_wheel_controller_acted_on_the_wire_heading(self):
+         self._passed(
++            # The precondition the rest of this test rests on: the arbiter reserves the wheel against a
++            # consumer, so the consumer has to have registered. In flight that is a given -- the
++            # attitude controller runs from module init -- and the harness flies that half explicitly
++            # and checks it, so a chain that reached the reservation with no registered consumer fails
++            # here rather than at the reservation with nothing to say why.
++            "full_chain_the_wheel_consumer_is_registered",
+             "full_chain_vision_takes_the_wheel",
+             "full_chain_wheel_caches_the_wire_heading",
+             "full_chain_wheel_integrates_under_vision",
+--- a/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp
++++ b/PX4-Autopilot/test/phase5_navigator_landing_binding_harness.cpp
+@@ -5710,6 +5710,30 @@
+ 
+ 	const uint64_t armed_session_id = latched.session.armed_session_id;
+ 
++	// --- the wheel controller, running as it does for the whole flight ---------------------------
++	//
++	// `fw_att_control` is scheduled from the moment the module initialises and runs continuously for
++	// the life of the flight; the mode manager never reaches a landing in an aircraft whose attitude
++	// controller has not been running. The harness drives both halves by hand, so it has to fly that
++	// half too, and it has to fly it here -- after the handoff, which is what settles the process
++	// identity the wheel-consumer registration is bound to, and before the landing the registration is
++	// for.
++	//
++	// This is a precondition of the chain rather than a step in it, which is why it is asserted: the
++	// registration the arbiter reserves against is the consumer's, and a scenario whose landing
++	// arrived before the attitude controller had ever run would be testing a flight that cannot
++	// happen -- and would fail later, at the reservation, with nothing to say why.
++	fullChainWheelCycle(kFullChainVehicleYawRad);
++	const runwaytakeoff::RegistrationSnapshot registered =
++		runwaytakeoff::phase5WheelConsumerRegistry().snapshot();
++	check("full_chain_the_wheel_consumer_is_registered",
++	      registered.registration == runwaytakeoff::CONSUMER_GRANTABLE
++	      && registered.consumer_instance != 0 && registered.process_id != 0
++	      && registered.obligation == runwaytakeoff::OBLIGATION_NONE,
++	      "registration=%u consumer_instance=%u process_id=%llu obligation=%u",
++	      (unsigned)registered.registration, (unsigned)registered.consumer_instance,
++	      (unsigned long long)registered.process_id, (unsigned)registered.obligation);
++
+ 	// --- the flight, airborne and down again --------------------------------------------------
+ 	//
+ 	// The eligibility rule is "this armed flight has been airborne and is down again", so both

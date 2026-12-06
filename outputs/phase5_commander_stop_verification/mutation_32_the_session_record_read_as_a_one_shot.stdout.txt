@@ -1,0 +1,17 @@
+mutation: mutation_32_the_session_record_read_as_a_one_shot (finding R2)
+means:    the record is published every cycle by the mode manager, so reading it as a one-shot clears the view on every cycle that does not carry a new sample -- `session.received` is then false wherever the exit branch needs it, the branch from 28 is inert, and an accepted session that never took off stays accepted with every policy check still green
+
+file:     src/modules/commander/Commander.cpp
+before:   sha256=e145c3805ac21594db9b218878d9e23b4e9540c836ea411b9af2746483a47b26
+replaced: '\tsession.received = _phase5_session_record_sub.copy(&session_message);\n'
+with:     '\tsession.received = _phase5_session_record_sub.update(&session_message);\n'
+
+suite:    test/phase5_commander_disarm_test.py (whole file) exit=1
+    FAIL: test_commander_reads_the_session_record_the_exit_is_decided_on (__main__.Phase5CommanderDisarmTest)
+    AssertionError: -1 == -1 : Commander has to read the landing session's record itself
+    FAILED (failures=1)
+
+tests that went false in test/phase5_commander_disarm_test.py: test_commander_reads_the_session_record_the_exit_is_decided_on
+
+restore:  src/modules/commander/Commander.cpp sha256=e145c3805ac21594db9b218878d9e23b4e9540c836ea411b9af2746483a47b26 (verified)
+

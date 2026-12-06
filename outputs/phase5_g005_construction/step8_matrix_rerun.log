@@ -1,0 +1,46 @@
+test_a_fresh_target_is_sent_in_both_pre_states (test_phase5_quality_edge_transport_matrix.HighEdgeRiskAuthorisedTest) ... ok
+test_an_authorised_high_risk_frame_does_not_reuse_the_retained_target (test_phase5_quality_edge_transport_matrix.HighEdgeRiskAuthorisedTest)
+Authorisation bypasses retention entirely: a new target is built. ... ok
+test_the_guidance_grants_the_inward_authorization (test_phase5_quality_edge_transport_matrix.HighEdgeRiskAuthorisedTest) ... ok
+test_the_guidance_authorization_is_withheld (test_phase5_quality_edge_transport_matrix.HighEdgeRiskUnauthorisedTest) ... ok
+test_the_producer_marks_high_risk_but_keeps_the_state_valid (test_phase5_quality_edge_transport_matrix.HighEdgeRiskUnauthorisedTest) ... ok
+test_the_retention_expires_at_the_adapters_own_timeout (test_phase5_quality_edge_transport_matrix.HighEdgeRiskUnauthorisedTest)
+Past the timeout the same case sends nothing, with a before and after. ... ok
+test_with_a_retainable_target_the_old_target_is_sent_and_is_not_a_new_one (test_phase5_quality_edge_transport_matrix.HighEdgeRiskUnauthorisedTest)
+A frame *is* produced here -- as the retained target, not a new one. ... ok
+test_without_a_retainable_target_nothing_is_sent (test_phase5_quality_edge_transport_matrix.HighEdgeRiskUnauthorisedTest) ... ok
+test_a_retained_row_is_never_reported_as_a_new_target (test_phase5_quality_edge_transport_matrix.MatrixRecordingTest)
+The one row that sends on a retained target is labelled as such. ... ok
+test_every_case_produced_an_observable_outcome (test_phase5_quality_edge_transport_matrix.MatrixRecordingTest) ... ok
+test_the_matrix_reports_one_row_per_case_and_pre_state (test_phase5_quality_edge_transport_matrix.MatrixRecordingTest) ... ok
+test_the_recorded_matrix_is_printed_for_the_evidence (test_phase5_quality_edge_transport_matrix.MatrixRecordingTest) ... ok
+test_no_frame_is_sent_in_either_pre_state (test_phase5_quality_edge_transport_matrix.QualityBelowMinimumTest) ... ok
+test_producer_and_guidance_both_name_the_below_minimum_quality (test_phase5_quality_edge_transport_matrix.QualityBelowMinimumTest) ... ok
+test_the_deployed_default_would_not_reject_this_confidence (test_phase5_quality_edge_transport_matrix.QualityBelowMinimumTest)
+The default threshold cannot form this case; recorded, not assumed. ... ok
+test_the_threshold_used_is_the_recorded_one (test_phase5_quality_edge_transport_matrix.QualityBelowMinimumTest) ... ok
+test_a_retained_old_target_is_not_resurrected_by_a_quality_failure (test_phase5_quality_edge_transport_matrix.QualityMissingTest) ... ok
+test_no_frame_is_sent_in_either_pre_state (test_phase5_quality_edge_transport_matrix.QualityMissingTest) ... ok
+test_producer_and_guidance_both_name_the_missing_quality (test_phase5_quality_edge_transport_matrix.QualityMissingTest) ... ok
+test_the_adapter_itself_has_no_quality_gate (test_phase5_quality_edge_transport_matrix.RawFieldBoundaryTest)
+Quality is not read at the adapter; it acts only upstream. ... ok
+test_the_wire_frame_carries_no_quality_or_edge_field (test_phase5_quality_edge_transport_matrix.RawFieldBoundaryTest)
+The eight fields are the whole message; neither raw field is on it. ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.013s
+
+OK
+
+quality / edge-risk boundary matrix (real chain, real adapter)
+--------------------------------------------------------------------------------------------------------------------------
+case                         pre_state                producer_reason            adapter_reason                         outcome                frames
+quality_missing              no_old_target            quality_unavailable        guidance_unavailable                   no_frame               0
+quality_missing              retainable_old_target    quality_unavailable        guidance_unavailable                   no_frame               0
+quality_below_minimum        no_old_target            quality_below_minimum      guidance_unavailable                   no_frame               0
+quality_below_minimum        retainable_old_target    quality_below_minimum      guidance_unavailable                   no_frame               0
+high_edge_risk_unauthorised  no_old_target            ok                         lateral_edge_risk_high_no_cached_advice no_frame               0
+high_edge_risk_unauthorised  retainable_old_target    ok                         lateral_edge_risk_high_retained_request retained_old_target    1
+high_edge_risk_authorised    no_old_target            ok                         ok                                     new_target             1
+high_edge_risk_authorised    retainable_old_target    ok                         ok                                     new_target             1
+--------------------------------------------------------------------------------------------------------------------------

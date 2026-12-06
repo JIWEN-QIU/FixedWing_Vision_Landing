@@ -1,0 +1,260 @@
+F.F............F...
+======================================================================
+FAIL: test_every_rollout_check_passed (__main__.Phase5RolloutSnapshotTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/phase5_rollout_snapshot_test.py", line 345, in test_every_rollout_check_passed
+    self.assertEqual(failures, 0, "rollout checks failed: %s\n%s" % (failed, self.output))
+AssertionError: 8 != 0 : rollout checks failed: ['a_measured_rollout_never_raises_the_stop_alarm', 'a_speed_rise_restarts_the_dwell', 'a_stricter_stop_speed_actually_withholds_the_approval', 'the_disarm_deferral_tracks_the_approval', 'the_dwell_approves_only_after_continuously_valid_settled_speed', 'the_dwell_restarts_across_a_session_change', 'the_stop_alarm_clears_when_a_valid_sample_returns', 'the_stop_alarm_is_separate_from_the_evidence_alarm']
+CHECK rollout_is_inert_while_the_feature_is_off PASS a disabled Phase 5 rollout must not touch the stock landing path at all
+CHECK rollout_is_never_authoritative_before_landed PASS 50 pre-landed cycles with live evidence must all defer to native PX4
+CHECK pre_landed_cycles_publish_no_wheel_content PASS a caller copying the verdict unconditionally would still publish the stock fields
+CHECK pre_landed_evidence_does_not_alarm PASS evidence arriving before touchdown is not a loss of evidence
+CHECK session_liveness_survives_the_pre_landed_window PASS the disarm-deferral scope is the session, not the wheel ownership
+CHECK every_session_gate_failure_is_named_separately PASS six distinct release reasons are what make the status readable
+CHECK native_rollout_is_the_owner_without_evidence PASS a post-landing rollout with no evidence is native territory, not a failure
+CHECK native_rollout_publishes_a_nan_heading_that_captures_the_current_yaw PASS NAN is the field that makes the wheel controller hold the current yaw
+CHECK a_rollout_that_never_had_evidence_does_not_alarm PASS alarming here would make the alarm meaningless for the case that matters
+CHECK native_rollout_does_not_issue_a_reset_cycle PASS with nothing latched there is nothing to clear
+CHECK the_awaiting_evidence_reason_is_reported PASS the operator can tell 'nothing has arrived' from 'something was refused'
+CHECK fresh_valid_evidence_takes_the_wheel PASS fresh valid post-landed evidence must reach the wheel through one owner
+CHECK the_evidence_heading_reaches_the_wheel_controller_unchanged PASS the arbiter is not a second steering law and must not transform the heading
+CHECK the_wheel_tracks_the_live_evidence PASS a latched first heading that stops following the stream is the cached-heading bug
+CHECK expired_evidence_costs_exactly_one_reset_cycle PASS NAN alone preserves the cache; only the neutral field clears it
+CHECK the_release_is_held_until_the_controller_reads_it PASS a release that stops at one cycle is the one the controller can skip
+CHECK the_cycle_after_the_reset_is_a_native_nan_publish PASS the native NAN is the first cycle after the hold, never a cycle of it
+CHECK a_long_silence_does_not_spend_a_second_reset PASS re-arming the reset every cycle would hold the wheel neutral forever
+CHECK the_alarm_persists_while_the_loss_lasts PASS the loss lasts until evidence returns, not for one cycle
+CHECK a_refused_request_is_not_a_silent_expiry PASS a bridge that is sending and being refused must not read as one that went quiet
+CHECK the_alarm_clears_when_vision_returns PASS an alarm that outlives its cause trains the operator to ignore it
+CHECK the_heading_interval_matches_the_phase3_validity_rule PASS (-pi, +pi] is what the Phase 3 wire-validity rule accepts; NAN and 2pi are refused
+CHECK fresh_but_unvalidated_evidence_never_takes_the_wheel PASS a request inside its lease is not the same thing as a request PX4 accepted
+CHECK fresh_evidence_from_another_session_never_takes_the_wheel PASS validity without the session binding is a heading from a flight that is not this one
+CHECK unvalidated_evidence_releases_the_cached_heading PASS a heading that can no longer be justified must still cost its reset cycle
+CHECK a_permanent_unvalidated_stream_costs_one_reset_in_total PASS re-arming the reset every cycle would hold the wheel neutral for the whole rollout
+CHECK recovery_requires_a_validated_request_and_not_merely_a_fresh_one PASS resuming on a fresh-but-unvalidated request is the blocked predicate shipping as a silent visual handoff
+CHECK a_release_the_controller_never_reads_is_never_handed_back PASS the reviewed defect: a skipped neutral cycle leaving the cached heading actuating
+CHECK a_skipped_reset_never_becomes_a_native_nan_cycle PASS NAN preserves a cached setpoint, so the cycle that captures the yaw is the one that leaks it
+CHECK a_controller_that_stopped_costs_one_release_and_no_more PASS re-arming the reset would hold the wheel neutral forever instead of until it is read
+CHECK the_hold_ends_when_the_controller_runs_again PASS the wheel is released by the consumer reading the reset, not by a count of cycles
+CHECK the_wheel_carries_the_neutral_for_exactly_the_reads_it_needs PASS one read cannot be told from a read of the previous content; more than two is a delay
+CHECK every_cycle_of_the_hold_carries_the_neutral_again PASS a hold that stopped publishing the neutral would let the topic be read without the clear
+CHECK a_heartbeat_from_before_the_release_does_not_end_the_hold PASS the controller has to read the reset, not merely to have run at some point
+CHECK the_bound_stops_a_release_the_controller_never_reads PASS the bound is the whole point of it: at the cap the sending stops and the fault is latched rather than the release being held open or quietly dropped
+CHECK a_faulted_cleanup_refuses_new_visual_authority PASS a cached heading that could not be cleared is not a licence to write another one
+CHECK a_slow_controller_is_held_for_and_never_steered_past PASS the release waits for the controller; it does not assume the controller keeps up
+CHECK fresh_evidence_cannot_shorten_the_hold PASS the evidence takes the wheel the cycle after the hold, and not one cycle sooner
+CHECK a_hold_that_outlives_its_session_is_owed_to_the_next_one PASS dropping a hold at the session boundary strands the cached heading it was holding out
+CHECK the_new_session_steers_once_the_old_hold_is_read PASS the new session owes one release, and its evidence takes the wheel after that one
+CHECK manual_override_releases_the_cached_heading PASS an override that leaves a visual heading cached is not an override
+CHECK the_rollout_is_still_arbitrated_under_override PASS overriding the yaw axis is not an exit from the landing session
+CHECK the_override_outranks_the_evidence_reason PASS the reason names the decision the operator made, not the evidence they interrupted
+CHECK evidence_arriving_under_override_does_not_re_take_the_wheel PASS the heading is still fresh; the operator's decision is what stops it actuating
+CHECK holding_the_override_does_not_repeat_the_reset PASS the reset is owed once per release, not once per cycle
+CHECK releasing_the_override_restores_vision_without_a_second_reset PASS a fresh finite heading replaces the cache outright; the reset is for the empty case
+CHECK a_session_change_does_not_transfer_the_latch PASS a heading latched by one flight must never actuate in the next
+CHECK a_session_change_owes_and_spends_one_reset PASS clearing the latch is not enough: the cached heading it wrote has to be cleared too
+CHECK a_heading_from_the_previous_session_never_actuates PASS the cycle after the owed reset is native NAN, so nothing from the old session survives
+CHECK a_landed_bounce_does_not_strand_the_cached_heading PASS the reset cannot be spent pre-landed, but dropping it strands the heading it clears
+CHECK the_stray_heading_is_cleared_before_native_resumes PASS the cycle after the owed reset is the native NAN that captures the current yaw
+CHECK new_evidence_does_not_skip_the_cleanup_the_last_session_owed PASS a finite heading replaces the cache but leaves the integrator, so the reset cannot be skipped
+CHECK the_new_session_heading_takes_the_wheel_the_cycle_after_the_cleanup PASS the cleanup costs one release; it must not also cost the session its evidence
+CHECK a_bounce_with_live_evidence_still_owes_its_cleanup PASS the heading was armed on the way through touchdown; live evidence does not clear it
+CHECK the_rebounded_session_tracks_its_evidence_after_the_cleanup PASS the bounce costs one reset, not the session's steering
+CHECK the_dwell_restarts_across_a_session_change FAIL a restarted dwell is what keeps one flight's stop from approving the next one's
+CHECK the_case_begins_with_a_heading_in_the_controller PASS the scenario is about a cached heading, so one has to have been written
+CHECK the_exit_owes_the_clear_rather_than_publishing_it PASS no window on the way out means the clear is owed, not spent and not cancelled
+CHECK the_obligation_survives_the_disarm_after_the_exit PASS the three fields are one obligation, so the carry is their disjunction and not the hold alone
+CHECK the_session_that_inherited_the_obligation_spends_it PASS the new session clears the heading it did not write before it does anything else
+CHECK the_inherited_heading_is_gone_the_cycle_after PASS the cycle after the release is the native NAN that captures the current yaw
+CHECK the_boundary_scenario_starts_from_a_non_zero_count PASS a count of zero cannot tell a continued allowance from a restarted one
+CHECK the_budget_follows_the_obligation_across_the_boundary PASS the reset the new session spends is the same obligation, so it draws on the same allowance
+CHECK the_dwell_approves_only_after_continuously_valid_settled_speed FAIL three continuous seconds means three, and the reported elapsed time is the measured one
+CHECK a_stale_speed_sample_restarts_the_dwell PASS a paused dwell approves a stop on measurements that were never taken
+CHECK a_speed_rise_restarts_the_dwell FAIL the boundary is strict: 0.3 m/s is rolling, and either side of it restarts the dwell
+CHECK leaving_the_ground_clears_the_dwell PASS the approval is bound to the ground; the authority boundary is PX4's own estimate
+CHECK the_disarm_deferral_tracks_the_approval FAIL the suppression must not outlive the ground, and it ends exactly when it is approved
+CHECK the_dwell_does_not_run_while_airborne PASS the approval has to be false the moment the vehicle is not on the ground
+CHECK invalid_speed_while_the_deferral_is_held_alarms PASS an unmeasurable stop is a condition the operator has to be told about, not a silence
+CHECK the_stop_alarm_does_not_release_the_deferral PASS the alarm reports the state; it does not end it and it does not approve a stop
+CHECK the_stop_alarm_clears_when_a_valid_sample_returns FAIL the alarm lasts exactly as long as the measurement is missing, and then the stop is verified
+CHECK the_stop_alarm_is_separate_from_the_evidence_alarm FAIL losing the heading and losing the speed are two different faults with two different remedies
+CHECK a_measured_rollout_never_raises_the_stop_alarm FAIL a rolling vehicle is being measured: not a stop yet is not the same as unmeasurable
+CHECK an_unset_dwell_parameter_falls_back_to_the_default PASS zero is an unset parameter, not 'disarm immediately'
+CHECK an_out_of_range_dwell_parameter_falls_back_to_the_default PASS an absurd bound would make the approval a rubber stamp
+CHECK a_shortened_dwell_parameter_is_not_trusted PASS the dwell may only be lengthened; a safety window that can be shortened is not one
+CHECK a_requested_dwell_parameter_is_applied PASS the parameter has to actually do something
+CHECK an_unset_or_negative_stop_speed_falls_back_to_the_plan_value PASS an unset threshold is not 'the vehicle is stopped'
+CHECK a_non_finite_stop_speed_falls_back_to_the_plan_value PASS a NaN threshold would silently disable the dwell rather than tighten it
+CHECK an_out_of_range_stop_speed_falls_back_to_the_plan_value PASS a threshold above 0.3 m/s would count motion as a stop
+CHECK a_stricter_stop_speed_is_applied PASS tightening the criterion is the one direction the parameter may move in
+CHECK a_stricter_stop_speed_actually_withholds_the_approval FAIL a parameter that is stored and not consulted changes nothing
+CHECK a_loosened_stop_speed_cannot_relax_the_stop_criterion PASS 0.35 m/s is motion; no parameter may report it as a stop
+CHECK the_unowned_landed_cycle_is_the_one_the_arbiter_may_publish PASS the rollout publish path is the only publisher left once LAND completes
+CHECK a_takeoff_ground_roll_is_authoritative_but_is_never_republished PASS an authoritative verdict over a cycle another controller published is not this arbiter's
+CHECK a_controller_that_already_published_is_never_overwritten PASS two writers of one topic in one cycle, with the arbiter winning, is the failure mode
+CHECK a_mode_outside_the_rollout_window_is_never_published PASS the window is one mode, not 'any mode whose controller happened not to publish'
+CHECK a_non_authoritative_cycle_publishes_nothing PASS native PX4 owns the wheel until PX4's own landed estimate says otherwise
+CHECK the_takeoff_ground_roll_owns_no_published_wheel_content PASS the verdict claims this window while another controller writes the frame on it
+CHECK the_landing_publish_carries_the_verdict_without_a_second_writer PASS the landing controller applies the verdict itself; the rollout publisher must not add a second frame over it
+CHECK the_rollout_window_owns_exactly_the_cycles_it_may_publish PASS the gate and the reported ownership are the same condition in the only window either applies to
+CHECK a_live_session_that_is_asking_holds_the_disarm PASS the one case that switches the suppression on
+CHECK an_unaccountable_status_never_holds_the_disarm PASS every way of not knowing answers no, including a stopped publisher
+CHECK the_deferral_expires_at_the_bound_and_not_before PASS the suppression may not outlive the flight it belongs to
+CHECK an_explicit_bound_is_applied PASS the bound argument is honoured rather than ignored
+CHECK the_protocol_version_mirror_is_not_the_unset_value PASS version zero is what an unset message field carries, so it cannot be the agreement
+CHECK every_reason_has_a_distinct_token PASS
+CHECK every_reason_token_is_known PASS
+CHECK every_reason_has_its_own_non_empty_sentence PASS the text is what an operator reads; a duplicate makes two conditions one
+CHECK the_owner_tokens_are_distinct PASS a release reported as native steering would hide the reset from the log
+CHECK an_unknown_code_does_not_assert_a_condition PASS
+VALUES begin
+VALUE cycles_without_evidence 100
+VALUE vision_cycles_tracked 3
+VALUE reset_cycles_on_expiry 1
+VALUE reset_cycles_on_unvalidated_stream 1
+VALUE neutral_cycles_per_release 2
+VALUE neutral_frames_at_the_bound 100
+VALUE approval_elapsed_us 0
+VALUE default_dwell_bound_us 3000000
+VALUE stop_speed_bound_m_s 0.300000012
+VALUES end
+SUMMARY checks=102 failures=8
+
+
+======================================================================
+FAIL: test_harness_exited_cleanly (__main__.Phase5RolloutSnapshotTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/phase5_rollout_snapshot_test.py", line 339, in test_harness_exited_cleanly
+    self.assertEqual(self.harness.returncode, 0,
+AssertionError: 1 != 0 : the rollout harness exited non-zero:
+CHECK rollout_is_inert_while_the_feature_is_off PASS a disabled Phase 5 rollout must not touch the stock landing path at all
+CHECK rollout_is_never_authoritative_before_landed PASS 50 pre-landed cycles with live evidence must all defer to native PX4
+CHECK pre_landed_cycles_publish_no_wheel_content PASS a caller copying the verdict unconditionally would still publish the stock fields
+CHECK pre_landed_evidence_does_not_alarm PASS evidence arriving before touchdown is not a loss of evidence
+CHECK session_liveness_survives_the_pre_landed_window PASS the disarm-deferral scope is the session, not the wheel ownership
+CHECK every_session_gate_failure_is_named_separately PASS six distinct release reasons are what make the status readable
+CHECK native_rollout_is_the_owner_without_evidence PASS a post-landing rollout with no evidence is native territory, not a failure
+CHECK native_rollout_publishes_a_nan_heading_that_captures_the_current_yaw PASS NAN is the field that makes the wheel controller hold the current yaw
+CHECK a_rollout_that_never_had_evidence_does_not_alarm PASS alarming here would make the alarm meaningless for the case that matters
+CHECK native_rollout_does_not_issue_a_reset_cycle PASS with nothing latched there is nothing to clear
+CHECK the_awaiting_evidence_reason_is_reported PASS the operator can tell 'nothing has arrived' from 'something was refused'
+CHECK fresh_valid_evidence_takes_the_wheel PASS fresh valid post-landed evidence must reach the wheel through one owner
+CHECK the_evidence_heading_reaches_the_wheel_controller_unchanged PASS the arbiter is not a second steering law and must not transform the heading
+CHECK the_wheel_tracks_the_live_evidence PASS a latched first heading that stops following the stream is the cached-heading bug
+CHECK expired_evidence_costs_exactly_one_reset_cycle PASS NAN alone preserves the cache; only the neutral field clears it
+CHECK the_release_is_held_until_the_controller_reads_it PASS a release that stops at one cycle is the one the controller can skip
+CHECK the_cycle_after_the_reset_is_a_native_nan_publish PASS the native NAN is the first cycle after the hold, never a cycle of it
+CHECK a_long_silence_does_not_spend_a_second_reset PASS re-arming the reset every cycle would hold the wheel neutral forever
+CHECK the_alarm_persists_while_the_loss_lasts PASS the loss lasts until evidence returns, not for one cycle
+CHECK a_refused_request_is_not_a_silent_expiry PASS a bridge that is sending and being refused must not read as one that went quiet
+CHECK the_alarm_clears_when_vision_returns PASS an alarm that outlives its cause trains the operator to ignore it
+CHECK the_heading_interval_matches_the_phase3_validity_rule PASS (-pi, +pi] is what the Phase 3 wire-validity rule accepts; NAN and 2pi are refused
+CHECK fresh_but_unvalidated_evidence_never_takes_the_wheel PASS a request inside its lease is not the same thing as a request PX4 accepted
+CHECK fresh_evidence_from_another_session_never_takes_the_wheel PASS validity without the session binding is a heading from a flight that is not this one
+CHECK unvalidated_evidence_releases_the_cached_heading PASS a heading that can no longer be justified must still cost its reset cycle
+CHECK a_permanent_unvalidated_stream_costs_one_reset_in_total PASS re-arming the reset every cycle would hold the wheel neutral for the whole rollout
+CHECK recovery_requires_a_validated_request_and_not_merely_a_fresh_one PASS resuming on a fresh-but-unvalidated request is the blocked predicate shipping as a silent visual handoff
+CHECK a_release_the_controller_never_reads_is_never_handed_back PASS the reviewed defect: a skipped neutral cycle leaving the cached heading actuating
+CHECK a_skipped_reset_never_becomes_a_native_nan_cycle PASS NAN preserves a cached setpoint, so the cycle that captures the yaw is the one that leaks it
+CHECK a_controller_that_stopped_costs_one_release_and_no_more PASS re-arming the reset would hold the wheel neutral forever instead of until it is read
+CHECK the_hold_ends_when_the_controller_runs_again PASS the wheel is released by the consumer reading the reset, not by a count of cycles
+CHECK the_wheel_carries_the_neutral_for_exactly_the_reads_it_needs PASS one read cannot be told from a read of the previous content; more than two is a delay
+CHECK every_cycle_of_the_hold_carries_the_neutral_again PASS a hold that stopped publishing the neutral would let the topic be read without the clear
+CHECK a_heartbeat_from_before_the_release_does_not_end_the_hold PASS the controller has to read the reset, not merely to have run at some point
+CHECK the_bound_stops_a_release_the_controller_never_reads PASS the bound is the whole point of it: at the cap the sending stops and the fault is latched rather than the release being held open or quietly dropped
+CHECK a_faulted_cleanup_refuses_new_visual_authority PASS a cached heading that could not be cleared is not a licence to write another one
+CHECK a_slow_controller_is_held_for_and_never_steered_past PASS the release waits for the controller; it does not assume the controller keeps up
+CHECK fresh_evidence_cannot_shorten_the_hold PASS the evidence takes the wheel the cycle after the hold, and not one cycle sooner
+CHECK a_hold_that_outlives_its_session_is_owed_to_the_next_one PASS dropping a hold at the session boundary strands the cached heading it was holding out
+CHECK the_new_session_steers_once_the_old_hold_is_read PASS the new session owes one release, and its evidence takes the wheel after that one
+CHECK manual_override_releases_the_cached_heading PASS an override that leaves a visual heading cached is not an override
+CHECK the_rollout_is_still_arbitrated_under_override PASS overriding the yaw axis is not an exit from the landing session
+CHECK the_override_outranks_the_evidence_reason PASS the reason names the decision the operator made, not the evidence they interrupted
+CHECK evidence_arriving_under_override_does_not_re_take_the_wheel PASS the heading is still fresh; the operator's decision is what stops it actuating
+CHECK holding_the_override_does_not_repeat_the_reset PASS the reset is owed once per release, not once per cycle
+CHECK releasing_the_override_restores_vision_without_a_second_reset PASS a fresh finite heading replaces the cache outright; the reset is for the empty case
+CHECK a_session_change_does_not_transfer_the_latch PASS a heading latched by one flight must never actuate in the next
+CHECK a_session_change_owes_and_spends_one_reset PASS clearing the latch is not enough: the cached heading it wrote has to be cleared too
+CHECK a_heading_from_the_previous_session_never_actuates PASS the cycle after the owed reset is native NAN, so nothing from the old session survives
+CHECK a_landed_bounce_does_not_strand_the_cached_heading PASS the reset cannot be spent pre-landed, but dropping it strands the heading it clears
+CHECK the_stray_heading_is_cleared_before_native_resumes PASS the cycle after the owed reset is the native NAN that captures the current yaw
+CHECK new_evidence_does_not_skip_the_cleanup_the_last_session_owed PASS a finite heading replaces the cache but leaves the integrator, so the reset cannot be skipped
+CHECK the_new_session_heading_takes_the_wheel_the_cycle_after_the_cleanup PASS the cleanup costs one release; it must not also cost the session its evidence
+CHECK a_bounce_with_live_evidence_still_owes_its_cleanup PASS the heading was armed on the way through touchdown; live evidence does not clear it
+CHECK the_rebounded_session_tracks_its_evidence_after_the_cleanup PASS the bounce costs one reset, not the session's steering
+CHECK the_dwell_restarts_across_a_session_change FAIL a restarted dwell is what keeps one flight's stop from approving the next one's
+CHECK the_case_begins_with_a_heading_in_the_controller PASS the scenario is about a cached heading, so one has to have been written
+CHECK the_exit_owes_the_clear_rather_than_publishing_it PASS no window on the way out means the clear is owed, not spent and not cancelled
+CHECK the_obligation_survives_the_disarm_after_the_exit PASS the three fields are one obligation, so the carry is their disjunction and not the hold alone
+CHECK the_session_that_inherited_the_obligation_spends_it PASS the new session clears the heading it did not write before it does anything else
+CHECK the_inherited_heading_is_gone_the_cycle_after PASS the cycle after the release is the native NAN that captures the current yaw
+CHECK the_boundary_scenario_starts_from_a_non_zero_count PASS a count of zero cannot tell a continued allowance from a restarted one
+CHECK the_budget_follows_the_obligation_across_the_boundary PASS the reset the new session spends is the same obligation, so it draws on the same allowance
+CHECK the_dwell_approves_only_after_continuously_valid_settled_speed FAIL three continuous seconds means three, and the reported elapsed time is the measured one
+CHECK a_stale_speed_sample_restarts_the_dwell PASS a paused dwell approves a stop on measurements that were never taken
+CHECK a_speed_rise_restarts_the_dwell FAIL the boundary is strict: 0.3 m/s is rolling, and either side of it restarts the dwell
+CHECK leaving_the_ground_clears_the_dwell PASS the approval is bound to the ground; the authority boundary is PX4's own estimate
+CHECK the_disarm_deferral_tracks_the_approval FAIL the suppression must not outlive the ground, and it ends exactly when it is approved
+CHECK the_dwell_does_not_run_while_airborne PASS the approval has to be false the moment the vehicle is not on the ground
+CHECK invalid_speed_while_the_deferral_is_held_alarms PASS an unmeasurable stop is a condition the operator has to be told about, not a silence
+CHECK the_stop_alarm_does_not_release_the_deferral PASS the alarm reports the state; it does not end it and it does not approve a stop
+CHECK the_stop_alarm_clears_when_a_valid_sample_returns FAIL the alarm lasts exactly as long as the measurement is missing, and then the stop is verified
+CHECK the_stop_alarm_is_separate_from_the_evidence_alarm FAIL losing the heading and losing the speed are two different faults with two different remedies
+CHECK a_measured_rollout_never_raises_the_stop_alarm FAIL a rolling vehicle is being measured: not a stop yet is not the same as unmeasurable
+CHECK an_unset_dwell_parameter_falls_back_to_the_default PASS zero is an unset parameter, not 'disarm immediately'
+CHECK an_out_of_range_dwell_parameter_falls_back_to_the_default PASS an absurd bound would make the approval a rubber stamp
+CHECK a_shortened_dwell_parameter_is_not_trusted PASS the dwell may only be lengthened; a safety window that can be shortened is not one
+CHECK a_requested_dwell_parameter_is_applied PASS the parameter has to actually do something
+CHECK an_unset_or_negative_stop_speed_falls_back_to_the_plan_value PASS an unset threshold is not 'the vehicle is stopped'
+CHECK a_non_finite_stop_speed_falls_back_to_the_plan_value PASS a NaN threshold would silently disable the dwell rather than tighten it
+CHECK an_out_of_range_stop_speed_falls_back_to_the_plan_value PASS a threshold above 0.3 m/s would count motion as a stop
+CHECK a_stricter_stop_speed_is_applied PASS tightening the criterion is the one direction the parameter may move in
+CHECK a_stricter_stop_speed_actually_withholds_the_approval FAIL a parameter that is stored and not consulted changes nothing
+CHECK a_loosened_stop_speed_cannot_relax_the_stop_criterion PASS 0.35 m/s is motion; no parameter may report it as a stop
+CHECK the_unowned_landed_cycle_is_the_one_the_arbiter_may_publish PASS the rollout publish path is the only publisher left once LAND completes
+CHECK a_takeoff_ground_roll_is_authoritative_but_is_never_republished PASS an authoritative verdict over a cycle another controller published is not this arbiter's
+CHECK a_controller_that_already_published_is_never_overwritten PASS two writers of one topic in one cycle, with the arbiter winning, is the failure mode
+CHECK a_mode_outside_the_rollout_window_is_never_published PASS the window is one mode, not 'any mode whose controller happened not to publish'
+CHECK a_non_authoritative_cycle_publishes_nothing PASS native PX4 owns the wheel until PX4's own landed estimate says otherwise
+CHECK the_takeoff_ground_roll_owns_no_published_wheel_content PASS the verdict claims this window while another controller writes the frame on it
+CHECK the_landing_publish_carries_the_verdict_without_a_second_writer PASS the landing controller applies the verdict itself; the rollout publisher must not add a second frame over it
+CHECK the_rollout_window_owns_exactly_the_cycles_it_may_publish PASS the gate and the reported ownership are the same condition in the only window either applies to
+CHECK a_live_session_that_is_asking_holds_the_disarm PASS the one case that switches the suppression on
+CHECK an_unaccountable_status_never_holds_the_disarm PASS every way of not knowing answers no, including a stopped publisher
+CHECK the_deferral_expires_at_the_bound_and_not_before PASS the suppression may not outlive the flight it belongs to
+CHECK an_explicit_bound_is_applied PASS the bound argument is honoured rather than ignored
+CHECK the_protocol_version_mirror_is_not_the_unset_value PASS version zero is what an unset message field carries, so it cannot be the agreement
+CHECK every_reason_has_a_distinct_token PASS
+CHECK every_reason_token_is_known PASS
+CHECK every_reason_has_its_own_non_empty_sentence PASS the text is what an operator reads; a duplicate makes two conditions one
+CHECK the_owner_tokens_are_distinct PASS a release reported as native steering would hide the reset from the log
+CHECK an_unknown_code_does_not_assert_a_condition PASS
+VALUES begin
+VALUE cycles_without_evidence 100
+VALUE vision_cycles_tracked 3
+VALUE reset_cycles_on_expiry 1
+VALUE reset_cycles_on_unvalidated_stream 1
+VALUE neutral_cycles_per_release 2
+VALUE neutral_frames_at_the_bound 100
+VALUE approval_elapsed_us 0
+VALUE default_dwell_bound_us 3000000
+VALUE stop_speed_bound_m_s 0.300000012
+VALUES end
+SUMMARY checks=102 failures=8
+
+
+======================================================================
+FAIL: test_the_release_cost_is_measured_not_assumed (__main__.Phase5RolloutSnapshotTest)
+The reset is the whole mechanism; if the harness stops counting it, the claim is unbacked.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/phase5_rollout_snapshot_test.py", line 380, in test_the_release_cost_is_measured_not_assumed
+    self.assertGreaterEqual(self.values["approval_elapsed_us"], 3_000_000,
+AssertionError: 0.0 not greater than or equal to 3000000 : the disarm approval was granted on less than the dwell
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.888s
+
+FAILED (failures=3)

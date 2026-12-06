@@ -1,0 +1,76 @@
+{
+  "build": {
+    "argv": [
+      "make",
+      "px4_sitl_mavlink-dev",
+      "-j2"
+    ],
+    "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+    "exit_code": 0,
+    "duration_sec": 12.877978587057441,
+    "simulation_started": false
+  },
+  "regressions": [
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_locked_line_test.py"
+      ],
+      "exit_code": 0,
+      "duration_sec": 1.0129808080382645
+    },
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_locked_line_arbitration_test.py"
+      ],
+      "exit_code": 0,
+      "duration_sec": 0.7651663980213925
+    },
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_prelanding_neutral_test.py"
+      ],
+      "exit_code": 0,
+      "duration_sec": 0.8722022500587627
+    },
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_rollout_snapshot_test.py"
+      ],
+      "exit_code": 0,
+      "duration_sec": 1.347153246984817
+    },
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_evidence_admission_test.py"
+      ],
+      "exit_code": 0,
+      "duration_sec": 33.25886112404987
+    }
+  ],
+  "prelanding_policy": {
+    "argv": [
+      "python3",
+      "PX4-Autopilot/test/phase5_locked_line_prelanding_test.py"
+    ],
+    "exit_code": 0,
+    "duration_sec": 0.9025769159197807
+  },
+  "real_manager_and_consumer": {
+    "exit_code": 0,
+    "duration_sec": 29.63384608994238,
+    "real_modules": [
+      "FixedWingModeManager.cpp",
+      "Phase5Rollout.cpp",
+      "FixedwingAttitudeControl.cpp"
+    ],
+    "simulation_started": false
+  },
+  "protected_phase3_hashes_unchanged": 7,
+  "root_and_px4_diff_checks": "passed",
+  "simulation_started": false
+}

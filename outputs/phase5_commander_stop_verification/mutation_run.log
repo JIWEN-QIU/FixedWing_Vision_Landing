@@ -1,0 +1,33 @@
+pristine Phase5DisarmAcceptance.h sha256=61573b1d303c6e75a33a9baec1a21e9d1c156fa37aee7ae2745dce67380fc781
+pristine Commander.cpp sha256=d78d26eec4cbe50cbba20f0baf6f1437ff067114399de5d9980e02381f83367e
+mutating: suppression_removed
+  a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop: FAILED as required
+mutating: suppression_narrowed_to_the_asking_case
+  a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell: FAILED as required
+mutating: approval_not_bound_to_the_named_release
+  an_approval_bound_to_another_release_does_not_disarm: FAILED as required
+mutating: stop_sample_stamp_discarded
+  an_approval_resting_on_a_stale_sample_does_not_disarm: FAILED as required
+mutating: handshake_gated_on_the_auto_disarm_parameters
+  the_release_is_answered_with_both_auto_disarms_disabled: FAILED as required
+mutating: alignment_proof_has_no_progress_bound
+  a_republished_alignment_frame_does_not_hold_the_preflight_window: FAILED as required
+mutating: latch_not_reset_on_a_new_arm_cycle
+  a_new_alignment_is_proven_again_after_a_new_arm_cycle: FAILED as required
+mutating: silent_cycle_renames_the_flight
+  Phase5CommanderDisarmTest.test_the_binding_is_never_sourced_from_the_request_it_judges: FAILED as required
+mutating: alignment_proof_bounded_by_freshness_alone
+  Phase5CommanderDisarmTest.test_the_phase3_activity_proof_is_bounded_and_local: FAILED as required
+restored Phase5DisarmAcceptance.h sha256=61573b1d303c6e75a33a9baec1a21e9d1c156fa37aee7ae2745dce67380fc781 (unchanged)
+restored Commander.cpp sha256=d78d26eec4cbe50cbba20f0baf6f1437ff067114399de5d9980e02381f83367e (unchanged)
+rebuilding the unmutated binary
+suppression_removed                            RED      a_deferring_rollout_holds_the_dwell_until_it_approves_the_stop
+suppression_narrowed_to_the_asking_case        RED      a_rollout_that_goes_silent_does_not_hand_back_to_the_dwell
+approval_not_bound_to_the_named_release        RED      an_approval_bound_to_another_release_does_not_disarm
+stop_sample_stamp_discarded                    RED      an_approval_resting_on_a_stale_sample_does_not_disarm
+handshake_gated_on_the_auto_disarm_parameters  RED      the_release_is_answered_with_both_auto_disarms_disabled
+alignment_proof_has_no_progress_bound          RED      a_republished_alignment_frame_does_not_hold_the_preflight_window
+latch_not_reset_on_a_new_arm_cycle             RED      a_new_alignment_is_proven_again_after_a_new_arm_cycle
+silent_cycle_renames_the_flight                RED      Phase5CommanderDisarmTest.test_the_binding_is_never_sourced_from_the_request_it_judges
+alignment_proof_bounded_by_freshness_alone     RED      Phase5CommanderDisarmTest.test_the_phase3_activity_proof_is_bounded_and_local
+every mutation was noticed by the check that claims to cover it

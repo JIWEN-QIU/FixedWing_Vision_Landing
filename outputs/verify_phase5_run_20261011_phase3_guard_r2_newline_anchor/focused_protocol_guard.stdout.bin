@@ -1,0 +1,9 @@
+test_no_raw_visual_angles_cross_the_px4_boundary (__main__.GroundAlignmentProtocolTest) ... ok
+test_receiver_stamps_px4_receive_time_and_publishes_semantic_target (__main__.GroundAlignmentProtocolTest) ... ok
+test_request_and_status_have_required_protocol_fields (__main__.GroundAlignmentProtocolTest) ... ok
+test_status_stream_returns_the_handshake_and_acceptance_fields (__main__.GroundAlignmentProtocolTest) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+OK

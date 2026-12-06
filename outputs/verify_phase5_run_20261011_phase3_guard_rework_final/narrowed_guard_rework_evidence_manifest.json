@@ -1,0 +1,131 @@
+{
+  "task_id": "f9688559-af56-49ad-a6d3-b28f75ba4ca6",
+  "plan_ref": "plan-f9688559-af56-49ad-a6d3-b28f75ba4ca6-966b1169",
+  "goal": "narrow-phase3-guard (operator_decision:79837f38-ebcd-4c0b-9c64-b10b71184513)",
+  "round": "rework",
+  "correlation_id": "rework-f9688559-af56-49ad-a6d3-b28f75ba4ca6-e840888d-ac91-4717-b009-c52e14807c4d",
+  "findings_addressed": ["R1 (major)", "R2 (major)"],
+  "note": "Fresh bundle for the rework artifact. The gate was re-run after the LAST edit to the changed file, so report.json corresponds to the frozen sha256 below. Written after the gate completed, so report.json is not listed in its own evidence_bundle.files (which was snapshotted at gate termination).",
+  "changed_file": {
+    "path": "PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py",
+    "sha256_baseline": "72b1a2b617d656366d3f14dd1fd92fe19f9237c755773d844b8add39af362a76",
+    "sha256_after_first_execution_round": "ce780083a4cbe6c8cb3e34550664b88c42f39067a7ef4d21e7686e04f6393f3a",
+    "sha256_final": "386557a0b062adfeea75505cb3c9868bbc5c0d0885961e3b8c46e4dc297f6265",
+    "diffstat": "1 file changed, 257 insertions(+), 7 deletions(-)",
+    "git_diff_check": "clean (exit 0)",
+    "test_count_preserved": 4,
+    "only_file_this_task_modified": "PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py"
+  },
+  "rework_delta": {
+    "R1_dialect_parser": {
+      "finding": "XML parser silently skipped fields missing name= and accepted illegal names with trailing spaces.",
+      "fix": "_declared_dialect_names now routes every <message>/<field> name through _require_valid_identifier, which raises ValueError when the name attribute is absent or is not ^[A-Za-z_][A-Za-z0-9_]*$.",
+      "counterexamples_added": [
+        "nameless field <field type=\"float\"/> -> ValueError (field declaration without a name)",
+        "nameless message <message> -> ValueError (message declaration without a name)",
+        "padded name name=\"heading_error_deg \" (space and tab) -> ValueError (malformed name)",
+        "pre-existing ET.ParseError case retained"
+      ],
+      "verified_on_disk": "probe: all four cases raise ValueError with the expected messages"
+    },
+    "R2_msg_parser": {
+      "finding": "Any line containing '=' was skipped as a constant without validating the assignment; 'float32 heading_error_deg =' and 'float32 heading_error_deg == 1' both returned empty name sets.",
+      "fix": "_declared_msg_field_names validates the right-hand side of '=' against _CONSTANT_VALUE, so only a well-formed constant literal is excluded; anything else raises ValueError.",
+      "counterexamples_added": [
+        "constant with no value 'float32 <forbidden> =' -> ValueError",
+        "comparison instead of assignment 'float32 <forbidden> == 1' -> ValueError",
+        "field with no name 'float32' -> ValueError",
+        "name followed by an operand 'float32 <forbidden> 1' -> ValueError",
+        "name that is not an identifier 'float32 9field' -> ValueError",
+        "well-formed constants (uint8/hex/bool/array) still excluded and surrounding real fields still seen"
+      ],
+      "verified_on_disk": "probe + test: every malformed shape raises ValueError; the constants equality assertion passes"
+    },
+    "R2_premise_correction": {
+      "reviewer_claim": "a trailing-space name in .msg text is accepted and therefore a bypass.",
+      "measured_behaviour": "The .msg reader normalizes padding before parsing (line = raw_line.split('#', 1)[0].strip()), so 'float32 visual_correction_deg ' and 'float32 visual_correction_deg' are the SAME declaration. The padded form is CAUGHT by the guard, not bypassed. The .msg trailing-space case is not an exploitable hole; the reviewer's instance was a false premise for .msg and a real hole for XML attributes (raw strings, never tokenized), which is where the fix was actually needed.",
+      "test_now_asserts": "padding is normalized: the padded declaration still yields the forbidden name and still fails boundary_tripwire, and parses identically to the unpadded declaration.",
+      "mutation_evidence": {
+        "MUT-B_disable_constant_branch": "KILLED (exit 1): 'if \"=\" in line:' -> 'if False and \"=\" in line:' routes 'uint8 PROTOCOL_VERSION = 1' into the field path and the suite errors. The new constant/malformed paths are genuinely exercised.",
+        "MUT-A_drop_whole_line_check": "SURVIVED (exit 0), and this is an EQUIVALENT MUTANT, not a coverage hole: line is already .strip()-ed and _MSG_DECLARATION is $-anchored, so match.end() != len(line) is unreachable. Documented rather than silently relied upon.",
+        "isolation": "mutations were applied to throwaway copies in the test directory and removed in a finally block; the real file's sha256 was identical before and after and no probe copies remain."
+      }
+    }
+  },
+  "verification_run": {
+    "focused_test": {
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "argv": ["/usr/bin/python3", "test/phase3_ground_alignment_protocol_test.py", "-v"],
+      "exit_code": 0,
+      "parsed": {"ran": 4, "failures": 0, "errors": 0, "outcome": "OK"}
+    },
+    "g001_verifier_gate": {
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "argv": ["/usr/bin/python3", "-m", "unittest", "tests.test_g001_phase5_verifier_gate"],
+      "exit_code": 0,
+      "parsed": {"ran": 118, "outcome": "OK"}
+    },
+    "outer_gate_command": {
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "argv": [
+        "/usr/bin/python3",
+        "scripts/verify_phase5.py",
+        "--evidence-dir",
+        "outputs/verify_phase5_run_20261011_phase3_guard_rework_final"
+      ],
+      "exit_code": 0,
+      "stdout_capture_file": "/tmp/g011_rework_gate_final.log",
+      "stdout_capture_bytes": 159207,
+      "stdout_capture_sha256": "1f7eaced66e9e68eeacfa9c4b3176ae7d1d7787183af60401c9f0cb6cc5e2c6d"
+    }
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "10d7ee4466c0d759ed28f5f2beb52285b04eded9d0528cf5d6a332d3799ac249",
+    "aggregate_acceptance": {"accepted": true, "reasons": []},
+    "continuing_waiver_fingerprint_matches": true,
+    "fingerprint_components_all_equal": true,
+    "evidence_bundle_complete": true,
+    "evidence_bundle_files": 106
+  },
+  "entrypoints": [
+    {"name": "px4_phase3_ground_alignment_state", "exit_code": 1, "classification": "waived_baseline", "acceptable": true, "ran": 27, "failures": 3, "errors": 0, "outcome": "FAILED",
+     "failing_ids": ["test_front_contact_plane_matches_the_measured_rear_contact_depth", "test_front_steer_mapping_preserves_the_verified_phase3_sign", "test_phase4_passive_trace_is_built_and_sdf_is_synchronized"],
+     "raw_exit_code_nonzero": true,
+     "stderr_file": "px4_phase3_ground_alignment_state.stderr.bin", "stderr_bytes": 38016},
+    {"name": "px4_phase3_ground_alignment_protocol", "exit_code": 0, "classification": "passed", "acceptable": true, "ran": 4, "failures": 0, "errors": 0, "outcome": "OK",
+     "stdout_file": "px4_phase3_ground_alignment_protocol.stdout.bin", "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "stderr_file": "px4_phase3_ground_alignment_protocol.stderr.bin", "stderr_bytes": 102, "stderr_sha256": "dcf0a7fc200cab9ab36e5d3037278eb791f53b95cc73af6040c74a0a911416bc"},
+    {"name": "ros_runway_state_estimator", "exit_code": 0, "classification": "passed", "acceptable": true, "ran": 18, "failures": 0, "errors": 0, "outcome": "OK"},
+    {"name": "ros_fixedwing_visual_guidance", "exit_code": 0, "classification": "passed", "acceptable": true, "ran": 20, "failures": 0, "errors": 0, "outcome": "OK"},
+    {"name": "ros_px4_interface", "exit_code": 0, "classification": "passed", "acceptable": true, "ran": 27, "failures": 0, "errors": 0, "outcome": "OK"},
+    {"name": "ros_runway_vision", "exit_code": 0, "classification": "passed", "acceptable": true, "ran": 7, "failures": 0, "errors": 0, "outcome": "OK"},
+    {"name": "ros_bringup", "exit_code": 0, "classification": "passed", "acceptable": true, "ran": 14, "failures": 0, "errors": 0, "outcome": "OK"},
+    {"name": "repo_tests", "exit_code": 0, "classification": "passed", "acceptable": true, "ran": 192, "failures": 0, "errors": 0, "outcome": "OK"},
+    {"name": "repo_scripts_tests", "exit_code": 0, "classification": "passed", "acceptable": true, "ran": 187, "failures": 0, "errors": 0, "outcome": "OK"}
+  ],
+  "phase5_modules": {"runs": 29, "tests_run": 641, "failures": 0, "errors": 0, "non_successful_runs": 0},
+  "untouched_production_files": {
+    "development.xml": "7ce1584853150918942814b0b8ebffcfd6062051a8ba4e5a766f14f482510fa7",
+    "GroundAlignmentRequest.msg": "87768cba6a8dabb7f6b3774ba2b4c54fc6e19d15db6c15485c07e897829bd0fd",
+    "GroundAlignmentStatus.msg": "4f1f22fdf2f4ebd2f5a1f62d92caa6d93fd3bede25c01954c9e62569bf1e25bf"
+  },
+  "other_submodule_dirty_entries": {
+    "PX4-Autopilot/test/phase3_ground_alignment_state_test.py": "9dc5f72e23002bcb4a9dd313b0ad2098ff46a2d0199add9bc35c2d3df53e9aab",
+    "note": "pre-existing (mtime 2026-08-17) and is the reviewed G001 waiver subject; its on-disk sha256 equals the gate's reviewed phase3_state_test_sha256, so it is not drift introduced here. All other dirty/untracked submodule entries are pre-existing Phase 5 work."
+  },
+  "superseded_and_archived_bundles": {
+    "outputs/verify_phase5_run_20261011_phase3_guard_narrowed/report.json": {
+      "sha256": "465ddddb0110d0bebf341ff9fb58e7c0b09c9b061c93d0e2649fc01c5c0ad4e2",
+      "disposition": "left byte-identical; describes the superseded first-round artifact sha256 ce780083a4cbe6c8cb3e34550664b88c42f39067a7ef4d21e7686e04f6393f3a. NOT overwritten."
+    },
+    "outputs/verify_phase5_run_20261011_phase3_guard_rework/report.json": {
+      "sha256": "a5808119db4afb58c5f1f60202db89117975f11eb6e30bd96f1aa823247c0e6a",
+      "disposition": "intermediate bundle for artifact sha256 6f6ea16f7ac17138089a2d4dcddda17ed66521e2962ac79e96d10f597f6fce7f, superseded by the dialect counterexample edit. Retained as provenance; NOT overwritten."
+    },
+    "outputs/verify_phase5_run_20261011_phase3_guard_blocked/report.json": "be6f8e28e16ecc819a8bc5c57e9aafa482aa8060f11be317b40d39a19648562b",
+    "outputs/phase5_commander_stop_verification/report.json": "2e744c83197a7fd5b0538eba33d9ee5f13d51d47129e72d22b10fe2df569cb1b"
+  },
+  "scope_statement": "Only PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py was modified. The guard was not deleted, not narrowed to only the Phase 3 dialect message, and its other three tests (including the receiver and status-stream assertions) are byte-identical. No production .msg or .xml file was touched. The G001 three-item waiver was not broadened, no raw failure was hidden, and no captured output was truncated: the waived suite still reports its raw exit code 1 with its three failing ids visible.",
+  "human_gates_remain": "Phase3-only and Phase5 SITL remain independent manual user gates; automated Bridge completion does not prove SITL or hardware readiness."
+}

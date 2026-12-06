@@ -1,0 +1,9 @@
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 PX4-Autopilot/test/phase5_landing_full_chain_test.py
+env=PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages
+exit=0
+result=Ran 27 tests in 294.419s / OK
+log=outputs/phase5_g005_implementation/post_change/full_chain_rework.log
+note=the pre-rework failing run is retained at post_change/full_chain_27.log (7 harness check failures
+     caused by moving the registration to the first Run()); post_change/full_chain_27_rerun.log is the
+     run after the precondition was made explicit.

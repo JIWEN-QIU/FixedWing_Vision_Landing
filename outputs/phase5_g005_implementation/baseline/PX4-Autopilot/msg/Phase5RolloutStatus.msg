@@ -1,0 +1,188 @@
+# Phase 5 landing-rollout status: who is steering the nose wheel after touchdown, and whether the
+# rollout has stopped.
+#
+# The landing-session topic reports what PX4 captured for this flight and the landing-target topic
+# reports what the uploaded landing pattern was turned into. This topic reports the window those two
+# do not cover: the rollout. Between touchdown and Mission completion nothing in the tree owned the
+# wheel, and `wheel_steering_heading_rad = NAN` on the landing publish is defined to *preserve* the
+# attitude controller's cached heading rather than clear it, so a heading latched earlier kept
+# actuating with no freshness check and no way for an operator to see it.
+#
+# The topic carries no setpoint, target or command for the vehicle. It reports one arbitration
+# decision per cycle, the fields that decision produced, and the disarm approval.
+#
+# Three distinctions are load-bearing:
+#
+#   * `session_active` is not `authoritative`. The session is live from the accepted handoff until
+#     disarm, rearm or reboot; the arbiter only owns the *wheel content* while PX4 reports landed.
+#     Before touchdown the session is live and native steering is in force, and a consumer that read
+#     those as one flag would conclude Phase 5 was steering when it was not.
+#
+#   * `owner == neutral_reset` is a hold, not a single cycle and not a state the rollout is stuck in.
+#     Releasing visual authority costs a publish with `wheel_steering_neutral` set -- the only
+#     mechanism in the tree that clears the cached heading -- and that publish is repeated until the
+#     wheel controller is seen to have read it, because `fixed_wing_runway_control` is a latest-value
+#     topic read on the controller's own schedule and a release published once can be missed
+#     entirely. `neutral_reset_issued` marks the release itself, `reset_pending` marks every cycle
+#     the release is being held on (including that one), and `reset_cycles` counts how many releases
+#     this rollout has cost. `reset_pending` is what tells a reader that the wheel is neutral because
+#     a clear is still owed rather than because the rollout was released and never came back.
+#
+#   * `disarm_ready` is an approval, not an action. Commander owns disarming; this topic only says
+#     the stop dwell has run out on continuously valid ground speed. `defer_disarm` is the request to
+#     hold Commander's own landing auto-disarm for as long as this rollout has not approved a stop.
+#
+# Validity: every field below is meaningful only while `enabled` is true and the topic is fresh.
+# `px4_boot_nonce` and `armed_session_id` are carried so a consumer can tell a decision about the
+# flight in front of it from one left over from the flight before, and can drop a deferral request
+# that belongs to a session that has ended.
+
+uint64 timestamp # [us] PX4 hrt publication time
+
+uint8 PROTOCOL_VERSION = 1
+uint8 protocol_version
+
+uint8 OWNER_NATIVE = 0
+uint8 OWNER_VISION = 1
+uint8 OWNER_NEUTRAL_RESET = 2
+
+uint8 REASON_NONE = 0
+uint8 REASON_DISABLED = 1
+uint8 REASON_NOT_ARMED = 2
+uint8 REASON_AUTO_DISABLED = 3
+uint8 REASON_SESSION_INVALID = 4
+uint8 REASON_SESSION_MISMATCH = 5
+uint8 REASON_NOT_LANDED = 6
+uint8 REASON_VISION_ACTIVE = 7
+uint8 REASON_MANUAL_OVERRIDE = 8
+uint8 REASON_EVIDENCE_INVALID = 9
+uint8 REASON_EVIDENCE_EXPIRED = 10
+uint8 REASON_AWAITING_EVIDENCE = 11
+uint8 REASON_CLEANUP_OWED = 12
+uint8 REASON_CLEANUP_SUSPENDED = 13
+uint8 REASON_CACHE_UNCONFIRMED = 14
+
+# The operator opted in (`P5R_EN`). With this false the landing controller publishes exactly what it
+# published before Phase 5 existed, and every field below is at its neutral value.
+bool enabled
+
+# The rollout arbitration is in force for this flight: enabled, armed, an automatic landing
+# controller running, and a session record that attests it. This is the scope the Commander disarm
+# deferral is bound to.
+bool session_active
+
+# This cycle's wheel-control content came from this arbitration rather than from another controller's
+# publish. Requires a live session and PX4's own landed estimate, and additionally requires that the
+# controller which published this cycle either carries the arbitration's fields (the stock landing
+# controllers apply them into their own frame) or is the rollout publisher itself. Through a takeoff
+# ground roll the land detector *forces* `landed` true and the takeoff controller publishes wheel
+# fields of its own, so this is false there even though the arbitration is willing to steer.
+bool authoritative
+
+uint8 owner
+char[16] owner_token # [-] [@invalid empty when owner == 0]
+uint8 reason
+char[32] reason_token # [-] [@invalid empty when reason == 0]
+
+# The fields the arbiter published into `fixed_wing_runway_control` this cycle. Recorded so a reader
+# can see what the wheel controller was actually handed, including on the release cycle, rather than
+# having to infer it from `owner`. Cleared to their neutral values (`false`, `false`, `NaN`) while
+# `authoritative` is false: on those cycles the arbitration published nothing, so there is no
+# arbitration content to report and a reader must not take these for the fields in force.
+bool wheel_enabled
+bool wheel_neutral
+float32 wheel_heading_rad_ned # [rad] NaN when native rollout steering is in force
+
+# Fresh valid visual evidence is actuating, and a visual heading was released *this cycle*. Mutually
+# exclusive; both false is native.
+bool vision_authority
+bool neutral_reset_issued
+
+# The release is still being held: a clear is owed to the wheel controller and it has not been seen to
+# read it yet. True on every cycle of the hold, including the release itself, so `neutral_reset_issued`
+# is a strict subset of it.
+#
+# Unlike the wheel fields above, this is not cleared when `authoritative` is false: the obligation
+# outlives the cycle it is carried on. `landed` bounces, and a hold started before the bounce is still
+# owed after it, so a reader that saw `reset_pending` true and then a cycle with nothing published can
+# tell a hold in abeyance from a hold that was dropped. A wheel neutral with this false is the
+# released-and-settled case, which is a different thing to see in a log and a different thing to act
+# on; a hold that never ends is a wheel controller that stopped, not a rollout that is stuck.
+bool reset_pending
+
+# Usable evidence was lost. Deliberately not set for a rollout that never had any: native fallback
+# is the ordinary case, and alarming on it would make the alarm meaningless for the case that
+# matters.
+bool alarm
+
+# The second alarm axis, and the reason it is not folded into `alarm`: that one is about visual
+# heading evidence and this one is about the stop criterion, and an operator told only "alarm" could
+# not tell which of the two to go and look at.
+#
+# Set while `defer_disarm` is being asked for and the ground-speed sample `disarm_ready` is defined
+# on is not valid. In that state the deferral has no way to end: the dwell cannot run, so the
+# approval can never be granted, and Commander is left holding its own landing auto-disarm
+# indefinitely. Deliberately not a release of the deferral -- Commander's fallback disarms on the
+# landing estimate alone, so it would disarm an aircraft whose stop was never measured.
+#
+# Set for as long as the condition lasts, and cleared by the first valid sample that follows it, so a
+# recurrence is reported again. It never releases the deferral and it is not a timeout.
+bool stop_evidence_alarm
+
+# The disarm approval and its request. `defer_disarm` asks Commander to hold its landing auto-disarm
+# while the rollout has not approved a stop; `disarm_ready` is that approval, and is only ever true
+# after `stop_dwell_elapsed_us` has reached the bound on continuously valid ground speed.
+bool defer_disarm
+bool disarm_ready
+uint64 stop_dwell_elapsed_us # [us] continuous settled time; 0 when the dwell is not running
+uint64 stop_dwell_bound_us # [us] `P5R_STOP_DWELL`, or the default when the parameter is out of range
+
+# The evidence the dwell was measured against, reported so the approval can be audited rather than
+# trusted. `speed_valid` false is what restarts the dwell; it never counts as a settled sample.
+bool landed
+bool speed_valid
+float32 ground_speed_m_s # [m/s] NaN when the estimator reports no valid speed
+
+# How many release cycles this rollout has cost, and the evidence state that produced the current
+# decision -- both diagnostics, neither actuates anything.
+uint32 reset_cycles
+bool evidence_received
+bool evidence_fresh
+bool evidence_valid
+bool evidence_session_matches
+
+# The flight this arbitration belongs to. A consumer must drop a deferral request whose identity
+# does not match the live session.
+uint64 armed_session_id
+uint64 px4_boot_nonce
+
+# The cleanup obligation is intact but there is no cycle that can carry it. The release publish costs
+# a frame, and not every cycle has one to spend: the mode that is running may have its own wheel
+# publisher, and the arbiter must never put a second frame on the topic in a cycle another controller
+# already published on. This is true for as long as the obligation is owed and no such window exists,
+# including the whole of the inactive branch -- a session that ended with a release still owed is the
+# case this field was added for, and the reason `reset_pending` is no longer cleared there.
+#
+# Deliberately distinct from `alarm` and from `cleanup_fault`: the obligation is not lost and nothing
+# has failed, but a reader told only `reset_pending` could not tell a hold that is progressing from
+# one that has nowhere to go.
+bool cleanup_suspended
+
+# The obligation could not be discharged and the arbiter has stopped trying. Latched: it is entered
+# when the send bound is exhausted with the wheel controller still not seen to have read a release
+# and no proof of clearance, and it is the one Phase 5 state the flight stack cannot leave on its own.
+# While set, the arbiter publishes no wheel content, refuses new visual heading evidence, and leaves
+# the wheel to native and manual input.
+#
+# An operator-led recovery is required. It is reported separately from `cleanup_fault`'s two
+# neighbouring alarms because its remedy is neither of theirs -- it says the cached heading is
+# unconfirmed, and therefore that this wheel controller must not be steered by vision again for this
+# flight. Reporting the cache cleared, treating the native NaN heading as safe, or counting the
+# rollout as accepted while this is set would all be false.
+bool cleanup_fault
+
+# Neutral frames this obligation has actually cost, counted at the publish rather than at the
+# decision: a cycle where the arbiter wanted to release and the mode published its own wheel frame
+# instead spends none of the bound and does not increment this. Compare against the arbiter's own
+# bound (`P5R` cleanup cap, currently 100 frames) to see how close the obligation came to failing.
+uint32 neutral_frames_sent

@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Phase5-only inference termination from fresh PX4-confirmed disarm evidence."""
+import math
+
+class Phase5VisionLifecycle:
+    def __init__(self):
+        self.identity = None
+        self.complete = False
+
+    def observe(self, payload, now):
+        if self.complete or not isinstance(payload, dict):
+            return False
+        received = payload.get('received_monotonic_sec')
+        if not isinstance(received, (int, float)) or not math.isfinite(received) or not 0 <= now-received <= 0.5:
+            return False
+        messages = payload.get('operator_messages', {})
+        def fresh(name):
+            item = messages.get(name, {})
+            age = item.get('age_sec')
+            sample = item.get('sample')
+            if item.get('present') is not True or not isinstance(age, (int,float)) or not math.isfinite(age) or not 0 <= age <= 0.5 or not isinstance(sample,dict):
+                return None
+            return sample
+        rollout = fresh('PHASE5_OPERATOR_ROLLOUT')
+        if rollout:
+            identity = (rollout.get('px4_boot_nonce'), rollout.get('armed_session_id'))
+            if all(isinstance(v,int) and not isinstance(v,bool) and v>0 for v in identity):
+                self.identity = identity
+        disarm = fresh('PHASE5_OPERATOR_DISARM')
+        if not disarm or self.identity is None:
+            return False
+        identity = (disarm.get('px4_boot_nonce'), disarm.get('armed_session_id'))
+        if identity != self.identity or disarm.get('disarm_executed') not in (True, 1) or disarm.get('disarm_transition') not in (True, 1):
+            return False
+        timestamp = disarm.get('disarm_timestamp')
+        if not isinstance(timestamp,int) or isinstance(timestamp,bool) or timestamp<=0:
+            return False
+        self.complete = True
+        return True

@@ -1,0 +1,51 @@
+test_a_scenario_name_that_does_not_exist_is_refused (__main__.Phase5ReservedVisionProductionTest)
+Otherwise a renamed scenario would make this suite pass by running nothing. ... ok
+test_an_owed_obligation_cannot_be_revived_by_vision (__main__.Phase5ReservedVisionProductionTest)
+F3: a heading the ledger has demanded back cannot be re-reserved by the same arbitration. ... ok
+test_each_clear_write_is_the_only_thing_standing_under_its_check (__main__.Phase5ReservedVisionProductionTest)
+Three builds, three deletions, three failures -- and the matching one in each. ... ok
+test_every_obligation_state_is_exercised (__main__.Phase5ReservedVisionProductionTest) ... ok
+test_every_reachable_ledger_refusal_is_exercised (__main__.Phase5ReservedVisionProductionTest)
+Each refusal the ledger can return is asserted to have been seen, by name. ... ok
+test_every_scenario_passes_in_a_fresh_process (__main__.Phase5ReservedVisionProductionTest) ... ok
+test_no_scenario_is_vacuous (__main__.Phase5ReservedVisionProductionTest)
+A scenario that returned early would print `failures=0` and prove nothing. ... ok
+test_the_binary_links_the_production_sources (__main__.Phase5ReservedVisionProductionTest)
+The differential's baseline is a legitimate input elsewhere; it is not one here. ... ok
+test_the_capacity_latch_is_present_but_unreachable_from_a_single_obligation (__main__.Phase5ReservedVisionProductionTest)
+The one refusal no scenario can produce, and why. ... ok
+test_the_complete_clear_is_one_definition_with_one_caller (__main__.Phase5ReservedVisionProductionTest)
+R3: the fields are private, so the clear is a named method, not a field write elsewhere. ... ok
+test_the_consumer_reports_from_the_facilitys_own_records (__main__.Phase5ReservedVisionProductionTest)
+Every field of the report is the ledger's answer to "who am I", not the consumer's. ... ok
+test_the_consumption_is_bound_to_the_frame_it_actuates (__main__.Phase5ReservedVisionProductionTest)
+F1: the arbitration's identity and purpose are matched against the frame the cycle steers. ... ok
+test_the_harness_declares_exactly_the_required_scenarios (__main__.Phase5ReservedVisionProductionTest) ... ok
+test_the_harness_includes_only_headers_it_can_resolve_on_the_host (__main__.Phase5ReservedVisionProductionTest)
+A firmware-only include would take these claims off the host and into a build. ... ok
+test_the_lease_outlives_a_manager_that_stops_publishing (__main__.Phase5ReservedVisionProductionTest)
+F2: the heading comes out of the wheel on this object's own schedule, not the manager's. ... ok
+test_the_ledger_has_one_writer_by_confinement_and_says_so_when_it_does_not (__main__.Phase5ReservedVisionProductionTest)
+F5: the writers are excluded by confinement, and the ledger detects the day that stops being true. ... ok
+test_the_manager_never_takes_an_instance_from_a_receipt (__main__.Phase5ReservedVisionProductionTest)
+The ledger decides identity; a receipt only has to agree with what the ledger wrote. ... ok
+test_the_manager_reserves_and_closes_through_the_facility (__main__.Phase5ReservedVisionProductionTest)
+The manager's four ledger duties, read out of the source that performs them. ... ok
+test_the_obligation_none_state_is_asserted_by_a_fresh_ledger (__main__.Phase5ReservedVisionProductionTest)
+`none` has no token to print, so it is asserted as the numeric zero a restart reads. ... ok
+test_the_phase3_baseline_is_proved_elsewhere_by_execution (__main__.Phase5ReservedVisionProductionTest)
+This suite covers the Phase 5 protocol. It does not claim Phase 3 is unchanged. ... ok
+test_the_registration_is_taken_by_the_first_cycle_and_not_before (__main__.Phase5ReservedVisionProductionTest)
+F4: nothing is written to the ledger until the object is known to be running. ... ok
+test_the_scenarios_are_deterministic (__main__.Phase5ReservedVisionProductionTest)
+A scenario that varied between two runs would make every cross-scenario claim unsound. ... ok
+test_the_status_names_the_frame_it_describes (__main__.Phase5ReservedVisionProductionTest)
+F1's premise: a non-LEGACY purpose is written only for a frame the arbiter put on the topic. ... ok
+test_the_step_11_scenarios_are_all_present_and_all_claimed (__main__.Phase5ReservedVisionProductionTest)
+The plan's list and the harness's list have to cover each other. ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 10.169s
+
+OK
+EXIT=0

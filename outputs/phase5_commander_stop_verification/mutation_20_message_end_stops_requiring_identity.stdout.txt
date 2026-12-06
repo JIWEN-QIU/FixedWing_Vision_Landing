@@ -1,0 +1,17 @@
+mutation: mutation_20_message_end_stops_requiring_identity (finding R3)
+means:    a status that names another flight, or names none at all, ends the session once the confirmation window has run out, without this side ever verifying that the session it holds is the one that ended
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\tif (inSession(record.state) && status_identifies_us\n\t\t    && !status.session_active && !status.stop_evidence_alarm) {\n'
+with:     '\t\tif (inSession(record.state) && status_usable\n\t\t    && (!status_identifies_us || !status.session_active) && !status.stop_evidence_alarm) {\n'
+
+suite:    test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds exit=1
+    AssertionError: False is not true : a_persistent_mismatch_holds_and_alarms_without_ending_the_session: a status naming another flight cannot become evidence about this one by standing longer; it is held and alarmed indefinitely
+    AssertionError: False is not true : a_zero_identity_status_never_ends_a_live_session: an all-zero identity names no flight at all, so it cannot be a statement that another one is flying
+    FAILED (failures=2)
+
+checks that went false: a_persistent_mismatch_holds_and_alarms_without_ending_the_session, a_zero_identity_status_never_ends_a_live_session
+
+restore:  src/modules/commander/Phase5DisarmAcceptance.h sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8 (verified)
+

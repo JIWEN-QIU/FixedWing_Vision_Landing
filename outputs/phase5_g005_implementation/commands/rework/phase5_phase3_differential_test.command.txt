@@ -1,0 +1,6 @@
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 PX4-Autopilot/test/phase5_phase3_differential_test.py
+env=PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages
+exit=0
+result=Ran 27 tests in 4.757s / OK
+log=outputs/phase5_g005_implementation/post_change/differential_rework.log

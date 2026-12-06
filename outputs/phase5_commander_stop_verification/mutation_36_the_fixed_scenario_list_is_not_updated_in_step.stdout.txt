@@ -1,0 +1,18 @@
+mutation: mutation_36_the_fixed_scenario_list_is_not_updated_in_step (claim C4)
+means:    the wrapper's list and the binary's list disagree in the direction that matters -- a scenario the module runs is one the wrapper no longer claims to cover -- and the wrapper says so instead of running the list it has and reporting a green run over a scenario it quietly dropped
+
+file:     test/phase5_commander_disarm_integration_test.py
+before:   sha256=2f96c736638f18e36103f28313a5c57e885e2ad60c9bece324ac126b3380adb8
+replaced: '    # The same danger by a different route: a well formed status naming *another* flight, saying its\n    # own session is over, is not a statement about this one and must not end the session -- and the\n    # status that does name this flight must end it without releasing an expired dwell, which is\n    # asserted as a floor on when the disarm can happen rather than by watching for it.\n    "a_foreign_status_holds_the_session_and_a_verified_exit_restarts_the_dwell",\n'
+with:     '    # MUTATION (claim C4): the list is not kept in step with the binary, so the scenario the C++\n    # side runs is one this file no longer names.\n'
+
+wrapper:  test/phase5_commander_disarm_integration_test.py test_the_binary_lists_exactly_the_planned_scenarios exit=1
+    Both directions. A missing scenario is uncovered work; an extra one is a changed claim. ... FAIL
+    FAIL: test_the_binary_lists_exactly_the_planned_scenarios (__main__.Phase5CommanderDisarmIntegrationTest)
+    AssertionError: Lists differ: ['the[383 chars]l', 'a_foreign_status_holds_the_session_and_a_[692 chars]sed'] != ['the[383 chars]l', 'the_kill_switch_disarms_through_an_active[615 chars]sed']
+    FAILED (failures=1)
+
+checks that went false in the wrapper: test_the_binary_lists_exactly_the_planned_scenarios
+
+restore:  test/phase5_commander_disarm_integration_test.py sha256=2f96c736638f18e36103f28313a5c57e885e2ad60c9bece324ac126b3380adb8 (verified)
+

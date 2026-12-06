@@ -1,0 +1,17 @@
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=build/px4_sitl_test/functional-Phase5G005Lifecycle --gtest_filter=Phase5G005Lifecycle.no_ownership_create_and_rebuild
+ERROR [px4_work_queue] not running
+ERROR [px4_work_queue] wq:lp_default not available
+ERROR [px4_work_queue] init failed
+Note: Google Test filter = Phase5G005Lifecycle.no_ownership_create_and_rebuild
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Phase5G005Lifecycle
+[ RUN      ] Phase5G005Lifecycle.no_ownership_create_and_rebuild
+[       OK ] Phase5G005Lifecycle.no_ownership_create_and_rebuild (48 ms)
+[----------] 1 test from Phase5G005Lifecycle (48 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (49 ms total)
+[  PASSED  ] 1 test.
+exit_code=0

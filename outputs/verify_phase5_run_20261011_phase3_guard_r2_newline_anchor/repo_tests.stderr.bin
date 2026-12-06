@@ -1,0 +1,8 @@
+............................................................................................................................................................................./home/raychill/FixedWing_Vision_Landing/tests/test_phase5_reconstruct_contracts.py:347: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpkwdp6eqi/not-a-log.ulg'>
+  load_ulog(path)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................
+----------------------------------------------------------------------
+Ran 192 tests in 11.733s
+
+OK

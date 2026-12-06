@@ -1,0 +1,24 @@
+storage_poison run vs zeroed run, same tree (current = live)
+left  = production_driver_current_zeroed.log (memset 0x00)
+right = production_driver_current.log (memset 0x3f)
+
+--- production_driver_current_zeroed.log	2026-10-09 10:50:20.550598126 -0700
++++ production_driver_current.log	2026-10-09 10:52:07.535377753 -0700
+@@ -1,4 +1,4 @@
+-DRIVER phase5_g005_production_driver
++DRIVER phase5_g005_production_driver storage_poison=3f
+ SECTION manager mgr_p5r_off p5r_en=0
+ CYCLE mgr_p5r_off 0 setpoint_type=0 armed=0
+ OBS mgr_p5r_off 0 long_pub=1 rwy_pub=0 takeoff_event=0 takeoff_initialized=0 pending_alarm=0 refused_alarm=0
+@@ -462,9 +462,9 @@
+ VALUE wheel 0 frame_heading_rad 7fc00000
+ VALUE wheel 0 frame_nudging_rate 00000000
+ VALUE wheel 0 steering_wheel_yaw_setpoint 7fc00000
+-VALUE wheel 0 wheel_ctrl_last_output 00000000
++VALUE wheel 0 wheel_ctrl_last_output 3f3f3f3f
+ VALUE wheel 0 wheel_ctrl_integrator 00000000
+-VALUE wheel 0 wheel_ctrl_body_rate_setpoint 00000000
++VALUE wheel 0 wheel_ctrl_body_rate_setpoint 3f3f3f3f
+ VALUE wheel 0 normalized_wheel_setpoint 00000000
+ REPORT wheel 0 published=1 purpose=0 result=0 instance=0 owner=0
+ EVENTS wheel 0

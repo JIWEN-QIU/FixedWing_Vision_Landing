@@ -1,0 +1,29 @@
+=== cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/reserved_vision_harness_build argv=./reserved_vision_harness old_receipt_refused_after_rebuild ===
+SCENARIO_BEGIN old_receipt_refused_after_rebuild
+CHECK consumer_registers_grantable PASS
+CHECK old_receipt_belongs_to_the_old_instance PASS expected=1 actual=1
+CHECK rebuild_takes_the_next_instance PASS expected=2 actual=2
+CHECK rebuild_is_not_grantable_until_it_initialises PASS expected=1 actual=1
+CHECK a_proof_before_initialisation_closes_nothing PASS
+CHECK a_premature_proof_is_refused_as_no_obligation PASS expected=no_obligation actual=no_obligation
+CHECK the_obligation_survives_the_premature_proof PASS expected=active actual=active
+CHECK the_rebuilt_consumer_initialises_grantable PASS
+CHECK the_rebuild_proof_names_the_old_instance PASS expected=1 actual=1
+CHECK the_rebuild_proof_names_the_new_instance PASS expected=2 actual=2
+CHECK the_rebuild_proof_names_the_old_token PASS expected=1 actual=1
+CHECK the_old_receipt_is_refused_after_the_rebuild PASS
+CHECK the_old_receipt_is_refused_as_stale PASS expected=stale_instance actual=stale_instance
+CHECK the_old_receipt_did_not_close PASS expected=active actual=active
+CHECK a_relabelled_receipt_is_refused PASS
+CHECK a_relabelled_receipt_is_refused_as_stale PASS expected=stale_instance actual=stale_instance
+CHECK a_relabelled_receipt_did_not_close PASS expected=active actual=active
+CHECK the_rebuild_proof_closes_the_obligation PASS
+CHECK the_rebuild_proof_is_accepted PASS expected=ok actual=ok
+CHECK closure_is_by_rebuild PASS expected=closed_by_rebuild actual=closed_by_rebuild
+CHECK the_token_is_not_rebound_to_the_new_instance PASS expected=1 actual=1
+CHECK the_binding_keeps_the_reserved_token PASS expected=1 actual=1
+CHECK the_proof_is_released_by_its_own_closure PASS expected=0 actual=0
+CHECK the_new_instance_is_the_live_one PASS expected=2 actual=2
+CHECK ledger_invariants_hold PASS
+SUMMARY scenario=old_receipt_refused_after_rebuild checks=25 failures=0
+EXIT=0

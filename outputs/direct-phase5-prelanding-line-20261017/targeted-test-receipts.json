@@ -1,0 +1,42 @@
+[
+  {
+    "argv": [
+      "python3",
+      "PX4-Autopilot/test/phase5_locked_line_test.py"
+    ],
+    "exit_code": 0,
+    "duration_sec": 1.0129808080382645
+  },
+  {
+    "argv": [
+      "python3",
+      "PX4-Autopilot/test/phase5_locked_line_arbitration_test.py"
+    ],
+    "exit_code": 0,
+    "duration_sec": 0.7651663980213925
+  },
+  {
+    "argv": [
+      "python3",
+      "PX4-Autopilot/test/phase5_prelanding_neutral_test.py"
+    ],
+    "exit_code": 0,
+    "duration_sec": 0.8722022500587627
+  },
+  {
+    "argv": [
+      "python3",
+      "PX4-Autopilot/test/phase5_rollout_snapshot_test.py"
+    ],
+    "exit_code": 0,
+    "duration_sec": 1.347153246984817
+  },
+  {
+    "argv": [
+      "python3",
+      "PX4-Autopilot/test/phase5_evidence_admission_test.py"
+    ],
+    "exit_code": 0,
+    "duration_sec": 33.25886112404987
+  }
+]

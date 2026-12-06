@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_locked_line_test.py"
+      ],
+      "exit_code": 0,
+      "duration_sec": 0.7734349969541654
+    },
+    {
+      "argv": [
+        "python3",
+        "PX4-Autopilot/test/phase5_locked_line_arbitration_test.py"
+      ],
+      "exit_code": 0,
+      "duration_sec": 0.8767371949506924
+    },
+    {
+      "argv": [
+        "bash",
+        "-n",
+        "run.sh"
+      ],
+      "exit_code": 0,
+      "duration_sec": 0.010743628954514861
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "duration_sec": 0.4181167039787397
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "PX4-Autopilot",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "duration_sec": 0.2158837370807305
+    }
+  ],
+  "protected_files_unchanged": 7,
+  "build": {
+    "exit_code": 0,
+    "duration_sec": 11.873190704965964,
+    "argv": [
+      "make",
+      "px4_sitl_mavlink-dev",
+      "-j2"
+    ],
+    "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot"
+  },
+  "consumer": {
+    "exit_code": 0,
+    "actual_sources": [
+      "Phase5Rollout.cpp",
+      "FixedwingAttitudeControl.cpp"
+    ],
+    "simulation_started": false
+  },
+  "simulation_started": false
+}

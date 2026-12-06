@@ -1,0 +1,28 @@
+mutation: mutation_27_a_deferral_over_a_stop_this_side_cannot_read (finding R1)
+means:    every claim the publisher makes is intact -- the status is current, in protocol, names this flight, holds the session, defers the decision and raises no alarm of its own -- so `status_accountable` is true and all three pre-existing disjuncts are false while the sample the whole hold rests on is unreadable; the disarm is suppressed with `alarm = 0` and the state stays `landed_awaiting_stop`, so the operator is told nothing about a hold with no measurement behind it and no exit but the disarm it is suppressing
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\tconst bool stop_evidence_readable = status.speed_valid\n\t\t\t\t\t\t    && status.ground_speed_m_s >= 0.f\n\t\t\t\t\t\t    && speedSampleFresh(status.speed_sample_us, now_us);\n\t\tconst bool stop_evidence_unreadable = status.landed && !stop_evidence_readable;\n\n'
+with:     "\t\t/* MUTATION (finding R1): the independent re-read of the stop evidence is removed.\n\t\t   The publisher's own claims are taken as the answer, which is the pre-correction\n\t\t   shape. */\n"
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\tconst bool evidence_fault = !status_accountable || approval_refused\n\t\t\t\t\t    || handed_back_without_a_stop || stop_evidence_unreadable;\n'
+with:     '\t\tconst bool evidence_fault = !status_accountable || approval_refused\n\t\t\t\t\t    || handed_back_without_a_stop; /* MUTATION */\n'
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\t} else if (evidence_fault) {\n'
+with:     '\t\t} else if (!status_accountable || approval_refused || handed_back_without_a_stop) { /* MUTATION */\n'
+
+suite:    test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds exit=1
+    AssertionError: False is not true : a_deferral_over_an_expired_sample_holds_the_disarm_and_alarms: a hold whose only exit is a measurement that is not being taken has to reach the operator
+    AssertionError: False is not true : every_way_a_stop_sample_can_be_unreadable_is_held_and_alarmed: a deferral with no measurable stop under it has no way to end, and the operator is the remedy
+    AssertionError: False is not true : a_current_sample_lifts_the_fault_without_approving_anything: the fault is re-made every cycle, so a recurrence is reported rather than remembered
+    FAILED (failures=3)
+
+checks that went false in test/phase5_commander_disarm_test.py: a_current_sample_lifts_the_fault_without_approving_anything, a_deferral_over_an_expired_sample_holds_the_disarm_and_alarms, every_way_a_stop_sample_can_be_unreadable_is_held_and_alarmed
+
+restore:  src/modules/commander/Phase5DisarmAcceptance.h sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8 (verified)
+

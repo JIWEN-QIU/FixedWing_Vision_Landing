@@ -1,0 +1,14 @@
+[
+  {
+    "file": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-12/08_39_50.ulg",
+    "sha256": "1559556fe47edbafa88d4fb63092a39423813f98b4366b7ae0a191b610a55e09"
+  },
+  {
+    "file": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-12/08_47_14.ulg",
+    "sha256": "2a8439406912fbdfae31ac70ec9b9764814d68815c209a249874686cdef5cf0f"
+  },
+  {
+    "file": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_mavlink-dev/rootfs/log/2026-10-12/08_49_24.ulg",
+    "sha256": "c1b73cd1ded7c125a489a4e0e0af50660d842e16350b263a16e659f8c142cc75"
+  }
+]

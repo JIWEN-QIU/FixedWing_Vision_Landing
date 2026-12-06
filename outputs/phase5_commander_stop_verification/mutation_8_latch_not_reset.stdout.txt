@@ -1,0 +1,36 @@
+==============================================================================
+MUTATION latch_not_reset_on_a_new_arm_cycle
+  file:     src/modules/commander/Commander.cpp
+  replaced: if (_phase3_alignment_ever_active && _phase3_alignment_generation != _armed_generation) {
+  with:     if (_phase3_alignment_ever_active && _phase3_alignment_generation == _armed_generation) {
+  scenario: a_new_alignment_is_proven_again_after_a_new_arm_cycle
+==============================================================================
+
+$ make px4_sitl_test && ninja -C build/px4_sitl_test functional-Phase5CommanderDisarm
+[1/11] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[2/11] Linking CXX static library src/modules/commander/libmodules__commander.a
+[3/11] Generating px4 event json file from source
+[4/11] Generating combined event json file
+[5/11] Generating component_general.json and checksums.h
+[6/11] ROMFS: copying extras
+[7/11] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_messages.cpp.o
+[8/11] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logger.cpp.o
+[9/11] Linking CXX static library src/modules/logger/libmodules__logger.a
+[10/11] Linking CXX static library src/modules/mavlink/libmodules__mavlink.a
+[11/11] Linking CXX executable bin/px4
+ninja: Entering directory `build/px4_sitl_test'
+[1/1] Linking CXX executable functional-Phase5CommanderDisarm
+
+(exit 0)
+
+$ /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/build/px4_sitl_test/functional-Phase5CommanderDisarm --gtest_filter=CommanderFixture.a_new_alignment_is_proven_again_after_a_new_arm_cycle
+[ RUN      ] CommanderFixture.a_new_alignment_is_proven_again_after_a_new_arm_cycle
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1304: Failure
+the new flight's alignment was refused, so the correction stops correcting from the second flight onwards
+[  FAILED  ] CommanderFixture.a_new_alignment_is_proven_again_after_a_new_arm_cycle (4672 ms)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CommanderFixture.a_new_alignment_is_proven_again_after_a_new_arm_cycle
+ 1 FAILED TEST
+(exit 1)
+

@@ -1,0 +1,29 @@
+=== full_chain ===
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 PX4-Autopilot/test/phase5_landing_full_chain_test.py
+exit=0 log=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/post_change/execution_round/full_chain.log
+=== navbind ===
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 PX4-Autopilot/test/phase5_navigator_landing_binding_test.py
+exit=0 log=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/post_change/execution_round/navbind.log
+=== differential ===
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 PX4-Autopilot/test/phase5_phase3_differential_test.py
+exit=0 log=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/post_change/execution_round/differential.log
+=== ros_phase5 ===
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 -m unittest discover -s ros_ws/src/phase5_landing_heading/tests -p test_*.py
+exit=0 log=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/post_change/execution_round/ros_phase5.log
+=== fulltree_class ===
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=env PYTHONPATH=test python3 -m unittest -v phase5_phase3_differential_test.Phase5Phase3FullTreeDifferentialTest
+exit=0 log=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/post_change/execution_round/fulltree_class.log
+=== acceptance_gate ===
+cwd=/home/raychill/FixedWing_Vision_Landing
+argv=python3 scripts/verify_phase5.py --evidence-dir outputs/phase5_g005_implementation/execution_round_gate
+exit=0 log=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/post_change/execution_round/acceptance_gate.log
+=== firmware_build ===
+cwd=/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot
+argv=make px4_sitl_default
+exit=0 log=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_implementation/post_change/execution_round/firmware_build.log
+ALL DONE

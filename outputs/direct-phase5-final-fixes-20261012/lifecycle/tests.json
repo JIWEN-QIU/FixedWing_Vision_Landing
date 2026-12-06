@@ -1,0 +1,33 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "ros_ws/src/phase5_landing_heading/tests/test_phase5_vision_lifecycle.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "bf1d8186df2d63ab6beb6c5dbd7841764bfe6ec831b9b94b3acbe5cbc71d83a5"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "ros_ws/src/phase5_landing_heading/scripts/phase5_vision_lifecycle.py",
+        "ros_ws/src/phase5_landing_heading/scripts/phase5_runway_vision_launcher.py",
+        "ros_ws/src/phase5_landing_heading/tests/test_phase5_vision_lifecycle.py"
+      ],
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "hashes": {
+    "ros_ws/src/phase5_landing_heading/scripts/phase5_vision_lifecycle.py": "35f54322346aaa2f2a3018d42dc92b5e3bac0b54cb2887c3550a74a59cf17e84",
+    "ros_ws/src/phase5_landing_heading/scripts/phase5_runway_vision_launcher.py": "60f260013e07e14264bba72b6a9837eba7c38d820979e3309010b7d1676c30fb",
+    "ros_ws/src/phase5_landing_heading/tests/test_phase5_vision_lifecycle.py": "e711aa44147159904bfe6e1de4fd613a33de4b1e89e5ef2569a7fffa19da1567"
+  }
+}

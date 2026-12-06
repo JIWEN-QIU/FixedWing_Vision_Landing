@@ -1,0 +1,45 @@
+ERROR [px4_work_queue] not running
+ERROR [px4_work_queue] wq:lp_default not available
+ERROR [px4_work_queue] init failed
+Note: Google Test filter = CommanderFixture.mission_completion_after_stop_consumes_only_fresh_approval
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CommanderFixture
+[ RUN      ] CommanderFixture.mission_completion_after_stop_consumes_only_fresh_approval
+INFO  [commander] LED: open /dev/led0 failed (22)
+WARN  [health_and_arming_checks] Too many arming check events (1, 14 > 14). Not reporting all
+WARN  [health_and_arming_checks] Preflight Fail: Accel Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: barometer 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: No CPU and RAM load information
+WARN  [health_and_arming_checks] Preflight Fail: ekf2 missing data
+WARN  [health_and_arming_checks] Preflight Fail: Gyro Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: Found 0 compass (required: 1)
+WARN  [health_and_arming_checks] Preflight Fail: system power unavailable
+WARN  [health_and_arming_checks] Preflight Fail: Accel Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: barometer 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: No CPU and RAM load information
+WARN  [health_and_arming_checks] Preflight Fail: ekf2 missing data
+WARN  [health_and_arming_checks] Preflight Fail: Gyro Sensor 0 missing
+WARN  [health_and_arming_checks] Preflight Fail: Found 0 compass (required: 1)
+WARN  [health_and_arming_checks] Preflight Fail: system power unavailable
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:920: Failure
+Value of: wait_while_refreshing([this] { return aircraft.observedMissionHealth(); }, [this] { aircraft.reportMissionInputs(false); }, kWaitUs)
+  Actual: false
+Expected: true
+real Commander mission navigation health never became valid
+
+/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/commander/Phase5CommanderDisarmTest.cpp:1752: Failure
+Value of: HasFatalFailure()
+  Actual: true
+Expected: false
+
+[  FAILED  ] CommanderFixture.mission_completion_after_stop_consumes_only_fresh_approval (5037 ms)
+[----------] 1 test from CommanderFixture (5037 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5037 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CommanderFixture.mission_completion_after_stop_consumes_only_fresh_approval
+
+ 1 FAILED TEST

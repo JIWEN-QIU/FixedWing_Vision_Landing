@@ -1,0 +1,9 @@
+{
+  "ulog": "10_33_00.ulg",
+  "vision_evidence": "/home/raychill/.ros/phase3_vision_evidence/20261012T103245Z-pid3737475/phase3_vision_evidence.jsonl",
+  "guidance_available": 15,
+  "guidance_total": 721,
+  "latency_samples": 186,
+  "latency_median_ms": 891.3138732910156,
+  "latency_last_ms": 1217.93212890625
+}

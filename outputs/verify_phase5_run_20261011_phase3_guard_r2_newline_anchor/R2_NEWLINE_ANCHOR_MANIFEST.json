@@ -1,0 +1,368 @@
+{
+  "task_id": "f9688559-af56-49ad-a6d3-b28f75ba4ca6",
+  "plan_ref": "plan-f9688559-af56-49ad-a6d3-b28f75ba4ca6-966b1169",
+  "goal": "narrow-phase3-guard (operator_decision:79837f38-ebcd-4c0b-9c64-b10b71184513)",
+  "round": "rework-round-3 (R1 newline-anchor fix)",
+  "correlation_id": "rework-f9688559-af56-49ad-a6d3-b28f75ba4ca6-92cf64f1-6aaf-4a24-b8ac-0af1e0a13da3",
+  "r1_finding": {
+    "claim": "The identifier check used `$` with match, which tolerates a trailing newline. An XML field name=\"heading_error_deg&#10;\" or name=\"visual_correction_deg&#10;\" was therefore parsed as a name carrying a newline and boundary_tripwire returned True, so the abnormal declaration did not fail closed.",
+    "confirmed": true,
+    "reproduction": "Independently reproduced before fixing: _IDENTIFIER.match('abc\\n') -> True, and _declared_dialect_names('<messages><message name=\"X\"><field type=\"float\" name=\"heading_error_deg&#10;\"/></message></messages>') returned names including 'heading_error_deg\\n' with boundary_tripwire -> True. Both forbidden names reproduced.",
+    "why_it_was_missed_by_the_earlier_rounds": "An earlier probe of mine had already recorded `_IDENTIFIER on 'abc\\n' : True`, but I did not connect it to the XML path. The .msg path is immune because it does splitlines()+strip() before validating, which is why the .msg-focused falsifier never reached it. Only LF exploits `$`; \\r and \\t were already rejected, which further narrowed the blind spot."
+  },
+  "r1_fix": {
+    "change": "All three name/value patterns are now anchored with \\Z instead of $, so a name must match the whole string with no tolerance for a trailing newline: _IDENTIFIER r\"^[A-Za-z_][A-Za-z0-9_]*\\Z\"; _CONSTANT_VALUE ends with \\Z; _MSG_DECLARATION ends with \\Z.",
+    "scope": "Within the approved file and the approved guard only. _CONSTANT_VALUE and _MSG_DECLARATION share the same anchoring defect (a literal followed by a newline would validate as a constant), so they were corrected together rather than leaving the same bug in the neighbouring patterns.",
+    "comment_added": "The module comment now states that every name pattern is anchored with \\Z and explains why: in Python `$` also matches just before a trailing newline, which matters for XML where an attribute value is a raw string that `&#10;` can put a real newline into.",
+    "counterexample_added": "Inside the existing test, for each forbidden name, a character-reference counterexample now asserts ValueError for name=\"<forbidden>&#10;\" (LF) and name=\"<forbidden>&#13;\" (CR) -- these decode to real bytes that survive XML parsing, unlike literal whitespace which literal-padding cases covered.",
+    "tests_kept_at_four": true
+  },
+  "r1_verification": {
+    "exploit_closed": "Both forbidden names with &#10;, &#13; and &#9; now raise ValueError; a plain injected forbidden name is still SEEN and still trips the tripwire (tripwire False), i.e. the guard fires rather than the name being merely invisible.",
+    "no_regression": {
+      "production_tripwire_true": true,
+      "runway_heading_error_deg_still_allowed": true,
+      "forbidden_present_in_production": "none",
+      "well_formed_constants_still_parse": true,
+      "msg_padded_name_still_caught": true
+    },
+    "falsifiability_proved": "Reverting the three patterns to `$` IN MEMORY makes the shipped guard test FAIL (failures+errors=1), and makes both names parse as declared names with tripwire=True. So the new counterexample is not vacuous: it detects exactly the defect it guards against. With the shipped \\Z anchoring the same test passes (failures+errors=0)."
+  },
+  "artifact_under_test": {
+    "path": "PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py",
+    "sha256_baseline": "72b1a2b617d656366d3f14dd1fd92fe19f9237c755773d844b8add39af362a76",
+    "sha256_at_first_execution_round": "ce780083a4cbe6c8cb3e34550664b88c42f39067a7ef4d21e7686e04f6393f3a",
+    "sha256_before_this_fix": "386557a0b062adfeea75505cb3c9868bbc5c0d0885961e3b8c46e4dc297f6265",
+    "sha256_after_this_fix": "b7a3438a990cd3bbc1c9598f5f182af35a022b478ac6b3629657b85a3f293bd0",
+    "unchanged_during_certification": true,
+    "diffstat": "1 file changed, 271 insertions(+), 7 deletions(-)",
+    "identity_basis": {
+      "gate_ran_against_this_file": true,
+      "how_established": [
+        "report.json does NOT embed an artifact sha256, so identity cannot be re-derived from report.json alone; this limitation is stated rather than papered over.",
+        "The protocol/state entrypoints run with cwd=PX4-Autopilot and a relative argv resolving to exactly one file; that file's sha256 was measured before the gate and again after, and both equal the value recorded here."
+      ],
+      "residual_limitation": "A reviewer re-auditing from report.json alone cannot re-derive the artifact hash; corroboration requires the pre/post measurement recorded here."
+    },
+    "other_copies_of_this_filename_in_the_worktree": {
+      "PX4-Autopilot-hw-phase34/test/phase3_ground_alignment_protocol_test.py": "348c1456f73a09c77b3ed59b4c0e536047d514d4a78bbed0eeb4f20fbf97097a",
+      "note": "Pre-existing Phase 3 hardware-migration workspace copy; no entrypoint references it, so the gate target is unambiguous. Disclosed rather than left implicit."
+    }
+  },
+  "step4_focused_verification": [
+    {
+      "step": "4a",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "argv": [
+        "/usr/bin/python3",
+        "test/phase3_ground_alignment_protocol_test.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "parsed": {
+        "ran": 4,
+        "failures": 0,
+        "errors": 0,
+        "outcome": "OK"
+      },
+      "raw_output_file": "focused_protocol_guard.stdout.bin",
+      "raw_output_sha256": "03c729b5966901b35187bf0aa4bd4225cf4858e345e8062c745793f3b246abbd",
+      "raw_output_bytes": 516
+    },
+    {
+      "step": "4b",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "tests.test_g001_phase5_verifier_gate"
+      ],
+      "exit_code": 0,
+      "parsed": {
+        "ran": 118,
+        "outcome": "OK"
+      },
+      "raw_output_file": "g001_verifier_gate.stdout.bin",
+      "raw_output_sha256": "6b4b2d7e9cf978022f02a10c1b5ba433fad5ba9dd6b5f6f30107f5d098ee56c3",
+      "raw_output_bytes": 218,
+      "note": "cwd is load-bearing; run from inside PX4-Autopilot it fails with ModuleNotFoundError: No module named 'tests'."
+    },
+    {
+      "step": "4c",
+      "cwd": "/home/raychill/FixedWing_Vision_Landing/PX4-Autopilot",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "clean (no whitespace errors)"
+    }
+  ],
+  "step5_full_parent_gate": {
+    "cwd": "/home/raychill/FixedWing_Vision_Landing",
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/verify_phase5.py",
+      "--evidence-dir",
+      "outputs/verify_phase5_run_20261011_phase3_guard_r2_newline_anchor"
+    ],
+    "exit_code": 0,
+    "combined_output_file": "gate_parent.combined.bin",
+    "combined_output_sha256": "a9ab021f998de76c388ea414a8c74a34a65c5a07afb8f56bd6a6f6f177d11133",
+    "combined_output_bytes": 159357,
+    "report_file": "report.json",
+    "report_sha256": "c2f9256e0096228fc75e5fb090e9b1a13b93677bdc721293981d9ec093b4df99",
+    "report_bytes": 159356,
+    "evidence_bundle_complete": true,
+    "evidence_bundle_files_at_gate_termination": 106,
+    "aggregate_acceptance": {
+      "accepted": true,
+      "reasons": []
+    }
+  },
+  "g001_fingerprint": {
+    "matches": true,
+    "all_components_equal": true,
+    "components": {
+      "gazebo_submodule_revision": "8b972f4360f4db8327932ee134383baa6b15dd2c",
+      "phase3_sdf_last_generated_sha256": "833e52ef4b7f76b7dfe272445f27af248862640b0a6ae501465a183ed6449df3",
+      "phase3_sdf_sha256": "833e52ef4b7f76b7dfe272445f27af248862640b0a6ae501465a183ed6449df3",
+      "phase3_state_test_sha256": "9dc5f72e23002bcb4a9dd313b0ad2098ff46a2d0199add9bc35c2d3df53e9aab"
+    }
+  },
+  "entrypoints": [
+    {
+      "name": "px4_phase3_ground_alignment_state",
+      "exit_code": 1,
+      "classification": "waived_baseline",
+      "acceptable": true,
+      "ran": 27,
+      "failures": 3,
+      "errors": 0,
+      "outcome": "FAILED",
+      "failing_ids": [
+        "test_front_contact_plane_matches_the_measured_rear_contact_depth",
+        "test_front_steer_mapping_preserves_the_verified_phase3_sign",
+        "test_phase4_passive_trace_is_built_and_sdf_is_synchronized"
+      ],
+      "stdout_file": "px4_phase3_ground_alignment_state.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "px4_phase3_ground_alignment_state.stderr.bin",
+      "stderr_sha256": "16bc015bf4b7bcdd90440ad494a5ac7398d28409531f53441f079c145dcdc121"
+    },
+    {
+      "name": "px4_phase3_ground_alignment_protocol",
+      "exit_code": 0,
+      "classification": "passed",
+      "acceptable": true,
+      "ran": 4,
+      "failures": 0,
+      "errors": 0,
+      "outcome": "OK",
+      "failing_ids": [],
+      "stdout_file": "px4_phase3_ground_alignment_protocol.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "px4_phase3_ground_alignment_protocol.stderr.bin",
+      "stderr_sha256": "03e2ce7efb78ca7222db4c9a68781f9953dd3bd674b491cc52a8a4986d74e6f4"
+    },
+    {
+      "name": "ros_runway_state_estimator",
+      "exit_code": 0,
+      "classification": "passed",
+      "acceptable": true,
+      "ran": 18,
+      "failures": 0,
+      "errors": 0,
+      "outcome": "OK",
+      "failing_ids": [],
+      "stdout_file": "ros_runway_state_estimator.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "ros_runway_state_estimator.stderr.bin",
+      "stderr_sha256": "7bc83929f79c8678737a5724da0d7fb69194a01ca52394499c61abcb93823e0b"
+    },
+    {
+      "name": "ros_fixedwing_visual_guidance",
+      "exit_code": 0,
+      "classification": "passed",
+      "acceptable": true,
+      "ran": 20,
+      "failures": 0,
+      "errors": 0,
+      "outcome": "OK",
+      "failing_ids": [],
+      "stdout_file": "ros_fixedwing_visual_guidance.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "ros_fixedwing_visual_guidance.stderr.bin",
+      "stderr_sha256": "327468a9a7740f65b7968ec02d948b3b3183b0865d969307a91db022a03a6de0"
+    },
+    {
+      "name": "ros_px4_interface",
+      "exit_code": 0,
+      "classification": "passed",
+      "acceptable": true,
+      "ran": 27,
+      "failures": 0,
+      "errors": 0,
+      "outcome": "OK",
+      "failing_ids": [],
+      "stdout_file": "ros_px4_interface.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "ros_px4_interface.stderr.bin",
+      "stderr_sha256": "9f205abfb269995d3191c36553b71f277874f115669850e9e0b1b02578f88b13"
+    },
+    {
+      "name": "ros_runway_vision",
+      "exit_code": 0,
+      "classification": "passed",
+      "acceptable": true,
+      "ran": 7,
+      "failures": 0,
+      "errors": 0,
+      "outcome": "OK",
+      "failing_ids": [],
+      "stdout_file": "ros_runway_vision.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "ros_runway_vision.stderr.bin",
+      "stderr_sha256": "36023bcdc5f454aa634a752aba7fe3b0c9de99f28ed96a93221a45148ec0e46c"
+    },
+    {
+      "name": "ros_bringup",
+      "exit_code": 0,
+      "classification": "passed",
+      "acceptable": true,
+      "ran": 14,
+      "failures": 0,
+      "errors": 0,
+      "outcome": "OK",
+      "failing_ids": [],
+      "stdout_file": "ros_bringup.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "ros_bringup.stderr.bin",
+      "stderr_sha256": "c9811dcd7d51683ba5e61910b5aa26e91e8766a287b6a6f52a04bac8ac9f3a3d"
+    },
+    {
+      "name": "repo_tests",
+      "exit_code": 0,
+      "classification": "passed",
+      "acceptable": true,
+      "ran": 192,
+      "failures": 0,
+      "errors": 0,
+      "outcome": "OK",
+      "failing_ids": [],
+      "stdout_file": "repo_tests.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "repo_tests.stderr.bin",
+      "stderr_sha256": "3fdaed69e89c678264844e40483a23876f49334fba24e1f45dfc452a733dee7e"
+    },
+    {
+      "name": "repo_scripts_tests",
+      "exit_code": 0,
+      "classification": "passed",
+      "acceptable": true,
+      "ran": 187,
+      "failures": 0,
+      "errors": 0,
+      "outcome": "OK",
+      "failing_ids": [],
+      "stdout_file": "repo_scripts_tests.stdout.bin",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_file": "repo_scripts_tests.stderr.bin",
+      "stderr_sha256": "24c248f9993865189dd953d5ba9f69e1b02fef45a41a1b1954943c7d3bddeef8"
+    }
+  ],
+  "phase5_modules": {
+    "runs": 29,
+    "tests_run": 641,
+    "failures": 0,
+    "errors": 0,
+    "non_successful_runs": []
+  },
+  "waiver_integrity": {
+    "approved_signatures": [
+      "test_front_contact_plane_matches_the_measured_rear_contact_depth",
+      "test_front_steer_mapping_preserves_the_verified_phase3_sign",
+      "test_phase4_passive_trace_is_built_and_sdf_is_synchronized"
+    ],
+    "approved_signature_count": 3,
+    "observed_signature_ids": [
+      "test_front_contact_plane_matches_the_measured_rear_contact_depth",
+      "test_front_steer_mapping_preserves_the_verified_phase3_sign",
+      "test_phase4_passive_trace_is_built_and_sdf_is_synchronized"
+    ],
+    "observed_signature_count": 3,
+    "observed_equals_approved_exactly": true,
+    "waiver_not_broadened": true,
+    "no_fourth_signature_added": true,
+    "entrypoints_holding_waived_failures": 1,
+    "waived_entrypoint_raw_exit_code": 1,
+    "px3_state_raw_exit_code_nonzero": true,
+    "raw_failure_suppressed_or_truncated": false,
+    "note": "Signature ids are compared id-for-id against the approved list. An earlier manifest in a sibling bundle computed this as len(list)==3, which counted entrypoints not signatures and was false for any scope; that bug is not repeated here."
+  },
+  "guard_coverage_scope": {
+    "deliberate_narrowing": "The boundary tripwire checks DECLARED message/field names only, because the legitimate Phase 5 outbound field 'runway_heading_error_deg' contains the forbidden substring 'heading_error_deg'. This is the operator-approved narrow-phase3-guard decision.",
+    "still_covered": [
+      "the two Phase 3 boundary .msg files (declared field names)",
+      "the entire MAVLink dialect (every <message> and <field> name attribute)"
+    ],
+    "no_longer_covered_by_construction": [
+      "a forbidden string appearing only in a .msg constant value or name",
+      "a forbidden string in an XML comment",
+      "a forbidden string in a non-message XML element such as param or enum"
+    ],
+    "why_acceptable": "The guard's stated intent is that raw image-relative angle FIELDS are not part of this PX4 boundary; a comment or unrelated element is not a declared boundary field.",
+    "name_formatting_is_strict": "Every message/field name must match ^[A-Za-z_][A-Za-z0-9_]*\\Z exactly, so padding, embedded whitespace, a leading digit, a missing name, or a newline introduced by an XML character reference all raise instead of being accepted."
+  },
+  "untouched_production_files": {
+    "development.xml": "7ce1584853150918942814b0b8ebffcfd6062051a8ba4e5a766f14f482510fa7",
+    "GroundAlignmentRequest.msg": "87768cba6a8dabb7f6b3774ba2b4c54fc6e19d15db6c15485c07e897829bd0fd",
+    "GroundAlignmentStatus.msg": "4f1f22fdf2f4ebd2f5a1f62d92caa6d93fd3bede25c01954c9e62569bf1e25bf"
+  },
+  "scope_statement": "Only PX4-Autopilot/test/phase3_ground_alignment_protocol_test.py was modified by this task. No production .msg or .xml file was touched. The other three tests in the file are untouched and the file still defines exactly four. The G001 waiver remains limited to its three approved signatures and the fingerprint; the waived suite still reports its raw exit code 1 with its three failing ids visible. No output was truncated, no raw failure suppressed, no existing report overwritten.",
+  "human_gates_remain": "Phase3-only and Phase5 SITL remain independent user-owned manual gates; automated Bridge completion does not certify SITL or real-aircraft readiness.",
+  "bundle_completeness": {
+    "gate_evidence_files_at_gate_termination": 106,
+    "captures_copied_in_after_the_gate": [
+      "focused_protocol_guard.stdout.bin",
+      "g001_verifier_gate.stdout.bin",
+      "gate_parent.combined.bin"
+    ],
+    "captures_count": 3,
+    "manifest_file": 1,
+    "top_level_files": 110,
+    "reproduction_scripts": 4,
+    "reproduction_dir_entry": 1,
+    "top_level_entries": 111,
+    "measured_not_computed": true,
+    "file_accounting": "106 gate evidence + 3 captures + 1 manifest = 110 top-level files",
+    "entry_accounting": "106 gate evidence + 3 captures + 1 manifest + 1 reproduction/ dir = 111 top-level entries; the dir holds 4 scripts (114 files in total)",
+    "gate_report_agrees": true,
+    "note": "Counted with os.listdir on the settled directory after this manifest was written. report.json's evidence_bundle.files was snapshotted at gate termination and therefore lists neither the post-gate captures nor this manifest -- expected, not a gap. Earlier drafts of this field mis-added these numbers twice; both wrong drafts were caught by asserts and nothing was published from them."
+  },
+  "reproduction_scripts": {
+    "dir": "reproduction/",
+    "files": {
+      "probe_nl.py": "26466aa4dc9fb9c399c78e00de9341d0eb89743e31a2b763f06e7c1e8e89a596",
+      "verify_nl.py": "019c066483cbafcf8ab7e62df305d885c005979775d283ef83171cf8c9a4f62a",
+      "verify_nl2.py": "1dbaf1f72b1ea3593d288b629457238e5d6231312306945a234f773a743ab3a5",
+      "verify_nl3.py": "47736f57aa2e30402115482918d43631c35412171d281fadefdfe32544b81a73"
+    },
+    "purpose_of_each": {
+      "probe_nl.py": "Loads the shipped guard and feeds each forbidden name with &#10;/&#13;/&#9;. Every variant RAISES, and the prefix-match table shows _IDENTIFIER.match('abc\\n') is now False.",
+      "verify_nl2.py": "Same exploit matrix stated as ACCEPTED-vs-raised, plus the FALSIFIABILITY step: it overwrites the three module-level patterns with $-anchored copies in memory, shows both forbidden names then parse as declared names with tripwire=True, and runs test_no_raw_visual_angles_cross_the_px4_boundary against the reverted patterns, where failures+errors = 1.",
+      "verify_nl3.py": "The minimal falsifiability pair: one test run against the shipped file (ran=1, failures+errors=0) and one against the $-reverted patterns (ran=1, failures+errors=1).",
+      "verify_nl.py": "Superseded earlier draft, kept only so the supersession is auditable. Its LEAK/HOLE condition was inverted (it printed LEAK when the tripwire correctly fired) and it is NOT part of the evidence chain; verify_nl2/verify_nl3 supersede it."
+    },
+    "how_to_rerun": "cd PX4-Autopilot && /usr/bin/python3 <bundle>/reproduction/<script>.py  -- each loads test/phase3_ground_alignment_protocol_test.py by relative path via importlib, mutates only in-memory module globals, and writes no files.",
+    "why_kept": "They are the only artefacts backing the 'independently reproduced' claim, and they defaulted to /tmp, which is volatile. verify_nl.py is retained despite being superseded so the correction is visible rather than hidden.",
+    "corrections_applied_when_folding_them_in": [
+      "verify_nl2.py referenced sys.modules['g'], but the loader assigned the module to `m` and never registered it, so the falsifiability block died with KeyError: 'g' and proved nothing. Now it references `m` and the block runs, printing failures/errors = 1.",
+      "probe_nl.py printed the literal template '&#10;' even for the CR and TAB cases, so its output appeared to test LF three times. The literal is what the guard echoes back in its error message; decoding happens in the parsed name, which the message also shows correctly as \\r and \\t. The misleading section header was reworded.",
+      "Both are minimal repairs needed to make the scripts run and to stop them misreporting; neither changes what is being demonstrated. The crash-state output of verify_nl2.py is not preserved as evidence, because a script that dies before its assertion proves nothing."
+    ]
+  }
+}

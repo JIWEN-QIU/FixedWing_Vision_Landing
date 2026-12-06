@@ -1,0 +1,4 @@
+captured_at_utc=2026-10-09T19:16:42Z
+bytes=34349  lines=613
+86371d19bc7452e2d57c79b48e2261842e25d080cbac81729c9f99f057bac693  PX4-Autopilot/test/phase5_session_record_snapshot_test.py
+5e318e65a7cb554fb6dc83a173bf816a30dc44779d89d769008c5f2a3ca501d2  outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre

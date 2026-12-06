@@ -1,0 +1,22 @@
+{
+  "threads": 3,
+  "interop_threads": 1,
+  "synthetic_blank_frame_only": true,
+  "frame_size": [
+    640,
+    480
+  ],
+  "inference_size": [
+    384,
+    168
+  ],
+  "durations_ms": [
+    318.2583439629525,
+    150.32400807831436,
+    154.6126389876008,
+    171.24556098133326,
+    188.53798997588456,
+    244.87080599647015
+  ],
+  "not_simulation_performance_acceptance": true
+}

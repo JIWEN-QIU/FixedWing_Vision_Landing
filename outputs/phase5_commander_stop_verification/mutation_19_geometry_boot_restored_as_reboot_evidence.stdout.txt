@@ -1,0 +1,33 @@
+mutation: mutation_19_geometry_boot_restored_as_reboot_evidence (finding R2)
+means:    the landing-geometry topic's boot nonce, read with no validity, version or freshness check, ends a live session -- so a single foreign or empty boot on that topic clears the suppression, releases the landing auto-disarm back to the ordinary timer, and reports nothing
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\tbool armed{false};\n\t\tuint64_t armed_generation{0};\n'
+with:     '\t\tbool armed{false};\n\t\tuint64_t armed_generation{0};\n\t\t// Restored by the mutation: the boot the landing-geometry topic last named, unvalidated.\n\t\tuint64_t boot_nonce{0};\n'
+
+file:     src/modules/commander/Phase5DisarmAcceptance.h
+before:   sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8
+replaced: '\t\t// ------------------------------------------------------------------------- 2. Admission\n'
+with:     '\t\t// Restored by the mutation: a geometry verdict that disagrees about the boot ends the\n\t\t// session, on the same terms the deleted branch used -- no validity, version or freshness\n\t\t// check on the verdict the boot was read off.\n\t\tif (inSession(record.state) && local.boot_nonce != 0 && record.identity.px4_boot_nonce != 0\n\t\t    && local.boot_nonce != record.identity.px4_boot_nonce) {\n\t\t\tclearSession(record, CLEAR_REBOOT, now_us);\n\t\t}\n\n\t\t// ------------------------------------------------------------------------- 2. Admission\n'
+
+file:     src/modules/commander/Commander.cpp
+before:   sha256=e145c3805ac21594db9b218878d9e23b4e9540c836ea411b9af2746483a47b26
+replaced: '\t} else if (geometry.received && geometry.valid) {\n\t\tlocal.identity = geometry.identity;\n\t}\n'
+with:     "\t} else if (geometry.received && geometry.valid) {\n\t\tlocal.identity = geometry.identity;\n\t}\n\n\t// Restored by the mutation: Commander's own copy of the topic's boot, as local reboot evidence.\n\tlocal.boot_nonce = _phase5_geometry_identity.px4_boot_nonce;\n"
+
+file:     test/phase5_commander_disarm_harness.cpp
+before:   sha256=ac3fa8393af51b042a7be4060c90be3f256f2a2eff75fed7de96a21f8c448bfc
+replaced: '\t\t} else if (geometry.received && geometry.valid) {\n\t\t\tlocal.identity = geometry.identity;\n\t\t}\n\t}\n'
+with:     "\t\t} else if (geometry.received && geometry.valid) {\n\t\t\tlocal.identity = geometry.identity;\n\t\t}\n\n\t\t// The mutation's third part: the fixture's model of Commander's own read of the boot.\n\t\tlocal.boot_nonce = geometry.identity.px4_boot_nonce;\n\t}\n"
+
+suite:    test/phase5_commander_disarm_test.py Phase5CommanderDisarmTest.test_every_claim_holds exit=1
+    AssertionError: False is not true : a_foreign_boot_never_ends_a_live_session: a verdict that disagrees about the boot is about a flight this side never admitted, so it is never acted on
+    FAILED (failures=1)
+
+checks that went false: a_foreign_boot_never_ends_a_live_session
+
+restore:  test/phase5_commander_disarm_harness.cpp sha256=ac3fa8393af51b042a7be4060c90be3f256f2a2eff75fed7de96a21f8c448bfc (verified)
+restore:  src/modules/commander/Commander.cpp sha256=e145c3805ac21594db9b218878d9e23b4e9540c836ea411b9af2746483a47b26 (verified)
+restore:  src/modules/commander/Phase5DisarmAcceptance.h sha256=3f8726c85c44e2bcb197b0057aab4ad65e79895193826a25a8285c862ab52ba8 (verified)
+

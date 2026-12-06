@@ -1,0 +1,16 @@
+=== cwd=/home/raychill/FixedWing_Vision_Landing/outputs/phase5_g005_construction/step9_logs/reserved_vision_harness_build argv=./reserved_vision_harness same_token_update_is_one_ownership ===
+SCENARIO_BEGIN same_token_update_is_one_ownership
+CHECK consumer_registers_grantable PASS
+CHECK same_token_first_consume PASS expected=ok actual=ok
+CHECK same_token_update_keeps_the_token PASS expected=1 actual=1
+CHECK same_token_update_is_not_an_allocation PASS
+CHECK same_token_update_is_not_a_refusal PASS
+CHECK same_token_update_allocates_nothing PASS expected=1 actual=1
+CHECK same_token_update_stays_active PASS expected=active actual=active
+CHECK same_token_update_is_consumable_again PASS expected=ok actual=ok
+CHECK repeated_consumption_is_still_one_ownership PASS expected=active actual=active
+CHECK repeated_consumption_allocates_nothing PASS expected=1 actual=1
+CHECK repeated_consumption_is_not_a_second_reservation PASS expected=1 actual=1
+CHECK ledger_invariants_hold PASS
+SUMMARY scenario=same_token_update_is_one_ownership checks=12 failures=0
+EXIT=0

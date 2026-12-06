@@ -1,0 +1,82 @@
+{
+  "(150, 154)": {
+    "guidance_reasons": {
+      "vision_observation_stale": 32,
+      "heading_evidence_unavailable": 5,
+      "vision_observation_missing": 1,
+      "ok": 2
+    },
+    "state_reasons": {
+      "vision_observation_stale": 33,
+      "heading_evidence_unavailable": 4,
+      "vision_observation_missing": 1,
+      "ok": 2
+    },
+    "bridge_reasons": {
+      "flight_not_eligible_state_1": 40
+    },
+    "gate_reasons": {
+      "handoff_observed": 27,
+      "px4_status_evidence_invalid": 13
+    },
+    "evidence_sent_max": 0
+  },
+  "(154, 158)": {
+    "guidance_reasons": {
+      "vision_observation_stale": 36,
+      "heading_evidence_unavailable": 2,
+      "vision_observation_missing": 3
+    },
+    "state_reasons": {
+      "vision_observation_stale": 35,
+      "heading_evidence_unavailable": 2,
+      "vision_observation_missing": 3
+    },
+    "bridge_reasons": {
+      "flight_not_eligible_state_1": 40
+    },
+    "gate_reasons": {
+      "px4_status_evidence_invalid": 11,
+      "handoff_observed": 29
+    },
+    "evidence_sent_max": 0
+  },
+  "(158, 161.336)": {
+    "guidance_reasons": {
+      "vision_observation_stale": 32,
+      "heading_evidence_unavailable": 1
+    },
+    "state_reasons": {
+      "vision_observation_stale": 33,
+      "heading_evidence_unavailable": 1
+    },
+    "bridge_reasons": {
+      "flight_not_eligible_state_1": 34
+    },
+    "gate_reasons": {
+      "handoff_observed": 26,
+      "px4_status_evidence_invalid": 8
+    },
+    "evidence_sent_max": 0
+  },
+  "(161.336, 165)": {
+    "guidance_reasons": {
+      "vision_observation_stale": 4,
+      "vision_interface_invalid": 33
+    },
+    "state_reasons": {
+      "vision_observation_stale": 3,
+      "vision_interface_invalid": 33
+    },
+    "bridge_reasons": {
+      "flight_not_eligible_state_1": 1,
+      "guidance_unavailable": 35
+    },
+    "gate_reasons": {
+      "handoff_observed": 23,
+      "px4_status_evidence_invalid": 13
+    },
+    "evidence_sent_max": 0
+  },
+  "first_side_cross_s": 160.344
+}

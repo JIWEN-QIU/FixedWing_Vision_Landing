@@ -1,0 +1,11 @@
+path=PX4-Autopilot/test/phase5_session_record_snapshot_test.py
+captured_at_utc=2026-10-09T19:15:48Z
+source=live VM working tree, copied with cp -p before any edit of this step
+bytes=33294
+lines=597
+mtime=2026-09-29 18:36:33.506365355 -0700
+5e318e65a7cb554fb6dc83a173bf816a30dc44779d89d769008c5f2a3ca501d2  PX4-Autopilot/test/phase5_session_record_snapshot_test.py
+5e318e65a7cb554fb6dc83a173bf816a30dc44779d89d769008c5f2a3ca501d2  outputs/phase5_g005_construction/guard_admission/pre_image/phase5_session_record_snapshot_test.py.pre
+git_worktree_state:
+?? test/phase5_session_record_snapshot_test.py
+px4_head=d2da5c6aff70c98deca17329032f42747dd1a791

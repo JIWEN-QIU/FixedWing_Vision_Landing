@@ -1,0 +1,1 @@
+PASS: 2933 assertions; pure C++ deterministic kinematic gate only (not SITL acceptance).

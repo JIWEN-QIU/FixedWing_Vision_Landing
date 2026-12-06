@@ -1,0 +1,21 @@
+Validation skipped for /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/development.xml.
+Parsing /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/development.xml
+MAV_CMD_NAV_FENCE_HOME_CIRCLE_INCLUSION has invalid values (bitmask must have powers of 2)
+Validation skipped for /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/common.xml.
+Parsing /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/common.xml
+CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+Validation skipped for /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/standard.xml.
+Parsing /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/standard.xml
+MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+Validation skipped for /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/minimal.xml.
+Parsing /home/raychill/FixedWing_Vision_Landing/PX4-Autopilot/src/modules/mavlink/mavlink/message_definitions/v1.0/minimal.xml
+Merged enum MAV_CMD
+Found 253 MAVLink message types in 4 XML files
+Generating /tmp/fixedwing_phase3_mavlink/3e5bcf665694668a.py
+Generating preamble
+Generating enums
+Generating message IDs
+Generating class definitions
+Generating MAVLink class
+Generating methods
+Generated /tmp/fixedwing_phase3_mavlink/3e5bcf665694668a.py OK

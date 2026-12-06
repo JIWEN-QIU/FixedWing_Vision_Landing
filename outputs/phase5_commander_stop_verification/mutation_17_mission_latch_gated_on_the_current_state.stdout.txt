@@ -1,0 +1,1737 @@
+mutation: mutation_17_mission_latch_gated_on_the_current_state (finding R1)
+means:    the completion is latched only if the module happens to read it while the vehicle is still in AUTO_MISSION, so the order in which Commander's loiter arrives first loses it and the session is closed at the end of every nominal mission
+
+file:     src/modules/fw_mode_manager/FixedWingModeManager.cpp
+before:   sha256=594a0b6deff041e1317386cd2ba9fc2d5f54f1aacbccd4e0a3a74477de3ac438
+replaced: '\t\tif (_control_mode.flag_armed && mission_result.finished && !mission_result.failure) {\n'
+with:     '\t\tif (_control_mode.flag_armed && mission_result.finished && !mission_result.failure\n\t\t    && _vehicle_status.nav_state == vehicle_status_s::NAVIGATION_STATE_AUTO_MISSION) {\n'
+
+suite:    test/phase5_navigator_landing_binding_test.py Phase5NavigatorLandingBindingTest.test_every_binding_check_passed exit=1
+    AssertionError: 2 != 0 : navigator landing-binding checks failed: ['manager_mission_a_completion_older_than_the_cycle_sample_is_still_this_missions', 'manager_mission_a_completion_read_on_the_transition_cycle_is_still_this_missions']
+    CHECK accept_cw_param_enable_present PASS P5G_EN
+    CHECK accept_cw_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK accept_cw_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK accept_cw_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK accept_cw_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK accept_cw_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK accept_cw_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK accept_cw_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK accept_cw_param_runway_width_present PASS P5G_RWY_WID
+    CHECK accept_cw_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK accept_cw_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK accept_cw_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK accept_cw_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK accept_cw_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK accept_cw_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK accept_cw_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK accept_cw_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK accept_cw_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK accept_cw_valid PASS valid=1 reason=none
+    CHECK accept_cw_reason_none PASS reason=0 token=none
+    CHECK accept_cw_locked PASS locked=1
+    CHECK accept_cw_indices PASS loiter_index=2 land_index=3
+    CHECK accept_cw_enabled PASS enabled=1
+    CHECK accept_cw_pattern_present PASS pattern_present=1
+    CHECK accept_cw_uploaded_loiter_echoed PASS uploaded=(47.406295251,8.600000000) expected=(47.406295251,8.600000000)
+    CHECK accept_cw_uploaded_land_echoed PASS uploaded=(47.399100678,8.600000000) expected=(47.399100678,8.600000000)
+    CHECK accept_cw_radius_preserved PASS loiter_radius_m=100 uploaded=100
+    CHECK accept_cw_direction_from_radius_sign PASS counter_clockwise=0 radius=100
+    CHECK accept_cw_altitudes_preserved PASS loiter=588.000000 land=488.000000
+    CHECK accept_cw_exit_flags PASS loiter_exit_xtrack=1 force_heading=1
+    CHECK accept_cw_approach_length PASS approach_length_m=597.576416 expected=597.576436
+    CHECK accept_cw_approach_height PASS approach_height_m=100
+    CHECK accept_cw_glideslope_is_height_over_length PASS glideslope_ratio=0.167342603 expected=0.167342609 tolerance=1e-06
+    CHECK accept_cw_glideslope_within_fw_lnd_ang PASS glideslope_ratio=0.167342603 tan(FW_LND_ANG)=0.176326981
+    CHECK accept_cw_approach_bearing PASS approach_bearing_deg=0 expected=0 tolerance=5e-05
+    CHECK accept_cw_course_error_zero PASS course_error_deg=0 tolerance=0.000572957795
+    CHECK accept_cw_runway_heading_error_zero PASS runway_heading_error_deg=0 tolerance=5e-05
+    CHECK accept_cw_perpendicular_offset_zero PASS perpendicular_offset_m=0
+    CHECK accept_cw_along_track_matches_handoff PASS along_track_m=300
+    CHECK accept_cw_land_local_matches_planar PASS land=(0.000000,0.000000) expected=(0.000000,0.000000)
+    CHECK accept_cw_tangent_local_matches_planar PASS tangent=(-597.576416,0.000000) expected=(-597.576436,0.000000)
+    CHECK accept_cw_center_local_matches_planar PASS center=(-597.576416,100.000000) expected=(-597.576436,100.000000)
+    CHECK accept_cw_land_wgs84_roundtrip PASS roundtrip=(0.000000,0.000000) expected=(0.000000,0.000000)
+    CHECK accept_cw_tangent_wgs84_roundtrip PASS roundtrip=(-597.576416,0.000000) expected=(-597.576436,0.000000)
+    CHECK accept_cw_center_wgs84_roundtrip PASS roundtrip=(-597.576416,100.000000) expected=(-597.576436,100.000000)
+    CHECK accept_cw_tangent_to_land_course_is_handoff_heading PASS bearing(T->F)=0 expected=0 delta_deg=0
+    CHECK accept_cw_rollout_available PASS rollout_available_m=1800.00293 expected=1800
+    CHECK accept_cw_rollout_meets_declared PASS rollout_available_m=1800.00293 margin=20 required=300
+    CHECK accept_cw_land_inside_runway PASS land_along_m=-800 half_length=1000
+    CHECK accept_cw_loiter_seq_is_uploaded_index PASS current_seq=2
+    CHECK accept_cw_loiter_setpoint_type PASS type=2
+    CHECK accept_cw_loiter_setpoint_is_effective_center PASS setpoint=(-597.576416,100.000000) effective=(-597.576416,100.000000)
+    CHECK accept_cw_loiter_setpoint_not_uploaded PASS setpoint_north_m=-597.576416 uploaded_north_m=700.000000
+    CHECK accept_cw_loiter_radius_on_setpoint PASS loiter_radius=100.000000 uploaded_abs=100.000000
+    CHECK accept_cw_loiter_direction_on_setpoint PASS counter_clockwise=0 expected=0
+    CHECK accept_cw_loiter_next_type_is_land PASS valid=1 type=4
+    CHECK accept_cw_loiter_next_is_effective_land PASS next=(0.000000,0.000000) effective_land=(0.000000,0.000000)
+    CHECK accept_cw_loiter_next_not_uploaded_land PASS next=(0.000000,0.000000) uploaded_land=(-100.000000,0.000000) gap_m=100.000000
+    CHECK accept_cw_loiter_reached_natively PASS reached=1 seq=3
+    CHECK accept_cw_land_seq_after_native_advance PASS current_seq=3 expected=3
+    CHECK accept_cw_land_current_is_effective_land PASS current=(47.400000000000,8.600000000000) effective=(47.400000000000,8.600000000000)
+    CHECK accept_cw_land_current_type PASS type=4
+    CHECK accept_cw_previous_valid PASS valid=1
+    CHECK accept_cw_previous_is_native_tangent PASS previous=(-597.576416,-0.000000) published_tangent=(-597.576416,0.000000) tolerance_m=0.01
+    CHECK accept_cw_previous_is_not_the_land_target PASS distance(previous,land)=597.576416 approach_length_m=597.576416
+    CHECK accept_cw_land_next_is_unrelated_item PASS next=(1800.000000,900.000000) uploaded=(1800,900) projected=1
+    CHECK accept_cw_stored_mission_readable PASS readable=1
+    CHECK accept_cw_stored_loiter_item_unchanged PASS stored_lat=47.406295251241 uploaded_lat=47.406295251241
+    CHECK accept_cw_stored_land_item_unchanged PASS stored_lat=47.399100678394 uploaded_lat=47.399100678394
+    CHECK accept_cw_unrelated_item_unchanged PASS stored_lat=47.416187166951 uploaded_lat=47.416187166951
+    CHECK accept_cw_loiter_moved PASS loiter_moved=1
+    CHECK accept_cw_land_moved PASS land_moved=1
+    CHECK accept_ccw_param_enable_present PASS P5G_EN
+    CHECK accept_ccw_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK accept_ccw_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK accept_ccw_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK accept_ccw_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK accept_ccw_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK accept_ccw_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK accept_ccw_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK accept_ccw_param_runway_width_present PASS P5G_RWY_WID
+    CHECK accept_ccw_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK accept_ccw_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK accept_ccw_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK accept_ccw_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK accept_ccw_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK accept_ccw_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK accept_ccw_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK accept_ccw_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK accept_ccw_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK accept_ccw_valid PASS valid=1 reason=none
+    CHECK accept_ccw_reason_none PASS reason=0 token=none
+    CHECK accept_ccw_locked PASS locked=1
+    CHECK accept_ccw_indices PASS loiter_index=2 land_index=3
+    CHECK accept_ccw_enabled PASS enabled=1
+    CHECK accept_ccw_pattern_present PASS pattern_present=1
+    CHECK accept_ccw_uploaded_loiter_echoed PASS uploaded=(47.406295251,8.600000000) expected=(47.406295251,8.600000000)
+    CHECK accept_ccw_uploaded_land_echoed PASS uploaded=(47.399100678,8.600000000) expected=(47.399100678,8.600000000)
+    CHECK accept_ccw_radius_preserved PASS loiter_radius_m=-100 uploaded=-100
+    CHECK accept_ccw_direction_from_radius_sign PASS counter_clockwise=1 radius=-100
+    CHECK accept_ccw_altitudes_preserved PASS loiter=588.000000 land=488.000000
+    CHECK accept_ccw_exit_flags PASS loiter_exit_xtrack=1 force_heading=1
+    CHECK accept_ccw_approach_length PASS approach_length_m=597.576416 expected=597.576436
+    CHECK accept_ccw_approach_height PASS approach_height_m=100
+    CHECK accept_ccw_glideslope_is_height_over_length PASS glideslope_ratio=0.167342603 expected=0.167342609 tolerance=1e-06
+    CHECK accept_ccw_glideslope_within_fw_lnd_ang PASS glideslope_ratio=0.167342603 tan(FW_LND_ANG)=0.176326981
+    CHECK accept_ccw_approach_bearing PASS approach_bearing_deg=0 expected=0 tolerance=5e-05
+    CHECK accept_ccw_course_error_zero PASS course_error_deg=0 tolerance=0.000572957795
+    CHECK accept_ccw_runway_heading_error_zero PASS runway_heading_error_deg=0 tolerance=5e-05
+    CHECK accept_ccw_perpendicular_offset_zero PASS perpendicular_offset_m=0
+    CHECK accept_ccw_along_track_matches_handoff PASS along_track_m=300
+    CHECK accept_ccw_land_local_matches_planar PASS land=(0.000000,0.000000) expected=(0.000000,0.000000)
+    CHECK accept_ccw_tangent_local_matches_planar PASS tangent=(-597.576416,0.000000) expected=(-597.576436,0.000000)
+    CHECK accept_ccw_center_local_matches_planar PASS center=(-597.576416,-100.000000) expected=(-597.576436,-100.000000)
+    CHECK accept_ccw_land_wgs84_roundtrip PASS roundtrip=(0.000000,0.000000) expected=(0.000000,0.000000)
+    CHECK accept_ccw_tangent_wgs84_roundtrip PASS roundtrip=(-597.576416,0.000000) expected=(-597.576436,0.000000)
+    CHECK accept_ccw_center_wgs84_roundtrip PASS roundtrip=(-597.576416,-100.000000) expected=(-597.576436,-100.000000)
+    CHECK accept_ccw_tangent_to_land_course_is_handoff_heading PASS bearing(T->F)=0 expected=0 delta_deg=0
+    CHECK accept_ccw_rollout_available PASS rollout_available_m=1800.00293 expected=1800
+    CHECK accept_ccw_rollout_meets_declared PASS rollout_available_m=1800.00293 margin=20 required=300
+    CHECK accept_ccw_land_inside_runway PASS land_along_m=-800 half_length=1000
+    CHECK accept_ccw_loiter_seq_is_uploaded_index PASS current_seq=2
+    CHECK accept_ccw_loiter_setpoint_type PASS type=2
+    CHECK accept_ccw_loiter_setpoint_is_effective_center PASS setpoint=(-597.576416,-100.000000) effective=(-597.576416,-100.000000)
+    CHECK accept_ccw_loiter_setpoint_not_uploaded PASS setpoint_north_m=-597.576416 uploaded_north_m=700.000000
+    CHECK accept_ccw_loiter_radius_on_setpoint PASS loiter_radius=100.000000 uploaded_abs=100.000000
+    CHECK accept_ccw_loiter_direction_on_setpoint PASS counter_clockwise=1 expected=1
+    CHECK accept_ccw_loiter_next_type_is_land PASS valid=1 type=4
+    CHECK accept_ccw_loiter_next_is_effective_land PASS next=(0.000000,0.000000) effective_land=(0.000000,0.000000)
+    CHECK accept_ccw_loiter_next_not_uploaded_land PASS next=(0.000000,0.000000) uploaded_land=(-100.000000,0.000000) gap_m=100.000000
+    CHECK accept_ccw_loiter_reached_natively PASS reached=1 seq=3
+    CHECK accept_ccw_land_seq_after_native_advance PASS current_seq=3 expected=3
+    CHECK accept_ccw_land_current_is_effective_land PASS current=(47.400000000000,8.600000000000) effective=(47.400000000000,8.600000000000)
+    CHECK accept_ccw_land_current_type PASS type=4
+    CHECK accept_ccw_previous_valid PASS valid=1
+    CHECK accept_ccw_previous_is_native_tangent PASS previous=(-597.576416,0.000000) published_tangent=(-597.576416,0.000000) tolerance_m=0.01
+    CHECK accept_ccw_previous_is_not_the_land_target PASS distance(previous,land)=597.576416 approach_length_m=597.576416
+    CHECK accept_ccw_land_next_is_unrelated_item PASS next=(1800.000000,900.000000) uploaded=(1800,900) projected=1
+    CHECK accept_ccw_stored_mission_readable PASS readable=1
+    CHECK accept_ccw_stored_loiter_item_unchanged PASS stored_lat=47.406295251241 uploaded_lat=47.406295251241
+    CHECK accept_ccw_stored_land_item_unchanged PASS stored_lat=47.399100678394 uploaded_lat=47.399100678394
+    CHECK accept_ccw_unrelated_item_unchanged PASS stored_lat=47.416187166951 uploaded_lat=47.416187166951
+    CHECK accept_ccw_loiter_moved PASS loiter_moved=1
+    CHECK accept_ccw_land_moved PASS land_moved=1
+    CHECK reupload_param_enable_present PASS P5G_EN
+    CHECK reupload_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK reupload_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK reupload_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK reupload_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK reupload_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK reupload_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK reupload_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK reupload_param_runway_width_present PASS P5G_RWY_WID
+    CHECK reupload_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK reupload_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK reupload_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK reupload_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK reupload_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK reupload_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK reupload_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK reupload_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK reupload_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK reupload_valid PASS valid=1 reason=none
+    CHECK reupload_loiter_not_moved PASS loiter_moved=0
+    CHECK reupload_land_not_moved PASS land_moved=0
+    CHECK reupload_effective_equals_uploaded PASS effective_loiter=47.394625858321 uploaded_loiter=47.394625858321
+    CHECK reupload_geometry_valid PASS valid=1 reason=none
+    CHECK reupload_geometry_reason_none PASS reason=0 token=none
+    CHECK reupload_geometry_locked PASS locked=1
+    CHECK reupload_geometry_indices PASS loiter_index=2 land_index=3
+    CHECK reupload_geometry_enabled PASS enabled=1
+    CHECK reupload_geometry_pattern_present PASS pattern_present=1
+    CHECK reupload_geometry_uploaded_loiter_echoed PASS uploaded=(47.394625858,8.601328500) expected=(47.394625858,8.601328500)
+    CHECK reupload_geometry_uploaded_land_echoed PASS uploaded=(47.400000000,8.600000000) expected=(47.400000000,8.600000000)
+    CHECK reupload_geometry_radius_preserved PASS loiter_radius_m=100 uploaded=100
+    CHECK reupload_geometry_direction_from_radius_sign PASS counter_clockwise=0 radius=100
+    CHECK reupload_geometry_altitudes_preserved PASS loiter=588.000000 land=488.000000
+    CHECK reupload_geometry_exit_flags PASS loiter_exit_xtrack=1 force_heading=1
+    CHECK reupload_geometry_approach_length PASS approach_length_m=597.576416 expected=597.576436
+    CHECK reupload_geometry_approach_height PASS approach_height_m=100
+    CHECK reupload_geometry_glideslope_is_height_over_length PASS glideslope_ratio=0.167342603 expected=0.167342609 tolerance=1e-06
+    CHECK reupload_geometry_glideslope_within_fw_lnd_ang PASS glideslope_ratio=0.167342603 tan(FW_LND_ANG)=0.176326981
+    CHECK reupload_geometry_approach_bearing PASS approach_bearing_deg=0 expected=0 tolerance=5e-05
+    CHECK reupload_geometry_course_error_zero PASS course_error_deg=0 tolerance=0.000572957795
+    CHECK reupload_geometry_runway_heading_error_zero PASS runway_heading_error_deg=0 tolerance=5e-05
+    CHECK reupload_geometry_perpendicular_offset_zero PASS perpendicular_offset_m=0
+    CHECK reupload_geometry_along_track_matches_handoff PASS along_track_m=300
+    CHECK reupload_geometry_land_local_matches_planar PASS land=(0.000000,0.000000) expected=(0.000000,0.000000)
+    CHECK reupload_geometry_tangent_local_matches_planar PASS tangent=(-597.576416,0.000000) expected=(-597.576436,0.000000)
+    CHECK reupload_geometry_center_local_matches_planar PASS center=(-597.576416,100.000000) expected=(-597.576436,100.000000)
+    CHECK reupload_geometry_land_wgs84_roundtrip PASS roundtrip=(0.000000,0.000000) expected=(0.000000,0.000000)
+    CHECK reupload_geometry_tangent_wgs84_roundtrip PASS roundtrip=(-597.576416,0.000000) expected=(-597.576436,0.000000)
+    CHECK reupload_geometry_center_wgs84_roundtrip PASS roundtrip=(-597.576416,100.000000) expected=(-597.576436,100.000000)
+    CHECK reupload_geometry_tangent_to_land_course_is_handoff_heading PASS bearing(T->F)=0 expected=0 delta_deg=0
+    CHECK reupload_geometry_rollout_available PASS rollout_available_m=1800.00293 expected=1800
+    CHECK reupload_geometry_rollout_meets_declared PASS rollout_available_m=1800.00293 margin=20 required=300
+    CHECK reupload_geometry_land_inside_runway PASS land_along_m=-800 half_length=1000
+    CHECK disabled_flight_param_enable_present PASS P5G_EN
+    CHECK disabled_flight_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK disabled_flight_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK disabled_flight_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK disabled_flight_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK disabled_flight_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK disabled_flight_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK disabled_flight_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK disabled_flight_param_runway_width_present PASS P5G_RWY_WID
+    CHECK disabled_flight_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK disabled_flight_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK disabled_flight_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK disabled_flight_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK disabled_flight_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK disabled_flight_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK disabled_flight_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK disabled_flight_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK disabled_flight_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK disabled_flight_target_enabled_false PASS enabled=0
+    CHECK disabled_flight_target_valid PASS valid=1 token=none
+    CHECK disabled_flight_loiter_setpoint_is_the_uploaded_center PASS setpoint=(700.000000,0.000000) uploaded=(700.000000,0.000000) captured=1 cycles=1 projected=1
+    CHECK disabled_flight_loiter_setpoint_not_the_effective_center PASS setpoint=(700.000000,0.000000) effective=(-597.576416,100.000000) gap_m=1301.424049
+    CHECK disabled_flight_land_setpoint_is_the_uploaded_land PASS next=(-100.000000,0.000000) uploaded_land=(-100.000000,0.000000) type=4 next_valid=1 projected=1
+    CHECK disabled_flight_proceeds_to_the_uploaded_land PASS loiter_reached=1 land_seq=3 expected=3 reached=(-100.000000,0.000000) uploaded_land=(-100.000000,0.000000) cycles=1 projected=1
+    CHECK heading_090_param_enable_present PASS P5G_EN
+    CHECK heading_090_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK heading_090_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK heading_090_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK heading_090_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK heading_090_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK heading_090_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK heading_090_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK heading_090_param_runway_width_present PASS P5G_RWY_WID
+    CHECK heading_090_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK heading_090_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK heading_090_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK heading_090_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK heading_090_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK heading_090_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK heading_090_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK heading_090_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK heading_090_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK heading_090_valid PASS valid=1 reason=none
+    CHECK heading_090_reason_none PASS reason=0 token=none
+    CHECK heading_090_locked PASS locked=1
+    CHECK heading_090_indices PASS loiter_index=2 land_index=3
+    CHECK heading_090_enabled PASS enabled=1
+    CHECK heading_090_pattern_present PASS pattern_present=1
+    CHECK heading_090_uploaded_loiter_echoed PASS uploaded=(47.399999624,8.609300450) expected=(47.399999624,8.609300450)
+    CHECK heading_090_uploaded_land_echoed PASS uploaded=(47.399999992,8.598671364) expected=(47.399999992,8.598671364)
+    CHECK heading_090_radius_preserved PASS loiter_radius_m=100 uploaded=100
+    CHECK heading_090_direction_from_radius_sign PASS counter_clockwise=0 radius=100
+    CHECK heading_090_altitudes_preserved PASS loiter=588.000000 land=488.000000
+    CHECK heading_090_exit_flags PASS loiter_exit_xtrack=1 force_heading=1
+    CHECK heading_090_approach_length PASS approach_length_m=597.576416 expected=597.576436
+    CHECK heading_090_approach_height PASS approach_height_m=100
+    CHECK heading_090_glideslope_is_height_over_length PASS glideslope_ratio=0.167342603 expected=0.167342609 tolerance=1e-06
+    CHECK heading_090_glideslope_within_fw_lnd_ang PASS glideslope_ratio=0.167342603 tan(FW_LND_ANG)=0.176326981
+    CHECK heading_090_approach_bearing PASS approach_bearing_deg=90 expected=90 tolerance=5e-05
+    CHECK heading_090_course_error_zero PASS course_error_deg=-2.10412771e-10 tolerance=0.000572957795
+    CHECK heading_090_runway_heading_error_zero PASS runway_heading_error_deg=2.50447806e-06 tolerance=5e-05
+    CHECK heading_090_perpendicular_offset_zero PASS perpendicular_offset_m=0
+    CHECK heading_090_along_track_matches_handoff PASS along_track_m=300
+    CHECK heading_090_land_local_matches_planar PASS land=(0.000013,0.000000) expected=(0.000000,0.000000)
+    CHECK heading_090_tangent_local_matches_planar PASS tangent=(0.000039,-597.576416) expected=(-0.000000,-597.576436)
+    CHECK heading_090_center_local_matches_planar PASS center=(-99.999962,-597.576416) expected=(-100.000000,-597.576436)
+    CHECK heading_090_land_wgs84_roundtrip PASS roundtrip=(0.000013,0.000000) expected=(0.000000,0.000000)
+    CHECK heading_090_tangent_wgs84_roundtrip PASS roundtrip=(0.000039,-597.576416) expected=(-0.000000,-597.576436)
+    CHECK heading_090_center_wgs84_roundtrip PASS roundtrip=(-99.999962,-597.576416) expected=(-100.000000,-597.576436)
+    CHECK heading_090_tangent_to_land_course_is_handoff_heading PASS bearing(T->F)=89.9941581775 expected=89.9941556732 delta_deg=2.5e-06
+    CHECK heading_090_rollout_available PASS rollout_available_m=1800.0011 expected=1800
+    CHECK heading_090_rollout_meets_declared PASS rollout_available_m=1800.0011 margin=20 required=300
+    CHECK heading_090_land_inside_runway PASS land_along_m=-800 half_length=1000
+    CHECK heading_137p5_param_enable_present PASS P5G_EN
+    CHECK heading_137p5_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK heading_137p5_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK heading_137p5_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK heading_137p5_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK heading_137p5_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK heading_137p5_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK heading_137p5_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK heading_137p5_param_runway_width_present PASS P5G_RWY_WID
+    CHECK heading_137p5_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK heading_137p5_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK heading_137p5_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK heading_137p5_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK heading_137p5_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK heading_137p5_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK heading_137p5_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK heading_137p5_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK heading_137p5_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK heading_137p5_valid PASS valid=1 reason=none
+    CHECK heading_137p5_reason_none PASS reason=0 token=none
+    CHECK heading_137p5_locked PASS locked=1
+    CHECK heading_137p5_indices PASS loiter_index=2 land_index=3
+    CHECK heading_137p5_enabled PASS enabled=1
+    CHECK heading_137p5_pattern_present PASS pattern_present=1
+    CHECK heading_137p5_uploaded_loiter_echoed PASS uploaded=(47.395358482,8.606282740) expected=(47.395358482,8.606282740)
+    CHECK heading_137p5_uploaded_land_echoed PASS uploaded=(47.400663046,8.599102375) expected=(47.400663046,8.599102375)
+    CHECK heading_137p5_radius_preserved PASS loiter_radius_m=100 uploaded=100
+    CHECK heading_137p5_direction_from_radius_sign PASS counter_clockwise=0 radius=100
+    CHECK heading_137p5_altitudes_preserved PASS loiter=588.000000 land=488.000000
+    CHECK heading_137p5_exit_flags PASS loiter_exit_xtrack=1 force_heading=1
+    CHECK heading_137p5_approach_length PASS approach_length_m=597.576416 expected=597.576436
+    CHECK heading_137p5_approach_height PASS approach_height_m=100
+    CHECK heading_137p5_glideslope_is_height_over_length PASS glideslope_ratio=0.167342603 expected=0.167342609 tolerance=1e-06
+    CHECK heading_137p5_glideslope_within_fw_lnd_ang PASS glideslope_ratio=0.167342603 tan(FW_LND_ANG)=0.176326981
+    CHECK heading_137p5_approach_bearing PASS approach_bearing_deg=137.5 expected=137.5 tolerance=5e-05
+    CHECK heading_137p5_course_error_zero PASS course_error_deg=1.25491198e-07 tolerance=0.000572957795
+    CHECK heading_137p5_runway_heading_error_zero PASS runway_heading_error_deg=-1.57990925e-07 tolerance=5e-05
+    CHECK heading_137p5_perpendicular_offset_zero PASS perpendicular_offset_m=0
+    CHECK heading_137p5_along_track_matches_handoff PASS along_track_m=300
+    CHECK heading_137p5_land_local_matches_planar PASS land=(0.000002,0.000002) expected=(0.000000,0.000000)
+    CHECK heading_137p5_tangent_local_matches_planar PASS tangent=(440.579559,-403.716797) expected=(440.579564,-403.716789)
+    CHECK heading_137p5_center_local_matches_planar PASS center=(373.020538,-477.444519) expected=(373.020543,-477.444522)
+    CHECK heading_137p5_land_wgs84_roundtrip PASS roundtrip=(0.000002,0.000002) expected=(0.000000,0.000000)
+    CHECK heading_137p5_tangent_wgs84_roundtrip PASS roundtrip=(440.579559,-403.716797) expected=(440.579564,-403.716789)
+    CHECK heading_137p5_center_wgs84_roundtrip PASS roundtrip=(373.020538,-477.444519) expected=(373.020543,-477.444522)
+    CHECK heading_137p5_tangent_to_land_course_is_handoff_heading PASS bearing(T->F)=137.496051049 expected=137.496051082 delta_deg=-3.25e-08
+    CHECK heading_137p5_rollout_available PASS rollout_available_m=1799.99927 expected=1800.00002
+    CHECK heading_137p5_rollout_meets_declared PASS rollout_available_m=1799.99927 margin=20 required=300
+    CHECK heading_137p5_land_inside_runway PASS land_along_m=-800.000023 half_length=1000
+    CHECK heading_neg170_param_enable_present PASS P5G_EN
+    CHECK heading_neg170_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK heading_neg170_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK heading_neg170_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK heading_neg170_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK heading_neg170_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK heading_neg170_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK heading_neg170_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK heading_neg170_param_runway_width_present PASS P5G_RWY_WID
+    CHECK heading_neg170_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK heading_neg170_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK heading_neg170_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK heading_neg170_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK heading_neg170_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK heading_neg170_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK heading_neg170_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK heading_neg170_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK heading_neg170_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK heading_neg170_valid PASS valid=1 reason=none
+    CHECK heading_neg170_reason_none PASS reason=0 token=none
+    CHECK heading_neg170_locked PASS locked=1
+    CHECK heading_neg170_indices PASS loiter_index=2 land_index=3
+    CHECK heading_neg170_enabled PASS enabled=1
+    CHECK heading_neg170_pattern_present PASS pattern_present=1
+    CHECK heading_neg170_uploaded_loiter_echoed PASS uploaded=(47.393800376,8.598385184) expected=(47.393800376,8.598385184)
+    CHECK heading_neg170_uploaded_land_echoed PASS uploaded=(47.400885659,8.600230719) expected=(47.400885659,8.600230719)
+    CHECK heading_neg170_radius_preserved PASS loiter_radius_m=-100 uploaded=-100
+    CHECK heading_neg170_direction_from_radius_sign PASS counter_clockwise=1 radius=-100
+    CHECK heading_neg170_altitudes_preserved PASS loiter=588.000000 land=488.000000
+    CHECK heading_neg170_exit_flags PASS loiter_exit_xtrack=1 force_heading=1
+    CHECK heading_neg170_approach_length PASS approach_length_m=597.576416 expected=597.576436
+    CHECK heading_neg170_approach_height PASS approach_height_m=100
+    CHECK heading_neg170_glideslope_is_height_over_length PASS glideslope_ratio=0.167342603 expected=0.167342609 tolerance=1e-06
+    CHECK heading_neg170_glideslope_within_fw_lnd_ang PASS glideslope_ratio=0.167342603 tan(FW_LND_ANG)=0.176326981
+    CHECK heading_neg170_approach_bearing PASS approach_bearing_deg=-170 expected=-170 tolerance=5e-05
+    CHECK heading_neg170_course_error_zero PASS course_error_deg=-4.31016041e-08 tolerance=0.000572957795
+    CHECK heading_neg170_runway_heading_error_zero PASS runway_heading_error_deg=6.65296784e-06 tolerance=5e-05
+    CHECK heading_neg170_perpendicular_offset_zero PASS perpendicular_offset_m=-5.72136841e-14
+    CHECK heading_neg170_along_track_matches_handoff PASS along_track_m=300
+    CHECK heading_neg170_land_local_matches_planar PASS land=(-0.000006,0.000035) expected=(-0.000000,-0.000000)
+    CHECK heading_neg170_tangent_local_matches_planar PASS tangent=(588.497864,103.768166) expected=(588.497908,103.768059)
+    CHECK heading_neg170_center_local_matches_planar PASS center=(571.133057,202.248932) expected=(571.133090,202.248835)
+    CHECK heading_neg170_land_wgs84_roundtrip PASS roundtrip=(-0.000006,0.000035) expected=(-0.000000,-0.000000)
+    CHECK heading_neg170_tangent_wgs84_roundtrip PASS roundtrip=(588.497864,103.768166) expected=(588.497908,103.768059)
+    CHECK heading_neg170_center_wgs84_roundtrip PASS roundtrip=(571.133057,202.248932) expected=(571.133090,202.248835)
+    CHECK heading_neg170_tangent_to_land_course_is_handoff_heading PASS bearing(T->F)=-169.998978344 expected=-169.998984954 delta_deg=6.61e-06
+    CHECK heading_neg170_rollout_available PASS rollout_available_m=1800.00195 expected=1799.99999
+    CHECK heading_neg170_rollout_meets_declared PASS rollout_available_m=1800.00195 margin=20 required=300
+    CHECK heading_neg170_land_inside_runway PASS land_along_m=-799.99999 half_length=1000
+    CHECK heading_350_param_enable_present PASS P5G_EN
+    CHECK heading_350_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK heading_350_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK heading_350_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK heading_350_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK heading_350_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK heading_350_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK heading_350_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK heading_350_param_runway_width_present PASS P5G_RWY_WID
+    CHECK heading_350_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK heading_350_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK heading_350_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK heading_350_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK heading_350_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK heading_350_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK heading_350_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK heading_350_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK heading_350_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK heading_350_valid PASS valid=1 reason=none
+    CHECK heading_350_reason_none PASS reason=0 token=none
+    CHECK heading_350_locked PASS locked=1
+    CHECK heading_350_indices PASS loiter_index=2 land_index=3
+    CHECK heading_350_enabled PASS enabled=1
+    CHECK heading_350_pattern_present PASS pattern_present=1
+    CHECK heading_350_uploaded_loiter_echoed PASS uploaded=(47.406199601,8.598384804) expected=(47.406199601,8.598384804)
+    CHECK heading_350_uploaded_land_echoed PASS uploaded=(47.399114341,8.600230711) expected=(47.399114341,8.600230711)
+    CHECK heading_350_radius_preserved PASS loiter_radius_m=-100 uploaded=-100
+    CHECK heading_350_direction_from_radius_sign PASS counter_clockwise=1 radius=-100
+    CHECK heading_350_altitudes_preserved PASS loiter=588.000000 land=488.000000
+    CHECK heading_350_exit_flags PASS loiter_exit_xtrack=1 force_heading=1
+    CHECK heading_350_approach_length PASS approach_length_m=597.576416 expected=597.576436
+    CHECK heading_350_approach_height PASS approach_height_m=100
+    CHECK heading_350_glideslope_is_height_over_length PASS glideslope_ratio=0.167342603 expected=0.167342609 tolerance=1e-06
+    CHECK heading_350_glideslope_within_fw_lnd_ang PASS glideslope_ratio=0.167342603 tan(FW_LND_ANG)=0.176326981
+    CHECK heading_350_approach_bearing PASS approach_bearing_deg=-9.9999876 expected=-10 tolerance=5e-05
+    CHECK heading_350_course_error_zero PASS course_error_deg=4.31066951e-08 tolerance=0.000572957795
+    CHECK heading_350_runway_heading_error_zero PASS runway_heading_error_deg=1.20163668e-05 tolerance=5e-05
+    CHECK heading_350_perpendicular_offset_zero PASS perpendicular_offset_m=-5.72136841e-14
+    CHECK heading_350_along_track_matches_handoff PASS along_track_m=300
+    CHECK heading_350_land_local_matches_planar PASS land=(-0.000011,-0.000061) expected=(0.000000,-0.000000)
+    CHECK heading_350_tangent_local_matches_planar PASS tangent=(-588.497925,103.767876) expected=(-588.497908,103.768059)
+    CHECK heading_350_center_local_matches_planar PASS center=(-605.862732,5.287096) expected=(-605.862725,5.287284)
+    CHECK heading_350_land_wgs84_roundtrip PASS roundtrip=(-0.000011,-0.000061) expected=(0.000000,-0.000000)
+    CHECK heading_350_tangent_wgs84_roundtrip PASS roundtrip=(-588.497925,103.767876) expected=(-588.497908,103.768059)
+    CHECK heading_350_center_wgs84_roundtrip PASS roundtrip=(-605.862732,5.287096) expected=(-605.862725,5.287284)
+    CHECK heading_350_tangent_to_land_course_is_handoff_heading PASS bearing(T->F)=-9.99897327376 expected=-9.99898533323 delta_deg=1.21e-05
+    CHECK heading_350_rollout_available PASS rollout_available_m=1800.00525 expected=1799.99999
+    CHECK heading_350_rollout_meets_declared PASS rollout_available_m=1800.00525 margin=20 required=300
+    CHECK heading_350_land_inside_runway PASS land_along_m=-799.99999 half_length=1000
+    CHECK pattern_absent_param_enable_present PASS P5G_EN
+    CHECK pattern_absent_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK pattern_absent_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK pattern_absent_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK pattern_absent_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK pattern_absent_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK pattern_absent_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK pattern_absent_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK pattern_absent_param_runway_width_present PASS P5G_RWY_WID
+    CHECK pattern_absent_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK pattern_absent_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK pattern_absent_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK pattern_absent_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK pattern_absent_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK pattern_absent_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK pattern_absent_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK pattern_absent_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK pattern_absent_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_pattern_absent_published PASS published=1
+    CHECK refuse_pattern_absent_reason PASS token=pattern_absent expected=pattern_absent
+    CHECK refuse_pattern_absent_not_valid PASS valid=0
+    CHECK refuse_pattern_absent_not_locked PASS locked=0
+    CHECK refuse_pattern_absent_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_pattern_absent_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_pattern_absent_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_pattern_absent_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_pattern_absent_ground_release_blocked PASS enabled=1 valid=0
+    CHECK runway_absent_param_enable_present PASS P5G_EN
+    CHECK runway_absent_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK runway_absent_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK runway_absent_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK runway_absent_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK runway_absent_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK runway_absent_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK runway_absent_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK runway_absent_param_runway_width_present PASS P5G_RWY_WID
+    CHECK runway_absent_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK runway_absent_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK runway_absent_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK runway_absent_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK runway_absent_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK runway_absent_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK runway_absent_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK runway_absent_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK runway_absent_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_runway_absent_published PASS published=1
+    CHECK refuse_runway_absent_reason PASS token=runway_geometry_absent expected=runway_geometry_absent
+    CHECK refuse_runway_absent_not_valid PASS valid=0
+    CHECK refuse_runway_absent_not_locked PASS locked=0
+    CHECK refuse_runway_absent_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_runway_absent_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_runway_absent_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_runway_absent_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_runway_absent_ground_release_blocked PASS enabled=1 valid=0
+    CHECK clearance_absent_param_enable_present PASS P5G_EN
+    CHECK clearance_absent_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK clearance_absent_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK clearance_absent_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK clearance_absent_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK clearance_absent_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK clearance_absent_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK clearance_absent_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK clearance_absent_param_runway_width_present PASS P5G_RWY_WID
+    CHECK clearance_absent_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK clearance_absent_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK clearance_absent_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK clearance_absent_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK clearance_absent_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK clearance_absent_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK clearance_absent_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK clearance_absent_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK clearance_absent_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_clearance_absent_published PASS published=1
+    CHECK refuse_clearance_absent_reason PASS token=clearance_absent expected=clearance_absent
+    CHECK refuse_clearance_absent_not_valid PASS valid=0
+    CHECK refuse_clearance_absent_not_locked PASS locked=0
+    CHECK refuse_clearance_absent_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_clearance_absent_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_clearance_absent_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_clearance_absent_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_clearance_absent_ground_release_blocked PASS enabled=1 valid=0
+    CHECK limits_absent_param_enable_present PASS P5G_EN
+    CHECK limits_absent_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK limits_absent_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK limits_absent_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK limits_absent_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK limits_absent_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK limits_absent_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK limits_absent_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK limits_absent_param_runway_width_present PASS P5G_RWY_WID
+    CHECK limits_absent_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK limits_absent_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK limits_absent_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK limits_absent_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK limits_absent_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK limits_absent_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK limits_absent_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK limits_absent_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK limits_absent_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_limits_absent_published PASS published=1
+    CHECK refuse_limits_absent_reason PASS token=limits_absent expected=limits_absent
+    CHECK refuse_limits_absent_not_valid PASS valid=0
+    CHECK refuse_limits_absent_not_locked PASS locked=0
+    CHECK refuse_limits_absent_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_limits_absent_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_limits_absent_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_limits_absent_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_limits_absent_ground_release_blocked PASS enabled=1 valid=0
+    CHECK session_invalid_param_enable_present PASS P5G_EN
+    CHECK session_invalid_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK session_invalid_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK session_invalid_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK session_invalid_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK session_invalid_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK session_invalid_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK session_invalid_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK session_invalid_param_runway_width_present PASS P5G_RWY_WID
+    CHECK session_invalid_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK session_invalid_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK session_invalid_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK session_invalid_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK session_invalid_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK session_invalid_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK session_invalid_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK session_invalid_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK session_invalid_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_session_invalid_published PASS published=1
+    CHECK refuse_session_invalid_reason PASS token=session_invalid expected=session_invalid
+    CHECK refuse_session_invalid_not_valid PASS valid=0
+    CHECK refuse_session_invalid_not_locked PASS locked=0
+    CHECK refuse_session_invalid_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_session_invalid_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_session_invalid_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_session_invalid_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_session_invalid_ground_release_blocked PASS enabled=1 valid=0
+    CHECK pre_arm_invalid_param_enable_present PASS P5G_EN
+    CHECK pre_arm_invalid_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK pre_arm_invalid_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK pre_arm_invalid_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK pre_arm_invalid_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK pre_arm_invalid_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK pre_arm_invalid_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK pre_arm_invalid_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK pre_arm_invalid_param_runway_width_present PASS P5G_RWY_WID
+    CHECK pre_arm_invalid_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK pre_arm_invalid_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK pre_arm_invalid_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK pre_arm_invalid_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK pre_arm_invalid_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK pre_arm_invalid_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK pre_arm_invalid_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK pre_arm_invalid_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK pre_arm_invalid_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_pre_arm_invalid_published PASS published=1
+    CHECK refuse_pre_arm_invalid_reason PASS token=pre_arm_capture_invalid expected=pre_arm_capture_invalid
+    CHECK refuse_pre_arm_invalid_not_valid PASS valid=0
+    CHECK refuse_pre_arm_invalid_not_locked PASS locked=0
+    CHECK refuse_pre_arm_invalid_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_pre_arm_invalid_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_pre_arm_invalid_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_pre_arm_invalid_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_pre_arm_invalid_ground_release_blocked PASS enabled=1 valid=0
+    CHECK handoff_invalid_param_enable_present PASS P5G_EN
+    CHECK handoff_invalid_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK handoff_invalid_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK handoff_invalid_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK handoff_invalid_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK handoff_invalid_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK handoff_invalid_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK handoff_invalid_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK handoff_invalid_param_runway_width_present PASS P5G_RWY_WID
+    CHECK handoff_invalid_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK handoff_invalid_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK handoff_invalid_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK handoff_invalid_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK handoff_invalid_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK handoff_invalid_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK handoff_invalid_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK handoff_invalid_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK handoff_invalid_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_handoff_invalid_published PASS published=1
+    CHECK refuse_handoff_invalid_reason PASS token=handoff_capture_invalid expected=handoff_capture_invalid
+    CHECK refuse_handoff_invalid_not_valid PASS valid=0
+    CHECK refuse_handoff_invalid_not_locked PASS locked=0
+    CHECK refuse_handoff_invalid_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_handoff_invalid_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_handoff_invalid_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_handoff_invalid_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_handoff_invalid_ground_release_blocked PASS enabled=1 valid=0
+    CHECK frame_mixed_param_enable_present PASS P5G_EN
+    CHECK frame_mixed_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK frame_mixed_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK frame_mixed_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK frame_mixed_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK frame_mixed_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK frame_mixed_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK frame_mixed_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK frame_mixed_param_runway_width_present PASS P5G_RWY_WID
+    CHECK frame_mixed_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK frame_mixed_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK frame_mixed_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK frame_mixed_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK frame_mixed_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK frame_mixed_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK frame_mixed_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK frame_mixed_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK frame_mixed_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_frame_mixed_published PASS published=1
+    CHECK refuse_frame_mixed_reason PASS token=origin_mismatch expected=origin_mismatch
+    CHECK refuse_frame_mixed_not_valid PASS valid=0
+    CHECK refuse_frame_mixed_not_locked PASS locked=0
+    CHECK refuse_frame_mixed_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_frame_mixed_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_frame_mixed_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_frame_mixed_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_frame_mixed_ground_release_blocked PASS enabled=1 valid=0
+    CHECK stale_param_enable_present PASS P5G_EN
+    CHECK stale_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK stale_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK stale_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK stale_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK stale_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK stale_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK stale_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK stale_param_runway_width_present PASS P5G_RWY_WID
+    CHECK stale_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK stale_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK stale_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK stale_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK stale_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK stale_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK stale_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK stale_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK stale_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_stale_published PASS published=1
+    CHECK refuse_stale_reason PASS token=input_stale expected=input_stale
+    CHECK refuse_stale_not_valid PASS valid=0
+    CHECK refuse_stale_not_locked PASS locked=0
+    CHECK refuse_stale_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_stale_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_stale_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_stale_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_stale_ground_release_blocked PASS enabled=1 valid=0
+    CHECK not_backward_param_enable_present PASS P5G_EN
+    CHECK not_backward_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK not_backward_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK not_backward_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK not_backward_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK not_backward_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK not_backward_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK not_backward_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK not_backward_param_runway_width_present PASS P5G_RWY_WID
+    CHECK not_backward_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK not_backward_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK not_backward_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK not_backward_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK not_backward_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK not_backward_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK not_backward_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK not_backward_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK not_backward_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_not_backward_published PASS published=1
+    CHECK refuse_not_backward_reason PASS token=projection_not_backward expected=projection_not_backward
+    CHECK refuse_not_backward_not_valid PASS valid=0
+    CHECK refuse_not_backward_not_locked PASS locked=0
+    CHECK refuse_not_backward_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_not_backward_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_not_backward_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_not_backward_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_not_backward_ground_release_blocked PASS enabled=1 valid=0
+    CHECK too_short_param_enable_present PASS P5G_EN
+    CHECK too_short_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK too_short_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK too_short_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK too_short_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK too_short_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK too_short_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK too_short_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK too_short_param_runway_width_present PASS P5G_RWY_WID
+    CHECK too_short_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK too_short_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK too_short_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK too_short_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK too_short_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK too_short_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK too_short_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK too_short_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK too_short_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_too_short_published PASS published=1
+    CHECK refuse_too_short_reason PASS token=projection_too_short expected=projection_too_short
+    CHECK refuse_too_short_not_valid PASS valid=0
+    CHECK refuse_too_short_not_locked PASS locked=0
+    CHECK refuse_too_short_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_too_short_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_too_short_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_too_short_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_too_short_ground_release_blocked PASS enabled=1 valid=0
+    CHECK predecessor_unsupported_param_enable_present PASS P5G_EN
+    CHECK predecessor_unsupported_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK predecessor_unsupported_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK predecessor_unsupported_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK predecessor_unsupported_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK predecessor_unsupported_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK predecessor_unsupported_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK predecessor_unsupported_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK predecessor_unsupported_param_runway_width_present PASS P5G_RWY_WID
+    CHECK predecessor_unsupported_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK predecessor_unsupported_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK predecessor_unsupported_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK predecessor_unsupported_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK predecessor_unsupported_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK predecessor_unsupported_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK predecessor_unsupported_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK predecessor_unsupported_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK predecessor_unsupported_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_predecessor_unsupported_published PASS published=1
+    CHECK refuse_predecessor_unsupported_reason PASS token=predecessor_unsupported expected=predecessor_unsupported
+    CHECK refuse_predecessor_unsupported_not_valid PASS valid=0
+    CHECK refuse_predecessor_unsupported_not_locked PASS locked=0
+    CHECK refuse_predecessor_unsupported_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_predecessor_unsupported_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_predecessor_unsupported_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_predecessor_unsupported_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_predecessor_unsupported_ground_release_blocked PASS enabled=1 valid=0
+    CHECK exit_xtrack_disabled_param_enable_present PASS P5G_EN
+    CHECK exit_xtrack_disabled_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK exit_xtrack_disabled_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK exit_xtrack_disabled_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK exit_xtrack_disabled_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK exit_xtrack_disabled_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK exit_xtrack_disabled_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK exit_xtrack_disabled_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK exit_xtrack_disabled_param_runway_width_present PASS P5G_RWY_WID
+    CHECK exit_xtrack_disabled_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK exit_xtrack_disabled_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK exit_xtrack_disabled_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK exit_xtrack_disabled_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK exit_xtrack_disabled_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK exit_xtrack_disabled_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK exit_xtrack_disabled_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK exit_xtrack_disabled_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK exit_xtrack_disabled_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_exit_xtrack_disabled_published PASS published=1
+    CHECK refuse_exit_xtrack_disabled_reason PASS token=loiter_exit_xtrack_disabled expected=loiter_exit_xtrack_disabled
+    CHECK refuse_exit_xtrack_disabled_not_valid PASS valid=0
+    CHECK refuse_exit_xtrack_disabled_not_locked PASS locked=0
+    CHECK refuse_exit_xtrack_disabled_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_exit_xtrack_disabled_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_exit_xtrack_disabled_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_exit_xtrack_disabled_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_exit_xtrack_disabled_ground_release_blocked PASS enabled=1 valid=0
+    CHECK force_heading_disabled_param_enable_present PASS P5G_EN
+    CHECK force_heading_disabled_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK force_heading_disabled_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK force_heading_disabled_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK force_heading_disabled_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK force_heading_disabled_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK force_heading_disabled_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK force_heading_disabled_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK force_heading_disabled_param_runway_width_present PASS P5G_RWY_WID
+    CHECK force_heading_disabled_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK force_heading_disabled_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK force_heading_disabled_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK force_heading_disabled_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK force_heading_disabled_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK force_heading_disabled_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK force_heading_disabled_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK force_heading_disabled_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK force_heading_disabled_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_force_heading_disabled_published PASS published=1
+    CHECK refuse_force_heading_disabled_reason PASS token=force_heading_disabled expected=force_heading_disabled
+    CHECK refuse_force_heading_disabled_not_valid PASS valid=0
+    CHECK refuse_force_heading_disabled_not_locked PASS locked=0
+    CHECK refuse_force_heading_disabled_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_force_heading_disabled_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_force_heading_disabled_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_force_heading_disabled_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_force_heading_disabled_ground_release_blocked PASS enabled=1 valid=0
+    CHECK radius_zero_param_enable_present PASS P5G_EN
+    CHECK radius_zero_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK radius_zero_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK radius_zero_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK radius_zero_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK radius_zero_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK radius_zero_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK radius_zero_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK radius_zero_param_runway_width_present PASS P5G_RWY_WID
+    CHECK radius_zero_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK radius_zero_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK radius_zero_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK radius_zero_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK radius_zero_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK radius_zero_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK radius_zero_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK radius_zero_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK radius_zero_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_radius_zero_published PASS published=1
+    CHECK refuse_radius_zero_reason PASS token=loiter_radius_invalid expected=loiter_radius_invalid
+    CHECK refuse_radius_zero_not_valid PASS valid=0
+    CHECK refuse_radius_zero_not_locked PASS locked=0
+    CHECK refuse_radius_zero_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_radius_zero_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_radius_zero_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_radius_zero_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_radius_zero_ground_release_blocked PASS enabled=1 valid=0
+    CHECK approach_altitude_param_enable_present PASS P5G_EN
+    CHECK approach_altitude_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK approach_altitude_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK approach_altitude_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK approach_altitude_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK approach_altitude_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK approach_altitude_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK approach_altitude_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK approach_altitude_param_runway_width_present PASS P5G_RWY_WID
+    CHECK approach_altitude_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK approach_altitude_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK approach_altitude_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK approach_altitude_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK approach_altitude_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK approach_altitude_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK approach_altitude_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK approach_altitude_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK approach_altitude_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_approach_altitude_published PASS published=1
+    CHECK refuse_approach_altitude_reason PASS token=approach_altitude_invalid expected=approach_altitude_invalid
+    CHECK refuse_approach_altitude_not_valid PASS valid=0
+    CHECK refuse_approach_altitude_not_locked PASS locked=0
+    CHECK refuse_approach_altitude_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_approach_altitude_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_approach_altitude_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_approach_altitude_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_approach_altitude_ground_release_blocked PASS enabled=1 valid=0
+    CHECK glide_slope_param_enable_present PASS P5G_EN
+    CHECK glide_slope_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK glide_slope_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK glide_slope_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK glide_slope_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK glide_slope_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK glide_slope_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK glide_slope_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK glide_slope_param_runway_width_present PASS P5G_RWY_WID
+    CHECK glide_slope_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK glide_slope_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK glide_slope_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK glide_slope_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK glide_slope_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK glide_slope_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK glide_slope_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK glide_slope_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK glide_slope_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_glide_slope_published PASS published=1
+    CHECK refuse_glide_slope_reason PASS token=glide_slope_invalid expected=glide_slope_invalid
+    CHECK refuse_glide_slope_not_valid PASS valid=0
+    CHECK refuse_glide_slope_not_locked PASS locked=0
+    CHECK refuse_glide_slope_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_glide_slope_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_glide_slope_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_glide_slope_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_glide_slope_ground_release_blocked PASS enabled=1 valid=0
+    CHECK approach_too_long_param_enable_present PASS P5G_EN
+    CHECK approach_too_long_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK approach_too_long_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK approach_too_long_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK approach_too_long_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK approach_too_long_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK approach_too_long_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK approach_too_long_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK approach_too_long_param_runway_width_present PASS P5G_RWY_WID
+    CHECK approach_too_long_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK approach_too_long_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK approach_too_long_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK approach_too_long_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK approach_too_long_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK approach_too_long_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK approach_too_long_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK approach_too_long_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK approach_too_long_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_approach_too_long_published PASS published=1
+    CHECK refuse_approach_too_long_reason PASS token=approach_distance_unavailable expected=approach_distance_unavailable
+    CHECK refuse_approach_too_long_not_valid PASS valid=0
+    CHECK refuse_approach_too_long_not_locked PASS locked=0
+    CHECK refuse_approach_too_long_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_approach_too_long_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_approach_too_long_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_approach_too_long_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_approach_too_long_ground_release_blocked PASS enabled=1 valid=0
+    CHECK exit_unreachable_param_enable_present PASS P5G_EN
+    CHECK exit_unreachable_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK exit_unreachable_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK exit_unreachable_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK exit_unreachable_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK exit_unreachable_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK exit_unreachable_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK exit_unreachable_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK exit_unreachable_param_runway_width_present PASS P5G_RWY_WID
+    CHECK exit_unreachable_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK exit_unreachable_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK exit_unreachable_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK exit_unreachable_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK exit_unreachable_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK exit_unreachable_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK exit_unreachable_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK exit_unreachable_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK exit_unreachable_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_exit_unreachable_published PASS published=1
+    CHECK refuse_exit_unreachable_reason PASS token=exit_course_unreachable expected=exit_course_unreachable
+    CHECK refuse_exit_unreachable_not_valid PASS valid=0
+    CHECK refuse_exit_unreachable_not_locked PASS locked=0
+    CHECK refuse_exit_unreachable_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_exit_unreachable_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_exit_unreachable_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_exit_unreachable_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_exit_unreachable_ground_release_blocked PASS enabled=1 valid=0
+    CHECK runway_heading_param_enable_present PASS P5G_EN
+    CHECK runway_heading_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK runway_heading_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK runway_heading_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK runway_heading_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK runway_heading_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK runway_heading_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK runway_heading_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK runway_heading_param_runway_width_present PASS P5G_RWY_WID
+    CHECK runway_heading_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK runway_heading_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK runway_heading_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK runway_heading_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK runway_heading_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK runway_heading_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK runway_heading_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK runway_heading_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK runway_heading_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_runway_heading_published PASS published=1
+    CHECK refuse_runway_heading_reason PASS token=runway_heading_incompatible expected=runway_heading_incompatible
+    CHECK refuse_runway_heading_not_valid PASS valid=0
+    CHECK refuse_runway_heading_not_locked PASS locked=0
+    CHECK refuse_runway_heading_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_runway_heading_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_runway_heading_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_runway_heading_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_runway_heading_ground_release_blocked PASS enabled=1 valid=0
+    CHECK runway_margin_param_enable_present PASS P5G_EN
+    CHECK runway_margin_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK runway_margin_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK runway_margin_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK runway_margin_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK runway_margin_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK runway_margin_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK runway_margin_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK runway_margin_param_runway_width_present PASS P5G_RWY_WID
+    CHECK runway_margin_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK runway_margin_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK runway_margin_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK runway_margin_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK runway_margin_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK runway_margin_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK runway_margin_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK runway_margin_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK runway_margin_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_runway_margin_published PASS published=1
+    CHECK refuse_runway_margin_reason PASS token=runway_margin_invalid expected=runway_margin_invalid
+    CHECK refuse_runway_margin_not_valid PASS valid=0
+    CHECK refuse_runway_margin_not_locked PASS locked=0
+    CHECK refuse_runway_margin_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_runway_margin_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_runway_margin_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_runway_margin_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_runway_margin_ground_release_blocked PASS enabled=1 valid=0
+    CHECK pre_arm_outside_param_enable_present PASS P5G_EN
+    CHECK pre_arm_outside_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK pre_arm_outside_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK pre_arm_outside_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK pre_arm_outside_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK pre_arm_outside_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK pre_arm_outside_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK pre_arm_outside_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK pre_arm_outside_param_runway_width_present PASS P5G_RWY_WID
+    CHECK pre_arm_outside_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK pre_arm_outside_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK pre_arm_outside_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK pre_arm_outside_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK pre_arm_outside_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK pre_arm_outside_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK pre_arm_outside_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK pre_arm_outside_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK pre_arm_outside_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_pre_arm_outside_published PASS published=1
+    CHECK refuse_pre_arm_outside_reason PASS token=pre_arm_outside_runway expected=pre_arm_outside_runway
+    CHECK refuse_pre_arm_outside_not_valid PASS valid=0
+    CHECK refuse_pre_arm_outside_not_locked PASS locked=0
+    CHECK refuse_pre_arm_outside_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_pre_arm_outside_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_pre_arm_outside_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_pre_arm_outside_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_pre_arm_outside_ground_release_blocked PASS enabled=1 valid=0
+    CHECK rollout_short_param_enable_present PASS P5G_EN
+    CHECK rollout_short_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK rollout_short_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK rollout_short_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK rollout_short_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK rollout_short_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK rollout_short_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK rollout_short_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK rollout_short_param_runway_width_present PASS P5G_RWY_WID
+    CHECK rollout_short_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK rollout_short_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK rollout_short_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK rollout_short_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK rollout_short_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK rollout_short_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK rollout_short_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK rollout_short_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK rollout_short_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_rollout_short_published PASS published=1
+    CHECK refuse_rollout_short_reason PASS token=insufficient_rollout_distance expected=insufficient_rollout_distance
+    CHECK refuse_rollout_short_not_valid PASS valid=0
+    CHECK refuse_rollout_short_not_locked PASS locked=0
+    CHECK refuse_rollout_short_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_rollout_short_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_rollout_short_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_rollout_short_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_rollout_short_ground_release_blocked PASS enabled=1 valid=0
+    CHECK clearance_invalid_param_enable_present PASS P5G_EN
+    CHECK clearance_invalid_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK clearance_invalid_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK clearance_invalid_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK clearance_invalid_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK clearance_invalid_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK clearance_invalid_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK clearance_invalid_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK clearance_invalid_param_runway_width_present PASS P5G_RWY_WID
+    CHECK clearance_invalid_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK clearance_invalid_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK clearance_invalid_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK clearance_invalid_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK clearance_invalid_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK clearance_invalid_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK clearance_invalid_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK clearance_invalid_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK clearance_invalid_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_clearance_invalid_published PASS published=1
+    CHECK refuse_clearance_invalid_reason PASS token=clearance_invalid expected=clearance_invalid
+    CHECK refuse_clearance_invalid_not_valid PASS valid=0
+    CHECK refuse_clearance_invalid_not_locked PASS locked=0
+    CHECK refuse_clearance_invalid_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_clearance_invalid_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_clearance_invalid_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_clearance_invalid_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_clearance_invalid_ground_release_blocked PASS enabled=1 valid=0
+    CHECK clearance_violated_param_enable_present PASS P5G_EN
+    CHECK clearance_violated_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK clearance_violated_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK clearance_violated_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK clearance_violated_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK clearance_violated_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK clearance_violated_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK clearance_violated_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK clearance_violated_param_runway_width_present PASS P5G_RWY_WID
+    CHECK clearance_violated_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK clearance_violated_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK clearance_violated_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK clearance_violated_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK clearance_violated_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK clearance_violated_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK clearance_violated_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK clearance_violated_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK clearance_violated_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refuse_clearance_violated_published PASS published=1
+    CHECK refuse_clearance_violated_reason PASS token=clearance_violated expected=clearance_violated
+    CHECK refuse_clearance_violated_not_valid PASS valid=0
+    CHECK refuse_clearance_violated_not_locked PASS locked=0
+    CHECK refuse_clearance_violated_no_effective_target PASS loiter=nan tangent=nan land=nan
+    CHECK refuse_clearance_violated_no_derived_scalars PASS approach_length=nan glideslope=nan
+    CHECK refuse_clearance_violated_uploaded_still_reported PASS uploaded_loiter=47.406295251 uploaded_land=47.399100678
+    CHECK refuse_clearance_violated_index_reporting PASS loiter_index=2 land_index=3
+    CHECK refuse_clearance_violated_ground_release_blocked PASS enabled=1 valid=0
+    CHECK refusal_flight_param_enable_present PASS P5G_EN
+    CHECK refusal_flight_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK refusal_flight_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK refusal_flight_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK refusal_flight_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK refusal_flight_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK refusal_flight_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK refusal_flight_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK refusal_flight_param_runway_width_present PASS P5G_RWY_WID
+    CHECK refusal_flight_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK refusal_flight_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK refusal_flight_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK refusal_flight_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK refusal_flight_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK refusal_flight_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK refusal_flight_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK refusal_flight_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK refusal_flight_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK refusal_flight_reason PASS token=clearance_absent
+    CHECK refusal_flight_not_valid PASS valid=0
+    CHECK refusal_flight_not_locked PASS locked=0
+    CHECK refusal_flight_refused PASS refused=1 finished=1 cycles=6
+    CHECK refusal_flight_triplet_withdrawn PASS type=2 prev_valid=0 next_valid=0
+    CHECK refusal_flight_setpoint_is_not_the_uploaded_pattern PASS setpoint=(5000.000000,0.000000) held_at=(5000.0,0.0) uploaded_loiter=(700.000000,0.000000) uploaded_land=(-100.000000,0.000000) type=2 projected=1
+    CHECK refusal_flight_effective_target_absent PASS effective_loiter=nan effective_land=nan
+    CHECK refusal_flight_never_advances_to_land PASS land_seq=-1 resumed_seq=2 resumed_type=2 resumed_cycles=6
+    CHECK refusal_flight_ground_release_blocked PASS enabled=1 valid=0
+    CHECK refusal_flight_stored_loiter_unchanged PASS read=1 stored_lat=47.406295251241 uploaded_lat=47.406295251241
+    CHECK gate_accepted_param_enable_present PASS P5G_EN
+    CHECK gate_accepted_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK gate_accepted_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK gate_accepted_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK gate_accepted_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK gate_accepted_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK gate_accepted_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK gate_accepted_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK gate_accepted_param_runway_width_present PASS P5G_RWY_WID
+    CHECK gate_accepted_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK gate_accepted_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK gate_accepted_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK gate_accepted_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK gate_accepted_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK gate_accepted_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK gate_accepted_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK gate_accepted_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK gate_accepted_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK gate_accepted_gate_is_the_current_item PASS current_seq=0 nav_cmd=4501 stored_nav_cmd=4501 target_loiter_index=1 target_land_index=2
+    CHECK gate_accepted_plan_accepted PASS valid=1 token=none
+    CHECK gate_accepted_current_is_the_effective_loiter PASS setpoint=(-597.576416,100.000000) effective=(-597.576416,100.000000) uploaded=(700.000000,0.000000) projected=1
+    CHECK gate_accepted_current_is_not_the_uploaded_loiter PASS setpoint=(-597.576416,100.000000) uploaded=(700.000000,0.000000)
+    CHECK gate_accepted_next_is_the_effective_land PASS next=(0.000000,0.000000) effective=(0.000000,0.000000) valid=1 projected=1
+    CHECK gate_accepted_next_is_not_the_uploaded_land PASS next=(0.000000,0.000000) uploaded_land=(-100.000000,0.000000)
+    CHECK gate_accepted_advances_past_the_gate PASS advanced=1 loiter_seq=1 cycles=0
+    CHECK gate_accepted_loiter_item_still_carries_the_effective_centre PASS setpoint=(-597.576416,100.000000) effective=(-597.576416,100.000000) projected=1
+    CHECK gate_accepted_stored_pattern_unchanged PASS read=1/1 stored_loiter_lat=47.406295251241 uploaded=47.406295251241 stored_land_lat=47.399100678394 uploaded=47.399100678394
+    CHECK gate_refused_param_enable_present PASS P5G_EN
+    CHECK gate_refused_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK gate_refused_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK gate_refused_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK gate_refused_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK gate_refused_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK gate_refused_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK gate_refused_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK gate_refused_param_runway_width_present PASS P5G_RWY_WID
+    CHECK gate_refused_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK gate_refused_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK gate_refused_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK gate_refused_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK gate_refused_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK gate_refused_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK gate_refused_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK gate_refused_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK gate_refused_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK gate_refused_gate_is_the_current_item PASS current_seq=0 stored_nav_cmd=4501 live_nav_cmd=17
+    CHECK gate_refused_refused PASS valid=0 token=clearance_absent refused=1 finished=1
+    CHECK gate_refused_effective_target_absent PASS effective_loiter=nan effective_land=nan
+    CHECK gate_refused_next_is_not_the_uploaded_land PASS next_valid=0 next=(nan,nan) uploaded_land=(-100.000000,0.000000) projected=0
+    CHECK gate_refused_holds_at_the_boundary PASS type=2 prev_valid=0 next_valid=0 setpoint=(5000.000000,0.000000) parked=(5000.0,0.0) projected=1
+    CHECK gate_refused_never_advances_to_land PASS resumed_seq=0 resumed_type=2 resumed_cycles=6
+    CHECK gate_refused_stored_pattern_unchanged PASS read=1/1 stored_loiter_lat=47.406295251241 uploaded=47.406295251241 stored_land_lat=47.399100678394 uploaded=47.399100678394
+    CHECK ground_release_enabled_available_valid_not_blocked PASS 
+    CHECK ground_release_enabled_available_invalid_blocked PASS 
+    CHECK ground_release_enabled_unavailable_valid_blocked PASS 
+    CHECK ground_release_enabled_unavailable_invalid_blocked PASS 
+    CHECK ground_release_disabled_never_blocked PASS 
+    CHECK ground_release_disabled_param_enable_present PASS P5G_EN
+    CHECK ground_release_disabled_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK ground_release_disabled_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK ground_release_disabled_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK ground_release_disabled_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK ground_release_disabled_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK ground_release_disabled_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK ground_release_disabled_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK ground_release_disabled_param_runway_width_present PASS P5G_RWY_WID
+    CHECK ground_release_disabled_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK ground_release_disabled_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK ground_release_disabled_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK ground_release_disabled_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK ground_release_disabled_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK ground_release_disabled_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK ground_release_disabled_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK ground_release_disabled_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK ground_release_disabled_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK disabled_publishes_inspectable_plan PASS published=1 valid=1 reason=none
+    CHECK disabled_target_enabled_false PASS enabled=0
+    CHECK disabled_not_blocked PASS 
+    CHECK ground_release_blocked_param_enable_present PASS P5G_EN
+    CHECK ground_release_blocked_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK ground_release_blocked_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK ground_release_blocked_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK ground_release_blocked_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK ground_release_blocked_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK ground_release_blocked_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK ground_release_blocked_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK ground_release_blocked_param_runway_width_present PASS P5G_RWY_WID
+    CHECK ground_release_blocked_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK ground_release_blocked_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK ground_release_blocked_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK ground_release_blocked_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK ground_release_blocked_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK ground_release_blocked_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK ground_release_blocked_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK ground_release_blocked_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK ground_release_blocked_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK enabled_refused_is_blocked PASS enabled=1 valid=0 reason=runway_geometry_absent
+    CHECK manager_release_param_runway_takeoff PASS RWTO_TKOFF
+    CHECK manager_release_param_feature_enabled PASS P5G_EN
+    CHECK manager_release_param_alignment_disabled PASS G3_ALIGN_EN
+    CHECK manager_release_no_verdict_holds_neutral PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=1 enabled=0 takeoff_event=0 initialized=0
+    CHECK manager_release_no_verdict_alarms_pending PASS pending=1 refused=0
+    CHECK manager_release_session_opened PASS read=1 armed_session_id=1 boot_nonce=0x5eed1234
+    CHECK manager_release_matching_verdict_asks_commander PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=1 enabled=0 takeoff_event=0 initialized=0
+    CHECK manager_release_request_names_this_flight PASS read=1 transaction=11706051118980393264 boot_nonce=0x5eed1234 armed_session_id=1 protocol=3
+    CHECK manager_release_unanswered_request_holds_neutral PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=1 enabled=0 takeoff_event=0 initialized=0
+    CHECK manager_release_unanswered_request_repeats_transaction PASS asked=11706051118980393264 repeated=11706051118980393264
+    CHECK manager_release_commander_answers PASS transaction=11706051118980393264
+    CHECK manager_release_matching_verdict_releases PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=0 enabled=1 takeoff_event=1 initialized=1
+    CHECK manager_release_stale_verdict_holds_neutral PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=1 enabled=0 takeoff_event=0 initialized=0
+    CHECK manager_release_stale_verdict_alarms_pending PASS pending=1 refused=0
+    CHECK manager_release_refused_verdict_holds_neutral PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=1 enabled=0 takeoff_event=0 initialized=0
+    CHECK manager_release_refused_verdict_alarms_refused PASS pending=0 refused=1
+    CHECK manager_release_foreign_session_holds_neutral PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=1 enabled=0 takeoff_event=0 initialized=0
+    CHECK manager_release_foreign_session_identity_alarms_pending PASS pending=1 refused=0
+    CHECK manager_release_foreign_boot_nonce_holds_neutral PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=1 enabled=0 takeoff_event=0 initialized=0
+    CHECK manager_release_foreign_mission_holds_neutral PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=1 enabled=0 takeoff_event=0 initialized=0
+    CHECK manager_release_foreign_identity_releases_again PASS lon_published=1 thr=0.000 pitch=0.000 height_rate=nan runway_published=1 neutral=0 enabled=1 takeoff_event=1 initialized=1
+    CHECK manager_mission_param_runway_takeoff PASS RWTO_TKOFF
+    CHECK manager_mission_param_feature_enabled PASS P5G_EN
+    CHECK manager_mission_param_rollout PASS P5R_EN
+    CHECK manager_mission_param_alignment_disabled PASS G3_ALIGN_EN
+    CHECK manager_mission_session_opened PASS read=1 armed_session_id=1
+    CHECK manager_mission_completion_keeps_the_session PASS after_finish=1 read=1 exited=0 session=1 opened=1
+    CHECK manager_mission_completion_records_no_exit_reason PASS state=1 reason=0
+    CHECK manager_mission_completion_keeps_the_rollout_identity PASS rollout_session=1 opened=1
+    CHECK manager_mission_completion_survives_the_landing_transition PASS exited=0 state=1 reason=0 loiter_state=1 loiter_reason=0
+    CHECK manager_mission_operator_exit_closes_the_session PASS read=1 exited=1
+    CHECK manager_mission_operator_exit_is_recorded_as_a_chain_exit PASS state=3 reason=5
+    CHECK manager_mission_failed_mission_is_not_a_completion PASS read=1 exited=1
+    CHECK manager_mission_a_completion_observed_outside_the_mission_is_not_one PASS read=1 exited=1
+    CHECK manager_mission_a_completion_stamped_at_the_transition_is_not_answered_by_it PASS read=1 exited=1
+    CHECK manager_mission_a_completion_read_on_the_transition_cycle_is_still_this_missions FAIL read=1 exited=1 state=3 reason=5 session=1
+    CHECK manager_mission_a_completion_older_than_the_cycle_sample_is_still_this_missions FAIL read=1 exited=1 state=3 reason=5 session=1
+    CHECK manager_mission_a_second_loiter_is_not_answered_by_the_first_completion PASS read=1 exited=1
+    CHECK manager_mission_a_completion_does_not_survive_a_disarm PASS before=0 reopened_read=1 reopened_exited=0 read=1 exited=1
+    CHECK adapter_direct_param_enable_present PASS P5G_EN
+    CHECK adapter_direct_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK adapter_direct_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK adapter_direct_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK adapter_direct_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK adapter_direct_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK adapter_direct_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK adapter_direct_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK adapter_direct_param_runway_width_present PASS P5G_RWY_WID
+    CHECK adapter_direct_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK adapter_direct_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK adapter_direct_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK adapter_direct_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK adapter_direct_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK adapter_direct_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK adapter_direct_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK adapter_direct_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK adapter_direct_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK adapter_missing_loiter_reason PASS reason=97 token=mission_items_unavailable
+    CHECK adapter_missing_loiter_not_valid PASS 
+    CHECK adapter_complete_accepted PASS valid=1 reason=none
+    CHECK adapter_wrong_predecessor_reason PASS token=predecessor_unsupported
+    CHECK adapter_reason_text_present PASS 
+    CHECK fault_ground_param_enable_present PASS P5G_EN
+    CHECK fault_ground_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_ground_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_ground_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_ground_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_ground_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_ground_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_ground_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_ground_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_ground_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_ground_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_ground_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_ground_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_ground_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_ground_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_ground_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_ground_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_ground_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_ground_accepted_before_the_loss PASS accepted_ever=1
+    CHECK fault_ground_phase_is_on_ground PASS phase=on_ground
+    CHECK fault_ground_action_is_inhibit_release PASS action=inhibit_release
+    CHECK fault_ground_fault_is_reported PASS fault=1
+    CHECK fault_ground_cause_is_the_session PASS cause=session_invalid
+    CHECK fault_ground_severity_is_warning PASS severity=warning
+    CHECK fault_ground_operator_not_required PASS operator_required=0
+    CHECK fault_ground_no_command_issued PASS commanded=0 command_count=0
+    CHECK fault_ground_usable_now_is_false PASS usable_now=0
+    CHECK fault_hold_unconfirmed_param_enable_present PASS P5G_EN
+    CHECK fault_hold_unconfirmed_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_hold_unconfirmed_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_hold_unconfirmed_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_hold_unconfirmed_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_hold_unconfirmed_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_hold_unconfirmed_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_hold_unconfirmed_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_hold_unconfirmed_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_hold_unconfirmed_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_hold_unconfirmed_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_hold_unconfirmed_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_hold_unconfirmed_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_hold_unconfirmed_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_hold_unconfirmed_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_hold_unconfirmed_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_hold_unconfirmed_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_hold_unconfirmed_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_hold_unconfirmed_action_is_request_hold PASS action=request_hold
+    CHECK fault_hold_unconfirmed_phase_is_airborne PASS phase=airborne
+    CHECK fault_hold_unconfirmed_fault_is_reported PASS fault=1
+    CHECK fault_hold_unconfirmed_cause_is_the_session PASS cause=session_invalid
+    CHECK fault_hold_unconfirmed_reposition_is_published PASS command=192
+    CHECK fault_hold_unconfirmed_reposition_switches_the_mode PASS param2=1.000
+    CHECK fault_hold_unconfirmed_reposition_holds_at_a_floor_not_below_the_vehicle PASS param7=518.000 vehicle_alt=488.000 expected=518.000 land=488.000 clearance=30.000
+    CHECK fault_hold_unconfirmed_accepted_targets_are_untouched PASS locked=(-597.5764,0.0000) now=(-597.5764,0.0000)
+    CHECK fault_hold_unconfirmed_watchdog_is_unresolved PASS unresolved=1 bound_s=0.000
+    CHECK fault_hold_unconfirmed_unconfirmed_stays_operator_required PASS reason=unresolved_watchdog operator=1
+    CHECK fault_hold_unconfirmed_unconfirmed_never_reports_mitigation PASS transition=awaiting
+    CHECK fault_hold_unconfirmed_no_retry_while_the_bound_is_unresolved PASS attempts=1
+    CHECK fault_hold_confirmed_param_enable_present PASS P5G_EN
+    CHECK fault_hold_confirmed_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_hold_confirmed_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_hold_confirmed_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_hold_confirmed_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_hold_confirmed_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_hold_confirmed_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_hold_confirmed_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_hold_confirmed_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_hold_confirmed_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_hold_confirmed_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_hold_confirmed_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_hold_confirmed_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_hold_confirmed_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_hold_confirmed_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_hold_confirmed_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_hold_confirmed_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_hold_confirmed_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_hold_confirmed_action_is_request_hold PASS action=request_hold
+    CHECK fault_hold_confirmed_phase_is_airborne PASS phase=airborne
+    CHECK fault_hold_confirmed_fault_is_reported PASS fault=1
+    CHECK fault_hold_confirmed_cause_is_the_session PASS cause=session_invalid
+    CHECK fault_hold_confirmed_reposition_is_published PASS command=192
+    CHECK fault_hold_confirmed_reposition_switches_the_mode PASS param2=1.000
+    CHECK fault_hold_confirmed_reposition_holds_at_a_floor_not_below_the_vehicle PASS param7=518.000 vehicle_alt=488.000 expected=518.000 land=488.000 clearance=30.000
+    CHECK fault_hold_confirmed_accepted_targets_are_untouched PASS locked=(-597.5764,0.0000) now=(-597.5764,0.0000)
+    CHECK fault_hold_confirmed_transition_is_confirmed PASS transition=confirmed
+    CHECK fault_hold_confirmed_confirmed_reports_the_mitigation PASS reason=mitigation_confirmed
+    CHECK fault_hold_confirmed_confirmed_drops_operator_required PASS operator=0 severity=warning
+    CHECK fault_hold_confirmed_confirmed_stops_at_one_command PASS command_count=1
+    CHECK fault_hold_high_param_enable_present PASS P5G_EN
+    CHECK fault_hold_high_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_hold_high_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_hold_high_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_hold_high_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_hold_high_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_hold_high_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_hold_high_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_hold_high_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_hold_high_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_hold_high_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_hold_high_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_hold_high_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_hold_high_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_hold_high_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_hold_high_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_hold_high_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_hold_high_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_hold_high_action_is_request_hold PASS action=request_hold
+    CHECK fault_hold_high_fault_is_reported PASS fault=1
+    CHECK fault_hold_high_reposition_is_published PASS command=192
+    CHECK fault_hold_high_the_vehicle_term_decides_the_floor PASS param7=988.000 vehicle_alt=988.000 clearance_floor=518.000 land=488.000 clearance=30.000
+    CHECK fault_hold_current_position_param_enable_present PASS P5G_EN
+    CHECK fault_hold_current_position_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_hold_current_position_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_hold_current_position_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_hold_current_position_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_hold_current_position_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_hold_current_position_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_hold_current_position_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_hold_current_position_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_hold_current_position_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_hold_current_position_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_hold_current_position_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_hold_current_position_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_hold_current_position_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_hold_current_position_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_hold_current_position_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_hold_current_position_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_hold_current_position_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_hold_current_position_action_is_request_hold PASS action=request_hold
+    CHECK fault_hold_current_position_reposition_is_published PASS command=192
+    CHECK fault_hold_current_position_the_probe_moved_the_vehicle PASS before=(-597.576,100.000) moved=(-567.576,100.000)
+    CHECK fault_hold_current_position_reposition_holds_at_the_current_position PASS commanded=(-567.576,100.000) vehicle=(-567.576,100.000) to_vehicle=0.000 to_previous=30.000
+    CHECK fault_hold_no_datum_param_enable_present PASS P5G_EN
+    CHECK fault_hold_no_datum_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_hold_no_datum_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_hold_no_datum_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_hold_no_datum_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_hold_no_datum_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_hold_no_datum_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_hold_no_datum_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_hold_no_datum_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_hold_no_datum_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_hold_no_datum_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_hold_no_datum_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_hold_no_datum_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_hold_no_datum_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_hold_no_datum_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_hold_no_datum_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_hold_no_datum_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_hold_no_datum_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_hold_no_datum_the_land_item_is_the_one_edited PASS read=1 nav_cmd=21 land_index=3
+    CHECK fault_hold_no_datum_action_is_request_hold PASS action=request_hold
+    CHECK fault_hold_no_datum_the_clearance_could_not_be_established PASS written=1 datum_available=0 land_alt=nan
+    CHECK fault_hold_no_datum_the_fallback_is_the_vehicle_altitude PASS param7=488.000 hold_alt=488.000
+    CHECK fault_hold_no_datum_no_clearance_is_not_confirmed PASS transition=awaiting
+    CHECK fault_hold_no_datum_no_clearance_stays_operator_required PASS reason=unresolved_watchdog operator=1
+    CHECK fault_hold_wrong_position_param_enable_present PASS P5G_EN
+    CHECK fault_hold_wrong_position_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_hold_wrong_position_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_hold_wrong_position_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_hold_wrong_position_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_hold_wrong_position_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_hold_wrong_position_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_hold_wrong_position_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_hold_wrong_position_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_hold_wrong_position_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_hold_wrong_position_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_hold_wrong_position_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_hold_wrong_position_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_hold_wrong_position_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_hold_wrong_position_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_hold_wrong_position_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_hold_wrong_position_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_hold_wrong_position_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_hold_wrong_position_action_is_request_hold PASS action=request_hold
+    CHECK fault_hold_wrong_position_reposition_is_published PASS command=192
+    CHECK fault_hold_wrong_position_the_datum_and_the_setpoint_are_separated PASS datum=(-537.576,100.000) setpoint=(-597.576,100.000) separation=60.000
+    CHECK fault_hold_wrong_position_every_other_term_holds PASS type=2 alt=588.000 hold_alt=518.000
+    CHECK fault_hold_wrong_position_a_loiter_elsewhere_is_not_confirmed PASS transition=awaiting
+    CHECK fault_hold_wrong_position_a_loiter_elsewhere_stays_operator_required PASS reason=unresolved_watchdog operator=1
+    CHECK fault_go_around_param_enable_present PASS P5G_EN
+    CHECK fault_go_around_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_go_around_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_go_around_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_go_around_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_go_around_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_go_around_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_go_around_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_go_around_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_go_around_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_go_around_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_go_around_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_go_around_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_go_around_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_go_around_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_go_around_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_go_around_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_go_around_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_go_around_mission_is_on_the_land_leg PASS seq=3 type=4
+    CHECK fault_go_around_phase_is_land_active PASS phase=land_active
+    CHECK fault_go_around_action_is_request_go_around PASS action=request_go_around
+    CHECK fault_go_around_go_around_is_published PASS command=191
+    CHECK fault_go_around_go_around_is_not_a_reposition PASS command=191 reposition_seen=0
+    CHECK fault_go_around_go_around_is_not_reported_as_confirmed PASS transition=awaiting
+    CHECK fault_go_around_go_around_before_the_flare_is_not_the_point_of_no_return PASS point_of_no_return=0
+    CHECK fault_go_around_go_around_is_a_command_px4_aborts_on PASS command_seen=1 command=191 auto=1 current_valid=1 type=4
+    CHECK fault_go_around_go_around_at_a_loiter_is_not_an_abort PASS auto=1 current_valid=1 loiter_type=2
+    CHECK fault_go_around_confirmed_param_enable_present PASS P5G_EN
+    CHECK fault_go_around_confirmed_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_go_around_confirmed_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_go_around_confirmed_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_go_around_confirmed_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_go_around_confirmed_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_go_around_confirmed_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_go_around_confirmed_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_go_around_confirmed_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_go_around_confirmed_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_go_around_confirmed_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_go_around_confirmed_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_go_around_confirmed_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_go_around_confirmed_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_go_around_confirmed_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_go_around_confirmed_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_go_around_confirmed_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_go_around_confirmed_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_go_around_confirmed_mission_is_on_the_land_leg PASS seq=3 type=4
+    CHECK fault_go_around_confirmed_phase_is_land_active PASS phase=land_active
+    CHECK fault_go_around_confirmed_action_is_request_go_around PASS action=request_go_around
+    CHECK fault_go_around_confirmed_go_around_is_published PASS command=191
+    CHECK fault_go_around_confirmed_go_around_is_not_a_reposition PASS command=191 reposition_seen=0
+    CHECK fault_go_around_confirmed_go_around_is_not_reported_as_confirmed PASS transition=awaiting
+    CHECK fault_go_around_confirmed_go_around_before_the_flare_is_not_the_point_of_no_return PASS point_of_no_return=0
+    CHECK fault_go_around_confirmed_go_around_is_a_command_px4_aborts_on PASS command_seen=1 command=191 auto=1 current_valid=1 type=4
+    CHECK fault_go_around_confirmed_go_around_at_a_loiter_is_not_an_abort PASS auto=1 current_valid=1 loiter_type=2
+    CHECK fault_go_around_confirmed_transition_is_confirmed PASS transition=confirmed
+    CHECK fault_go_around_confirmed_confirmed_reports_the_mitigation PASS reason=mitigation_confirmed
+    CHECK fault_go_around_confirmed_confirmed_drops_operator_required PASS operator=0 severity=warning
+    CHECK fault_go_around_confirmed_abort_is_the_indefinite_loiter PASS nav_cmd=17
+    CHECK fault_go_around_confirmed_abort_loiter_is_the_active_setpoint PASS valid=1 type=2
+    CHECK fault_go_around_confirmed_abort_leaves_the_stored_mission_alone PASS readable=1 nav_cmd=21
+    CHECK manager_go_around_without_the_command_no_abort PASS read=1 abort_status=0
+    CHECK manager_go_around_aborts_the_landing PASS read=1 abort_status=1
+    CHECK manager_go_around_announces_the_operator_abort PASS 
+    CHECK manager_go_around_at_a_loiter_leaves_no_standing_abort PASS read=1 abort_status=0
+    CHECK fault_flare_param_enable_present PASS P5G_EN
+    CHECK fault_flare_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_flare_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_flare_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_flare_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_flare_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_flare_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_flare_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_flare_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_flare_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_flare_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_flare_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_flare_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_flare_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_flare_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_flare_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_flare_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_flare_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_flare_phase_is_flaring PASS phase=flaring
+    CHECK fault_flare_action_keeps_the_native_landing PASS action=keep_native_landing
+    CHECK fault_flare_point_of_no_return_is_recorded PASS point_of_no_return=1
+    CHECK fault_flare_point_of_no_return_is_the_reason PASS reason=point_of_no_return
+    CHECK fault_flare_severity_is_critical PASS severity=critical
+    CHECK fault_flare_operator_is_required PASS operator_required=1
+    CHECK fault_flare_no_abort_is_commanded_past_the_flare PASS commanded=0
+    CHECK fault_out_of_scope_param_enable_present PASS P5G_EN
+    CHECK fault_out_of_scope_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_out_of_scope_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_out_of_scope_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_out_of_scope_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_out_of_scope_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_out_of_scope_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_out_of_scope_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_out_of_scope_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_out_of_scope_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_out_of_scope_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_out_of_scope_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_out_of_scope_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_out_of_scope_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_out_of_scope_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_out_of_scope_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_out_of_scope_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_out_of_scope_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_out_of_scope_refused_plan_was_refused PASS refused=1 valid=0
+    CHECK fault_out_of_scope_refused_plan_was_watched_while_running PASS cycles=6
+    CHECK fault_out_of_scope_refused_plan_never_faults PASS fault=0
+    CHECK fault_out_of_scope_refused_plan_is_never_commanded PASS commanded=0
+    CHECK fault_out_of_scope_refused_plan_has_no_accepted_geometry PASS accepted_ever=0
+    CHECK fault_out_of_scope_refused_plan_still_reports_the_pattern PASS pattern_present=1
+    CHECK fault_out_of_scope_disabled_param_enable_present PASS P5G_EN
+    CHECK fault_out_of_scope_disabled_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_out_of_scope_disabled_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_out_of_scope_disabled_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_out_of_scope_disabled_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_out_of_scope_disabled_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_out_of_scope_disabled_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_out_of_scope_disabled_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_out_of_scope_disabled_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_out_of_scope_disabled_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_out_of_scope_disabled_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_out_of_scope_disabled_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_out_of_scope_disabled_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_out_of_scope_disabled_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_out_of_scope_disabled_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_out_of_scope_disabled_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_out_of_scope_disabled_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_out_of_scope_disabled_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_out_of_scope_disabled_never_faults PASS fault=0
+    CHECK fault_out_of_scope_disabled_reports_itself_disabled PASS enabled=0
+    CHECK fault_origin_refresh_param_enable_present PASS P5G_EN
+    CHECK fault_origin_refresh_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_origin_refresh_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_origin_refresh_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_origin_refresh_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_origin_refresh_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_origin_refresh_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_origin_refresh_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_origin_refresh_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_origin_refresh_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_origin_refresh_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_origin_refresh_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_origin_refresh_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_origin_refresh_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_origin_refresh_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_origin_refresh_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_origin_refresh_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_origin_refresh_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_origin_refresh_refresh_does_not_fault PASS fault=0
+    CHECK fault_origin_refresh_refresh_does_not_command PASS commanded=0
+    CHECK fault_origin_refresh_refresh_keeps_the_flight_usable PASS usable_now=1 accepted_ever=1
+    CHECK fault_origin_refresh_refresh_starts_in_the_captured_frame PASS valid=1 frame=0 refresh_count=0
+    CHECK fault_origin_refresh_refresh_locks_the_accepted_wgs84_targets PASS land_locked=(47.400000000,8.600000000) land_after=(47.400000000,8.600000000)
+    CHECK fault_origin_refresh_refresh_reports_the_refreshed_frame PASS frame=1 refresh_count=1
+    CHECK fault_origin_refresh_refresh_reprojects_the_published_targets PASS T=(-653.174,37.636)/(-653.174,37.636) C=(-653.173,137.636)/(-653.173,137.636) F=(-55.597,37.633)/(-55.597,37.633)
+    CHECK fault_origin_refresh_refresh_moves_the_published_local_pair PASS shift_m=67.136 land_locked=(0.000,0.000) land_after=(-55.597,37.633)
+    CHECK fault_identity_airborne_param_enable_present PASS P5G_EN
+    CHECK fault_identity_airborne_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_identity_airborne_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_identity_airborne_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_identity_airborne_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_identity_airborne_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_identity_airborne_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_identity_airborne_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_identity_airborne_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_identity_airborne_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_identity_airborne_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_identity_airborne_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_identity_airborne_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_identity_airborne_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_identity_airborne_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_identity_airborne_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_identity_airborne_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_identity_airborne_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_identity_airborne_accepted_before_the_loss PASS accepted_ever=1
+    CHECK fault_identity_airborne_fault_is_reported PASS fault=1
+    CHECK fault_identity_airborne_cause_is_the_mismatch PASS cause=session_mismatch
+    CHECK fault_identity_airborne_action_is_request_hold PASS action=request_hold
+    CHECK fault_identity_airborne_phase_is_airborne PASS phase=airborne
+    CHECK fault_identity_airborne_usable_now_is_false PASS usable_now=0
+    CHECK fault_identity_airborne_reposition_is_published PASS commanded=1
+    CHECK fault_identity_airborne_accepted_targets_are_untouched PASS locked=(-597.5764,0.0000) now=(-597.5764,0.0000)
+    CHECK fault_identity_airborne_the_target_still_names_the_flight PASS session=42/42 mission=1/1
+    CHECK fault_identity_mission_param_enable_present PASS P5G_EN
+    CHECK fault_identity_mission_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_identity_mission_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_identity_mission_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_identity_mission_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_identity_mission_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_identity_mission_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_identity_mission_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_identity_mission_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_identity_mission_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_identity_mission_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_identity_mission_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_identity_mission_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_identity_mission_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_identity_mission_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_identity_mission_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_identity_mission_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_identity_mission_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_identity_mission_accepted_before_the_loss PASS accepted_ever=1
+    CHECK fault_identity_mission_fault_is_reported PASS fault=1
+    CHECK fault_identity_mission_cause_is_the_mismatch PASS cause=session_mismatch
+    CHECK fault_identity_mission_action_is_request_hold PASS action=request_hold
+    CHECK fault_identity_mission_phase_is_airborne PASS phase=airborne
+    CHECK fault_identity_mission_usable_now_is_false PASS usable_now=0
+    CHECK fault_identity_mission_reposition_is_published PASS commanded=1
+    CHECK fault_identity_mission_accepted_targets_are_untouched PASS locked=(-597.5764,0.0000) now=(-597.5764,0.0000)
+    CHECK fault_identity_mission_the_target_still_names_the_flight PASS session=42/42 mission=1/1
+    CHECK fault_identity_ground_param_enable_present PASS P5G_EN
+    CHECK fault_identity_ground_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_identity_ground_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_identity_ground_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_identity_ground_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_identity_ground_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_identity_ground_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_identity_ground_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_identity_ground_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_identity_ground_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_identity_ground_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_identity_ground_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_identity_ground_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_identity_ground_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_identity_ground_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_identity_ground_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_identity_ground_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_identity_ground_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_identity_ground_accepted_before_the_loss PASS accepted_ever=1
+    CHECK fault_identity_ground_the_plan_is_derived_for_the_new_identity PASS before=42 after=43 new=43
+    CHECK fault_identity_ground_the_flight_stays_usable PASS usable_now=1 accepted_ever=1
+    CHECK fault_identity_ground_no_fault_from_the_new_identity PASS fault=0
+    CHECK fault_identity_ground_no_command_from_the_new_identity PASS commanded=0 command_count=0
+    CHECK fault_watchdog_param_enable_present PASS P5G_EN
+    CHECK fault_watchdog_param_runway_declared_present PASS P5G_RWY_DECL
+    CHECK fault_watchdog_param_clearance_declared_present PASS P5G_CLR_DECL
+    CHECK fault_watchdog_param_limits_declared_present PASS P5G_LIM_DECL
+    CHECK fault_watchdog_param_runway_anchor_latitude_present PASS P5G_RWY_LAT
+    CHECK fault_watchdog_param_runway_anchor_longitude_present PASS P5G_RWY_LON
+    CHECK fault_watchdog_param_runway_heading_present PASS P5G_RWY_HDG
+    CHECK fault_watchdog_param_runway_length_present PASS P5G_RWY_LEN
+    CHECK fault_watchdog_param_runway_width_present PASS P5G_RWY_WID
+    CHECK fault_watchdog_param_runway_lateral_margin_present PASS P5G_RWY_LMAR
+    CHECK fault_watchdog_param_runway_longitudinal_margin_present PASS P5G_RWY_LOMAR
+    CHECK fault_watchdog_param_runway_rollout_present PASS P5G_RWY_ROLL
+    CHECK fault_watchdog_param_clearance_elevation_present PASS P5G_CLR_ELEV
+    CHECK fault_watchdog_param_clearance_zone_present PASS P5G_CLR_ZONE
+    CHECK fault_watchdog_param_clearance_required_present PASS P5G_CLR_REQ
+    CHECK fault_watchdog_param_limits_separation_present PASS P5G_LIM_SEP
+    CHECK fault_watchdog_param_limits_approach_present PASS P5G_LIM_APPR
+    CHECK fault_watchdog_param_fw_lnd_ang_present PASS FW_LND_ANG
+    CHECK fault_watchdog_bound_is_readable PASS param=P5G_ABRT_WDOG
+    CHECK fault_watchdog_bound_is_reported_back PASS bound_s=0.0500 unresolved=0
+    CHECK fault_watchdog_attempt_expires_and_retries PASS observed_retry=1 last_retry=0
+    CHECK fault_watchdog_attempts_are_bounded PASS attempts=2
+    CHECK fault_watchdog_expiry_escalates_to_critical PASS severity=critical
+    CHECK fault_watchdog_expiry_is_reported_as_a_timeout PASS reason=transition_timeout
+    CHECK fault_watchdog_expiry_requires_the_operator PASS operator_required=1
+    CHECK fault_watchdog_expiry_does_not_claim_the_descent_was_prevented PASS transition=expired
+    CHECK fault_watchdog_at_most_two_commands_published PASS command_count=2
+    FAILED (failures=1)
+
+checks that went false: manager_mission_a_completion_older_than_the_cycle_sample_is_still_this_missions, manager_mission_a_completion_read_on_the_transition_cycle_is_still_this_missions
+
+restore:  src/modules/fw_mode_manager/FixedWingModeManager.cpp sha256=594a0b6deff041e1317386cd2ba9fc2d5f54f1aacbccd4e0a3a74477de3ac438 (verified)
+
